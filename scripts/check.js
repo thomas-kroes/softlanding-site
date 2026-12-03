@@ -138,7 +138,11 @@ function checkSite(season) {
   const redirects = readFileSync(join(out, '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
   for (const line of redirects) {
     const [, to] = line.trim().split(/\s+/);
-    if (to.startsWith('/') && !existsSync(resolve(join(out, 'index.html'), to.replace(/:splat$/, '')))) fail('_redirects', `points at a missing page: ${line}`);
+    if (!to.startsWith('/')) continue;
+    const [path, anchor] = to.replace(/:splat$/, '').split('#');
+    const target = resolve(join(out, 'index.html'), path);
+    if (!existsSync(target)) fail('_redirects', `points at a missing page: ${line}`);
+    else if (anchor && !readFileSync(target, 'utf8').includes(`id="${anchor}"`)) fail('_redirects', `points at a missing anchor: ${line}`);
   }
 }
 

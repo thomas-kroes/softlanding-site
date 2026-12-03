@@ -54,7 +54,7 @@ const MOVED = [
   ['/campfaqs-2025', '/camp-with-us/', 301],
   ['/other-faqs', '/camp-with-us/', 301],
   ['/participation-opportunities', '/camp-with-us/', 301],
-  ['/camp-dues-info', '/camp-with-us/', 301],
+  ['/camp-dues-info', '/camp-with-us/#dues-h', 301],
   ['/cart', '/donate/', 301],
   ['/newsletters-2024/*', '/our-story/', 302],
   ['/newsletters-2025/*', '/our-story/', 302],
