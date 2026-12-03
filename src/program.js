@@ -3,6 +3,8 @@
 
 const KIND = { Talk: 'Talk', Practice: 'Ceremony and movement', Workshop: 'Workshop', Music: 'Music', Show: 'Show', Party: 'Party' };
 const GROUP = { Talk: 'talks', Practice: 'practice', Workshop: 'practice', Music: 'music', Show: 'music', Party: 'music' };
+// The line icon a row shows when nobody in particular is on stage.
+const ICON = { Talk: 'practice', Practice: 'practice', Workshop: 'practice', Music: 'music', Show: 'show', Party: 'music' };
 export const FILTERS = [['all', 'Everything'], ['talks', 'Talks'], ['practice', 'Ceremony and movement'], ['music', 'Music and shows']];
 const TONES = 5;
 
@@ -38,6 +40,9 @@ function firstName(name) {
   return c.startsWith('Dr.') ? c : c.split(/\s+/)[0];
 }
 
+// Where one item's own calendar file is published.
+export const talkIcs = (program, id) => `/palenque-norte/${program.year}/talks/${id}.ics`;
+
 export function items(program) {
   const out = [];
   program.days.forEach((d) => {
@@ -46,13 +51,18 @@ export function items(program) {
       const person = !(who in program.notPeople);
       const people = person ? splitPeople(who) : [];
       const isTalk = kind === 'Talk';
+      const id = `${d.day.toLowerCase()}-${i}`;
       out.push({
-        id: `${d.day.toLowerCase()}-${i}`,
+        id, dayKey: d.day.toLowerCase(),
         day: d.day, dayName: d.name, date: d.date, t, time: clock(t), start: minutes(t),
-        title, who, kind, kindLabel: KIND[kind], group: GROUP[kind],
+        title, who, kind, kindLabel: KIND[kind], group: GROUP[kind], icon: ICON[kind],
         person, people, whoLine: person ? who : program.notPeople[who],
         // What the talk dialog shows. Bios and abstracts come from the speaker form.
         detail: {
+          day: d.day.toLowerCase(),
+          icon: ICON[kind],
+          ics: talkIcs(program, id),
+          recorded: isTalk,
           eyebrow: `${d.name} · ${clock(t)} · ${KIND[kind]}`,
           title,
           speakers: person
@@ -86,9 +96,10 @@ export function featured(program) {
   });
 }
 
-// An iCalendar file for the week. Talks run an hour unless the next item on
-// the same day starts sooner; parties run until 4am.
-export function ics(program, origin) {
+// An iCalendar file for the week, or for just the items with the given ids
+// (one per talk, for "Add to my calendar"). Talks run an hour unless the next
+// item on the same day starts sooner; parties run until 4am.
+export function ics(program, origin, only = null) {
   const all = items(program);
   const pad = (n) => String(n).padStart(2, '0');
   const offsetMin = (() => {
@@ -104,7 +115,7 @@ export function ics(program, origin) {
   const text = (s) => s.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n');
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Camp Soft Landing//Palenque Norte//EN', 'CALSCALE:GREGORIAN',
     `X-WR-CALNAME:${text(`Palenque Norte ${program.year}`)}`];
-  all.forEach((x) => {
+  all.filter((x) => !only || only.includes(x.id)).forEach((x) => {
     const sameDay = all.filter((y) => y.day === x.day && y.start > x.start);
     const next = sameDay.length ? Math.min(...sameDay.map((y) => y.start)) : null;
     let end = x.start + 60;
