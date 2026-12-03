@@ -38,7 +38,7 @@ const headers = `/*
 /assets/img/*
   Cache-Control: public, max-age=604800
 
-/palenque-norte/*/program.ics
+/palenque-norte/*.ics
   Content-Type: text/calendar; charset=utf-8
   Content-Disposition: attachment
 `;
