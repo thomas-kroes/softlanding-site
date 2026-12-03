@@ -1001,7 +1001,8 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
   .logo-img { height: 26px; }
   .season-bar { font-size: 14px; }
 
-  .hero-home { min-height: 560px; margin-inline: min(var(--hero-mx), 12px); }
+  .hero { margin-inline: min(var(--hero-mx), 12px); }
+  .hero-home { min-height: 560px; }
   .hero-in { padding-top: 200px; padding-bottom: 26px; }
   .hero .hero-title { font-size: 46px; }
   .hero-lede { font-size: 16px; }
