@@ -122,9 +122,6 @@ h2.disp { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.02; }
 .prose p + p { margin-top: 1em; }
 .mt { margin-top: 28px; }
 .mt-lg { margin-top: clamp(40px, 5vw, 64px); }
-.bullets { display: flex; flex-direction: column; gap: 12px; }
-.bullets li { display: flex; gap: 12px; align-items: baseline; }
-.bullets li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--acc); flex: 0 0 auto; transform: translateY(-1px); }
 .arrow { display: inline-block; transition: transform .2s ease; }
 a:hover .arrow { transform: translateX(3px); }
 
@@ -137,17 +134,11 @@ a:hover .arrow { transform: translateX(3px); }
 .sec-head { display: flex; flex-direction: column; gap: 18px; margin-bottom: clamp(32px, 4vw, 56px); }
 .sec-head .lede { margin-top: 4px; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.split-even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .card { border: 1px solid var(--line); border-radius: 28px; padding: clamp(22px, 2.4vw, 32px); background: var(--bg); }
 .sec-alt .card { background: var(--bg); }
-.card-alt { background: var(--bg2); border-color: transparent; }
-.rounded { border-radius: 28px; overflow: hidden; }
-.cover { width: 100%; height: 100%; object-fit: cover; }
 figcaption { font-size: 14px; color: var(--fg4); margin-top: 10px; }
 
 /* ---------------------------------------------------------------- buttons, chips */
@@ -156,7 +147,6 @@ figcaption { font-size: 14px; color: var(--fg4); margin-top: 10px; }
 .btn-acc, .btn-acc:hover { background: var(--acc); color: var(--on-acc); }
 .btn-ghost, .btn-ghost:hover { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
 .btn-ghost:hover { border-color: var(--fg); }
-.btn-light, .btn-light:hover { background: var(--cream); color: var(--ink); }
 .btn-ink, .btn-ink:hover { background: var(--ink); color: var(--cream); }
 .btn-wide { width: 100%; }
 .ic { flex: 0 0 auto; }
@@ -333,8 +323,6 @@ h2.hero-title { line-height: 0.98; }
 .phero-media img { border-radius: 32px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .phero-media.wide img { aspect-ratio: 4 / 3; }
 .phero-media .inset { position: absolute; left: -40px; bottom: -40px; width: 46%; border-radius: 22px; aspect-ratio: 1; border: 6px solid var(--bg); }
-.phero-wide { margin-top: clamp(32px, 4vw, 56px); }
-.phero-wide img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 32px; }
 
 /* ---------------------------------------------------------------- home sections */
 .gifts { padding-top: clamp(56px, 6vw, 80px); }
@@ -397,8 +385,6 @@ h2.hero-title { line-height: 0.98; }
 .progress { height: 12px; border-radius: 999px; background: rgba(28,26,20,0.18); overflow: hidden; }
 .progress > span { display: block; height: 100%; background: var(--ink); border-radius: 999px; min-width: 12px; }
 .progress > span.w-0 { min-width: 0; }
-.progress.on-bg { background: var(--line2); }
-.progress.on-bg > span { background: var(--acc); }
 .w-0 { width: 0; } .w-10 { width: 10%; } .w-20 { width: 20%; } .w-30 { width: 30%; } .w-40 { width: 40%; } .w-50 { width: 50%; } .w-60 { width: 60%; } .w-70 { width: 70%; } .w-80 { width: 80%; } .w-90 { width: 90%; } .w-100 { width: 100%; }
 
 .sample-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
@@ -704,8 +690,6 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 /* "Just get updates" lands on the footer's newsletter form: leave room for its label. */
 #ftr-news { scroll-margin-top: 72px; }
 /* Our story's closing call to action. */
-.ready { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.ready .row { justify-content: center; }
 
 @media (max-width: 1100px) {
   .provide-grid .card, .fit .card { padding: 28px; }
@@ -1129,8 +1113,8 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
   .mnav { display: block; }
   .hdr.over .hdr-in { padding-bottom: 32px; }
   .logo-img { height: 36px; }
-  .split, .split-even, .phero-grid, .gifts-top, .duo, .focus, .history-top { grid-template-columns: minmax(0, 1fr); }
-  .grid-3, .grid-4, .three, .pillars, .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split, .phero-grid, .gifts-top, .duo, .focus { grid-template-columns: minmax(0, 1fr); }
+  .pillars, .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
   .facts div:nth-child(n + 3) { border-top: 1px solid var(--line2); }
@@ -1149,7 +1133,7 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
   .tt-moon { left: 10px; }
   .tt-sun { left: 39px; }
   .hero-copy { padding-top: 150px; }
-  .grid-2, .grid-3, .grid-4, .three, .pillars, .ways, .fit, .good, .roles, .promises, .sample-list, .program, .voices { grid-template-columns: minmax(0, 1fr); }
+  .grid-2, .pillars, .ways, .fit, .good, .promises, .sample-list, .program, .voices { grid-template-columns: minmax(0, 1fr); }
   .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .arch { height: 150px; font-size: 48px; }
   .season { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-left: 4px; }
@@ -1165,7 +1149,6 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
   .deflist dd { padding-top: 4px; }
   .phero-media img { aspect-ratio: 4 / 3; }
   .phero-media .inset { display: none; }
-  .phero-wide img { aspect-ratio: 4 / 3; }
   .talk-dlg { margin: auto 0 0; width: 100vw; max-width: 100vw; max-height: 88svh; border-radius: 28px 28px 0 0; border-bottom: 0; }
   .btn { white-space: normal; text-align: center; padding-block: 10px; }
 }
