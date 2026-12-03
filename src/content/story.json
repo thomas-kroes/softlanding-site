@@ -1,0 +1,74 @@
+{
+  "stats": [
+    ["2002", "Palenque Norte on playa since"],
+    ["150", "campers, give or take"],
+    ["9", "pods in 2026"],
+    ["5 to 75+", "the youngest and the oldest"],
+    ["24", "hours a day the kettle's on"],
+    ["8", "days and nights the teahouse stays open"]
+  ],
+  "promises": [
+    "A safe space for hard moments.",
+    "Knowledge and conversation about transformation.",
+    "A loving place to live and serve."
+  ],
+  "decades": [
+    {
+      "id": "h2000s",
+      "decade": "2000s",
+      "image": "sign-pn",
+      "alt": "The Palenque Norte sign",
+      "caption": "[Swap for a photo from the 2000s]",
+      "summary": "Palenque Norte starts as a lecture series in the dust: talks on altered states, psychedelic medicine and the mystical experience. [Two lines on the early years.]",
+      "facts": [
+        ["Began", ["Palenque Norte, 2002"]],
+        ["Where we camped", ["[Addresses to find]"]]
+      ],
+      "items": [
+        { "year": "2002", "title": "Palenque Norte is born on playa", "text": "The first talks in Black Rock City. [Who gave them, and where.]", "kind": "big" },
+        { "year": "[Year]", "title": "Podville and the Entheobotany crowd", "text": "[Two lines on the camps and conferences Palenque Norte grew out of.]" },
+        { "year": "2003 to 2010", "title": "[More years to come]", "text": "[Each year gets a line, and an address if we know it.]" }
+      ]
+    },
+    {
+      "id": "h2010s",
+      "decade": "2010s",
+      "image": "tent-silks",
+      "alt": "Silk drapes inside the big tent",
+      "caption": "[Swap for a photo from the 2010s]",
+      "summary": "The teahouse opens, and Soft Landing becomes a camp of its own. [Two lines on the decade.]",
+      "facts": [
+        ["Along the way", ["Above the Limit, 2011", "Crystal Cavern, 2012", "Soft Landing, from 2013"]],
+        ["Where we camped", ["[Addresses to find]"]]
+      ],
+      "items": [
+        { "year": "2011", "title": "Above the Limit, and the Teahouse", "text": "[Two lines on how the teahouse began.]", "kind": "big" },
+        { "year": "[Year]", "title": "A teahouse full of Rangers", "text": "[How the teahouse became a place for Rangers and others coming off a hard shift or a hard night. Check the wording with the people who were there.]", "kind": "story", "image": "sign-enso", "alt": "The Full Circle Teahouse sign with its brushed ensō circle" },
+        { "year": "2012", "title": "Crystal Cavern", "text": "[Two lines from the handbook history.]" },
+        { "year": "2013", "title": "Soft Landing, on its own", "text": "[One line on Soft Landing becoming a camp of its own.]", "kind": "big" },
+        { "year": "2016", "title": "Written up", "text": "[The 2016 journal article, with a link.]" },
+        { "year": "2018", "title": "Placed, and every year since", "text": "[One line on what placement changed for camp. Check the year.]" }
+      ]
+    },
+    {
+      "id": "h2020s",
+      "decade": "2020s",
+      "image": "build",
+      "alt": "Campers building camp in the dust",
+      "caption": "[Swap for a photo from the 2020s]",
+      "summary": "Two years with no burn, then back in the dust, with a new address almost every year.",
+      "facts": [
+        ["Where we camped", ["8:30 & Frogbat, 2023", "7:00 & Enchant, 2024", "6:45 & E, 2025", "6:30 & F, 2026"]]
+      ],
+      "items": [
+        { "year": "2020 and 2021", "title": "No burn in the dust", "text": "Black Rock City goes virtual for two years. [What camp did in the meantime.]" },
+        { "year": "2022", "title": "Back on playa", "text": "[One line on the return.]" },
+        { "year": "2023", "title": "A year at 8:30 & Frogbat", "text": "[One line about the year.]" },
+        { "year": "2024", "title": "A year at 7:00 & Enchant", "text": "[One line about the year.]" },
+        { "year": "2025", "title": "A year at 6:45 & E", "text": "[One line about the year.]" },
+        { "year": "2026", "title": "Home at 6:30 & F", "text": "More than 100 campers in nine pods, and a talent show.", "kind": "big" },
+        { "year": "2027", "title": "Your year?", "text": "Applications open in [MONTH].", "kind": "next" }
+      ]
+    }
+  ]
+}

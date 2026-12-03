@@ -1,0 +1,162 @@
+// npm run check: builds the site into a scratch folder and checks every page.
+// It fails on anything that would break for a visitor; it only reports copy
+// that is still a placeholder.
+
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = mkdtempSync(join(tmpdir(), 'csl-site-'));
+process.env.OUT_DIR = out;
+const { build } = await import('./build.js');
+
+const problems = [];
+const placeholders = [];
+const fail = (file, msg) => problems.push(`${file}: ${msg}`);
+
+// Scripts must at least parse.
+for (const f of readdirSync(join(root, 'public/assets/js'))) {
+  const r = spawnSync(process.execPath, ['--check', join(root, 'public/assets/js', f)], { encoding: 'utf8' });
+  if (r.status !== 0) fail(`public/assets/js/${f}`, r.stderr.trim().split('\n').slice(0, 4).join(' '));
+}
+
+const seasons = ['off-season', 'applications-open', 'burn-is-near'];
+for (const season of seasons) {
+  process.env.SEASON = season;
+  await build({ quiet: true });
+  checkSite(season);
+}
+rmSync(out, { recursive: true, force: true });
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+function attrs(tag) {
+  const map = {};
+  for (const m of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*"([^"]*)")?/g)) map[m[1].toLowerCase()] = m[2] ?? '';
+  return map;
+}
+
+function resolve(fromFile, href) {
+  const clean = href.split('#')[0].split('?')[0];
+  if (!clean) return fromFile;
+  let p = clean.startsWith('/') ? join(out, clean) : join(dirname(fromFile), clean);
+  if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
+  return p;
+}
+
+function idsOf(file) {
+  return new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+}
+
+function checkSite(season) {
+  const files = walk(out);
+  const pages = files.filter((f) => f.endsWith('.html'));
+  for (const file of pages) {
+    const name = `[${season}] /${relative(out, file)}`;
+    const text = readFileSync(file, 'utf8');
+    if (!/<html lang="en">/.test(text)) fail(name, 'missing <html lang>');
+    if (!/<title>[^<]+<\/title>/.test(text)) fail(name, 'missing <title>');
+    if (!/<meta name="description" content="[^"]+">/.test(text)) fail(name, 'missing meta description');
+    const h1 = (text.match(/<h1[\s>]/g) || []).length;
+    if (h1 !== 1) fail(name, `has ${h1} <h1> elements, wants exactly 1`);
+
+    // Heading levels never skip on the way down.
+    let last = 0;
+    for (const m of text.matchAll(/<h([1-6])[\s>]/g)) {
+      const level = Number(m[1]);
+      if (last && level > last + 1) fail(name, `heading jumps from h${last} to h${level}`);
+      last = level;
+    }
+
+    const ids = new Map();
+    for (const m of text.matchAll(/\sid="([^"]+)"/g)) ids.set(m[1], (ids.get(m[1]) || 0) + 1);
+    for (const [id, n] of ids) if (n > 1) fail(name, `id "${id}" is used ${n} times`);
+
+    if (/\sstyle="/.test(text)) fail(name, 'has a style attribute; put it in site.css (the CSP blocks inline styles)');
+    for (const m of text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      const a = attrs(m[1]);
+      if (a.src && /^(https?:)?\/\//.test(a.src)) fail(name, `loads a script from another site: ${a.src}`);
+      if (!a.src && a.type !== 'application/json') fail(name, 'has an inline script; the CSP blocks those');
+    }
+    for (const m of text.matchAll(/<link\b[^>]*>/g)) {
+      const a = attrs(m[0]);
+      if (a.rel === 'stylesheet' && /^(https?:)?\/\//.test(a.href)) fail(name, `loads a stylesheet from another site: ${a.href}`);
+    }
+    if (/\son[a-z]+="/i.test(text)) fail(name, 'has an inline event handler');
+
+    for (const m of text.matchAll(/<img\b[^>]*>/g)) {
+      const a = attrs(m[0]);
+      if (!('alt' in a)) fail(name, `image without alt: ${a.src}`);
+      if (!a.width || !a.height) fail(name, `image without width and height: ${a.src}`);
+      const sources = [a.src, ...(a.srcset || '').split(',').map((s) => s.trim().split(/\s+/)[0])].filter(Boolean);
+      for (const s of sources) if (s.startsWith('/') && !existsSync(resolve(file, s))) fail(name, `missing image ${s}`);
+    }
+
+    // Every form control has a name a screen reader can read.
+    const labelled = new Set([...text.matchAll(/<label\b[^>]*\bfor="([^"]+)"/g)].map((m) => m[1]));
+    for (const m of text.matchAll(/<(input|select|textarea)\b[^>]*>/g)) {
+      const a = attrs(m[0]);
+      if (['hidden', 'submit', 'button'].includes(a.type)) continue;
+      if (a['aria-label'] || a['aria-labelledby'] || (a.id && labelled.has(a.id))) continue;
+      const before = text.slice(Math.max(0, m.index - 400), m.index);
+      if (before.lastIndexOf('<label') > before.lastIndexOf('</label>')) continue;
+      fail(name, `form control without a label: ${m[0].slice(0, 80)}`);
+    }
+
+    for (const m of text.matchAll(/\s(href|src|action)="([^"]*)"/g)) {
+      const [, attr, url] = m;
+      if (attr === 'action' && !url) continue;
+      if (/^(https?:|mailto:|tel:)/.test(url)) continue;
+      if (url === '' || url === '#') {
+        fail(name, `empty ${attr}`);
+        continue;
+      }
+      const target = resolve(file, url);
+      if (!existsSync(target)) {
+        fail(name, `broken link ${url}`);
+        continue;
+      }
+      const hash = url.includes('#') ? url.split('#')[1] : '';
+      if (hash && target.endsWith('.html') && !idsOf(target).has(hash)) fail(name, `link to missing anchor ${url}`);
+    }
+
+    if (season === 'off-season') {
+      const visible = text.replace(/<script[\s\S]*?<\/script>/g, '');
+      for (const m of visible.matchAll(/<span class="tbd">(\[[^\]]+\])<\/span>/g)) placeholders.push(`/${relative(out, file)}  ${m[1]}`);
+    }
+  }
+
+  // The redirects file only points at pages that exist.
+  const redirects = readFileSync(join(out, '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
+  for (const line of redirects) {
+    const [, to] = line.trim().split(/\s+/);
+    if (to.startsWith('/') && !existsSync(resolve(join(out, 'index.html'), to.replace(/:splat$/, '')))) fail('_redirects', `points at a missing page: ${line}`);
+  }
+}
+
+const unique = [...new Set(placeholders)];
+if (unique.length) {
+  const byPage = {};
+  for (const p of unique) {
+    const [page] = p.split('  ');
+    byPage[page] = (byPage[page] || 0) + 1;
+  }
+  console.log(`Copy still to write: ${unique.length} placeholders`);
+  for (const [page, n] of Object.entries(byPage)) console.log(`  ${page.padEnd(36)} ${n}`);
+  if (process.argv.includes('--placeholders')) unique.forEach((p) => console.log(`    ${p}`));
+}
+
+if (problems.length) {
+  console.error(`\n${problems.length} problem${problems.length > 1 ? 's' : ''}:`);
+  [...new Set(problems)].forEach((p) => console.error(`  ${p}`));
+  process.exit(1);
+}
+console.log(`\nAll pages pass in ${seasons.length} seasons.`);

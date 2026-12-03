@@ -1,0 +1,36 @@
+{
+  "name": "Soft Landing",
+  "origin": "https://campsoftlanding.co",
+  "membersUrl": "https://softlanding-camp.pages.dev/",
+  "season": "off-season",
+  "campYear": 2027,
+  "programYear": 2026,
+  "address": "6:30 & F",
+  "applications": {
+    "opens": "[MONTH]",
+    "closes": "[DATE]"
+  },
+  "pnProgramOut": "[MONTH]",
+  "speakerCall": {
+    "opens": "[MONTH]",
+    "closes": "[DATE]"
+  },
+  "email": {
+    "info": "info@campsoftlanding.co",
+    "care": "care@campsoftlanding.co"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/softlandingcamp",
+    "youtube": "https://www.youtube.com/@palenquenorteburningman3289"
+  },
+  "listen": {
+    "podcast": "https://psychedelicsalon.com/"
+  },
+  "forms": {
+    "newsletter": "",
+    "programNotify": "",
+    "meetUs": "",
+    "speak": "",
+    "donate": ""
+  }
+}

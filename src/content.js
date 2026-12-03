@@ -1,0 +1,32 @@
+// Loads the JSON in src/content and works out the season.
+// Set the season in src/content/site.json, or preview another one with
+// SEASON=burn-is-near npm run build
+
+import { readFileSync } from 'node:fs';
+
+const load = (name) => JSON.parse(readFileSync(new URL(`./content/${name}.json`, import.meta.url), 'utf8'));
+
+export const site = load('site');
+export const donate = load('donate');
+export const story = load('story');
+export const programs = { 2026: load('program-2026') };
+
+export const SEASONS = ['off-season', 'applications-open', 'burn-is-near'];
+export const season = process.env.SEASON || site.season;
+if (!SEASONS.includes(season)) {
+  throw new Error(`Unknown season "${season}". Use one of: ${SEASONS.join(', ')}`);
+}
+
+export const is = {
+  offSeason: season === 'off-season',
+  appsOpen: season === 'applications-open',
+  burnNear: season === 'burn-is-near'
+};
+
+// The program shown as "this year's" once the burn is near, and as
+// "last year's" the rest of the time.
+export const currentProgram = programs[site.programYear];
+if (!currentProgram) throw new Error(`site.json programYear ${site.programYear} has no program file`);
+
+export const membersUrl = site.membersUrl;
+export const mail = (key) => `mailto:${site.email[key]}`;

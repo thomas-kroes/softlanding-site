@@ -1,0 +1,15 @@
+{
+  "name": "campsoftlanding-site",
+  "private": true,
+  "description": "The public website of Camp Soft Landing: the Full Circle Teahouse and Palenque Norte, at Burning Man.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/serve.js",
+    "check": "node scripts/check.js",
+    "placeholders": "node scripts/check.js --placeholders"
+  }
+}

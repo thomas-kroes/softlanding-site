@@ -1,0 +1,29 @@
+# campsoftlanding.co
+
+Static public website for Camp Soft Landing. See [`README.md`](README.md) for how it runs,
+deploys and where content lives.
+
+Run `npm run check` before calling anything done. It builds all three seasons and fails on
+broken links, missing alt text, duplicate ids, heading jumps, unlabelled form controls,
+inline styles or scripts, and anything loaded from another domain.
+
+## Guardrails
+
+1. **No dependencies.** Node built-ins only. No npm packages, no CDN, no web fonts from
+   elsewhere.
+2. **No inline styles, scripts or event handlers.** The security policy forbids them. Put
+   styles in `public/assets/css/site.css` and behaviour in `public/assets/js/site.js`.
+   Data for scripts goes in `<script type="application/json">`.
+3. **Everything works without JavaScript.** Scripts enhance; they never carry content.
+4. **Escape by default.** Build markup with the `html` tag from `src/lib/html.js`. Reach for
+   `raw()` only for markup you wrote yourself.
+5. **Content in JSON, not in templates**, for anything that changes year to year.
+6. **Design tokens only.** Colours come from the custom properties at the top of
+   `site.css`, which define both the dark (default) and light themes.
+7. **Placeholders in square brackets.** Never invent dates, figures, quotes or facts about
+   real people; write `[DATE]` or `[What this needs]` and let the camp fill it in.
+8. **Role addresses only**: info@campsoftlanding.co and care@campsoftlanding.co. No
+   personal emails, phone numbers, or the playa names of leads.
+9. **Images** go in `public/assets/img` as `<name>-800.jpg` and `<name>-1600.jpg` and are
+   placed with `picture()` from `src/lib/img.js`, which sets width, height and srcset.
+10. Use they/them for people unless their pronouns are known.

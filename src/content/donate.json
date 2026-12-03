@@ -1,0 +1,60 @@
+{
+  "seasonOfTea": "$300 to $400",
+  "ladders": {
+    "once": [25, 50, 100, 350],
+    "monthly": [10, 25, 50, 100]
+  },
+  "defaults": { "once": 50, "monthly": 25 },
+  "impact": {
+    "once": {
+      "25": "[What $25 pays for.]",
+      "50": "About a day and night of tea in the teahouse. [Check the maths.]",
+      "100": "[What $100 pays for.]",
+      "350": "A whole season of tea: every leaf poured for eight days and nights."
+    },
+    "monthly": {
+      "10": "[What $10 a month adds up to.]",
+      "25": "Over a year, about a season of tea.",
+      "50": "[What $50 a month adds up to.]",
+      "100": "[What $100 a month adds up to.]"
+    }
+  },
+  "fundsNote": "Each fund is [id, button label, how it reads in a sentence].",
+  "funds": [
+    ["any", "Where needed most", "wherever it is needed most"],
+    ["shower", "The new shower", "the new shower"],
+    ["tea", "Teahouse", "the Teahouse"],
+    ["pn", "Palenque Norte", "Palenque Norte"],
+    ["kitchen", "Kitchen", "the kitchen"],
+    ["solar", "Solar", "solar power"]
+  ],
+  "focus": {
+    "title": "A new camp shower.",
+    "text": "Rinsing off the dust after a 4am shift changes everything. [One or two lines from leadership on what the new shower adds and what it replaces.]",
+    "fund": "shower",
+    "raised": "[AMOUNT]",
+    "goal": "[GOAL]",
+    "supporters": "[N]",
+    "percent": 0,
+    "updated": "[DATE]"
+  },
+  "proof": [
+    ["[N]", "people gave in 2026"],
+    ["[x%]", "of every dollar goes to camp, not fees"]
+  ],
+  "wishlist": [
+    { "group": "Teahouse", "fund": "tea", "need": ["Tea for a season", "$300 to $400"], "nice": ["[Item]", "[cost]"], "dream": ["A back-of-house of our own", "[cost]"] },
+    { "group": "Palenque Norte", "fund": "pn", "need": ["[Item]", "[cost]"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] },
+    { "group": "Kitchen", "fund": "kitchen", "need": ["[Item]", "[cost]"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] },
+    { "group": "Shower", "fund": "shower", "need": ["The new shower", "this year's focus"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] },
+    { "group": "Solar", "fund": "solar", "need": ["[Item]", "[cost]"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] }
+  ],
+  "spending": {
+    "year": 2026,
+    "categories": [["Tea", "[x%]"], ["Water", "[x%]"], ["Fuel", "[x%]"], ["Gear storage", "[x%]"], ["Website", "[x%]"], ["Payment fees", "[x%]"]]
+  },
+  "thanks": "[Names of supporters who opted in, separated by dots.]",
+  "feePercent": "[3%]",
+  "checkout": "Secure checkout with [provider]: card, PayPal or [wallets]. We never see your card.",
+  "tax": "[Say plainly whether gifts are tax-deductible, and how receipts arrive.]"
+}

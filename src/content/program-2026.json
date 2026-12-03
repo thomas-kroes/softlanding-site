@@ -1,0 +1,94 @@
+{
+  "year": 2026,
+  "where": "6:30 & F",
+  "timezone": "America/Los_Angeles",
+  "utcOffset": "-07:00",
+  "note": "Times are playa time. Each row is [time, title, who, kind]. kind is Talk, Practice, Workshop, Music, Show or Party.",
+  "notPeople": {
+    "Morning practice": "All levels welcome",
+    "Everyone welcome": "Open to everyone",
+    "Comedy": "A comedy night",
+    "Until 4am": "Dancing until 4am"
+  },
+  "featured": [
+    "Psychedelic Research Update, with Q&A",
+    "Harm Reduction as a Spiritual Practice",
+    "Feeding Black Rock City",
+    "Time & Space of Whole-Brain Dynamics",
+    "Off Grid, On Mesh Network"
+  ],
+  "days": [
+    {
+      "day": "Tue",
+      "name": "Tuesday",
+      "date": "2026-09-01",
+      "rows": [
+        ["9:30a", "Sound Bowl Ceremony", "Ling", "Practice"],
+        ["10:30a", "Morning Yoga", "Maryzelle", "Practice"],
+        ["12p", "Epigenetics and Stem Cells Reprogramming", "Anastasia Miron", "Talk"],
+        ["1p", "Nobody's Coming to Save You", "Micah Baylor", "Talk"],
+        ["2p", "Off Grid, On Mesh Network", "Bryan Watson", "Talk"],
+        ["3p", "Your Camp's Guide to Energy Independence", "David Hua & Marcus De Paula", "Talk"],
+        ["4p", "Fly Ranch x Burners Without Borders", "Matt, Zac, Jaymie & Breedlove", "Talk"],
+        ["5p", "Talent Show", "Everyone welcome", "Show"],
+        ["6:30p", "Whale Meditation", "Eva Frye", "Practice"],
+        ["7:30p", "Harm Reduction as a Spiritual Practice", "Mitchell Gomez", "Talk"],
+        ["8:30p", "The Non-Binary State Solution", "Adam Alloy", "Talk"],
+        ["9p", "DJ Set", "Mani", "Music"]
+      ]
+    },
+    {
+      "day": "Wed",
+      "name": "Wednesday",
+      "date": "2026-09-02",
+      "rows": [
+        ["9:30a", "Cacao Ceremony", "Maryzelle Ungo", "Practice"],
+        ["10:30a", "Yoga", "Morning practice", "Practice"],
+        ["12p", "Feeding Black Rock City", "Charles Michel", "Talk"],
+        ["7:30p", "DJ Set", "Maryzelle Ungo", "Music"]
+      ]
+    },
+    {
+      "day": "Thu",
+      "name": "Thursday",
+      "date": "2026-09-03",
+      "rows": [
+        ["10:30a", "Yoga", "Morning practice", "Practice"],
+        ["12p", "Organizing for a Free Society", "Grover Norquist", "Talk"],
+        [
+          "1p",
+          "Rising Sparks, the Next Generation",
+          "Taylor \"Tay\" Andrews",
+          "Talk"
+        ],
+        [
+          "2p",
+          "Building for Burning: The Artist's Reality",
+          "Youtian \"Splinter\" Duan",
+          "Talk"
+        ],
+        ["3p", "Time & Space of Whole-Brain Dynamics", "Mario Stepanik & Aurimas Blažulionis", "Talk"],
+        ["4p", "One Brain Per Customer", "Green Dot Ranger Twilight", "Talk"],
+        ["6p", "Healing Workshop", "Seek Healing", "Workshop"],
+        ["7p", "DJ Workshop", "Nikki Vartabedian", "Workshop"],
+        ["8p", "DJ Set", "Nikki Vartabedian", "Music"],
+        ["9p", "PN Presents: Nectarpalooza!", "Until 4am", "Party"]
+      ]
+    },
+    {
+      "day": "Fri",
+      "name": "Friday",
+      "date": "2026-09-04",
+      "rows": [
+        ["10:30a", "Yoga", "Morning practice", "Practice"],
+        ["12p", "The Emotional Trip", "Chelsea Borreauano", "Talk"],
+        ["1p", "Psychedelic Wisdom & the Medicine of Change", "Dr. Naughtilee", "Talk"],
+        ["2p", "Title to be announced", "Annie Oak", "Talk"],
+        ["3p", "Skilled Bodywork in Psychedelic Guiding", "Trevor Getsla", "Talk"],
+        ["4p", "Lessons from 30g & the Psychedelic Church", "Dave Hodges (Pastor Dave)", "Talk"],
+        ["5p", "Psychedelic Research Update, with Q&A", "Rick Doblin PhD", "Talk"],
+        ["6p", "The Tipsy Troll Comedy Show", "Comedy", "Show"]
+      ]
+    }
+  ]
+}
