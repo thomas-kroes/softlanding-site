@@ -33,14 +33,17 @@ function logo(cls) {
   return html`<img class="${cls} logo-c" src="/assets/img/logo-cream.png" width="${cream.width}" height="${cream.height}" alt=""><img class="${cls} logo-i" src="/assets/img/logo-ink.png" width="${ink.width}" height="${ink.height}" alt="">`;
 }
 
+// One line above the header that says what's happening now. Phones get the
+// short version of the same line.
 function seasonBar() {
-  const { opens } = site.applications;
-  const [text, link, href] = is.burnNear
-    ? ['The burn week talks are out.', 'See the program', '/palenque-norte/#program']
+  const { opens, closes } = site.applications;
+  const y = site.campYear;
+  const [long, longLink, short, shortLink, href] = is.burnNear
+    ? ['The Palenque Norte program for burn week is out.', 'See the talks', 'The burn week talks are out.', 'See them', '/palenque-norte/#program']
     : is.appsOpen
-      ? [`Applications for ${site.campYear} are open.`, 'Apply', '/camp-with-us/#apply']
-      : [`Applications for ${site.campYear} open in ${opens}.`, 'Get a heads-up', '/camp-with-us/#updates'];
-  return html`<div class="season-bar"><div class="wrap"><span>${text}</span> <a href="${href}">${link}</a></div></div>`;
+      ? [html`Applications for ${y} are open until ${closes}.`, 'Apply now', `${y} applications are open.`, 'Apply', '/camp-with-us/#apply']
+      : [html`Applications for ${y} open in ${opens}.`, 'Get a heads-up', html`${y} applications open in ${opens}.`, 'Heads-up', '/camp-with-us/#updates'];
+  return html`<div class="season-bar"><div class="wrap"><span class="d-only">${long}</span><span class="m-only">${short}</span> <a href="${href}"><span class="d-only">${longLink}</span><span class="m-only">${shortLink}</span></a></div></div>`;
 }
 
 function navLinks(current) {
@@ -49,24 +52,29 @@ function navLinks(current) {
     : html`<a href="${href}">${label}</a>`);
 }
 
+// On phones the header stays at the top while the page scrolls, with Sign in,
+// Donate and the menu always in reach; the theme switch moves into the menu.
 function header(current, over) {
   const donateCurrent = current === 'donate' ? raw(' aria-current="page"') : '';
-  return html`<header class="hdr${over ? ' over' : ''}">
-${seasonBar()}
+  const signIn = is.appsOpen ? 'Sign in or apply' : 'Camper sign-in';
+  return html`${seasonBar()}
+<header class="hdr${over ? ' over' : ''}">
 <div class="wrap hdr-in">
 <a class="logo" href="/" aria-label="Soft Landing, home">${logo('logo-img')}</a>
 <nav class="nav" aria-label="Main">${navLinks(current)}</nav>
 <div class="hdr-act">
 ${themeToggle()}
-<a class="btn btn-ghost btn-signin" href="${membersUrl}">${PERSON}Camper sign-in</a>
+<a class="btn btn-ghost btn-signin" href="${membersUrl}">${PERSON}<span class="d-only">${signIn}</span><span class="m-only">Sign in</span></a>
 <a class="btn btn-acc hdr-donate" href="/donate/"${donateCurrent}>Donate</a>
 <details class="mnav">
-<summary class="btn btn-ghost"><svg class="ic" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mnav-label">Menu</span></summary>
-<nav class="mnav-panel" aria-label="Main">
+<summary aria-label="Menu"><svg class="ic ic-menu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic ic-close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+<div class="mnav-panel">
+<nav aria-label="Main">
 ${navLinks(current)}
-<a href="${membersUrl}">Camper sign-in</a>
-<a class="btn btn-acc" href="/donate/">Donate</a>
+<a href="${membersUrl}">${signIn}</a>
 </nav>
+<div class="mnav-theme"><span>Night or day</span>${themeToggle()}</div>
+</div>
 </details>
 </div>
 </div>
@@ -82,14 +90,14 @@ function footer() {
 ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches from camp', button: 'Subscribe', action: site.forms.newsletter, cls: 'ftr-form' })}
 </div>
 <div class="ftr-cols">
-<nav aria-label="Visit"><p class="eyebrow">Visit</p><a href="/teahouse/">Teahouse</a><a href="/palenque-norte/">Palenque Norte</a><a href="/palenque-norte/${site.programYear}/">The ${site.programYear} program</a></nav>
-<nav aria-label="Camp"><p class="eyebrow">Camp</p><a href="/camp-with-us/">Camp with us</a><a href="/camp-with-us/#meet">Meet us</a><a href="${membersUrl}">Camper sign-in</a></nav>
-<nav aria-label="About"><p class="eyebrow">About</p><a href="/our-story/">Our story</a><a href="/donate/">Donate</a><a href="/donate/#where">Where the money goes</a></nav>
+<nav aria-label="Visit"><p class="eyebrow">Visit</p><a href="/teahouse/">Teahouse</a><a href="/palenque-norte/">Palenque Norte</a><a class="ftr-more" href="/palenque-norte/${site.programYear}/">The ${site.programYear} program</a></nav>
+<nav aria-label="Camp"><p class="eyebrow">Camp</p><a href="/camp-with-us/">Camp with us</a><a class="ftr-more" href="/camp-with-us/#meet">Meet us</a><a href="${membersUrl}">Camper sign-in</a></nav>
+<nav aria-label="About"><p class="eyebrow">About</p><a href="/our-story/">Our story</a><a href="/donate/">Donate</a><a class="ftr-more" href="/donate/#where">Where the money goes</a></nav>
 <div><p class="eyebrow">Write to us</p><a href="${mail('info')}">${site.email.info}</a><a href="${mail('care')}">${site.email.care}</a>
 <span class="ftr-social"><a href="${site.social.facebook}">Facebook</a><a href="${site.social.youtube}">YouTube</a></span></div>
 </div>
 <div class="ftr-base">
-<span>© ${year} Camp Soft Landing</span>
+<span>© ${year} Camp Soft Landing · <a href="/privacy/">Privacy and photos</a></span>
 <span>We value cooperation, transparency, creativity and radical self-reliance. Burning Man is a trademark of Burning Man Project.</span>
 </div>
 </div>

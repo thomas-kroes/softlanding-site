@@ -5,14 +5,16 @@ import { site } from './content.js';
 
 // An email sign-up. Until a mailing-list provider is chosen, `action` is empty:
 // the form still renders, and site.js tells the visitor it isn't switched on
-// yet and how to reach us instead.
+// yet and how to reach us instead. Until then the field has no name, so even
+// without JavaScript the address never ends up in a URL or a server log.
 export function emailForm({ id, label, button, action = '', cls = '', hint = '' }) {
   const target = action ? html` action="${action}" method="post"` : raw(' data-not-connected');
+  const name = action ? raw(' name="email"') : '';
   return html`<form class="email-form ${cls}"${target}>
 <label for="${id}">${label}</label>
 ${hint && html`<p class="form-hint" id="${id}-hint">${hint}</p>`}
 <div class="email-row">
-<input id="${id}" name="email" type="email" autocomplete="email" required placeholder="you@example.org"${hint ? html` aria-describedby="${id}-hint"` : ''}>
+<input id="${id}"${name} type="email" autocomplete="email" required placeholder="you@example.org"${hint ? html` aria-describedby="${id}-hint"` : ''}>
 <button type="submit" class="btn btn-acc">${button}</button>
 </div>
 <p class="form-status" role="status" data-form-status></p>

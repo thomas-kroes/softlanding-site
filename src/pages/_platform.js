@@ -89,7 +89,7 @@ Allow: /
 Sitemap: ${site.origin}/sitemap.xml
 `;
 
-const PUBLIC_PAGES = ['/', '/teahouse/', '/palenque-norte/', '/camp-with-us/', '/donate/', '/our-story/', `/palenque-norte/${site.programYear}/`];
+const PUBLIC_PAGES = ['/', '/teahouse/', '/palenque-norte/', '/camp-with-us/', '/donate/', '/our-story/', `/palenque-norte/${site.programYear}/`, '/privacy/'];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PUBLIC_PAGES.map((p) => `  <url><loc>${site.origin}${p}</loc></url>`).join('\n')}
