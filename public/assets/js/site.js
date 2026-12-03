@@ -12,23 +12,39 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   };
 
-  // ---------------------------------------------------------- theme switch
-  var switchBtn = $('[data-theme-switch]');
-  if (switchBtn) {
-    var root = document.documentElement;
-    var current = function () {
-      var set = root.getAttribute('data-theme');
-      if (set) return set;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // ---------------------------------------------------------- theme toggle
+  var root = document.documentElement;
+  var toggles = $$('[data-theme-toggle]');
+  if (toggles.length) {
+    var systemLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var themeColor = $('meta[name="theme-color"]');
+    var fadeTimer;
+    var currentTheme = function () {
+      return root.getAttribute('data-theme') || (systemLight && systemLight.matches ? 'light' : 'dark');
     };
-    var label = function () { switchBtn.textContent = current() === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'; };
-    label();
-    switchBtn.hidden = false;
-    switchBtn.addEventListener('click', function () {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
+    var syncToggles = function () {
+      var dark = currentTheme() === 'dark';
+      toggles.forEach(function (t) {
+        t.setAttribute('aria-checked', String(dark));
+        t.title = dark ? 'Switch to the light theme' : 'Switch to the dark theme';
+      });
+      if (themeColor) themeColor.setAttribute('content', dark ? '#1C1A14' : '#FAF8F0');
+    };
+    syncToggles();
+    if (systemLight && systemLight.addEventListener) systemLight.addEventListener('change', syncToggles);
+    toggles.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        if (!reduceMotion) {
+          root.classList.add('theme-fade');
+          clearTimeout(fadeTimer);
+          fadeTimer = setTimeout(function () { root.classList.remove('theme-fade'); }, 450);
+        }
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncToggles();
+      });
     });
   }
 

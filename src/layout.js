@@ -14,6 +14,19 @@ const NAV = [
 
 const PERSON = raw('<svg class="ic" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 17.5c1.2-3.3 3.6-5 6.5-5s5.3 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>');
 
+// The same line icons as the rest of the site: the moon from "A day at Soft
+// Landing", the sun from the Palenque Norte program.
+const MOON = raw('<svg class="tt-ic tt-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13.1 2.5a7.5 7.5 0 1 0 4.4 10.6 6.25 6.25 0 0 1-4.4-10.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>');
+const SUN = raw('<svg class="tt-ic tt-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2v2.4M10 15.6V18M2 10h2.4M15.6 10H18M4.3 4.3l1.7 1.7M14 14l1.7 1.7M4.3 15.7 6 14M14 6l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>');
+
+// A switch between the night and day themes. Hidden until theme.js marks the
+// page as having JavaScript, so it never shows as a button that does nothing.
+// Its position comes from the theme tokens in site.css, so it is right on the
+// first paint; site.js only keeps aria-checked in step.
+function themeToggle() {
+  return html`<button type="button" class="theme-toggle" role="switch" aria-checked="true" data-theme-toggle><span class="sr-only">Dark theme</span><span class="tt-knob" aria-hidden="true"></span>${MOON}${SUN}</button>`;
+}
+
 function logo(cls) {
   const cream = dimensions('logo-cream.png');
   const ink = dimensions('logo-ink.png');
@@ -44,17 +57,18 @@ ${seasonBar()}
 <a class="logo" href="/" aria-label="Soft Landing, home">${logo('logo-img')}</a>
 <nav class="nav" aria-label="Main">${navLinks(current)}</nav>
 <div class="hdr-act">
+${themeToggle()}
 <a class="btn btn-ghost btn-signin" href="${membersUrl}">${PERSON}Camper sign-in</a>
-<a class="btn btn-acc" href="/donate/"${donateCurrent}>Donate</a>
-</div>
+<a class="btn btn-acc hdr-donate" href="/donate/"${donateCurrent}>Donate</a>
 <details class="mnav">
-<summary class="btn btn-ghost">Menu</summary>
+<summary class="btn btn-ghost"><svg class="ic" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mnav-label">Menu</span></summary>
 <nav class="mnav-panel" aria-label="Main">
 ${navLinks(current)}
 <a href="${membersUrl}">Camper sign-in</a>
 <a class="btn btn-acc" href="/donate/">Donate</a>
 </nav>
 </details>
+</div>
 </div>
 </header>`;
 }
@@ -75,7 +89,7 @@ ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches from camp', button: 'Subs
 <span class="ftr-social"><a href="${site.social.facebook}">Facebook</a><a href="${site.social.youtube}">YouTube</a></span></div>
 </div>
 <div class="ftr-base">
-<span>© ${year} Camp Soft Landing · <button type="button" class="theme-switch" data-theme-switch hidden>Light theme</button></span>
+<span>© ${year} Camp Soft Landing</span>
 <span>We value cooperation, transparency, creativity and radical self-reliance. Burning Man is a trademark of Burning Man Project.</span>
 </div>
 </div>
