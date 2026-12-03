@@ -153,6 +153,10 @@
   }
 
   // ---------------------------------------------------------- donation form
+  // Keeps the button and the one live line under it (the summary) in step with
+  // the choices. A typed amount stands in for the amount buttons; anything that
+  // isn't $1 or more in numbers is flagged and can't be sent. While checkout
+  // isn't connected, Donate opens an email with the gift filled in.
   var give = $('[data-give]');
   var giveData = data('give-data');
   if (give && giveData) {
@@ -160,38 +164,105 @@
     var submit = $('[data-give-submit]', give);
     var summary = $('[data-give-summary]', give);
     var other = $('#give-other', give);
+    var otherMsg = $('[data-other-msg]', give);
+    var feeBox = $('input[name="cover_fees"]', give);
+    var nameBox = $('input[name="thank_by_name"]', give);
+    var feeMatch = /^\s*(\d+(?:\.\d+)?)\s*%\s*$/.exec(giveData.feePercent || '');
+    var feeRate = feeMatch ? Number(feeMatch[1]) / 100 : null;
     var value = function (name) {
       var el = $('input[name="' + name + '"]:checked', give);
       return el ? el.value : '';
     };
-    var money = function (n) { return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))); };
-    var update = function () {
+    var money = function (n) {
+      var cents = Math.round(n * 100) % 100 ? 2 : 0;
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents, maximumFractionDigits: cents });
+    };
+
+    // What is in the "another amount" box: nothing, a usable amount, or not one.
+    var typed = function () {
+      var text = other ? other.value.trim() : '';
+      if (!text) return { empty: true };
+      var clean = text.replace(/[$,\s]/g, '');
+      var n = /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(clean) ? Number(clean) : NaN;
+      return { empty: false, ok: n >= 1, n: n };
+    };
+
+    // Typing an amount lifts the pressed amount buttons; clearing the box puts
+    // the last ones back.
+    var lastPick = {};
+    var syncPills = function (t) {
+      ['once', 'monthly'].forEach(function (f) {
+        var on = $('input[name="amount_' + f + '"]:checked', give);
+        if (!t.empty && on) {
+          lastPick[f] = on;
+          on.checked = false;
+        } else if (t.empty && !on && lastPick[f]) {
+          lastPick[f].checked = true;
+        }
+      });
+    };
+
+    var gift = function () {
       var freq = value('frequency') || 'once';
-      var picked = Number(value('amount_' + freq));
-      var typed = other && other.value ? Number(String(other.value).replace(/[^0-9.]/g, '')) : 0;
-      var amount = typed > 0 ? typed : picked;
+      var t = typed();
+      var amount = t.empty ? Number(value('amount_' + freq)) : (t.ok ? t.n : 0);
       var fundId = value('fund') || 'any';
       var fund = (giveData.funds.filter(function (f) { return f[0] === fundId; })[0] || giveData.funds[0])[2];
-      var line = typed > 0 ? '' : (giveData.impact[freq] || {})[String(picked)] || '';
-      if (impact) impact.textContent = line;
-      if (submit) submit.textContent = amount ? (freq === 'once' ? 'Donate ' + money(amount) : 'Give ' + money(amount) + ' a month') : 'Donate';
+      var fees = !!(feeBox && feeBox.checked);
+      // With a real percentage the fee is added in; while it is still a
+      // [placeholder], the line says so instead of inventing a number.
+      var total = fees && feeRate !== null ? Math.round(amount * (1 + feeRate) * 100) / 100 : amount;
+      var when = freq === 'once' ? ' once' : ' every month';
+      var feeNote = !fees ? '' : feeRate !== null
+        ? ' (' + money(amount) + ' plus ' + money(total - amount) + ' for fees)'
+        : ', plus ' + giveData.feePercent + ' for fees';
+      var shown = fees && feeRate === null ? money(amount) + ' + fees' : money(total);
+      return {
+        freq: freq, t: t, amount: amount, fees: fees,
+        line: amount ? money(total) + when + feeNote + ', to ' + fund : '',
+        button: !amount ? 'Donate' : freq === 'once' ? 'Donate ' + shown : 'Give ' + shown + ' a month'
+      };
+    };
+
+    var update = function () {
+      var g = gift();
+      var bad = !g.t.empty && !g.t.ok;
+      if (other) {
+        other.setAttribute('aria-invalid', String(bad));
+        if (bad) other.setAttribute('aria-describedby', 'give-other-msg');
+        else other.removeAttribute('aria-describedby');
+      }
+      if (otherMsg) otherMsg.hidden = !bad;
+      if (impact) impact.textContent = g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '';
+      if (submit) {
+        submit.textContent = g.button;
+        submit.disabled = !g.amount;
+      }
       if (summary) {
-        summary.textContent = amount
-          ? (freq === 'once' ? money(amount) + ' once' : money(amount) + ' every month') + ', to ' +
-            fund + '.'
-          : '';
+        summary.textContent = g.amount ? g.line + '.'
+          : bad ? 'Enter an amount in numbers, $1 or more, to continue.'
+            : 'Pick an amount to continue.';
       }
     };
+
     // Links such as /donate/?fund=tea arrive with a fund already picked.
     var wanted = new URLSearchParams(location.search).get('fund');
     var wantedInput = wanted && $('input[name="fund"][value="' + wanted.replace(/[^a-z]/g, '') + '"]', give);
     if (wantedInput) wantedInput.checked = true;
 
     give.addEventListener('change', function (e) {
-      if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) other.value = '';
+      if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) {
+        other.value = '';
+        syncPills(typed());
+      }
       update();
     });
-    if (other) other.addEventListener('input', update);
+    if (other) {
+      other.addEventListener('input', function () {
+        syncPills(typed());
+        update();
+      });
+    }
     update();
 
     // "Give" buttons elsewhere on the page pick a fund and bring the form into view.
@@ -207,11 +278,63 @@
       });
     });
 
-    if (give.hasAttribute('data-not-connected')) {
-      give.addEventListener('submit', function (e) {
+    give.addEventListener('submit', function (e) {
+      var g = gift();
+      if (!g.amount) {
         e.preventDefault();
-        var status = $('[data-form-status]', give);
-        if (status) status.textContent = 'Online giving isn’t switched on yet. To give now, write to info@campsoftlanding.co and we’ll send you the details.';
+        if (other && !g.t.empty) other.focus();
+        return;
+      }
+      if (!give.hasAttribute('data-not-connected')) return;
+      e.preventDefault();
+      var subject = 'Gift: ' + g.line;
+      var text = [
+        'Hello Soft Landing,',
+        '',
+        'I would like to give ' + g.line + '.',
+        'Cover the payment fees: ' + (g.fees ? 'yes' : 'no'),
+        'Thank me by name on the website: ' + (nameBox && nameBox.checked ? 'yes' : 'no'),
+        '',
+        'Please send me the details.'
+      ].join('\n');
+      location.href = 'mailto:' + giveData.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+    });
+  }
+
+  // ---------------------------------------------------------- the give bar (phones)
+  // Once the donation form has scrolled away, a bar at the bottom repeats the
+  // gift and its button brings the form back. It stays hidden without this
+  // script, and site.css only ever shows it on narrow screens.
+  var bar = $('[data-give-bar]');
+  var barForm = $('[data-give]');
+  if (bar && barForm && 'IntersectionObserver' in window) {
+    var barText = $('[data-give-bar-summary]', bar);
+    var barLink = $('[data-give-bar-link]', bar);
+    var formLine = $('[data-give-summary]', barForm);
+    var formButton = $('[data-give-submit]', barForm);
+    var copyGift = function () {
+      if (barText && formLine) barText.textContent = formLine.textContent;
+      if (barLink && formButton) barLink.textContent = formButton.textContent;
+    };
+    copyGift();
+    if ('MutationObserver' in window) {
+      var watcher = new MutationObserver(copyGift);
+      [formLine, formButton].forEach(function (el) {
+        if (el) watcher.observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    }
+    new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      var on = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      bar.hidden = !on;
+      document.body.classList.toggle('give-bar-on', on);
+    }, { rootMargin: '-40px 0px 0px 0px' }).observe(barForm);
+    if (barLink) {
+      barLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        barForm.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        var picked = $('input[name="frequency"]:checked', barForm);
+        if (picked) picked.focus({ preventScroll: true });
       });
     }
   }

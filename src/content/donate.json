@@ -19,6 +19,7 @@
       "100": "[What $100 a month adds up to.]"
     }
   },
+  "monthlyNote": "Monthly gifts help us plan the whole year. Change or stop yours any time.",
   "fundsNote": "Each fund is [id, button label, how it reads in a sentence].",
   "funds": [
     ["any", "Where needed most", "wherever it is needed most"],
@@ -32,6 +33,7 @@
     "title": "A new camp shower.",
     "text": "Rinsing off the dust after a 4am shift changes everything. [One or two lines from leadership on what the new shower adds and what it replaces.]",
     "fund": "shower",
+    "button": "Give to the shower",
     "raised": "[AMOUNT]",
     "goal": "[GOAL]",
     "supporters": "[N]",
