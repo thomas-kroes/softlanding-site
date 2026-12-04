@@ -21,17 +21,17 @@
     {
       "title": "Curious about camping with us",
       "text": "What we are, what we ask, and whether it's for you.",
-      "pages": ["what-soft-landing-is", "new-to-burning-man", "community-care", "joining"]
+      "pages": ["what-soft-landing-is", "shifts", "dues", "community-care", "joining"]
     },
     {
       "title": "Joining this year",
       "text": "You have a sponsor, or you're finding one.",
-      "pages": ["joining", "shifts", "dues", "the-camp-year"]
+      "pages": ["joining", "tickets", "shifts", "dues", "the-camp-year"]
     },
     {
       "title": "Coming to camp",
       "text": "You're in. Here's how to get ready and what to expect.",
-      "pages": ["orientation", "what-to-bring", "arriving", "love-kitchen"]
+      "pages": ["new-to-burning-man", "orientation", "what-to-bring", "arriving", "water", "love-kitchen"]
     },
     {
       "title": "Leading a pod",
@@ -44,45 +44,122 @@
       "key": "about",
       "title": "About the camp",
       "intro": "What Soft Landing is, how it runs, and the agreements we keep with each other.",
-      "pages": ["what-soft-landing-is", "how-camp-runs", "pods", "community-care", "new-to-burning-man"]
+      "pages": ["what-soft-landing-is", "how-camp-runs", "pods", "community-care"]
     },
     {
       "key": "joining",
-      "title": "Joining",
-      "intro": "How to become a camper, and how tickets work.",
-      "pages": ["joining", "tickets"]
-    },
-    {
-      "key": "camp-year",
-      "title": "The camp year",
-      "intro": "What happens when, from applications in spring to the last box at strike.",
-      "pages": ["the-camp-year", "orientation", "staying-in-touch"]
+      "title": "Joining and the year ahead",
+      "intro": "How to become a camper, how tickets work, and what happens when.",
+      "pages": ["joining", "tickets", "the-camp-year"]
     },
     {
       "key": "what-you-give",
       "title": "What you give",
-      "intro": "Shifts, dues, the jobs that keep camp going, and building and striking camp.",
-      "pages": ["shifts", "dues", "roles", "build-and-strike"]
+      "intro": "Shifts and dues, the jobs that keep camp going, serving tea and talks, and building and striking camp.",
+      "pages": ["shifts", "dues", "roles", "serving-tea", "palenque-norte-crew", "build-and-strike"]
     },
     {
       "key": "getting-ready",
       "title": "Getting ready",
-      "intro": "What to bring, how to get there, and your space, power and health.",
-      "pages": ["what-to-bring", "getting-there", "your-space", "power", "health-and-access"]
+      "intro": "Your first burn, orientation, what to bring, how to get there, and your space, power and health.",
+      "pages": ["new-to-burning-man", "orientation", "what-to-bring", "getting-there", "your-space", "power", "health-and-access"]
     },
     {
       "key": "at-camp",
       "title": "At camp",
-      "intro": "Arriving and leaving, the kitchen, water, the shared spaces, and serving tea and talks.",
-      "pages": ["arriving", "love-kitchen", "water", "shared-spaces", "serving-tea", "palenque-norte-crew"]
+      "intro": "Arriving and leaving, the kitchen, water and the shared spaces.",
+      "pages": ["arriving", "love-kitchen", "water", "shared-spaces"]
     },
     {
       "key": "help",
-      "title": "Help",
-      "intro": "Who to ask about what.",
-      "pages": ["contacts"]
+      "title": "Help and contact",
+      "intro": "Who to ask, what to do when something's wrong, and how camp keeps in touch.",
+      "pages": ["contacts", "staying-in-touch"],
+      "also": [
+        {
+          "title": "Raise a concern",
+          "summary": "If someone has made you uncomfortable or crossed a line: who to tell, and what happens next.",
+          "to": "/guide/community-care/#raise"
+        },
+        {
+          "title": "In an emergency",
+          "summary": "What to do on the playa when someone needs help now.",
+          "to": "/guide/health-and-access/#emergency"
+        },
+        {
+          "title": "Past newsletters",
+          "summary": "Old issues of Dusty dispatches, the camp newsletter, kept as a record.",
+          "to": "/guide/dispatches/"
+        }
+      ]
     }
   ],
+  "search": {
+    "also": {
+      "gray": ["grey"],
+      "greywater": ["grey"],
+      "graywater": ["grey"],
+      "porta": ["toilet"],
+      "potty": ["toilet"],
+      "bathroom": ["toilet"],
+      "restroom": ["toilet"],
+      "dog": ["pet"],
+      "cat": ["pet"],
+      "animal": ["pet"],
+      "child": ["kid"],
+      "children": ["kid"],
+      "minor": ["kid"],
+      "baby": ["kid"],
+      "family": ["kid"],
+      "scholarship": ["afford"],
+      "discount": ["afford"],
+      "fee": ["dues"],
+      "fees": ["dues"],
+      "price": ["dues"],
+      "cost": ["dues"],
+      "internet": ["wifi"],
+      "yurt": ["tent"],
+      "shiftpod": ["tent"],
+      "bicycle": ["bike"],
+      "doctor": ["medical"],
+      "sick": ["medical"],
+      "covid": ["medical"],
+      "wheelchair": ["access"],
+      "mobility": ["access"],
+      "disability": ["access"],
+      "disabled": ["access"],
+      "airport": ["plane"],
+      "fly": ["plane"],
+      "flight": ["plane"],
+      "wap": ["early arrival"],
+      "tote": ["bin"],
+      "teardown": ["strike"],
+      "lnt": ["leave no trace"],
+      "harassment": ["concern"],
+      "assault": ["concern"],
+      "uncomfortable": ["concern"],
+      "unsafe": ["concern"],
+      "complaint": ["concern"],
+      "report": ["concern"],
+      "hardship": ["afford"],
+      "financial": ["afford"],
+      "vegan": ["diet"],
+      "vegetarian": ["diet"],
+      "garbage": ["trash"],
+      "rubbish": ["trash"],
+      "electricity": ["power"],
+      "sap": ["stewards"],
+      "email": ["write"],
+      "contact": ["ask"],
+      "volunteer": ["shift"],
+      "money": ["dues"],
+      "location": ["finding camp"],
+      "directions": ["finding camp"],
+      "whatsapp": ["staying in touch"],
+      "slack": ["staying in touch"],
+      "discord": ["staying in touch"]
+    }
+  },
   "dispatches": {
     "title": "Dusty dispatches",
     "lede": "Past issues of the camp newsletter, kept as they were sent.",

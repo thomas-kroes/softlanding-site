@@ -156,7 +156,19 @@ every year.
 - **Gear storage.** Does camp store campers' own gear? (Guide: Build and strike, Who to ask)
 - **"Ask for a camp host."** The site and Guide tell visitors to ask for one at the Teahouse; no
   source mentions the role. Confirm it, or reword.
-- **Kids and pets.** Whether either can come. (Guide: Health, safety and access needs; Camp with us)
+- **Kids.** Whether kids can camp with us. Until it's decided, both pages say to ask at info@
+  first. Pets are settled by Burning Man's own rule (none, except trained service animals), which
+  the Guide now states. (Guide: Health, safety and access needs; Camp with us)
+- **Toilets.** The Guide never says where the toilets are or how camp looks after them, and people
+  search for it ("toilet", "bathroom", "porta-potty"). Add a short section to Guide: Shade, shower
+  and shared spaces.
+- **Alcohol and other substances.** Nothing in the Guide says what camp's line is (in the Teahouse,
+  on shift, in camp). People search for "alcohol" and "drugs" and find nothing.
+- **Reaching the Community Care Team on playa.** Guide: Consent and community care has a placeholder
+  for whether the team reads email during the burn and how to reach a team member in camp. It is
+  the page people land on when something has gone wrong, so fill this one first.
+- **Asking for reduced dues, or a refund.** Guide: Dues says to ask camp leadership, with
+  placeholders for how.
 - **During the burn:** is care@ read on playa, and is there a debrief survey every year?
 
 ## Known fixes

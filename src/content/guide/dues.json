@@ -10,7 +10,7 @@
     {
       "type": "facts",
       "rows": [
-        ["How much", "Set by how many shifts you take: see the tiers below"],
+        ["How much", "{dues.min} to {dues.max}, by how many shifts you take: [see the tiers](#how-much)"],
         ["Due by", "{dues.deadline}, for shifts and dues together"],
         ["Refunds", "In full, on request, until {dues.deadline}"],
         ["Where to pay", "In the member app, after you choose your shifts"],

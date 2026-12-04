@@ -792,43 +792,259 @@
       });
     }
   }
+  // ---------------------------------------------------------- guide: on this page
+  // A Guide page lists its sections: beside the page on wide screens, in a
+  // bar under the header on phones. This marks the section being read in
+  // both, and names it in the bar. The bar closes when a section is chosen,
+  // on Escape, and on a tap outside it. Without JavaScript the list is plain
+  // links, and on phones it opens in place.
+  var guideHeads = $$('.g-body > .g-h2[id]');
+  var guideJump = $('[data-guide-jump]');
+  if (guideHeads.length && (guideJump || $('[data-guide-toc]'))) {
+    var guideNow = guideJump && $('[data-guide-now]', guideJump);
+    var guideLinks = $$('[data-guide-toc] a[href^="#"], [data-guide-jump] ol a');
+    var guideAt = -2;
+    var guideSpy = function () {
+      var bar = guideJump && guideJump.getClientRects().length ? $('summary', guideJump).offsetHeight : 0;
+      var line = stickyTop() + bar + 72;
+      var at = -1;
+      guideHeads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= line) at = i; });
+      if (at === guideAt) return;
+      guideAt = at;
+      var here = at < 0 ? '' : '#' + guideHeads[at].id;
+      guideLinks.forEach(function (a) {
+        if (here && a.getAttribute('href') === here) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      if (guideNow) guideNow.textContent = at < 0 ? '' : guideHeads[at].textContent;
+    };
+    var guideTick = false;
+    var guideOnScroll = function () {
+      if (guideTick) return;
+      guideTick = true;
+      window.requestAnimationFrame(function () { guideTick = false; guideSpy(); });
+    };
+    window.addEventListener('scroll', guideOnScroll, { passive: true });
+    window.addEventListener('resize', guideOnScroll);
+    guideSpy();
+    if (guideJump) {
+      guideJump.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.g-jump-panel a')) guideJump.open = false;
+      });
+      guideJump.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && guideJump.open) {
+          guideJump.open = false;
+          $('summary', guideJump).focus();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (guideJump.open && !guideJump.contains(e.target)) guideJump.open = false;
+      });
+    }
+  }
+
   // ---------------------------------------------------------- guide search
-  // The Guide's hub lists every page. Typing in the search box hides the
-  // pages that don't match their title, summary or headings, and the blocks
-  // above the list, so the matches sit right under the box.
+  // The search box on the Guide's hub looks through every word of the Guide.
+  // The first time the box is used it fetches /guide/search.json (each page,
+  // cut into its sections); until that arrives, and if it never does, it
+  // searches the titles and summaries already on the page. Results replace
+  // the rest of the hub: the pages that match, best first, each with the
+  // sections where the words were found and a line of the text around them.
   var guideForm = $('[data-guide-search]');
-  var guideIndex = data('guide-index');
-  if (guideForm && guideIndex) {
-    // Both spellings of grey find the same pages.
-    var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\bgray\b/g, 'grey').trim(); };
-    var guideText = {};
-    guideIndex.forEach(function (p) { guideText[p.u] = ' ' + norm(p.x) + ' '; });
+  var guideOut = $('[data-guide-results]');
+  if (guideForm && guideOut) {
     var guideInput = $('input', guideForm);
     var guideStatus = $('[data-guide-status]', guideForm);
-    var guideItems = $$('[data-guide-page]');
-    var guideGroups = $$('[data-guide-group]');
+    var guideList = $('ol', guideOut);
+    var norm = function (s) { return ' ' + s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' '; };
+    var guideAlso = {};
+    // What's on the page already: one part per page, its title and summary.
+    var guidePages = $$('[data-guide-page]').map(function (li) {
+      var title = $('strong', li).textContent;
+      var sum = $('span', li).textContent;
+      return { u: li.getAttribute('data-guide-page'), t: title, g: li.getAttribute('data-guide-group'), sum: sum, tn: norm(title), parts: [{ id: '', h: '', x: sum, hn: ' ', xn: norm(sum) }] };
+    });
+    var guideFull = false;
+    var guideAsked = false;
+    var guideLoad = function () {
+      if (guideAsked || !window.fetch) return;
+      guideAsked = true;
+      fetch(guideForm.getAttribute('data-guide-search')).then(function (r) { return r.ok ? r.json() : null; }).then(function (idx) {
+        if (!idx || !idx.pages) return;
+        var sums = {};
+        guidePages.forEach(function (p) { sums[p.u] = p.sum; });
+        guideAlso = idx.also || {};
+        guidePages = idx.pages.map(function (p) {
+          return { u: p.u, t: p.t, g: p.g, sum: sums[p.u] || '', tn: norm(p.t + ' ' + p.n), parts: p.x.map(function (s) { return { id: s[0], h: s[1], x: s[2], hn: norm(s[1]), xn: norm(s[2]) }; }) };
+        });
+        guideFull = true;
+        if (guideInput.value) guideRun();
+      }).catch(function () { guideAsked = false; });
+    };
+    // A typed word, and the other ways the Guide might say it: its singular,
+    // its stem ("arrive" and "arriving" both become "arriv"), and the words
+    // guide.json lists under "also".
+    var guideSmall = ' a an the i my me we us our you your can could do does did is are am be to of for in on at and or if it its this that with there have has should will would what when where how who which why ';
+    var guideTerms = function (q) {
+      var words = norm(q).trim().split(' ').filter(Boolean);
+      var real = words.filter(function (w) { return guideSmall.indexOf(' ' + w + ' ') === -1; });
+      return (real.length ? real : words).map(function (w) {
+        var forms = [w];
+        if (w.length > 4 && /ies$/.test(w)) forms.push(w.slice(0, -3));
+        else if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) forms.push(w.slice(0, -1));
+        if (w.length > 6 && /ing$/.test(w)) forms.push(w.slice(0, -3));
+        else if (w.length > 4 && /e$/.test(w)) forms.push(w.slice(0, -1));
+        forms.slice().forEach(function (f) { (guideAlso[f] || []).forEach(function (a) { forms.push(a); }); });
+        return forms;
+      });
+    };
+    // Short words must match whole ("tea" isn't "team"); longer ones match
+    // from the start of a word ("generator" finds "generators").
+    var hits = function (text, forms) {
+      return forms.some(function (f) {
+        return f.length > 3 ? text.indexOf(' ' + f) !== -1 : text.indexOf(' ' + f + ' ') !== -1 || text.indexOf(' ' + f + 's ') !== -1;
+      });
+    };
+    // A line of the text around the first word found, with the words marked.
+    var guideSnippet = function (text, terms) {
+      var all = [];
+      terms.forEach(function (forms) {
+        forms.forEach(function (f) { all.push(f.replace(/ /g, '[^a-z0-9]+') + (f.length > 3 ? '[a-z0-9]*' : 's?(?![a-z0-9])')); });
+      });
+      all.sort(function (a, b) { return b.length - a.length; });
+      var re = new RegExp('(^|[^a-z0-9])(' + all.join('|') + ')', 'gi');
+      var first = re.exec(text);
+      if (!first) return null;
+      var start = Math.max(0, first.index - 70);
+      var end = Math.min(text.length, first.index + 150);
+      if (start > 0) start = text.indexOf(' ', start) + 1;
+      if (end < text.length) end = text.lastIndexOf(' ', end);
+      var slice = text.slice(start, end);
+      var span = document.createElement('span');
+      var last = 0;
+      var m;
+      if (start > 0) span.appendChild(document.createTextNode('… '));
+      re.lastIndex = 0;
+      while ((m = re.exec(slice))) {
+        var from = m.index + m[1].length;
+        span.appendChild(document.createTextNode(slice.slice(last, from)));
+        var mark = document.createElement('mark');
+        mark.textContent = slice.slice(from, re.lastIndex);
+        span.appendChild(mark);
+        last = re.lastIndex;
+      }
+      span.appendChild(document.createTextNode(slice.slice(last) + (end < text.length ? ' …' : '')));
+      return span;
+    };
+    var el = function (tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
     var guideTimer;
-    guideForm.addEventListener('submit', function (e) { e.preventDefault(); });
-    guideInput.addEventListener('input', function () {
-      var words = norm(guideInput.value).split(' ').filter(Boolean);
-      var shown = 0;
-      guideItems.forEach(function (li) {
-        var text = guideText[li.getAttribute('data-guide-page')] || '';
-        var hit = words.every(function (w) { return text.indexOf(' ' + w) !== -1; });
-        li.hidden = !hit;
-        if (hit) shown++;
-      });
-      guideGroups.forEach(function (g) {
-        g.hidden = !$$('[data-guide-page]', g).some(function (li) { return !li.hidden; });
-      });
-      document.body.classList.toggle('g-searching', words.length > 0);
+    var guideWas = false;
+    var guideRun = function () {
+      var terms = guideTerms(guideInput.value);
+      var on = terms.length > 0;
+      // On the first letter the box moves to the top of the screen, so the
+      // results have the room under it (and above a phone's keyboard).
+      if (on && !guideWas) {
+        var top = guideForm.getBoundingClientRect().top - stickyTop() - 16;
+        if (top > 0) window.scrollBy({ top: top, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      }
+      guideWas = on;
+      document.body.classList.toggle('g-searching', on);
+      guideOut.hidden = !on;
+      guideList.textContent = '';
+      var found = [];
+      if (on) {
+        // A word found in few places says more than one found everywhere:
+        // in "bring my dog", "dog" decides.
+        var all = 0;
+        var seen = terms.map(function () { return 0; });
+        guidePages.forEach(function (p) {
+          p.parts.forEach(function (s) {
+            all++;
+            terms.forEach(function (forms, t) { if (hits(s.hn, forms) || hits(s.xn, forms)) seen[t]++; });
+          });
+        });
+        var weight = seen.map(function (n) { return Math.log(1 + all / (1 + n)); });
+        guidePages.forEach(function (p, order) {
+          var score = 0;
+          var every = terms.every(function (forms, t) {
+            var inTitle = hits(p.tn, forms);
+            var inHead = p.parts.some(function (s) { return hits(s.hn, forms); });
+            var inText = p.parts.some(function (s) { return hits(s.xn, forms); });
+            score += weight[t] * (inTitle ? 12 : inHead ? 6 : inText ? (hits(p.parts[0].xn, forms) ? 3 : 1) : 0);
+            return inTitle || inHead || inText;
+          });
+          if (!every) return;
+          // The sections to show: the ones that match best, up to three.
+          var parts = p.parts.map(function (s, i) {
+            var n = 0;
+            terms.forEach(function (forms, t) { n += weight[t] * (hits(s.hn, forms) ? 1.5 : hits(s.xn, forms) ? 1 : 0); });
+            return { s: s, n: n, i: i };
+          }).filter(function (x) { return x.n > 0 && x.s.id; });
+          parts.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+          parts = parts.filter(function (x) { return x.n >= parts[0].n * 0.6; }).slice(0, 3);
+          score += parts.length ? parts[0].n : 0;
+          found.push({ p: p, score: score, order: order, parts: parts });
+        });
+        found.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+        found.forEach(function (f) {
+          var li = el('li');
+          var a = el('a', 'g-res-page');
+          a.href = f.p.u;
+          a.appendChild(el('span', 'g-res-group', f.p.g));
+          a.appendChild(el('span', 'g-res-title', f.p.t));
+          if (!f.parts.length && f.p.sum) a.appendChild(el('span', 'g-res-sum', f.p.sum));
+          var h = el('h3');
+          h.appendChild(a);
+          li.appendChild(h);
+          if (f.parts.length) {
+            var ul = el('ul', 'g-res-hits');
+            f.parts.forEach(function (x) {
+              var item = el('li');
+              var link = el('a');
+              link.href = f.p.u + '#' + x.s.id;
+              link.appendChild(el('strong', '', x.s.h));
+              var snip = guideSnippet(x.s.x, terms);
+              if (snip) link.appendChild(snip);
+              item.appendChild(link);
+              ul.appendChild(item);
+            });
+            li.appendChild(ul);
+          }
+          guideList.appendChild(li);
+        });
+      }
       // Screen readers hear the count once typing pauses, not on every key.
       clearTimeout(guideTimer);
       guideTimer = setTimeout(function () {
-        guideStatus.textContent = !words.length ? ''
-          : shown ? shown + (shown === 1 ? ' page matches.' : ' pages match.')
-          : 'Nothing matches. Try another word, or write to us: the address is at the bottom of the page.';
+        // The words stay in the address, so a search can be shared or come back to.
+        if (history.replaceState) {
+          var q = guideInput.value.trim();
+          try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (e) { /* file:// */ }
+        }
+        guideStatus.textContent = !on ? ''
+          : found.length ? found.length + (found.length === 1 ? ' page matches.' : ' pages match.')
+          : guideFull || !guideAsked ? 'Nothing matches. Try another word, or write to us: the address is below.'
+          : 'Looking…';
       }, 400);
-    });
+    };
+    // Enter puts the phone's keyboard away, so the results have the screen.
+    guideForm.addEventListener('submit', function (e) { e.preventDefault(); guideInput.blur(); });
+    guideInput.addEventListener('focus', guideLoad);
+    guideInput.addEventListener('input', function () { guideLoad(); guideRun(); });
+    // A search in the address (/guide/?q=water), or the words the browser
+    // puts back in the box when someone returns from a result.
+    var guideAsk = /[?&]q=([^&]*)/.exec(location.search);
+    if (guideAsk && !guideInput.value) {
+      try { guideInput.value = decodeURIComponent(guideAsk[1].replace(/\+/g, ' ')); } catch (e) { /* a broken address */ }
+    }
+    window.addEventListener('pageshow', function () { if (guideInput.value) { guideLoad(); guideRun(); } });
+    // "Search the Guide" links on other pages arrive here with #g-q.
+    if (location.hash === '#g-q') guideInput.focus();
   }
 })();

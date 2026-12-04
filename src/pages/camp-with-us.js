@@ -51,7 +51,7 @@ const STEPS = [
 
 // Short answers here; the Guide has the whole story.
 const FAQ = [
-  ['Can I bring my kids?', html`[Whether kids can camp with us.] What we know so far is in the Guide, under <a href="/guide/health-and-access/#kids-and-pets">Kids and pets</a>.`],
+  ['Can I bring my kids?', html`[Whether kids can camp with us.] Until that's written here, ask before you make plans: <a href="${mail('info')}">${site.email.info}</a>.`],
   ['Can I bring an RV?', html`Tell camp about it in the member app by the space deadline. Camp plans its layout from those requests, so an RV nobody asked for may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
   ['I have medical or access needs', html`Tell camp in the member app, in confidence: the questions are optional, and only camp leadership sees the answers. <a href="/guide/health-and-access/">Health, safety and access needs</a> has more.`],
   ["I'm arriving late or leaving early", html`Tell camp when you check in, before you set up. Strike is required of everyone, so plan to stay for it. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]
@@ -80,6 +80,7 @@ function body() {
 <p class="status-pill"><span class="dot" aria-hidden="true"></span>${status}</p>
 <div class="row join-ctas"><a class="btn btn-acc cta-lg join-apply" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg join-meet" href="#meet">No sponsor yet? Meet us</a></div>
 <p class="small join-signin">Already a camper? <a href="${membersUrl}">Sign in</a> to choose your shifts.</p>
+<nav class="join-jump" aria-labelledby="join-jump-h"><span class="g-label" id="join-jump-h">On this page</span><a href="#ask">What we ask</a><a href="#cost">What it costs</a><a href="#how">How joining works</a><a href="#faq">Questions</a></nav>
 </div>
 <div class="join-media">
 ${picture('tent-silks', 'Silk canopy and tapestries going up inside the tent', { eager: true, cls: 'arch', sizes: '(min-width: 900px) 440px, 100vw' })}
@@ -108,14 +109,14 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 </div>
 </section>
 
-<section class="sec sec-cont ask-sec" aria-labelledby="ask-h">
+<section class="sec sec-cont ask-sec" id="ask" aria-labelledby="ask-h">
 <div class="wrap ask-grid">
 <div>
 <div class="sec-head"><p class="eyebrow ph-only">What we ask</p><h2 class="disp h2-48" id="ask-h"><span class="ph-hide">What we ask</span><span class="ph-only">Five things, all of them kind.</span></h2></div>
 <div class="faq">${ASK.map(([q, a], i) => html`<details${i === 0 ? html` open` : ''}><summary>${q}</summary><p>${a}</p></details>`)}</div>
 </div>
 <div class="cost">
-<div class="cost-head"><h2 class="h3" id="dues-h">What it costs</h2><span class="chip">${campYear}</span></div>
+<div class="cost-head" id="cost"><h2 class="h3" id="dues-h">What it costs</h2><span class="chip">${campYear}</span></div>
 <p class="price-key" id="dues-key"><span>Shifts you take</span><span>Season dues</span></p>
 <dl class="price" aria-labelledby="dues-key">${site.dues.tiers.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 <p class="body">It pays for gear storage and transport, build-crew food, tea, water, power, propane and grey-water removal. It doesn't put money in the pocket of anyone; we're all hosts here. Sign up and pay by ${site.dues.deadline}; until then, refunds are in full.</p>
@@ -126,7 +127,7 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <section class="sec sec-cont provide-sec" aria-labelledby="provide-h">
 <div class="wrap provide-grid">
 <div class="card"><h2 class="h3" id="provide-h">Camp provides</h2>${chips(PROVIDES, '', { plain: true })}</div>
-<div class="card"><h2 class="h3">You bring</h2>${chips(BRING, '', { plain: true })}<p class="small"><a href="/guide/what-to-bring/">The full packing list</a></p></div>
+<div class="card"><h2 class="h3">You bring</h2>${chips(BRING, '', { plain: true })}<p class="small"><a href="/guide/what-to-bring/#packing-list">The full packing list</a></p></div>
 </div>
 </section>
 
@@ -158,7 +159,7 @@ ${chips(PODS, '', { plain: true })}
 </div>
 </section>
 
-<section class="sec" aria-labelledby="faq-h">
+<section class="sec" id="faq" aria-labelledby="faq-h">
 <div class="wrap split">
 <div class="stack">
 <div class="sec-head"><h2 class="disp h2-48" id="faq-h">Questions people ask</h2><p class="body">Something else? <a href="/guide/">The camper Guide</a> covers everything from dues to strike, or write to <a href="${mail('info')}">${site.email.info}</a>.</p></div>

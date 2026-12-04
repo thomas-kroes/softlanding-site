@@ -70,9 +70,10 @@
       "type": "list",
       "items": [
         "**Kids:** [Whether kids can camp with us]",
-        "**Pets:** [Whether pets can come]"
+        "**Pets:** No. Burning Man doesn't allow dogs, cats or other pets in Black Rock City, and turns people who arrive with one away at the gate. Trained service animals are the one exception: see [Burning Man's page on pets](https://burningman.org/black-rock-city/preparation/playa-living/pets/)."
       ]
     },
+    { "type": "p", "text": "Thinking of bringing a child? Until camp's answer is written here, ask before you make plans: {email.info}." },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",

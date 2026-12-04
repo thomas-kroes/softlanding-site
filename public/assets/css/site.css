@@ -945,6 +945,7 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
   .status-pill .dot { display: none; }
   .btn.join-meet, .btn.join-meet:hover { order: 3; align-self: flex-start; min-height: 0; padding: 10px 0; border: 0; background: none; color: var(--fg); font-family: inherit; font-stretch: normal; font-size: 15px; font-weight: 700; letter-spacing: 0; text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 4px; filter: none; }
   .join-signin { order: 4; }
+  .join-jump { order: 5; }
   .join-media { height: auto; max-width: none; }
   .join-media img.arch { position: static; width: 100%; max-width: none; height: 220px; border-radius: 28px; box-shadow: none; }
   .join-circle { display: none; }
@@ -1564,6 +1565,16 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
   .hdr .btn-signin { display: none; }
 }
 
+/* Camp with us: links from the top of the page to what people come for
+   (what we ask, what it costs), which sit several screens down a phone. */
+.join-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding-top: 10px; border-top: 1px solid var(--line2); font-size: 15px; }
+.join-jump .g-label { flex: 0 0 100%; padding-top: 6px; }
+.join-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg2); text-underline-offset: 4px; text-decoration-color: var(--acc); }
+#ask, #cost, #faq { scroll-margin-top: 8px; }
+.provide-sec .card .small a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 900px) { .hdr .logo { padding-block: 6px; } }
+@media (max-width: 600px) { .hdr .logo { padding-block: 9px; } }
+
 /* ---------------------------------------------------------------- guide */
 /* The camper Guide: the hub at /guide/, a page per topic (the whole Guide on
    the left, the page in the middle, "On this page" on the right), and the
@@ -1575,8 +1586,10 @@ h1.disp.g-title { font-size: clamp(40px, 5vw, 68px); max-width: 920px; }
 .crumbs ol { display: flex; flex-wrap: wrap; font-size: 15px; color: var(--fg4); }
 .crumbs li + li::before { content: '/'; margin: 0 10px; }
 .crumbs a { color: var(--fg3); text-underline-offset: 4px; }
-.g-meta { display: flex; flex-wrap: wrap; gap: 10px; }
-.g-meta .chip { font-size: 13px; padding: 4px 12px; }
+.g-meta { font-size: 15px; color: var(--fg4); }
+.g-meta strong { color: var(--fg3); }
+/* Links that only work with JavaScript (the search box) stay hidden without it. */
+html:not(.js) .g-js { display: none !important; }
 .g-label { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg4); }
 
 .g-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; grid-template-areas: 'side body toc' 'side after toc'; gap: 0 clamp(32px, 4vw, 64px); align-items: start; padding-block: clamp(36px, 5vw, 64px) clamp(64px, 8vw, 104px); }
@@ -1594,13 +1607,37 @@ h1.disp.g-title { font-size: clamp(40px, 5vw, 68px); max-width: 920px; }
 .g-side ul ul { margin: 0 0 12px 2px; border-left: 1px solid var(--line); }
 .g-side ul ul a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 2px solid transparent; }
 .g-side ul ul a[aria-current='page'] { color: var(--fg); font-weight: 700; border-left-color: var(--acc); }
-.g-side-arch { display: block; padding: 12px 0; border-top: 1px solid var(--line2); }
+.g-side > .g-side-more { margin-top: 0; padding: 8px 0; border-top: 1px solid var(--line2); }
+.g-side > .g-side-more > li { border-top: 0; }
+.g-side-more a { display: block; padding: 6px 0; }
 
-/* On this page. */
-.g-toc { grid-area: toc; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 10px; }
+/* On this page. site.js marks the section being read. */
+.g-toc { grid-area: toc; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .g-toc ol { border-left: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
-.g-toc a { display: block; padding: 6px 0 6px 14px; text-decoration: none; color: var(--fg3); }
+.g-toc a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--fg3); }
 .g-toc a:hover { color: var(--acc-t); }
+.g-toc a[aria-current] { color: var(--fg); font-weight: 700; border-left-color: var(--acc); }
+
+/* On phones "On this page" is a bar under the title instead, closed until
+   it's tapped, so the page starts on the first screen. With JavaScript it
+   stays under the header while you read, names the section you're in, and
+   opens over the page; without, it is a list that opens in place. */
+.g-jump { position: relative; background: var(--bg); border-bottom: 1px solid var(--line2); }
+.g-jump > summary { list-style: none; cursor: pointer; }
+.g-jump > summary::-webkit-details-marker { display: none; }
+.g-jump-in { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.g-jump-k { flex: 0 0 auto; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg3); }
+.g-jump-now { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; color: var(--fg); }
+.g-jump-chev { flex: 0 0 auto; margin-left: auto; color: var(--acc-t); transition: transform .2s ease; }
+.g-jump[open] .g-jump-chev { transform: rotate(180deg); }
+.g-jump-panel { padding-bottom: 14px; background: var(--bg); }
+.g-jump-panel ol { list-style: none; padding: 0; border-top: 1px solid var(--line2); }
+.g-jump-panel a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line2); text-decoration: none; line-height: 1.35; color: var(--fg2); }
+.g-jump-panel a[aria-current] { color: var(--fg); font-weight: 700; box-shadow: inset 3px 0 0 var(--acc); padding-left: 14px; }
+.g-jump-foot { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.g-jump-foot a { border-bottom: 0; font-weight: 700; color: var(--fg); text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
+.js .g-jump { position: sticky; top: var(--sticky-top); z-index: 6; }
+.js .g-jump-panel { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100svh - var(--sticky-top) - 60px); overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
 
 /* The page itself. */
 .g-body > * + * { margin-top: 1em; }
@@ -1651,8 +1688,10 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-pn small { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg4); }
 .g-next { grid-column: 2; text-align: right; }
 
-/* The hub. */
+/* The hub: the search box and the sections on the left, what matters this
+   season on the right; then the reading paths, then every page. */
 .g-hub-hero { padding-bottom: clamp(28px, 3.5vw, 48px); }
+.g-hub-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .g-hub-copy { max-width: 860px; }
 .g-search { display: none; max-width: 560px; flex-direction: column; gap: 8px; margin-top: 6px; }
 .js .g-search { display: flex; }
@@ -1661,14 +1700,37 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-search input:focus-visible { border-color: var(--acc); outline-offset: 2px; }
 .g-search [data-guide-status]:empty { display: none; }
 .g-searching .g-off-search { display: none; }
-.g-searching .g-index-sec { padding-top: 0; }
-.g-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'h links' 'text links'; gap: 8px 48px; align-items: center; padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: var(--acc); color: var(--ink); }
-.g-now .eyebrow { grid-area: h; color: var(--ink); }
-.g-now-text { grid-area: text; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; max-width: 720px; }
-.g-now-links { grid-area: links; display: flex; flex-direction: column; gap: 8px; }
+.g-browse { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.g-browse ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.g-browse .chip { min-height: 44px; padding: 0 16px; text-decoration: none; }
+.g-browse .chip:hover { border-color: var(--acc); color: var(--fg); }
+.g-now { align-self: center; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: var(--acc); color: var(--ink); }
+.g-now .eyebrow { color: var(--ink); }
+.g-now-text { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; }
+.g-now-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .g-now a { color: var(--ink); }
 .g-now-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 999px; text-decoration: none; font-weight: 700; white-space: nowrap; }
 .g-now-links a:hover { background: var(--ink); color: var(--acc); }
+
+/* Search results: the pages that match, best first, each with the parts of
+   the page where the words were found. Built by site.js. */
+.g-results-sec { padding-block: 0 clamp(64px, 8vw, 104px); }
+.g-results-sec[hidden] { display: none; }
+.g-results { list-style: none; padding: 0; max-width: 760px; }
+.g-results > li { display: flex; flex-direction: column; gap: 10px; padding: 22px 0; border-top: 1px solid var(--line2); }
+.g-res-page { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+.g-res-group { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg4); }
+.g-res-title { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 400; font-size: 26px; line-height: 1.15; }
+.g-res-page:hover .g-res-title { color: var(--acc-t); }
+.g-res-sum { font-size: 15px; line-height: 1.5; color: var(--fg4); }
+.g-res-hits { list-style: none; padding: 0; border-left: 1px solid var(--line); }
+.g-res-hits a { display: flex; flex-direction: column; gap: 2px; padding: 9px 0 9px 16px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; }
+.g-res-hits a:hover { border-left-color: var(--acc); }
+.g-res-hits strong { font-size: 16px; }
+.g-res-hits a:hover strong { color: var(--acc-t); }
+.g-res-hits span { font-size: 15px; line-height: 1.5; color: var(--fg3); }
+.g-results mark { background: none; color: var(--fg); font-weight: 700; box-shadow: inset 0 -2px 0 var(--acc); }
+.g-results-ask { max-width: 760px; padding-top: 22px; border-top: 1px solid var(--line2); }
 .g-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .g-paths .card { display: flex; flex-direction: column; gap: 10px; padding: 24px; }
 .g-paths ol { list-style: none; padding: 0; counter-reset: g-path; margin-top: 6px; border-top: 1px solid var(--line2); }
@@ -1676,25 +1738,24 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-paths ol a { display: flex; gap: 12px; padding: 10px 0; text-decoration: none; }
 .g-paths ol a::before { content: counter(g-path); color: var(--acc-t); font-weight: 700; min-width: 1ch; }
 .g-index-sec { padding-top: clamp(40px, 5vw, 64px); }
-.g-secs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(32px, 4vw, 64px); }
+.g-secs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(32px, 3.5vw, 56px); }
 .g-sec { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 24px; }
-.g-sec[hidden], .g-index li[hidden] { display: none; }
 .g-index { margin-top: 6px; }
 .g-index li { border-top: 1px solid var(--line2); }
 .g-index li:last-child { border-bottom: 1px solid var(--line2); }
 .g-index a { padding: 14px 0; }
 .g-index strong { font-size: 17px; }
 .g-index a:hover strong { color: var(--acc-t); }
-.g-searching .g-sec-arch { display: none; }
 .g-ask { margin-top: clamp(40px, 5vw, 64px); }
 
 /* The newsletter archive. */
-.g-arch { max-width: 880px; display: flex; flex-direction: column; gap: 40px; padding-block: clamp(36px, 5vw, 64px) clamp(64px, 8vw, 104px); }
+.g-arch { display: flex; flex-direction: column; gap: 40px; padding-block: clamp(36px, 5vw, 64px) clamp(64px, 8vw, 104px); }
+.g-arch > * { width: 100%; max-width: 880px; }
 .g-arch > section { display: flex; flex-direction: column; gap: 14px; }
 .g-issues li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line2); }
 .g-issues time { color: var(--fg4); font-size: 15px; padding-top: 2px; }
 .g-issues div { display: flex; flex-direction: column; gap: 4px; }
-.g-issues a { text-decoration: none; }
+.g-issues a { display: inline-block; padding-block: 4px; text-decoration: none; }
 .g-issues a:hover { color: var(--acc-t); }
 .g-arch .g-body { max-width: 720px; }
 .g-arch .g-pn { max-width: 720px; }
@@ -1702,23 +1763,49 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 @media (max-width: 1240px) {
   .g-grid { grid-template-columns: 200px minmax(0, 1fr); grid-template-areas: 'side toc' 'side body' 'side after'; }
   .g-toc { position: static; margin-bottom: 36px; padding: 18px 22px; border-radius: 20px; background: var(--bg2); max-width: 720px; }
+  .g-toc { max-height: none; overflow: visible; }
   .g-toc ol { border-left: 0; columns: 2; column-gap: 24px; }
   .g-toc li { break-inside: avoid; }
-  .g-toc a { padding-left: 0; }
+  .g-toc a { padding-left: 0; margin-left: 0; border-left: 0; }
   .g-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-secs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1020px) {
+  .g-hub-grid { grid-template-columns: minmax(0, 1fr); }
+  .g-now { align-self: stretch; }
 }
 @media (max-width: 900px) {
-  .g-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'toc' 'body' 'after' 'side'; }
-  .g-side { position: static; max-height: none; overflow: visible; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  /* Phones: everything you tap is at least 44px tall, and the page begins
+     sooner: less air above the title, "On this page" closed in its bar. */
+  .g-head { padding-block: 10px 26px; }
+  .g-head .wrap { gap: 14px; }
+  .crumbs li { display: flex; align-items: center; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .g-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'body' 'after' 'side'; padding-top: 28px; }
+  .js .g-h2 { scroll-margin-top: 64px; }
+  .g-side { position: static; max-height: none; overflow: visible; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
+  .g-side-home, .g-side-sec { display: flex; align-items: center; min-height: 48px; padding-block: 8px; }
+  .g-side-more a { display: flex; align-items: center; min-height: 44px; }
+  .g-side ul ul a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; }
   .g-secs { grid-template-columns: minmax(0, 1fr); }
-  .g-now { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'text' 'links'; }
-  .g-now-links { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
+  .g-hub-hero { padding-top: 32px; }
 }
 @media (max-width: 600px) {
   .g-body { font-size: 17px; }
-  .g-toc ol { columns: 1; }
-  .g-cards, .g-pn, .g-paths { grid-template-columns: minmax(0, 1fr); }
+  .g-cards, .g-pn { grid-template-columns: minmax(0, 1fr); }
   .g-next { grid-column: auto; }
+  /* The hub on a phone: the four reading paths sit side by side and scroll
+     sideways, and the list of every page is titles only, so the whole Guide
+     is a few thumb-lengths, not nine screens. */
+  .g-paths { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px; margin-inline: calc(-1 * clamp(16px, 4vw, 56px)); padding-inline: clamp(16px, 4vw, 56px); scroll-padding-inline: clamp(16px, 4vw, 56px); }
+  .g-paths::-webkit-scrollbar { display: none; }
+  .g-paths > li { flex: 0 0 82%; scroll-snap-align: start; }
+  .g-paths ol a { min-height: 44px; align-items: center; }
+  .g-index span, .g-cards span { display: none; }
+  .g-index a { min-height: 52px; justify-content: center; padding: 10px 0; }
+  .g-cards a { min-height: 56px; justify-content: center; padding: 12px 18px; border-radius: 16px; }
+  .g-secs { gap: 40px; }
+  .g-res-title { font-size: 23px; }
   .g-facts { padding: 4px 18px; }
   .g-facts div { grid-template-columns: minmax(0, 1fr); }
   .g-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
@@ -1735,7 +1822,7 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  .season-bar, .hdr, .ftr, .filters, .btn, .email-form, .g-side, .g-toc, .g-pn, .g-search, .g-related { display: none !important; }
+  .season-bar, .hdr, .ftr, .filters, .btn, .email-form, .g-side, .g-toc, .g-jump, .g-pn, .g-search, .g-browse, .g-related { display: none !important; }
   .g-grid { display: block; }
   html { color-scheme: light; background: #fff; }
   body { background: #fff; color: #000; }

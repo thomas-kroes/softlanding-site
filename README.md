@@ -34,7 +34,7 @@ src/content/        everything you'd edit for a new year, as JSON
   story.json        numbers, promises, and the history: six chapters of dated highlights,
                     each with its full story behind a disclosure, and the sources
   guide.json        the Guide's hub: its sections and their pages, "start where you are",
-                    and what "Right now" says in each season
+                    what "Right now" says in each season, and the search's other words
   guide/            one file per Guide page (see "The Guide" below)
   dispatches/       past newsletters, one file per issue, for the archive
 src/pages/          one module per page; each exports `pages`
@@ -62,9 +62,23 @@ Change it, commit, and the site redeploys.
 
 ## The Guide
 
-`/guide/` explains how camp works, from joining to strike, in 26 pages grouped into seven
+`/guide/` explains how camp works, from joining to strike, in 26 pages grouped into six
 sections. The Guide explains; the member app is where campers act (apply, choose shifts, pay
 dues), and Guide pages link into it. Past newsletters live at `/guide/dispatches/`.
+
+The hub has a search box that looks through every word of the Guide. The build writes
+`/guide/search.json` (each page cut at its `h2`s), and the box fetches it the first time
+someone uses it; a result names the sections that matched and links straight to them. People
+type words the Guide doesn't use ("bathroom", "dog", "fee"): `guide.json` → `search.also`
+maps such a word to the Guide's own (`"dog": ["pet"]`). When someone tells you they searched
+and found nothing, add their word there.
+
+A section in `guide.json` can also list `also`: links (`title`, `summary`, `to`) to a part of
+a page that belongs under that section too. "Help and contact" uses it for "Raise a concern"
+and "In an emergency"; those links also sit at the foot of the Guide menu on every page.
+
+On phones a Guide page has an "On this page" bar under the header, which names the section
+you're reading and opens the list of sections. On wide screens the same list is beside the page.
 
 Each page is `src/content/guide/<slug>.json`:
 
@@ -89,8 +103,9 @@ Text is escaped, and may use:
 - `**bold**`
 - `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or
   `members:<screen>` for the member app, `mail:info` or `mail:care`, or a public `https://` page
-- tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{email.info}`, `{email.care}`,
-  and `{email.<key>}` for any role address added to `site.json` → `email`
+- tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{dues.min}` and `{dues.max}` (the
+  lowest and highest tier), `{email.info}`, `{email.care}`, and `{email.<key>}` for any role
+  address added to `site.json` → `email`
 
 Any other `[square brackets]` are placeholders.
 
