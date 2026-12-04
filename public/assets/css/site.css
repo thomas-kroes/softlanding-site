@@ -288,9 +288,9 @@ h2.hero-title { line-height: 0.98; }
 .enso-track, .enso-arc { fill: none; stroke-width: 13; stroke-linecap: round; }
 .enso-track { stroke: rgba(250,248,240,0.2); }
 .enso-arc { stroke: var(--acc); stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.3s cubic-bezier(.6, .1, .2, 1); }
-.hero-home[data-step='0'] .enso-arc { stroke-dashoffset: 70; }
-.hero-home[data-step='1'] .enso-arc { stroke-dashoffset: 45; }
-.hero-home[data-step='2'] .enso-arc { stroke-dashoffset: 20; }
+.hero-home[data-step='0'] .enso-arc { stroke-dashoffset: 75; }
+.hero-home[data-step='1'] .enso-arc { stroke-dashoffset: 50; }
+.hero-home[data-step='2'] .enso-arc { stroke-dashoffset: 25; }
 .hero-home[data-step='3'] .enso-arc { stroke-dashoffset: 0; }
 .enso-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(250,248,240,0.5); background: rgba(20,18,14,0.6); color: var(--cream); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
 .enso-play:hover { border-color: var(--cream); background: rgba(20,18,14,0.8); }

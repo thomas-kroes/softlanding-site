@@ -97,13 +97,19 @@
   }
 
   // ---------------------------------------------------------- the home hero
-  // Four chapters that play once through on wide screens while the brushed
-  // ensō draws itself closed. Hovering holds the current chapter; clicking a
-  // chapter, pressing pause or moving into the hero with the keyboard stops
-  // the show. It never starts for people who ask for reduced motion, and it
-  // waits while the hero is off screen or the tab is hidden.
+  // Four chapters that play once through on wide screens. The brushed ensō
+  // is the timer: each chapter draws its quarter of the circle while it is
+  // on screen, and the circle closes as the last one ends. Resting the
+  // pointer on the words holds the show (and the brush) where it is; it
+  // carries on from there when the pointer leaves. Clicking a chapter,
+  // pressing pause or moving into the hero with the keyboard stops the show.
+  // It never starts for people who ask for reduced motion, and it holds while
+  // the hero is off screen or the tab is hidden.
   var hero = $('[data-hero]');
   if (hero) {
+    // How long each chapter stays, in ms. The first gets a beat longer, for
+    // taking in the page.
+    var DURATION = [7000, 6000, 6000, 6000];
     var wide = window.matchMedia('(min-width: 901px)');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var chapters = $$('[data-ch]', hero);
@@ -113,8 +119,10 @@
     var play = $('[data-hero-play]', hero);
     var live = $('[data-hero-live]', hero);
     var dial = $('.hero-dial', hero);
+    var arc = $('.enso-arc', hero);
     var LAST = chapters.length - 1;
-    var step = 0, playing = false, hovering = false, inView = true, timer;
+    var SHARE = 100 / chapters.length;
+    var step = 0, playing = false, holding = false, inView = true, brush = null;
 
     var show = function (n, animate) {
       step = n;
@@ -126,48 +134,69 @@
       imgs.forEach(function (img, k) { img.classList.toggle('is-on', k === n); });
       goes.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === n)); });
     };
-    var schedule = function () {
-      clearTimeout(timer);
-      if (playing) timer = setTimeout(tick, 8000);
+    // The brush moves only while the show plays and someone can see it.
+    var sync = function () {
+      if (!brush) return;
+      if (playing && !holding && inView && !document.hidden) brush.play(); else brush.pause();
+    };
+    var lift = function () {
+      if (!brush) return;
+      brush.onfinish = null;
+      brush.cancel();
+      brush = null;
+    };
+    // Draw this chapter's quarter of the circle; once it's drawn, move on.
+    var draw = function () {
+      lift();
+      brush = arc.animate(
+        [{ strokeDashoffset: 100 - step * SHARE }, { strokeDashoffset: 100 - (step + 1) * SHARE }],
+        { duration: DURATION[step] || 6000, easing: 'linear', fill: 'forwards' }
+      );
+      brush.onfinish = function () {
+        // The circle is closed; leave it drawn and stop.
+        if (step >= LAST) { lift(); setPlaying(false); return; }
+        show(step + 1, true);
+        draw();
+      };
+      sync();
     };
     var setPlaying = function (on) {
       playing = on;
       hero.setAttribute('data-playing', String(on));
       play.setAttribute('aria-label', on ? 'Pause the slideshow' : 'Play the slideshow');
       live.setAttribute('aria-live', on ? 'off' : 'polite');
-      schedule();
-    };
-    var tick = function () {
-      if (!playing) return;
-      if (hovering || !inView || document.hidden) { schedule(); return; }
-      var next = Math.min(step + 1, LAST);
-      show(next, true);
-      if (next >= LAST) setPlaying(false); else schedule();
+      if (on && !brush) draw(); else sync();
     };
     var start = function () {
-      if (!wide.matches) { setPlaying(false); show(0, false); return; }
+      lift();
+      if (!wide.matches || still || !arc.animate) { setPlaying(false); show(0, false); return; }
       later.forEach(function (el) { el.hidden = false; });
-      // Draw the first stretch of the circle once the page has painted.
-      requestAnimationFrame(function () { requestAnimationFrame(function () { show(step, false); }); });
-      setPlaying(!still);
+      show(0, false);
+      // Start drawing once the page has painted.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { setPlaying(true); }); });
     };
 
     play.addEventListener('click', function () {
       if (playing) { setPlaying(false); return; }
-      if (step >= LAST) show(0, true);
+      if (step >= LAST && !brush) show(0, true);
       setPlaying(true);
     });
     goes.forEach(function (b, k) {
-      b.addEventListener('click', function () { setPlaying(false); show(k, true); });
+      b.addEventListener('click', function () { setPlaying(false); lift(); show(k, true); });
     });
-    hero.addEventListener('mouseenter', function () { hovering = true; });
-    hero.addEventListener('mouseleave', function () { hovering = false; });
+    // Hold while the pointer rests on the words, someone reading them. Not
+    // anywhere on the photo: the hero fills the screen, so the pointer is
+    // nearly always somewhere on it. Not on the dial either, or pressing
+    // play would seem to do nothing until the pointer moved away.
+    live.addEventListener('mouseenter', function () { holding = true; sync(); });
+    live.addEventListener('mouseleave', function () { holding = false; sync(); });
     hero.addEventListener('focusin', function (e) {
       if (playing && !dial.contains(e.target)) setPlaying(false);
     });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; }).observe(hero);
+      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; sync(); }).observe(hero);
     }
+    document.addEventListener('visibilitychange', sync);
     if (wide.addEventListener) wide.addEventListener('change', start);
     start();
   }
