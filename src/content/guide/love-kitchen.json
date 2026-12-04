@@ -40,7 +40,7 @@
     { "type": "p", "text": "What it doesn't have: plates, bowls, cups and cutlery to eat with (there are very few, so bring your own), drinking water, or any trash, compost or recycling bins." },
     { "type": "h2", "text": "When it's open", "id": "hours" },
     { "type": "p", "text": "The kitchen is open to campers at any time during the event. One kitchen shift a day looks after it: in 2026, from 3 to 9 PM. The rest of the time, it runs on everyone following the house rules." },
-    { "type": "yearly", "text": "The kitchen starts packing up for strike (when camp comes down at the end) before the event is over, so the last day may not have a full kitchen. When kitchen strike starts is set each year: [When the Love Kitchen starts its strike this year]" },
+    { "type": "yearly", "text": "The kitchen starts packing up for strike (when camp comes down at the end) before the event is over, so the last day may not have a full kitchen. When kitchen strike starts is set each year: in 2026, at noon on the Sunday, the day of the Temple Burn." },
     { "type": "h2", "text": "House rules", "id": "house-rules" },
     {
       "type": "list",
@@ -60,7 +60,7 @@
     {
       "type": "list",
       "items": [
-        "Your trash, compost and recycling. In 2026 compost went to a composting camp and recycling to the recycling camp in Center Camp (the hub at the middle of the city), which takes crushed aluminium cans. [Where the compost and recycling camps are this year]",
+        "Your trash, compost and recycling. In 2026 compost went to a composting camp, Get Your Shit Together at 7:00 & A, and recycling to the recycling camp in Center Camp (the hub at the middle of the city), which takes crushed aluminium cans. [Where the compost and recycling camps are this year]",
         "Your own grey water. See [Water and grey water](/guide/water/).",
         "Meat, anywhere except the meat cooler.",
         "Food in a cooler that isn't bagged and labelled."
@@ -122,7 +122,7 @@
       ]
     },
     { "type": "h3", "text": "Diets and other clubs" },
-    { "type": "p", "text": "Ideally enough people join that clubs can form around diets: omnivore, vegetarian, vegan. A club that cooks meat keeps its own utensils, cutting boards and plates, and takes extra care cleaning and storing leftovers, because vegetarians and vegans are sensitive to traces. [Whether the first Supper Club is meat-free this year]" },
+    { "type": "p", "text": "Ideally enough people join that clubs can form around diets: omnivore, vegetarian, vegan. A club that cooks meat keeps its own utensils, cutting boards and plates, and takes extra care cleaning and storing leftovers, because vegetarians and vegans are sensitive to traces. In 2026 the main Supper Club was vegetarian, and anyone who wanted to cook meat was welcome to start a club of their own." },
     { "type": "p", "text": "The Love Kitchen staggers the clubs' meal times so the kitchen is never swamped. Each club handles its own planning, prep and cleanup. Because the kitchen starts its strike before the event ends, each club decides how to handle its last meal; one way is to become a brunch club and eat earlier." },
     { "type": "p", "text": "Other kinds of club are welcome too. Ideas so far: a smoothie breakfast club, a wine and cheese club, a morning cocktail club, a twilight elixir club, a gratitude and compliment club, and a craft beer club." },
     { "type": "h2", "text": "Kitchen shifts", "id": "kitchen-shifts" },

@@ -34,7 +34,7 @@
         "Check in to the Tea House. During the day, the Tea House will help find the “Champion of the Clipboard”, who will give you a big dusty hug and check you in/place you in your camping spot. If you arrive after 10:00 PM, please relax in the Tea House or the Palenque Norte Tent until the morning when the “Champion of the Clipboard” will welcome you.",
         "Everyone in camp must check-in so that we do not worry about you.",
         "IMPORTANT - Do not drive through camp. Build Crew will have stuff laying around and we don’t want to damage your vehicle. If you do damage your vehicle, it can be costly to get it fixed on playa. We will support you during the ordeal, but plan on staying for a day of Strike Crew. Of course, please try to avoid any such ordeal by not driving through camp!",
-        "On site, we will confirm dues paid, shift sign-ups, so if you have not yet done either, please do that now: Sign Up for Shifts! (NEW LINK) and Pay Camp Dues!",
+        "On site, we will confirm dues paid, shift sign-ups, so if you have not yet done either, please do that now: [Sign Up for Shifts!](members:welcome) (NEW LINK) and [Pay Camp Dues!](/guide/dues/)",
         "Please remember the principle of Radical Self Reliance. We don’t recommend challenging the All Knowing Clipboard of Truth!"
       ]
     },
@@ -74,7 +74,7 @@
     },
     {
       "type": "p",
-      "text": "We have an amazing lineup of speakers (and experiences!) planned for this year’s burn. Check out the PN line-up here!"
+      "text": "We have an amazing lineup of speakers (and experiences!) planned for this year’s burn. [Check out the PN line-up here!](https://palenquenorte.vercel.app/schedule.html)"
     },
     {
       "type": "h2",
@@ -82,7 +82,7 @@
     },
     {
       "type": "p",
-      "text": "Curious about supper club? The talent show? Leadership opportunities? Check out previous newsletters on our website archive here."
+      "text": "Curious about supper club? The talent show? Leadership opportunities? Check out previous newsletters on our [website archive here](/guide/dispatches/#y2026)."
     },
     {
       "type": "h2",

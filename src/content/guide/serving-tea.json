@@ -37,7 +37,17 @@
     { "type": "p", "text": "On playa, the Camp Mayor on shift is in charge of camp and the Teahouse, and trains servers. Find them if you need help during your shift. [Whether a Teahouse lead also runs the Teahouse this year, and what they do]" },
     { "type": "h2", "text": "How we serve tea", "id": "how-we-serve" },
     { "type": "p", "text": "Tea is served in the Gong Fu Cha style, with herbal blends alongside. The training doc is the complete guide to how camp does it, and two diagrams show the serving station (front of house) and the tea kitchen (back of house)." },
-    { "type": "p", "text": "[How a pot is brewed and poured at the Teahouse, in a few steps, from the training doc]" },
+    { "type": "p", "text": "In short, from the training doc:" },
+    {
+      "type": "steps",
+      "items": [
+        "Wash your hands.",
+        "Make two pots: at least one caffeinated puer in a clay pot, and one caffeine-free herbal blend in a glass pot. Use a heaping scoop of dry tea, and break tea cakes apart with a tea pick, not your fingers.",
+        "Set the tray: each pot with its glass pitcher, clean cups, a thermos of hot water, and a tray for used cups.",
+        "Steep for 10 seconds to a minute, pour into the pitcher, then into the cups, so everyone drinks the same steeping. Pour away the first steeping of aged puer: it's a rinse. Offer each guest puer or herbal, keep cups full, and refresh the pot when the flavour fades.",
+        "Clean up: compost the leaves, and wash glass and cups with soap, then bleach, then rinse and dry. Clay pots get water only."
+      ]
+    },
     { "type": "h2", "text": "Training", "id": "training" },
     { "type": "p", "text": "Training is required before your first Teahouse shift. It comes in two parts." },
     { "type": "h3", "text": "At home, before you travel" },

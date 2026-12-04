@@ -20,6 +20,7 @@ npm run dev      # http://localhost:8788, rebuilds when you save
 npm run build    # writes the site to dist/
 npm run check    # builds every season and checks every page (run before you commit)
 npm run placeholders   # the same, and lists every bit of copy still to write
+npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
 
 Preview another season with `SEASON=burn-is-near npm run dev`.
@@ -66,12 +67,20 @@ Change it, commit, and the site redeploys.
 sections. The Guide explains; the member app is where campers act (apply, choose shifts, pay
 dues), and Guide pages link into it. Past newsletters live at `/guide/dispatches/`.
 
-The hub has a search box that looks through every word of the Guide. The build writes
-`/guide/search.json` (each page cut at its `h2`s), and the box fetches it the first time
-someone uses it; a result names the sections that matched and links straight to them. People
-type words the Guide doesn't use ("bathroom", "dog", "fee"): `guide.json` → `search.also`
-maps such a word to the Guide's own (`"dog": ["pet"]`). When someone tells you they searched
-and found nothing, add their word there.
+The hub has a search box that looks through the whole site: every Guide page, the other
+pages and the newsletter archive. The build writes `/search.json` from the pages it has just
+built (`src/lib/search.js`), so a new page, or a blog one day, is searchable without
+registering it. Each page is cut at its `h2`s, and the box fetches the file the first time
+someone uses it. Guide and site pages come first; old newsletters have their own group below,
+because what they say may no longer hold. A result names the sections that matched and links
+straight to them.
+
+Search forgives typos ("watr" finds water) by matching against the words the site uses.
+People also type words the site doesn't use ("bathroom", "dog", "fee"): `guide.json` →
+`search.also` maps such a word to the site's own (`"dog": ["pet"]`). When someone tells you
+they searched and found nothing, add their word there. To keep something out of search, such
+as a list of other pages or a note repeated on every page, mark its element `data-search-skip`
+(on `<main>`, the whole page).
 
 A section in `guide.json` can also list `also`: links (`title`, `summary`, `to`) to a part of
 a page that belongs under that section too. "Help and contact" uses it for "Raise a concern"
@@ -97,15 +106,18 @@ Each page is `src/content/guide/<slug>.json`:
 Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`, `facts`
 (`rows` of label and value), `table` (`head`, `rows`), `note` (`tone`: `info` or
 `important`), `yearly` (a "Set each year" note), `action` (a button: `text`, `href`, `note`),
-`faq` (`items` of question and answer), and `dues` (the tiers from `site.json`).
+`faq` (`items` of question and answer), `dues` (the tiers from `site.json`), and `links`
+(cards for a few outside resources: `items` of `title`, `to` and `text`). Point to lists other
+people keep, such as packing lists, rather than copying them here.
 
 Text is escaped, and may use:
 - `**bold**`
 - `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or
   `members:<screen>` for the member app, `mail:info` or `mail:care`, or a public `https://` page
 - tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{dues.min}` and `{dues.max}` (the
-  lowest and highest tier), `{email.info}`, `{email.care}`, and `{email.<key>}` for any role
-  address added to `site.json` → `email`
+  lowest and highest tier), `{campLeads}` (camp leadership's playa names, the way to the
+  Community Care Team on the playa), `{email.info}`, `{email.care}`, and `{email.<key>}` for any
+  role address added to `site.json` → `email`
 
 Any other `[square brackets]` are placeholders.
 
@@ -128,8 +140,11 @@ roles, and personal emails and phones come out.
    speaker-call dates, and the donation focus.
 3. Go through [`YEARLY.md`](YEARLY.md): every fact that changes from year to year,
    where it lives (here, in the Guide or in the member app) and what is still to fix.
-4. Check each Guide page, update its `checked`, and set "Right now" in `guide.json`.
-5. `npm run check`.
+4. Check each Guide page, update its `checked`, and set "Right now" in `guide.json`. Search
+   the Guide for last year ("2026") and update each detail given for that year.
+5. `npm run links`: fix or remove any broken link, update moved ones, and open the ones it
+   can't check in a browser.
+6. `npm run check`.
 
 ## Copy still to write
 

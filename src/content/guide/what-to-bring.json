@@ -106,113 +106,18 @@
         "[How much grey-water container space one person needs for the week]"
       ]
     },
-    { "type": "h2", "text": "The packing list", "id": "packing-list" },
-    { "type": "p", "text": "This list comes from one long-time camper, built up over many burns. Use it as a starting point, not a rule. Make room for the essentials first: water, food and extra socks (and more extra socks). Then the things that bring play and whimsy to the playa." },
-    { "type": "h3", "text": "Tickets, money and ID" },
+    { "type": "h2", "text": "Packing lists", "id": "packing-list" },
+    { "type": "p", "text": "Burners have kept good packing lists for years, so we point you to theirs. Pick one and work through it. Whatever you use, make room for the essentials first: water, food and extra socks (and more extra socks)." },
     {
-      "type": "list",
+      "type": "links",
       "items": [
-        "Your ticket, or your ticket confirmation number",
-        "Cash",
-        "ID, plus photocopies of it for bars"
+        { "title": "The Stitch packing list", "to": "https://docs.google.com/spreadsheets/d/1t2KvCRFsTvoLiFeo9ewsCgPUFzfgo0Re3AgDq05AdlU/edit?gid=0#gid=0", "text": "A detailed list one burner has kept up since 2006." },
+        { "title": "AZ Burners packing list", "to": "https://azburners.org/wp-content/uploads/2019/06/BurningMan_Packing_List.pdf", "text": "A printable checklist to tick off as you pack." },
+        { "title": "Burning Man's Survival Guide", "to": "https://survival.burningman.org/survival-health-and-safety/survival/", "text": "The reasons behind the lists: heat, dust, water and staying well." }
       ]
     },
-    { "type": "h3", "text": "Shelter and sleep" },
-    {
-      "type": "list",
-      "items": [
-        "A tent",
-        "Rebar, and tennis balls to mark the rebar",
-        "A shade structure",
-        "Bedding and pillows",
-        "A sheet or tapestry to lay over your bed and keep the dust off",
-        "A camp chair"
-      ]
-    },
-    { "type": "h3", "text": "Eating and drinking" },
-    {
-      "type": "list",
-      "items": [
-        "A plate, bowl and utensils",
-        "Cups",
-        "A knife",
-        "Zip bags",
-        "Extra snacky food",
-        "Water bottles",
-        "Drinking water: 1 gallon per person per day",
-        "Resealable water jugs"
-      ]
-    },
-    { "type": "h3", "text": "Hygiene" },
-    {
-      "type": "list",
-      "items": [
-        "Soap and toiletries",
-        "Single-ply toilet paper",
-        "Hand sanitizer",
-        "Baby wipes, 5 to 10 a day",
-        "Liquid aloe to add to the wipes",
-        "A towel",
-        "Vinegar, to counter the playa's alkalinity"
-      ]
-    },
-    { "type": "h3", "text": "Sun and dust" },
-    {
-      "type": "list",
-      "items": [
-        "Sunscreen",
-        "Lip balm with sunscreen",
-        "Coconut oil for your skin",
-        "A sunhat",
-        "Sunglasses",
-        "Goggles with foam around them, so no dust gets in",
-        "A dust mask (a particulate-grade cotton face mask works best)"
-      ]
-    },
-    { "type": "h3", "text": "Health and comfort" },
-    {
-      "type": "list",
-      "items": [
-        "A first aid kit",
-        "Ear plugs",
-        "Nasal saline spray",
-        "Eye drops"
-      ]
-    },
-    { "type": "h3", "text": "Clothing" },
-    {
-      "type": "list",
-      "items": [
-        "Warm clothes for the night",
-        "Good shoes or boots",
-        "Extra socks, and then more extra socks"
-      ]
-    },
-    { "type": "h3", "text": "Tools and supplies" },
-    {
-      "type": "list",
-      "items": [
-        "Zip ties",
-        "Duct tape",
-        "Bungee cords",
-        "Trash bags",
-        "Scissors",
-        "Batteries",
-        "Permanent markers",
-        "A pen and a small notebook",
-        "A backpack",
-        "A watch or other timepiece"
-      ]
-    },
-    { "type": "h3", "text": "Light and play" },
-    {
-      "type": "list",
-      "items": [
-        "Lights and glowing things",
-        "Things that bring play and whimsy to the playa"
-      ]
-    },
-    { "type": "h3", "text": "For camp life" },
+    { "type": "h3", "text": "What Soft Landing adds" },
+    { "type": "p", "text": "On top of any list, camp life here needs a few things of its own:" },
     {
       "type": "list",
       "items": [

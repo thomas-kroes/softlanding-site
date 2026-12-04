@@ -14,7 +14,7 @@
         ["What you need first", "A Burner Profile, and registration before each sale"],
         ["What camp can sometimes help with", "Stewards Sale tickets and vehicle passes, in years camp has places (in 2026, asked for by late February)"],
         ["How to ask camp", "[Tickets address]"],
-        ["Official dates and rules", "[tickets.burningman.org](https://tickets.burningman.org)"]
+        ["Official dates and rules", "[Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)"]
       ]
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "type": "p",
-      "text": "Burning Man's main public sale has been in April in recent years, and its name can change. Check [tickets.burningman.org](https://tickets.burningman.org) for this year's sales and dates, and [burningman.org](https://burningman.org) for everything else about the event."
+      "text": "Burning Man's main public sale has been in April in recent years, and its name can change. Check [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/) for this year's sales and dates, and [burningman.org](https://burningman.org) for everything else about the event."
     },
     {
       "type": "yearly",
@@ -120,7 +120,7 @@
         ["I'm a new camper. Can I ask camp for a Stewards Sale ticket?", "[Whether new campers who aren't approved by the Stewards Sale deadline can ask for a ticket]"],
         ["Can I get an early access pass if I'm not on build crew?", "[How camp shares out early access passes beyond the build crew]"],
         ["What do I bring to the gate?", "Your ticket, or its confirmation number, and your ID. See [What to bring](/guide/what-to-bring/)."],
-        ["Who do I ask?", "Ticket questions for camp go to [Tickets address]. Questions about Burning Man's own sales go to Burning Man, at [tickets.burningman.org](https://tickets.burningman.org)."]
+        ["Who do I ask?", "Ticket questions for camp go to [Tickets address]. Questions about Burning Man's own sales go to Burning Man, at [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)."]
       ]
     }
   ],

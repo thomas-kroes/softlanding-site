@@ -157,7 +157,25 @@
       "directions": ["finding camp"],
       "whatsapp": ["staying in touch"],
       "slack": ["staying in touch"],
-      "discord": ["staying in touch"]
+      "discord": ["staying in touch"],
+      "storm": ["weather"],
+      "whiteout": ["weather"],
+      "rain": ["weather"],
+      "mud": ["rain"],
+      "drug": ["substances"],
+      "drugs": ["substances"],
+      "weed": ["substances"],
+      "cannabis": ["substances"],
+      "psychedelics": ["substances"],
+      "booze": ["alcohol"],
+      "beer": ["alcohol"],
+      "drunk": ["alcohol"],
+      "drinking": ["alcohol"],
+      "sober": ["alcohol"],
+      "misconduct": ["concern"],
+      "abuse": ["concern"],
+      "leaders": ["camp leadership"],
+      "leadership": ["camp leadership"]
     }
   },
   "dispatches": {

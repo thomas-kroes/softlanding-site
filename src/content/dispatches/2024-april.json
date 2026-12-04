@@ -35,7 +35,7 @@
     },
     {
       "type": "p",
-      "text": "We will be creating a distribution list of Pod Leads to assist in the communication process this year. If you are planning to lead a pod, please take a minute to complete this super quick form."
+      "text": "We will be creating a distribution list of Pod Leads to assist in the communication process this year. If you are planning to lead a pod, please take a minute to complete [this super quick form](/guide/pods/#lead)."
     },
     {
       "type": "p",
@@ -72,7 +72,7 @@
     {
       "type": "list",
       "items": [
-        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply [here](/camp-with-us/). Make sure any new camper reads camp orientation guidelines [here](/guide/orientation/#at-home).",
         "Storage trailer prep: May (see above)",
         "Dues and Shift spreadsheets open: June"
       ]

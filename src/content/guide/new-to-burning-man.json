@@ -102,8 +102,8 @@
       "items": [
         "**Ask first.** Before you touch, photograph or join someone. Photos are private by default, and recording glasses are banned in camp. [Consent and community care](/guide/community-care/).",
         "**Respect, tolerance and political speech.** Balance the ten principles with compassionate listening and authentic sharing, and take the chance to learn a new perspective.",
-        "**Hard nos.** No political messages on camp infrastructure, no interfering with other campers' property, and no aggressive behaviour.",
-        "**Raise problems the camp way.** Go to your sponsor, then your pod lead, then camp leadership. Anything about consent, harm or safety goes straight to the Community Care Team at [{email.care}](mail:care).",
+        "**Hard nos.** No political messages on camp infrastructure, no interfering with other campers' property, and no aggressive behaviour.", "**Alcohol.** We're not a high-alcohol camp. You're welcome to drink, with respect for the people around you who don't. [More](/guide/community-care/#alcohol).",
+        "**Raise problems the camp way.** Go to your sponsor, then your pod lead, then camp leadership. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care).",
         "**If you see something, do something.** Pick up MOOP, help someone with their shade, keep shared spaces clean.",
         "**Clean up after yourself.** In the Love Kitchen, wash your own dishes, label your food and leave nothing behind. [The Love Kitchen](/guide/love-kitchen/).",
         "**Quiet and noise.** [Quiet hours and noise in camp]",
@@ -129,6 +129,14 @@
       "tone": "info",
       "text": "Ask your sponsor anything. Helping you find your feet is what a sponsor is for."
     },
+    { "type": "h2", "text": "Good places to start", "id": "resources" },
+    { "type": "p", "text": "A few trusted places to read up, from Burning Man and from burners who've done it many times. On the playa, tune in to BMIR, the city's radio station, on 94.5 FM." },
+    { "type": "links", "items": [
+      { "title": "First-Timer's Guide", "to": "https://burningman.org/black-rock-city/preparation/first-timers-guide/", "text": "Burning Man's own introduction: what to expect, and how to get ready." },
+      { "title": "Survival Guide", "to": "https://survival.burningman.org/survival-health-and-safety/survival/", "text": "Heat, dust, water, health and safety: looking after yourself on the playa." },
+      { "title": "Packing lists", "to": "/guide/what-to-bring/#packing-list", "text": "Lists burners trust, and the few things Soft Landing adds." },
+      { "title": "BRC Dashboard", "to": "https://burningman.org/black-rock-city/preparation/brc-dashboard/", "text": "Weather and gate wait times, live from late August." }
+    ] },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",

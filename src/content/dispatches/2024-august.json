@@ -45,7 +45,7 @@
     },
     {
       "type": "p",
-      "text": "Please sign up here if you are interested! Feel free to reach out with questions to {email.info}."
+      "text": "Please sign up [here](members:strike) if you are interested! Feel free to reach out with questions to {email.info}."
     },
     {
       "type": "h2",
@@ -77,8 +77,8 @@
     {
       "type": "list",
       "items": [
-        "Link to Details",
-        "Link to Sign Up"
+        "[Link to Details](/guide/love-kitchen/#supper-club)",
+        "[Link to Sign Up](/guide/love-kitchen/#supper-club)"
       ]
     },
     {
@@ -100,9 +100,9 @@
     {
       "type": "list",
       "items": [
-        "Review the “Information Page” on our website. Even if you have camped with Soft Landing in the past, there are always new changes and reminders worth reviewing.",
-        "Sign Up for Shifts!",
-        "Pay Camp Dues! This year, the dues structure is comprised of these three options: 1 shift and $450; 2 shifts and $250; 3 shifts and $150."
+        "Review the “[Information Page](/guide/)” on our website. Even if you have camped with Soft Landing in the past, there are always new changes and reminders worth reviewing.",
+        "[Sign Up for Shifts!](members:schedule)",
+        "[Pay Camp Dues!](/guide/dues/) This year, the dues structure is comprised of these three options: 1 shift and $450; 2 shifts and $250; 3 shifts and $150."
       ]
     },
     {
@@ -113,7 +113,7 @@
       "type": "list",
       "items": [
         "Location: 7:00 & Enchant (7&E)",
-        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here."
+        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply [here](/camp-with-us/). Make sure any new camper reads camp orientation guidelines [here](/guide/orientation/#at-home)."
       ]
     },
     {

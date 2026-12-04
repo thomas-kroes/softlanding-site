@@ -45,7 +45,7 @@
     },
     {
       "type": "p",
-      "text": "Please sign up here if you are interested! Feel free to reach out with questions to {email.info}."
+      "text": "Please sign up [here](members:strike) if you are interested! Feel free to reach out with questions to {email.info}."
     },
     {
       "type": "h2",
@@ -71,7 +71,7 @@
     },
     {
       "type": "p",
-      "text": "If you haven’t already, please sign up for shifts and pay your camp dues. Check out the details here."
+      "text": "If you haven’t already, please sign up for shifts and pay your camp dues. [Check out the details here](/guide/dues/)."
     },
     {
       "type": "h2",
@@ -81,7 +81,7 @@
       "type": "list",
       "items": [
         "Location: 7:00 & Enchant (7&E)",
-        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here."
+        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply [here](/camp-with-us/). Make sure any new camper reads camp orientation guidelines [here](/guide/orientation/#at-home)."
       ]
     },
     {

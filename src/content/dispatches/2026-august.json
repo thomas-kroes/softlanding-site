@@ -25,8 +25,8 @@
     {
       "type": "list",
       "items": [
-        "Sign Up for Shifts! NEW LINK",
-        "Pay Camp Dues!"
+        "[Sign Up for Shifts!](members:welcome) NEW LINK",
+        "[Pay Camp Dues!](/guide/dues/)"
       ]
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "type": "p",
-      "text": "If you are new to Soft Landing, you may be wondering if the camp offers a meal plan, as some other camps do. We don’t. Instead, the Love Kitchen facilitates a voluntary, self-organizing alternative known as Supper Club. To learn more about this amazing opportunity to share meals with your fellow campmates, please review details here. You can also reach out to the Love Kitchen team at {email.info} if you have any questions, special needs or suggestions."
+      "text": "If you are new to Soft Landing, you may be wondering if the camp offers a meal plan, as some other camps do. We don’t. Instead, the Love Kitchen facilitates a voluntary, self-organizing alternative known as Supper Club. To learn more about this amazing opportunity to share meals with your fellow campmates, please [review details here](/guide/love-kitchen/#supper-club). You can also reach out to the Love Kitchen team at {email.info} if you have any questions, special needs or suggestions."
     },
     {
       "type": "h2",
@@ -59,7 +59,7 @@
     },
     {
       "type": "p",
-      "text": "This year, we will be offering limited water filling service and gray water disposal service. Check out this link for details, and please pay attention to the waitlist deadline of August 1st."
+      "text": "This year, we will be offering limited water filling service and gray water disposal service. Check out [this link for details](/guide/water/#service), and please pay attention to the waitlist deadline of August 1st."
     },
     {
       "type": "h2",
@@ -152,7 +152,7 @@
     {
       "type": "list",
       "items": [
-        "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+        "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply [here](/camp-with-us/). Make sure any new camper reads camp orientation guidelines [here](/guide/orientation/#at-home).",
         "Acculturation meetings will take place in virtual Pod meetings, during the first few weeks of August. These will be co-led by your pod lead and a member of our acculturation team! Please check in with your Pod Lead to see when your acculturation meeting is scheduled.",
         "Dues and Shift Sign-Up: Open Now! Please sign up and pay no later than Tuesday, August 11th.",
         "On-Playa Camp Meeting: Monday, August 31 @ Noon in Palenque Norte."

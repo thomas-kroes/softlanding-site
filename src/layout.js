@@ -88,7 +88,7 @@ function footer() {
 <div class="wrap ftr-in">
 <div class="ftr-top">
 <a class="ftr-logo" href="/" aria-label="Soft Landing, home">${logo('ftr-logo-img')}</a>
-${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hint: 'News from camp by email, including when applications open and when the Palenque Norte program is out.', button: 'Subscribe', action: site.forms.newsletter, cls: 'ftr-form' })}
+${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hint: 'News from camp by email, including when applications open and when the Palenque Norte program is out.', button: 'Subscribe', action: site.forms.newsletter, cls: 'ftr-form', more: html`<a href="/guide/dispatches/">Read past issues</a>` })}
 </div>
 <div class="ftr-cols">
 <nav aria-label="Visit"><p class="eyebrow">Visit</p><a href="/teahouse/">Teahouse</a><a href="/palenque-norte/">Palenque Norte</a><a class="ftr-more" href="/palenque-norte/${site.programYear}/">The ${site.programYear} program</a></nav>

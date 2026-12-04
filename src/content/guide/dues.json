@@ -14,7 +14,9 @@
         ["Due by", "{dues.deadline}, for shifts and dues together"],
         ["Refunds", "In full, on request, until {dues.deadline}"],
         ["Where to pay", "In the member app, after you choose your shifts"],
-        ["Who pays", "Every camper, one payment each"]
+        ["Who pays", "Every camper, one payment each"],
+        ["Kids", "Under 10 free, 10 to 15 a flat $50: [see kids](#kids)"],
+        ["Money tight?", "Email [{email.info}](mail:info) to ask about reduced dues"]
       ]
     },
     { "type": "h2", "text": "What dues are", "id": "what-dues-are" },
@@ -76,7 +78,7 @@
     },
     {
       "type": "p",
-      "text": "[How to ask for a refund, and how the money comes back]"
+      "text": "To ask for one, write to [{email.info}](mail:info). [How the money comes back, and how long it takes]"
     },
     { "type": "h2", "text": "If you can't afford dues", "id": "hardship" },
     {
@@ -85,7 +87,27 @@
     },
     {
       "type": "p",
-      "text": "[How to ask for help with dues]"
+      "text": "To ask, email us at [{email.info}](mail:info)."
+    },
+    { "type": "action", "text": "Ask about reduced dues", "href": "mail:info" },
+    { "type": "h2", "text": "Kids", "id": "kids" },
+    {
+      "type": "p",
+      "text": "Kids are welcome at Soft Landing. Tell us before you make plans, at [{email.info}](mail:info). What they give depends on their age:"
+    },
+    {
+      "type": "table",
+      "head": ["Age", "Dues", "Shifts"],
+      "rows": [
+        ["Under 10", "Free", "None"],
+        ["10 and 11", "A flat $50", "None"],
+        ["12 to 15", "A flat $50", "One shift"],
+        ["16 and over", "Full dues, like any camper", "Like any camper"]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Burning Man has its own rules for anyone under 18: see [Kids at Burning Man](https://burningman.org/black-rock-city/preparation/playa-living/kids/)."
     },
     { "type": "h2", "text": "What dues pay for", "id": "pays-for" },
     {
@@ -118,7 +140,7 @@
     },
     {
       "type": "yearly",
-      "text": "What working strike earns is set each year. The member app shows it when you sign up for strike."
+      "text": "What working strike earns is set each year, and the member app shows it when you sign up for strike. In 2026, staying for strike through Tuesday afternoon earned $100 back, paid in cash."
     },
     { "type": "h2", "text": "Questions", "id": "questions" },
     {

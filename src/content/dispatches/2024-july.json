@@ -67,7 +67,7 @@
     },
     {
       "type": "p",
-      "text": "Designing camp layout takes some time and finesse! The earlier we get your space requests and needs, the more innovative and creative we can be with designing a kick-ass camp this year. The deadline for completing this form has passed; however, we do our absolute best to accommodate late requests if possible. If you haven’t yet shared your RV/Space/Community Request form, please do so ASAP!"
+      "text": "Designing camp layout takes some time and finesse! The earlier we get your space requests and needs, the more innovative and creative we can be with designing a kick-ass camp this year. The deadline for completing this form has passed; however, we do our absolute best to accommodate late requests if possible. If you haven’t yet shared your [RV/Space/Community Request form](/guide/your-space/), please do so ASAP!"
     },
     {
       "type": "p",
@@ -80,9 +80,9 @@
     {
       "type": "list",
       "items": [
-        "Review the “Information Page” on our website. Even if you have camped with Soft Landing in the past, there are always new changes and reminders worth reviewing.",
-        "Sign Up for Shifts!",
-        "Pay Camp Dues! This year, the dues structure is comprised of these three options: 1 shift and $450; 2 shifts and $250; 3 shifts and $150."
+        "Review the “[Information Page](/guide/)” on our website. Even if you have camped with Soft Landing in the past, there are always new changes and reminders worth reviewing.",
+        "[Sign Up for Shifts!](members:schedule)",
+        "[Pay Camp Dues!](/guide/dues/) This year, the dues structure is comprised of these three options: 1 shift and $450; 2 shifts and $250; 3 shifts and $150."
       ]
     },
     {
@@ -92,7 +92,7 @@
     {
       "type": "list",
       "items": [
-        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+        "Apply to join camp: Applications for new campers are open! Remember that with the exception of Zendo volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply [here](/camp-with-us/). Make sure any new camper reads camp orientation guidelines [here](/guide/orientation/#at-home).",
         "RV/Space Request Form: June 30th",
         "Pod Layouts (from pod leaders): June 30th",
         "Pod leaders are responsible for sharing a draft of your pod’s ideal layout to Soft Landing ({email.info}) by June 30th. This layout should take into account all the structures that are connected to your pod (including RVs!)."

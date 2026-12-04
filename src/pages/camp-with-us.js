@@ -51,7 +51,7 @@ const STEPS = [
 
 // Short answers here; the Guide has the whole story.
 const FAQ = [
-  ['Can I bring my kids?', html`[Whether kids can camp with us.] Until that's written here, ask before you make plans: <a href="${mail('info')}">${site.email.info}</a>.`],
+  ['Can I bring my kids?', html`Yes, but tell us before you make plans: <a href="${mail('info')}">${site.email.info}</a>. Under 10 camp free; 10 to 15 pay a flat $50, and from 12 they take one shift. From 16, it's full dues and shifts. <a href="/guide/dues/#kids">Kids, dues and shifts</a>`],
   ['Can I bring an RV?', html`Tell camp about it in the member app by the space deadline. Camp plans its layout from those requests, so an RV nobody asked for may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
   ['I have medical or access needs', html`Tell camp in the member app, in confidence: the questions are optional, and only camp leadership sees the answers. <a href="/guide/health-and-access/">Health, safety and access needs</a> has more.`],
   ["I'm arriving late or leaving early", html`Tell camp when you check in, before you set up. Strike is required of everyone, so plan to stay for it. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]

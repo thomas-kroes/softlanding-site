@@ -40,6 +40,11 @@ export async function build({ quiet = false } = {}) {
       written.push(file);
     }
   }
+  // The search index reads the pages just written (src/lib/search.js).
+  const { searchIndex } = await import(`${pathToFileURL(join(root, 'src/lib/search.js')).href}?t=${stamp}`);
+  const { search = {} } = JSON.parse(readFileSync(join(root, 'src/content/guide.json'), 'utf8'));
+  writeFileSync(join(out, 'search.json'), searchIndex(out, written, search.also));
+  written.push('search.json');
   if (!quiet) console.log(`Built ${written.length} files into ${out}`);
   return written;
 }

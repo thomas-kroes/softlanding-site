@@ -31,7 +31,12 @@ Leadership decides these. They don't change unless leadership changes them.
 | Strike | What strike earns and when it runs are set each year (see below). The Guide and site only say it's set each year and shown at sign-up | Dec 2026 | Guide: Build and strike; member app |
 | Joining | Every new camper comes in with a sponsor already in camp. Camp leadership or the pod lead approves | Dec 2026 | Guide: Joining; `/camp-with-us/`; member app: application |
 | Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
-| Raising a concern | Sponsor, then pod lead, then camp leadership. Anything for the Community Care Team goes straight to care@campsoftlanding.co | Dec 2026 | Guide: Community care |
+| Raising a concern | Any assault or misconduct (sexual or otherwise), and anything about consent, harm or safety, goes straight to the Community Care Team (care@campsoftlanding.co). Everything else: sponsor, then pod lead, then camp leadership. On the playa, camp leadership points people to the team | Dec 2026 | Guide: Community care, Contacts, Health and access, New to Burning Man |
+| Reduced dues and refunds | Ask by email, at info@campsoftlanding.co | Dec 2026 | Guide: Dues, Contacts |
+| Kids | Welcome, but parents tell camp first, at info@. Under 10 free; 10–15 a flat $50; 12–15 also one shift; 16 and over full dues and shifts. Burning Man's own rules for under-18s apply | Dec 2026 (the leadership agenda still listed it as a proposal: confirm it's final) | Guide: Dues → Kids, Health and access; `/camp-with-us/` FAQ |
+| Alcohol | Not a high-alcohol camp. Drinking in camp is fine with respect for people who don't; come to shifts and strike sober; nothing that alters you before a storm | Dec 2026 | Guide: Community care → Alcohol, New to Burning Man |
+| Toilets | Camp has none of its own; Burning Man's porta-potties are always close. Emergency toilets for storms | Dec 2026 | Guide: Shared spaces → Toilets, Health and access → Severe weather |
+| Teahouse days | Open 24/7, Sunday to Sunday | Dec 2026 | Home page; `/teahouse/`; Guide: What Soft Landing is, Serving tea, The camp year |
 | Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up | Dec 2026 | Guide: Water; member app: Season settings → services |
 | Deadlines | Published in **February** for the whole year | Dec 2026 | Guide: The camp year; this file |
 
@@ -58,6 +63,13 @@ replace the placeholder with `{email.tickets}`.
 | Teahouse, rugs and reimbursements | | **TO FIX:** went to a personal email |
 | Palenque Norte | | **TO FIX** |
 | Gear storage | | **TO FIX:** went to a personal email |
+
+## Camp leadership
+
+`site.json` → `campLeads`: **Roo, Dr. Bunkin and Junction**. The Guide names them as the way to
+reach the Community Care Team on the playa (Community care, Contacts, Health and access).
+Update it whenever leadership changes. **TO FIX:** confirm the spelling. The request said
+"Dr. Bunking"; camp documents say "Bunkin".
 
 Retire these wherever they still appear:
 - campsoftlanding@gmail.com
@@ -93,6 +105,8 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Sep | Strike: days, hours, what it earns | Guide: Build and strike; member app | Sep 6–8; $100 back for staying through Tuesday. Whether all-camp strike ended Sunday or ran into Monday was unclear |
 | After | Debrief survey, refund payouts | Guide: Dues | Survey existed; no date |
 | Each issue | Add the newsletter to the archive at `/guide/dispatches/` | `src/content/dispatches/<year>-<slug>.json` (see the README) | 8 issues |
+| Feb | Check every outside link: `npm run links`. Fix or remove broken ones, update moved ones, open the "check" ones in a browser | Wherever the report says | Dec 2026: 44 links, none broken |
+| Feb | Update every detail the Guide gives "in 2026": search the Guide for "2026" | Guide pages | Strike refund, kitchen strike, compost camp, Supper Club, shower training, storm updates, internet, peer support |
 
 ## Set each year in the member app
 
@@ -137,13 +151,18 @@ every year.
 - **Intent to Camp.** For everyone, or only returning campers (the March 2026 newsletter says
   everyone)? And is mid-March the standing date (it was June 30 in 2025)?
 - **Stewards Sale places.** Does camp get an allocation every year, or was 2026 a one-off?
-- **Who checks arrivals in and places them:** the camp lead with the arrival clipboard, or the
-  Camp Mayor? (Guide: Arriving and leaving)
-- **Teahouse days.** Until the following Sunday morning (2026) or Labor Day Monday (2023–25)?
-- **Palenque Norte days.** Tuesday to Friday (crew shifts and written sources) or Monday to Friday
-  (the 2026 program)?
+- **Who checks arrivals in and places them:** the 2026 slides say the Camp Mayor; the 2026
+  arrival instructions say a Camp Lead with the arrival clipboard. The Guide says the Mayor.
+  (Guide: Arriving and leaving)
+- **Kitchen spray bottles.** Guide: Camp jobs (sous chef) says a quarter cup of soap per bottle;
+  the 2025 kitchen volunteer sheet says 5 drops. Check which is right.
+- **Brewing.** Guide: Serving tea sums up the five steps from the 2019 Teahouse training doc.
+  Check it against this year's training.
+- **Palenque Norte days.** The site follows each year's program: 2026 had two Monday talks, so
+  it says Monday to Friday. Crew shifts, the slides and the speaker schedule say Tuesday to
+  Friday. Decide which the crew pages should say.
 - **Times known only from 2026:** kitchen shift hours (3–9pm), on-playa trainings, shower
-  training (Monday; the slides also list Sunday), the all-camp meeting (11am to 1pm over the years).
+  training (2026: Sunday 5pm and 6pm, Monday 2pm), the all-camp meeting (11am to 1pm over the years).
 - **Water service priority.** 2026 gave Burner Express riders, carpoolers and people from far away
   priority. Again in 2027? (Guide: Water, What to bring, Getting there)
 - **RV generators.** Is an RV's built-in generator an exception to the no-generator rule? (Guide:
@@ -156,20 +175,10 @@ every year.
 - **Gear storage.** Does camp store campers' own gear? (Guide: Build and strike, Who to ask)
 - **"Ask for a camp host."** The site and Guide tell visitors to ask for one at the Teahouse; no
   source mentions the role. Confirm it, or reword.
-- **Kids.** Whether kids can camp with us. Until it's decided, both pages say to ask at info@
-  first. Pets are settled by Burning Man's own rule (none, except trained service animals), which
-  the Guide now states. (Guide: Health, safety and access needs; Camp with us)
-- **Toilets.** The Guide never says where the toilets are or how camp looks after them, and people
-  search for it ("toilet", "bathroom", "porta-potty"). Add a short section to Guide: Shade, shower
-  and shared spaces.
-- **Alcohol and other substances.** Nothing in the Guide says what camp's line is (in the Teahouse,
-  on shift, in camp). People search for "alcohol" and "drugs" and find nothing.
-- **Reaching the Community Care Team on playa.** Guide: Consent and community care has a placeholder
-  for whether the team reads email during the burn and how to reach a team member in camp. It is
-  the page people land on when something has gone wrong, so fill this one first.
-- **Asking for reduced dues, or a refund.** Guide: Dues says to ask camp leadership, with
-  placeholders for how.
-- **During the burn:** is care@ read on playa, and is there a debrief survey every year?
+- **During the burn:** is care@ read on playa? (Guide: Community care, Contacts.) And is there a
+  debrief survey every year? (2026: yes, anonymous, Sep 20 to Oct 2.)
+- **Refunds:** how the money comes back, and how long it takes (Guide: Dues). In 2026 the strike
+  refund was paid in cash.
 
 ## Known fixes
 

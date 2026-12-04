@@ -6,6 +6,7 @@
   "campYear": 2027,
   "programYear": 2026,
   "address": "6:30 & F",
+  "campLeads": "Roo, Dr. Bunkin and Junction",
   "dues": {
     "tiers": [["1 shift", "$450"], ["2 shifts", "$250"], ["3 or more shifts", "$150"]],
     "deadline": "August 10"

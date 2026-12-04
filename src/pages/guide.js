@@ -38,6 +38,7 @@ if (duesByAmount.every((a) => /\d/.test(a))) duesByAmount.sort((a, b) => Number(
 
 const TOKENS = {
   campYear: site.campYear,
+  campLeads: site.campLeads,
   programYear: site.programYear,
   address: site.address,
   'dues.deadline': site.dues.deadline,
@@ -107,6 +108,16 @@ function withIds(blocks) {
   });
 }
 
+// Where a link in a "links" block goes, in a word or two.
+function source(target) {
+  if (!target.startsWith('https://')) return 'In the Guide';
+  const u = new URL(target);
+  if (u.hostname === 'docs.google.com' && u.pathname.startsWith('/spreadsheets/')) return 'Google Sheets';
+  // The site's own name, without www. or a subdomain: survival.burningman.org → burningman.org.
+  const host = u.hostname.split('.').slice(-2).join('.');
+  return u.pathname.toLowerCase().endsWith('.pdf') ? `${host} · PDF` : host;
+}
+
 function duesTable(n) {
   const key = `g-dues-key-${n}`;
   return html`<div class="g-dues">
@@ -124,6 +135,7 @@ function block(b, i, where) {
     case 'p': return html`<p>${t(b.text)}</p>`;
     case 'list': return html`<ul class="g-list">${b.items.map((x) => html`<li>${t(x)}</li>`)}</ul>`;
     case 'steps': return html`<ol class="g-steps">${b.items.map((x) => html`<li>${t(x)}</li>`)}</ol>`;
+    case 'links': return html`<ul class="g-links">${b.items.map((x) => html`<li><a href="${href(x.to, w)}"><small>${source(x.to)}</small><strong>${x.title}</strong>${x.text && html`<span>${md(x.text, w, false)}</span>`}</a></li>`)}</ul>`;
     case 'facts': return html`<dl class="g-facts">${b.rows.map(([k, v]) => html`<div><dt>${t(k)}</dt><dd>${t(v)}</dd></div>`)}</dl>`;
     case 'table': return html`<table class="g-table">
 <thead><tr>${b.head.map((h) => html`<th scope="col">${t(h)}</th>`)}</tr></thead>
@@ -159,7 +171,7 @@ function sideNav(current) {
     ? html`<li class="on"><a class="g-side-sec" href="/guide/#${s.key}">${s.title}</a><ul>${s.pages.map((slug) => html`<li><a href="${url(slug)}"${slug === current ? raw(' aria-current="page"') : ''}>${bySlug.get(slug).nav}</a></li>`)}</ul></li>`
     : html`<li><a class="g-side-sec" href="/guide/#${s.key}">${s.title}</a></li>`))}</ul>
 <ul class="g-side-more">
-<li class="g-js"><a href="/guide/#g-q">Search the Guide</a></li>
+<li class="g-js"><a href="/guide/#g-q">Search everything</a></li>
 ${ALSO.map((x) => html`<li><a href="${x.to}">${x.title}</a></li>`)}</ul>
 </nav>`;
 }
@@ -175,7 +187,7 @@ function toc(blocks, where) {
   if (h2s.length < 2) return { bar: '', list: '' };
   const links = h2s.map((b) => html`<li><a href="#${b.id}">${md(b.text, where, false)}</a></li>`);
   return {
-    bar: html`<details class="g-jump m-only" data-guide-jump>
+    bar: html`<details class="g-jump m-only" data-guide-jump data-search-skip>
 <summary><span class="wrap g-jump-in"><span class="g-jump-k">On this page</span><span class="g-jump-now" data-guide-now></span>${CHEVRON}</span></summary>
 <nav class="g-jump-panel" aria-label="On this page"><div class="wrap"><ol>${links}</ol>
 <p class="g-jump-foot"><a href="/guide/">All of the Guide</a><a class="g-js" href="/guide/#g-q">Search</a></p></div></nav>
@@ -198,7 +210,7 @@ function guidePage(p) {
 ${crumbs([['Guide', '/guide/'], [section.title, `/guide/#${section.key}`]])}
 <h1 class="disp g-title">${p.title}</h1>
 <p class="lede">${md(p.lede, where)}</p>
-<p class="g-meta"><strong>${FOR[p.for] || FOR.everyone}</strong> · Checked ${p.checked}</p>
+<p class="g-meta" data-search-skip><strong>${FOR[p.for] || FOR.everyone}</strong> · Checked ${p.checked}</p>
 </div></header>
 ${onThisPage.bar}
 <div class="wrap g-grid">
@@ -207,7 +219,7 @@ ${onThisPage.list}
 <div class="g-body">
 ${blocks.map((b, n) => block(b, n, where))}
 </div>
-<div class="g-after">
+<div class="g-after" data-search-skip>
 <p class="g-checked">Checked ${p.checked}. Something wrong, missing or out of date? Write to <a href="${mail('info')}">${site.email.info}</a>.</p>
 ${related.length > 0 && html`<section class="g-related" aria-labelledby="g-rel-h"><h2 class="g-label" id="g-rel-h">Read next</h2>
 <ul class="g-cards">${related.map((r) => html`<li><a href="${url(r.slug)}"><strong>${r.title}</strong><span>${md(r.summary, where, false)}</span></a></li>`)}</ul></section>`}
@@ -226,41 +238,6 @@ ${next && html`<a class="g-next" href="${next[0]}" rel="next"><small>${nextLabel
 
 // ------------------------------------------------------------------ the hub
 
-// Every word of the Guide, for the search box: /guide/search.json, which
-// site.js fetches the first time someone uses the box. Each page is cut at
-// its h2s, so a result can say which part of the page matched and link
-// straight to it.
-function blockText(b) {
-  switch (b.type) {
-    case 'h3': return [`${b.text}:`];
-    case 'p': case 'note': case 'yearly': return [b.text];
-    case 'list': case 'steps': return b.items;
-    case 'facts': return b.rows.map(([k, v]) => `${k}: ${v}`);
-    case 'table': return b.rows.map((row) => row.join(', '));
-    case 'action': return [b.text, b.note || ''];
-    case 'faq': return b.items.map(([q, a]) => `${q} ${a}`);
-    case 'dues': return site.dues.tiers.map(([k, v]) => `${k}: ${v}`);
-    default: return [];
-  }
-}
-function searchIndex() {
-  // One run of text per section; pieces that don't end a sentence get a full stop.
-  const tidy = (parts) => plain(parts.filter(Boolean).map((t) => (/[.!?:…\]]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`)).join(' ')).replace(/\s+/g, ' ').trim();
-  return JSON.stringify({
-    // Other words people use for something the Guide calls by one name.
-    also: guide.search.also,
-    pages: ORDER.map((slug) => {
-      const p = bySlug.get(slug);
-      const parts = [{ id: '', h: '', text: [p.summary, p.lede] }];
-      for (const b of withIds(p.blocks)) {
-        if (b.type === 'h2') parts.push({ id: b.id, h: plain(b.text), text: [] });
-        else parts.at(-1).text.push(...blockText(b));
-      }
-      return { u: url(slug), t: p.title, n: p.nav, g: sectionOf.get(slug).title, x: parts.map((s) => [s.id, s.h, tidy(s.text)]) };
-    }).concat(guide.sections.flatMap((s) => (s.also || []).map((x) => ({ u: x.to, t: x.title, n: '', g: s.title, x: [['', '', x.summary]] }))))
-  });
-}
-
 function hub() {
   const now = guide.now[season];
   const w = 'src/content/guide.json';
@@ -271,8 +248,8 @@ function hub() {
 <p class="eyebrow">${guide.title}</p>
 <h1 class="disp">${guide.heading}</h1>
 <p class="lede">${md(guide.lede, w)}</p>
-<form class="g-search" role="search" data-guide-search="/guide/search.json">
-<label for="g-q">Search the Guide</label>
+<form class="g-search" role="search" data-guide-search="/search.json">
+<label for="g-q">Search everything</label>
 <input id="g-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Water, strike, dues, RV…">
 <p class="small" role="status" data-guide-status></p>
 </form>
@@ -292,7 +269,12 @@ function hub() {
 <section class="g-results-sec" aria-labelledby="g-results-h" data-guide-results hidden>
 <div class="wrap">
 <h2 class="sr-only" id="g-results-h">Search results</h2>
+<div data-guide-main><ol class="g-results"></ol>
+<button type="button" class="btn btn-ghost g-res-more" data-guide-more hidden></button></div>
+<div class="g-res-news" data-guide-news hidden><h3 class="g-label">In past newsletters</h3>
+<p class="small">Old issues, kept as they were sent. Dates and plans in them may have changed since.</p>
 <ol class="g-results"></ol>
+<button type="button" class="btn btn-ghost g-res-more" data-guide-more hidden></button></div>
 <p class="body g-results-ask">Not what you were looking for? Write to <a href="${mail('info')}">${site.email.info}</a>, and we'll answer and add it to the Guide.</p>
 </div>
 </section>
@@ -359,10 +341,10 @@ function issuePage(d) {
   return html`<header class="g-head"><div class="wrap">
 ${crumbs([['Guide', '/guide/'], [guide.dispatches.title, '/guide/dispatches/'], [String(d.year), `/guide/dispatches/#y${d.year}`]])}
 <h1 class="disp g-title">${d.title}</h1>
-<p class="g-meta">Sent <time datetime="${d.date}">${longDate(d.date)}</time></p>
+<p class="g-meta" data-search-skip>Sent <time datetime="${d.date}">${longDate(d.date)}</time></p>
 </div></header>
 <div class="wrap g-arch">
-<div class="g-note"><p>An old issue of the camp newsletter, kept as it was sent. Some of it is out of date: for what's true now, see the <a href="/guide/">Guide</a>.</p></div>
+<div class="g-note" data-search-skip><p>An old issue of the camp newsletter, kept as it was sent. Some of it is out of date: for what's true now, see the <a href="/guide/">Guide</a>.</p></div>
 <div class="g-body g-issue">
 ${blocks.map((b, n) => block(b, n, where))}
 </div>
@@ -384,8 +366,7 @@ export const pages = [
     return onPage(url(slug), p.title, plain(p.summary), guidePage(p));
   }),
   onPage('/guide/dispatches/', 'Dusty dispatches', 'Past issues of Dusty dispatches, the Camp Soft Landing newsletter, kept as they were sent.', archive()),
-  ...issues.map((d) => onPage(issueUrl(d), `${d.title}, ${d.year}`, plain(d.summary), issuePage(d))),
-  { path: '/guide/search.json', body: searchIndex() }
+  ...issues.map((d) => onPage(issueUrl(d), `${d.title}, ${d.year}`, plain(d.summary), issuePage(d)))
 ];
 
 // For the sitemap and the redirects from the old site.

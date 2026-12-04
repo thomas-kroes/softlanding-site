@@ -13,7 +13,8 @@
         ["Your first stop", "Your pod lead"],
         ["General questions", "[{email.info}](mail:info)"],
         ["Community Care Team", "[{email.care}](mail:care)"],
-        ["In camp during the burn", "The Camp Mayor, at the teahouse"]
+        ["In camp during the burn", "The Camp Mayor, at the teahouse"],
+        ["Camp leadership", "{campLeads}"]
       ]
     },
     {
@@ -33,7 +34,7 @@
         ["General questions", "[{email.info}](mail:info)", "Anything not listed here"],
         ["Shifts and dues", "[{email.info}](mail:info)", "Trouble signing up for shifts or paying dues. Put SHIFTS in the subject line."],
         ["A medical need for power", "[{email.info}](mail:info)", "A generator for a medical need. Personal generators aren't otherwise allowed."],
-        ["Community Care Team", "[{email.care}](mail:care)", "Consent, harm, safety or feeling unsafe, at the burn or away from it; ideas on consent and community care"],
+        ["Community Care Team", "[{email.care}](mail:care)", "Assault or misconduct, consent, harm, safety or feeling unsafe, at the burn or away from it; ideas on consent and community care"],
         ["New campers", "[New campers address]", "Asking to join, sponsoring someone, settling in"],
         ["Harm-reduction volunteers", "[Harm-reduction volunteers address]", "Volunteering in harm reduction with camp. [How harm-reduction volunteers join, and who to contact]"],
         ["Tickets", "[Tickets address]", "Ticket and vehicle pass requests through camp"],
@@ -55,7 +56,7 @@
     },
     {
       "type": "p",
-      "text": "[Whether the Community Care Team reads email during the burn]"
+      "text": "On the playa, camp leadership ({campLeads}) can point you to the Community Care Team. [Whether the Community Care Team reads email during the burn]"
     },
     { "type": "h2", "text": "On the playa", "id": "on-playa" },
     {
@@ -68,7 +69,7 @@
         "**The Camp Mayor**, at the teahouse, is in charge of camp. The Mayor checks arriving campers in and answers questions.",
         "**Your pod lead** is your first stop for most things.",
         "**Camp Leads and other pod leads** can help too.",
-        "**The Community Care Team**: who is on it, and how to find them, is announced at orientation and at the all-camp meeting. Anything about consent, harm or safety goes straight to them."
+        "**The Community Care Team**: ask camp leadership, currently {campLeads}, and they'll point you to a team member. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
       ]
     },
     { "type": "h3", "text": "In an emergency" },
@@ -104,7 +105,7 @@
       "type": "faq",
       "items": [
         ["I used to camp with Zendo or haven. Who do I write to?", "Welcome home. Write to [{email.info}](mail:info) and we'll connect you. Friends of Zendo is one of our pods."],
-        ["Who do I ask about a refund or reduced dues?", "Full refunds are available on request until {dues.deadline}. After that, refunds are given only in extenuating circumstances. [Who to write to about refunds and reduced dues] [Dues](/guide/dues/) has the details."],
+        ["Who do I ask about a refund or reduced dues?", "Full refunds are available on request until {dues.deadline}. After that, refunds are given only in extenuating circumstances. For either, write to [{email.info}](mail:info). [Dues](/guide/dues/) has the details."],
         ["I wrote to an old camp address. Did it arrive?", "Maybe not. Old camp Gmail addresses and anything ending in .com are out of date. Write again to an address on this page."],
         ["Where do I sign up for things?", "In the [member app](members): applying, shifts, dues, build and strike. This Guide explains; the member app is where you act."]
       ]

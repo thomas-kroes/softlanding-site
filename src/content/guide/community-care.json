@@ -11,7 +11,8 @@
       "type": "facts",
       "rows": [
         ["Community Care Team", "[{email.care}](mail:care)"],
-        ["Consent, harm or safety", "Straight to the Community Care Team"],
+        ["Assault, misconduct, consent or safety", "Straight to the Community Care Team"],
+        ["On the playa", "Camp leadership ({campLeads}) will point you to the team"],
         ["Any other concern", "Your sponsor, then your pod lead, then camp leadership"],
         ["Every year", "A consent and community-safety discussion with your pod, before the burn"]
       ]
@@ -107,6 +108,15 @@
       "type": "p",
       "text": "Staying silent feeds a culture of silence. Concerns get dismissed, vulnerable people feel powerless, gossip spreads, camp feels unsafe and nobody is accountable."
     },
+    { "type": "h2", "text": "Alcohol and other substances", "id": "alcohol" },
+    {
+      "type": "p",
+      "text": "We're not a high-alcohol camp. You're welcome to drink in camp, as long as you respect the people around you, including those who don't drink or would rather not be around it much. Offer, don't push, and take no for an answer."
+    },
+    {
+      "type": "p",
+      "text": "Come to your shifts, and to strike, sober. When a storm is on its way, don't take anything that alters you: camp needs everyone clear-headed until it passes. See [Severe weather](/guide/health-and-access/#weather)."
+    },
     { "type": "h2", "text": "The Community Care Team", "id": "team" },
     {
       "type": "p",
@@ -118,7 +128,7 @@
     },
     {
       "type": "p",
-      "text": "[Whether the team reads email during the burn, and how to reach a team member in camp]"
+      "text": "On the playa, talk to camp leadership, currently {campLeads}. Any of them can point you in the right direction. [Whether the team reads email during the burn]"
     },
     {
       "type": "action",
@@ -126,19 +136,19 @@
       "href": "mail:care"
     },
     { "type": "h2", "text": "Raising a concern", "id": "raise" },
-    { "type": "h3", "text": "Consent, harm or safety: straight to the team" },
+    { "type": "h3", "text": "Assault, misconduct, consent or safety: straight to the team" },
     {
       "type": "p",
-      "text": "Anything about consent, harm, safety or feeling unsafe goes straight to the Community Care Team at [{email.care}](mail:care). You don't need to go through anyone else first."
+      "text": "Any assault or misconduct, sexual or otherwise, and anything about consent, harm, safety or feeling unsafe, goes straight to the Community Care Team at [{email.care}](mail:care). You don't need to go through anyone else first."
     },
     {
       "type": "p",
-      "text": "In camp, if you can't find a team member, go to any pod lead, the Camp Mayor or a Camp Lead. They will protect the person harmed and bring the Community Care Team in."
+      "text": "On the playa, talk to camp leadership, currently {campLeads}. If you can't find them, go to any pod lead or the Camp Mayor. Whoever you tell will protect the person harmed and bring the Community Care Team in."
     },
     {
       "type": "note",
       "tone": "important",
-      "text": "Emergencies and sexual assault skip every step. Get help at once from camp leadership or the Community Care Team. For medical help, Rangers and the camp radio, see [Health and emergencies](/guide/health-and-access/)."
+      "text": "Emergencies and assault skip every step. Get help at once from camp leadership or the Community Care Team. For medical help, Rangers and the camp radio, see [Health and emergencies](/guide/health-and-access/)."
     },
     { "type": "h3", "text": "Everything else: one step at a time" },
     {
@@ -203,7 +213,7 @@
       "items": [
         ["Do these agreements apply to visitors?", "The ban on recording glasses covers guests as well as campers, and the teahouse has its own house agreements at the door; see [the teahouse](/teahouse/). [Whether camp's other agreements apply to guests, and any other rules for guests]"],
         ["What if something happens with law enforcement?", "Law enforcement patrols the playa all the time, including undercover officers, and federal law is strictly enforced. Camp hosts public talks on controversial topics, so be mindful of strangers in camp. If anything happens, tell camp leadership as soon as you can so camp can support you."],
-        ["Where can I find emotional support on the playa?", "Burning Man's Green Dot Rangers and its medical teams help anyone in distress. [Whether a peer-support service such as Zendo or haven is on the playa this year]"],
+        ["Where can I find emotional support on the playa?", "Burning Man's Green Dot Rangers and its medical teams help anyone in distress. Peer-support services such as Zendo and haven change from year to year: neither was on the playa in 2026."],
         ["Can I raise a concern without giving my name?", "[An anonymous or low-barrier way to raise a concern]"],
         ["Can I suggest how camp does this better?", "Yes. Camp rebuilds its systems and culture every year, not only its structures. Send ideas on consent, safety and community care to [{email.care}](mail:care)."]
       ]

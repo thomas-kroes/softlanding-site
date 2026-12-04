@@ -39,7 +39,7 @@
 
     { "type": "h2", "text": "SL Dates" },
     { "type": "list", "items": [
-      "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+      "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply [here](/camp-with-us/). Make sure any new camper reads camp orientation guidelines [here](/guide/orientation/#at-home).",
       "Gear Sort: May 3-4",
       "Dues and Shift spreadsheets open: June",
       "Acculturation Meetings (new format this year!): June - July"

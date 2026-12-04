@@ -35,7 +35,7 @@ function chapters() {
       title: 'The kettle never sleeps.',
       text: 'A comfortable refuge for tea, connection and visionary conversation amid the mayhem of the playa. Come at noon, or come at 4am.',
       cta: ['Visit the Teahouse', '/teahouse/'],
-      aside: html`<span class="hero-note">Open 24 hours at ${site.address}</span>`
+      aside: html`<span class="hero-note">Open 24/7, Sunday to Sunday, at ${site.address}</span>`
     },
     {
       label: 'Palenque Norte',
@@ -80,12 +80,12 @@ ${SLIDES.map(([name, alt], n) => n === 0
 <div class="hero-chapters" aria-live="polite" data-hero-live>
 ${ch.map((c, n) => html`<div class="hero-ch" data-ch="${n}"${n ? raw(' hidden') : ''}>
 ${n === 0
-    ? html`<p class="eyebrow"><span class="d-only">${c.eyebrow}</span><span class="m-only">Open 24 hours · ${site.address}</span></p>
+    ? html`<p class="eyebrow"><span class="d-only">${c.eyebrow}</span><span class="m-only">Open 24/7, Sunday to Sunday</span></p>
 <h2 class="disp hero-title">${c.title}</h2>
 <p class="hero-lede d-only">${c.text}</p>
 <p class="hero-lede m-only">A 24-hour refuge in the dust, and a thoughtful speaker series next door. Come at noon, or come at 4am.</p>
 <div class="hero-act d-only"><a class="btn btn-acc btn-lg" href="${c.cta[1]}">${c.cta[0]}</a>${c.aside}</div>
-<div class="hero-act-m m-only"><a class="btn btn-acc" href="/teahouse/">The Teahouse</a><a class="btn btn-ghost" href="/palenque-norte/">Palenque Norte</a></div>`
+<div class="hero-act-m m-only"><a class="btn btn-acc" href="/teahouse/">The Teahouse</a><a class="btn btn-ghost" href="/palenque-norte/">Palenque Norte</a><a class="btn btn-ghost hero-join" href="/camp-with-us/">Camp with us</a></div>`
     : html`<p class="eyebrow">${c.eyebrow}</p>
 <h2 class="disp hero-title">${c.title}</h2>
 <p class="hero-lede">${c.text}</p>
@@ -172,7 +172,7 @@ ${lights()}
 <div class="gifts-top">
 <div><p class="eyebrow" id="gifts-h">Two gifts, around the clock</p>
 <p class="serif gifts-intro">Soft Landing is a collaborative, community-based art project and Burning Man camp. In Black Rock City we host a thoughtful speaker series and a 24-hour refuge in the dust.</p></div>
-${chips(['Open 24 hours', 'Always free', site.address, 'Bay Area · Colorado · everywhere'], 'chips-mix')}
+${chips(['Open 24/7, Sunday to Sunday', 'Always free', site.address, 'Bay Area · Colorado · everywhere'], 'chips-mix')}
 </div>
 <div class="gift-grid">
 <article class="gift">
@@ -189,7 +189,7 @@ ${chips(['Open 24 hours', 'Always free', site.address, 'Bay Area · Colorado · 
 
 <section class="sec sec-alt day" aria-labelledby="day-h">
 <div class="wrap">
-<div class="day-head"><h2 class="disp" id="day-h">A day at Soft Landing</h2><p class="body">During burn week, from ${dayRange(currentProgram)}. The Teahouse keeps pouring in between.</p></div>
+<div class="day-head"><h2 class="disp" id="day-h">A day at Soft Landing</h2><p class="body">During burn week. The Teahouse pours around the clock from Sunday to Sunday, and the talks run ${dayRange(currentProgram)}.</p></div>
 <ol class="day-list">${DAY.map(([icon, when, title, text]) => html`<li>${DAY_ICONS[icon]}<p class="eyebrow">${when}</p><h3 class="h3">${title}</h3><p class="body">${text}</p></li>`)}</ol>
 </div>
 </section>

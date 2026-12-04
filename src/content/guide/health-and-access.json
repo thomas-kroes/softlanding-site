@@ -2,7 +2,7 @@
   "slug": "health-and-access",
   "title": "Health, safety and access needs",
   "nav": "Health and access",
-  "summary": "How to tell camp about medical or access needs in confidence, what to do in an emergency on playa, and what we know about kids and pets.",
+  "summary": "How to tell camp about medical or access needs in confidence, what to do in an emergency on playa, and bringing kids or pets.",
   "lede": "The playa, the dry lakebed where Black Rock City stands, is a hard place to be unwell. This page covers telling camp what you need, heat, emergencies, accessibility, and kids and pets.",
   "for": "everyone",
   "checked": "December 2026",
@@ -15,7 +15,8 @@
         ["In an emergency", "Shout for a Ranger, or find anyone with a radio"],
         ["Camp's emergency radio", "In the Teahouse"],
         ["Where help is", "In the member app's [emergency info](members:info), once camp's placement is known"],
-        ["Feeling unsafe", "The Community Care Team, at [{email.care}](mail:care)"]
+        ["Feeling unsafe", "The Community Care Team, at [{email.care}](mail:care)"],
+        ["Kids", "Welcome. Tell us before you make plans"]
       ]
     },
     { "type": "h2", "text": "Telling camp what you need", "id": "telling-camp" },
@@ -58,10 +59,22 @@
     { "type": "p", "text": "Burning Man runs medical stations around the city and a playa hospital, Rampart, open around the clock. Rangers have a headquarters and outposts, and you can always find them at the Man and the Temple, the city's two great landmarks. These addresses change every year. Once camp's placement is known, they're in the member app's [emergency info](members:info), with camp's own address." },
     { "type": "p", "text": "The Crisis Intervention Team, staffed by professionals, can be called in by Rangers and Emergency Services. If someone is struggling emotionally, the Green Dot Rangers and Medical can help." },
     { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is in the member app's [emergency info](members:info)." },
-    { "type": "h3", "text": "Severe weather" },
-    { "type": "p", "text": "If a storm is coming, come back to camp and gather in the Teahouse for a head count. In a whiteout, stop, sit with your back to the wind, and don't walk or drive." },
+    { "type": "h2", "text": "Severe weather", "id": "weather" },
+    { "type": "p", "text": "Leadership warns camp when a storm is coming. Come back to camp and gather in the Teahouse for a head count." },
+    {
+      "type": "list",
+      "items": [
+        "Use the porta-potties before it arrives. Camp keeps emergency toilets for when no one can get to them.",
+        "Bring what you'll need for a few hours: water, a warm layer, and food that won't make a mess.",
+        "Don't take anything that alters you before a storm. Leadership says what's OK once it's clear how bad it is.",
+        "If you'd rather ride it out in your RV, tell leadership beforehand.",
+        "In a whiteout (a dust storm you can't see through), stop, sit with your back to the wind, and don't walk or drive."
+      ]
+    },
+    { "type": "h3", "text": "Rain" },
+    { "type": "p", "text": "Rain turns the playa to sticky mud. Get back to camp, walk only in socks on wet playa, and afterwards empty any potty you keep in your tent. If the roads or gates close, leadership gives updates twice a day: in 2026, at 10am and 5pm." },
     { "type": "h2", "text": "If you feel unsafe", "id": "feeling-unsafe" },
-    { "type": "p", "text": "Anything about consent, harm or safety, or feeling unsafe in camp, goes straight to the Community Care Team at [{email.care}](mail:care). Who is on the team, and how to find them on playa, is shared at orientation and the camp meeting. More in [Community care](/guide/community-care/)." },
+    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, or feeling unsafe in camp, goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, camp leadership ({campLeads}) will point you to them. More in [Community care](/guide/community-care/)." },
     { "type": "h2", "text": "Accessibility", "id": "accessibility" },
     { "type": "p", "text": "Tell camp about accessibility needs in the member app, as [above](#telling-camp). Some spots under community shade go to campers with a special need, and you can ask for a quiet area or to camp near someone. See [Your space](/guide/your-space/)." },
     { "type": "p", "text": "[What accessibility support camp offers, such as placement near the Teahouse or toilets, shade and the shower, and who to ask by when]" },
@@ -69,11 +82,10 @@
     {
       "type": "list",
       "items": [
-        "**Kids:** [Whether kids can camp with us]",
+        "**Kids:** Welcome, but tell us before you make plans: write to [{email.info}](mail:info). What they give depends on their age: see [Kids, dues and shifts](/guide/dues/#kids). Burning Man has its own rules for anyone under 18: see [Kids at Burning Man](https://burningman.org/black-rock-city/preparation/playa-living/kids/).",
         "**Pets:** No. Burning Man doesn't allow dogs, cats or other pets in Black Rock City, and turns people who arrive with one away at the gate. Trained service animals are the one exception: see [Burning Man's page on pets](https://burningman.org/black-rock-city/preparation/playa-living/pets/)."
       ]
     },
-    { "type": "p", "text": "Thinking of bringing a child? Until camp's answer is written here, ask before you make plans: {email.info}." },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
