@@ -94,9 +94,9 @@ ${picture('sign-enso', 'The Full Circle Teahouse sign with its brushed ensō cir
 <div class="th-lineage">
 <div class="sec-head"><p class="eyebrow">Lineage</p><h2 class="disp h2-48" id="lineage-h">Why the circle is full.</h2></div>
 <div class="prose body">
-<p>For years the teahouse has been where Rangers and other Burners land after a hard shift or a hard night. Campers credit it with helping inspire the community care Black Rock City has today. [Wording to check with the people who were there.]</p>
-<p>[Second paragraph to come, once leadership settles the teahouse's name and the people who were there have checked the wording.]</p>
-<p><a class="lnk" href="/our-story/">Read our story</a></p>
+<p>The teahouse began in 2011 as the Saraswati Tea House, at Camp Above the Limit, the camp that became Soft Landing. Some campers there were Green Dot Rangers, and they kept seeing people who needed a calm place to rest, drink water and be looked after before things got hard. That first year it poured almost 1,000 gallons of tea and water.</p>
+<p>Off the playa it became the Full Circle Tea House. When MAPS opened the Zendo Project in 2012, our co-founder Annie Oak taught at its very first volunteer training, and the Zendo's training manual credits the Full Circle Tea House manual for its code of ethics and its compassionate listening. Care doesn't have to start at a crisis. It can start with rest, water and someone who listens.</p>
+<p><a class="lnk" href="/our-story/#h-tea">Read the teahouse's story</a></p>
 </div>
 </div>
 </div>

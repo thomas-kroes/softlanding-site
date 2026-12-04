@@ -12,7 +12,7 @@ const shortRange = (program) => `${program.days[0].day} to ${program.days[progra
 // Every email sign-up on the site is the newsletter, in the footer.
 const NEWSLETTER = '#ftr-news';
 
-const PAST = ['Rick Doblin', 'Roland Griffiths', 'George Greer', 'Bruce Damer', 'Daniel Pinchbeck', 'Cory Doctorow', 'John Gilmore'];
+const PAST = ['Sasha and Ann Shulgin', 'Rick Doblin', 'Paul Stamets', 'Roland Griffiths', 'Alex and Allyson Grey', 'George Greer', 'Bruce Damer', 'Daniel Pinchbeck', 'Cory Doctorow', 'John Gilmore'];
 const TOPICS = ['Psychedelic research', 'Harm reduction', 'Consciousness and the brain', 'Healing and bodywork', 'Spiritual practice', 'Building on the playa', 'Energy and off-grid tech', 'Community and care'];
 // Mornings, afternoons and evenings, each in the colour of a program day.
 const MOODS = [
@@ -43,7 +43,7 @@ function explainer() {
 <div class="pn-about">
 <div class="card pn-topics"><h3 class="eyebrow">What the talks are about</h3><p class="body">Altered states, psychedelic medicine and the mystical experience, and everything they touch. Last year's program ranged from brain science to feeding Black Rock City.</p>${plainChips(TOPICS)}</div>
 <dl class="card pn-facts">
-<div><dt>on playa since</dt><dd>2002</dd></div>
+<div><dt>on playa since</dt><dd>2003</dd></div>
 <div><dt>of burn week</dt><dd>${shortRange(currentProgram)}</dd></div>
 <div><dt>and open to everyone</dt><dd>Free</dd></div>
 <div><dt>talks last year</dt><dd>${talkCount(currentProgram)}</dd></div>
@@ -77,7 +77,7 @@ function mainBody() {
 <div class="wrap phero-grid">
 <div class="phero-copy">
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
-<h1 class="disp">A thoughtful speaker series, born on playa in 2002.</h1>
+<h1 class="disp">A thoughtful speaker series, born on playa in 2003.</h1>
 <p class="lede">Talks and performances on altered states, psychedelic medicine and the mystical experience, in the big tent at Soft Landing.<span class="pn-more"> Bring your questions. Mornings start with ceremony and movement; nights end on the dance floor.</span></p>
 <ul class="chips pn-hero-chips"><li class="chip"><span class="dot" aria-hidden="true"></span>${dayRange(currentProgram)} of burn week</li><li class="chip"><span class="dot dot-olive" aria-hidden="true"></span>${site.address}</li><li class="chip"><span class="dot" aria-hidden="true"></span>Free and open to everyone</li></ul>
 <div class="row pn-hero-cta"><a class="btn btn-acc" href="#program">${burn ? "See this year's program" : 'What happens in the big tent'}</a><a class="btn btn-ghost" href="#listen">Listen to past talks</a></div>
@@ -105,9 +105,9 @@ ${voices(currentProgram)}
 <section class="pn-follow" aria-labelledby="since-h">
 <div class="wrap pn-duo">
 <div class="card pn-since">
-<p class="eyebrow">Since 2002</p>
-<h2 class="disp" id="since-h">From Podville to the Psychedelic Salon.</h2>
-<p class="body">Palenque Norte was born on playa in 2002, out of the Entheobotany conferences and Podville, and grew into one of the longest-running talk series in Black Rock City. Plenty of those talks live on in the Psychedelic Salon podcast.</p>
+<p class="eyebrow">Since 2003</p>
+<h2 class="disp" id="since-h">From the jungle to the Psychedelic Salon.</h2>
+<p class="body">Palenque Norte began in 2003 as a reunion: friends from the Entheobotany Seminars in Palenque, Mexico, carried the talks north to Black Rock City. It's one of the oldest lecture series on the playa, and plenty of its talks live on in the Psychedelic Salon podcast. <a class="lnk" href="/our-story/#h-jungle">Read how it started</a></p>
 <h3 class="eyebrow">Past speakers include</h3>
 ${plainChips(PAST)}
 </div>
@@ -179,7 +179,7 @@ export const pages = [
     render: (assets) => page({
       path: '/palenque-norte/',
       title: 'Palenque Norte',
-      description: `Palenque Norte, the visionary lecture series at Camp Soft Landing since 2002: talks on altered states, psychedelic medicine and the mystical experience, ${dayRange(currentProgram)} of burn week. Free and open to everyone.`,
+      description: `Palenque Norte, the visionary lecture series at Camp Soft Landing since 2003: talks on altered states, psychedelic medicine and the mystical experience, ${dayRange(currentProgram)} of burn week. Free and open to everyone.`,
       current: 'pn',
       image: 'sign-pn',
       assets,

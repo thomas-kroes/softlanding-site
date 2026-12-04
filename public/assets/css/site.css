@@ -1207,7 +1207,7 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
 .promises span { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 13px; letter-spacing: 0.06em; }
 .promises strong { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 400; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
 
-/* History: a heading row, then a panel per decade beside a timeline with a
+/* History: a heading row, then a panel per chapter beside a timeline with a
    line through every year. The panel stays in view while its years scroll. */
 .story-history h2.disp { font-size: clamp(34px, 4vw, 56px); }
 .history { display: grid; grid-template-columns: 380px minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: end; }
@@ -1215,43 +1215,51 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
 .history-intro { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 16px; margin-left: 48px; }
 .history > .there { grid-column: 3; grid-row: 1; }
 .history-title, .history-intro, .history > .there { margin-bottom: 72px; }
-.decades { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+.chapters { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+/* The three roots: each highlight's dot takes its thread's colour. */
+.thr-talks { --thread: var(--acc); }
+.thr-tea { --thread: var(--olive); }
+.thr-camp { --thread: var(--fg2); }
+.threads { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: var(--fg3); }
+.threads li { display: flex; align-items: center; gap: 8px; }
+.threads li::before { content: ''; flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--thread); }
 .there { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--line); border-radius: 28px; background: var(--bg); }
 .there .h4 { font-size: 18px; }
 .there .body { font-size: 15px; }
 .there .lnk { align-self: flex-start; padding: 10px 0; font-size: 15px; overflow-wrap: anywhere; }
 
-.decade { display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 72px; }
-.decade-side { align-self: start; display: flex; flex-direction: column; gap: 18px; padding-bottom: 72px; }
-.decade:last-child .decade-side { padding-bottom: 0; }
-.decade-side h3 { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 340; font-size: clamp(52px, 6vw, 88px); line-height: 0.98; letter-spacing: -0.02em; color: var(--fg); }
-.decade-side > .body { font-size: 17px; }
-.decade-side figure { display: flex; flex-direction: column; gap: 8px; }
-.decade-side img { width: 100%; height: 230px; object-fit: cover; border-radius: 22px; }
-.decade-side figcaption { margin: 0; font-size: 13px; }
-.decade-facts { display: flex; flex-direction: column; gap: 14px; }
-.decade-facts div { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
-.decade-facts dt { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-t); }
-.decade-facts dd { font-size: 16px; line-height: 1.55; color: var(--fg2); }
+.chap { display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 72px; }
+.chap-side { align-self: start; display: flex; flex-direction: column; gap: 18px; padding-bottom: 72px; }
+.chap:last-child .chap-side { padding-bottom: 0; }
+.chap-side h3 { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; font-weight: 340; font-size: clamp(38px, 3.6vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--fg); }
+.chap-years { margin-bottom: -6px; }
+.chap-side > .body { font-size: 17px; }
+.chap-side figure { display: flex; flex-direction: column; gap: 8px; }
+.chap-side img { width: 100%; height: 230px; object-fit: cover; border-radius: 22px; }
+.chap-side figcaption { margin: 0; font-size: 13px; }
+.chap-facts { display: flex; flex-direction: column; gap: 14px; }
+.chap-facts div { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+.chap-facts dt { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-t); }
+.chap-facts dd { font-size: 16px; line-height: 1.55; color: var(--fg2); }
 @media (min-width: 901px) and (min-height: 760px) {
-  .decade-side { position: sticky; top: 24px; }
+  .chap-side { position: sticky; top: 24px; }
 }
 .tl { display: flex; flex-direction: column; }
-.tl li { --c: 17px; display: grid; grid-template-columns: 150px 28px minmax(0, 1fr); column-gap: 24px; }
-.decade .tl { height: 100%; }
-.tl li:last-child { flex: 1 1 auto; }
+.tl > li { --c: 17px; display: grid; grid-template-columns: 150px 28px minmax(0, 1fr); column-gap: 24px; }
+.chap .tl { height: 100%; }
+.tl > li:last-child { flex: 1 1 auto; }
 .tl-year { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 40px; line-height: 1.05; color: var(--acc-t); text-align: right; padding-bottom: 40px; }
 .tl-year.long { font-size: 24px; padding-top: 6px; }
 .tl-rail { position: relative; display: flex; justify-content: center; padding-top: 8px; }
 .tl-rail::before { content: ''; position: absolute; left: 13px; width: 2px; top: 0; bottom: 0; background: color-mix(in srgb, var(--acc) 55%, transparent); }
-.decade:first-child .tl li:first-child .tl-rail::before { top: var(--c); }
-.decade:last-child .tl li:last-child .tl-rail::before { bottom: auto; height: var(--c); }
-.tl-dot { position: relative; z-index: 1; display: block; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--acc); background: var(--bg2); }
-.tl-dot.big { background: var(--acc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 22%, transparent); border: 0; }
+.chap:first-child .tl > li:first-child .tl-rail::before { top: var(--c); }
+.chap:last-child .tl > li:last-child .tl-rail::before { bottom: auto; height: var(--c); }
+.tl-dot { position: relative; z-index: 1; display: block; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--thread, var(--acc)); background: var(--bg2); }
+.tl-dot.big { background: var(--thread, var(--acc)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--thread, var(--acc)) 24%, transparent); border: 0; }
 .tl-dot.next { border-style: dashed; }
 .tl-body { display: flex; flex-direction: column; gap: 6px; padding-bottom: 40px; }
-.tl li:last-child .tl-body, .tl li:last-child .tl-year { padding-bottom: 96px; }
-.decade:last-child .tl li:last-child .tl-body, .decade:last-child .tl li:last-child .tl-year { padding-bottom: 0; }
+.tl > li:last-child .tl-body, .tl > li:last-child .tl-year { padding-bottom: 96px; }
+.chap:last-child .tl > li:last-child .tl-body, .chap:last-child .tl > li:last-child .tl-year { padding-bottom: 0; }
 .tl-body strong { font-size: 21px; line-height: 1.3; }
 .tl-body .body { font-size: 16px; }
 .tl-story { border: 1px solid var(--line); background: var(--bg); border-radius: 26px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 200px; }
@@ -1268,28 +1276,65 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
 .next-card .row { gap: 12px; }
 .btn-ink-line, .btn-ink-line:hover { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 
+/* A chapter's full story, closed until someone opens it. */
+.tl-more .tl-body { padding-bottom: 40px; }
+.chap-story { border: 1px solid var(--line); border-radius: 22px; background: var(--bg); }
+.chap-story summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 58px; padding: 10px 20px; border-radius: 22px; cursor: pointer; }
+.chap-story summary::-webkit-details-marker { display: none; }
+.chap-story summary:hover .chap-story-label { color: var(--acc-t); }
+.chap-story summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.chap-story-label { font-weight: 700; font-size: 17px; }
+.chap-story-time { font-size: 14px; color: var(--fg4); }
+.chap-story summary .ic, .sources summary .ic { margin-left: auto; flex: 0 0 auto; transition: transform .2s ease; }
+.chap-story[open] summary .ic, .sources[open] summary .ic { transform: rotate(180deg); }
+.chap-prose { display: flex; flex-direction: column; gap: 16px; max-width: 700px; padding: 6px 24px 28px; }
+.chap-prose p, .chap-prose li { font-size: 17px; line-height: 1.65; color: var(--fg2); }
+.chap-prose ul { display: flex; flex-direction: column; gap: 12px; padding: 0; list-style: none; }
+.chap-prose li { position: relative; padding-left: 20px; }
+.chap-prose li::before { content: ''; position: absolute; left: 2px; top: 0.66em; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.tl-body .chap-prose strong { font-size: inherit; line-height: inherit; color: var(--fg); }
+
+/* The end of the story, and where it comes from. */
+.history-end { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 72px; align-items: start; margin-top: 120px; padding-top: 48px; border-top: 1px solid var(--line); }
+.history-close { display: flex; flex-direction: column; gap: 14px; }
+.history-close .disp { font-size: clamp(34px, 3.6vw, 52px); }
+.history-close .body { font-size: 17px; }
+.sources summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; cursor: pointer; font-weight: 700; font-size: 17px; }
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary:hover { color: var(--acc-t); }
+.sources ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin: 0; padding: 12px 0 0; list-style: none; }
+.sources li { display: flex; flex-direction: column; gap: 2px; }
+.sources li .lnk, .sources li > span:first-child { align-self: flex-start; padding: 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.sources li > span:last-child { font-size: 14px; line-height: 1.45; color: var(--fg4); }
+
 @media (max-width: 900px) {
   .story-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .arch-fig { height: 440px; }
   .today-grid { grid-template-columns: minmax(0, 1fr); }
-  .history { display: flex; flex-direction: column; gap: 14px; }
+  .history { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .history-title, .history-intro, .history > .there { margin: 0; }
-  .decades { margin-top: 26px; }
+  .chapters { margin-top: 26px; }
   .history > .there { margin-top: 8px; }
-  .decade { grid-template-columns: minmax(0, 1fr); }
-  .decade + .decade { margin-top: 32px; }
-  .decade-side, .decade:last-child .decade-side { padding-bottom: 22px; }
-  .decade-side img { height: auto; aspect-ratio: 16 / 9; }
-  /* Each decade gets its own stretch of line, from its first dot to its last. */
-  .tl li { grid-template-columns: 28px minmax(0, 1fr); column-gap: 16px; }
+  .chap { grid-template-columns: minmax(0, 1fr); }
+  .chap + .chap { margin-top: 32px; }
+  .chap-side, .chap:last-child .chap-side { padding-bottom: 22px; }
+  .chap-side img { height: auto; aspect-ratio: 16 / 9; }
+  /* Each chapter gets its own stretch of line, from its first dot to its last. */
+  .tl > li { grid-template-columns: 28px minmax(0, 1fr); column-gap: 16px; }
   .tl-year { grid-column: 2; grid-row: 1; text-align: left; font-size: 24px; padding-bottom: 4px; }
   .tl-year.long { font-size: 20px; padding-top: 0; }
   .tl-rail { grid-column: 1; grid-row: 1 / span 2; }
   .tl-body { grid-column: 2; padding-bottom: 28px; }
-  .tl li:last-child .tl-body, .decade:last-child .tl li:last-child .tl-body { padding-bottom: 8px; }
-  .tl li:last-child .tl-year, .decade:last-child .tl li:last-child .tl-year { padding-bottom: 4px; }
-  .decade .tl li:first-child .tl-rail::before { top: var(--c); }
-  .decade .tl li:last-child .tl-rail::before { bottom: auto; height: var(--c); }
+  .tl > li:last-child .tl-body, .chap:last-child .tl > li:last-child .tl-body { padding-bottom: 8px; }
+  .tl > li:last-child .tl-year, .chap:last-child .tl > li:last-child .tl-year { padding-bottom: 4px; }
+  .chap .tl > li:first-child .tl-rail::before { top: var(--c); }
+  .chap:last-child .tl > li:last-child .tl-rail::before { bottom: auto; height: var(--c); }
+  .tl-more .tl-year { display: none; }
+  .tl-more .tl-body, .tl > li.tl-more:last-child .tl-body { padding-bottom: 8px; }
+  .chap-prose { padding: 2px 18px 22px; }
+  .chap-prose p, .chap-prose li { font-size: 16px; }
+  .history-end { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; padding-top: 32px; }
+  .sources ul { grid-template-columns: minmax(0, 1fr); }
   .tl-body strong { font-size: 18px; }
   .tl-story { grid-template-columns: minmax(0, 1fr); }
   .tl-story img { order: -1; min-height: 0; height: 150px; }
@@ -1310,13 +1355,13 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
   .promises { gap: 10px; }
   .promises li { justify-content: flex-start; gap: 6px; min-height: 0; padding: 20px; border-radius: 22px; }
   .promises strong { font-size: 22px; }
-  .decade-side { gap: 14px; }
-  .decade-side h3 { font-size: 52px; }
-  .decade-side > .body { font-size: 15px; }
-  .decade-facts { gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .decade-facts div { gap: 2px; padding-top: 0; border-top: 0; }
-  .decade-facts dt { font-size: 11px; }
-  .decade-facts dd { font-size: 14px; line-height: 1.5; }
+  .chap-side { gap: 14px; }
+  .chap-side h3 { font-size: 34px; }
+  .chap-side > .body { font-size: 15px; }
+  .chap-facts { gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .chap-facts div { gap: 2px; padding-top: 0; border-top: 0; }
+  .chap-facts dt { font-size: 11px; }
+  .chap-facts dd { font-size: 14px; line-height: 1.5; }
   .next-card { gap: 18px; border-radius: 28px; padding: 26px 22px; }
   .next-card .row { flex-direction: column; align-items: stretch; }
 }

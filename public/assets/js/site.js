@@ -67,6 +67,20 @@
     }, { passive: true });
   });
 
+  // ---------------------------------------------------------- our story
+  // A printed history has every chapter's full story and its sources open.
+  var shut = document.querySelectorAll('.chap-story, .sources');
+  if (shut.length) {
+    var opened = [];
+    window.addEventListener('beforeprint', function () {
+      opened = [];
+      shut.forEach(function (d) { if (!d.open) { d.open = true; opened.push(d); } });
+    });
+    window.addEventListener('afterprint', function () {
+      opened.forEach(function (d) { d.open = false; });
+    });
+  }
+
   // ---------------------------------------------------------- the newsletter
   // Every "Get the newsletter" link goes to the one sign-up form, in the
   // footer, and puts the cursor in its email field.

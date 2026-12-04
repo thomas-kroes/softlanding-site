@@ -1,33 +1,61 @@
-import { html, lines } from '../lib/html.js';
+import { html, lines, raw } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site, story, mail } from '../content.js';
 
+const CHEVRON = raw('<svg class="ic" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+const THREAD = Object.fromEntries(story.history.threads);
+
+// One highlight on the timeline. Its dot takes the colour of its thread:
+// Palenque Norte, the Teahouse or the camp.
 function entry(item) {
-  const yearCls = item.year.length > 4 ? 'tl-year long' : 'tl-year';
+  const yearCls = /\s/.test(item.year) ? 'tl-year long' : 'tl-year';
   const dot = item.kind === 'big' ? 'tl-dot big' : item.kind === 'next' ? 'tl-dot next' : 'tl-dot';
+  const thread = item.thread ? html`<span class="sr-only">${THREAD[item.thread]}: </span>` : '';
   const text = item.kind === 'next'
     ? html`Applications open in ${site.applications.opens}. <a class="lnk" href="/camp-with-us/">Camp with us</a>`
     : item.text;
   const content = item.kind === 'story'
-    ? html`<div class="tl-story"><div><p class="eyebrow">A story worth telling</p><strong>${item.title}</strong><span class="body">${text}</span></div>${picture(item.image, item.alt, { sizes: '(min-width: 901px) 200px, 100vw' })}</div>`
-    : html`<strong>${item.title}</strong><span class="body">${text}</span>`;
-  return html`<li><span class="${yearCls}">${item.year}</span><span class="tl-rail" aria-hidden="true"><span class="${dot}"></span></span><span class="tl-body">${content}</span></li>`;
+    ? html`<div class="tl-story"><div><p class="eyebrow">A story worth telling</p><strong>${thread}${item.title}</strong><span class="body">${text}</span></div>${picture(item.image, item.alt, { sizes: '(min-width: 901px) 200px, 100vw' })}</div>`
+    : html`<strong>${thread}${item.title}</strong><span class="body">${text}</span>`;
+  return html`<li${item.thread ? html` class="thr-${item.thread}"` : ''}><span class="${yearCls}">${item.year}</span><span class="tl-rail" aria-hidden="true"><span class="${dot}"></span></span><div class="tl-body">${content}</div></li>`;
 }
 
-function decade(d) {
-  return html`<div class="decade" id="${d.id}">
-<div class="decade-side">
-<h3>${d.decade}</h3>
-<p class="body">${d.summary}</p>
-<figure>${picture(d.image, d.alt, { sizes: '(min-width: 901px) 380px, 100vw' })}<figcaption>${d.caption}</figcaption></figure>
-<dl class="decade-facts">${d.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${lines(v)}</dd></div>`)}</dl>
+// A chapter's full story: paragraphs, and now and then a list of
+// [lead, text] pairs.
+const words = (c) => c.story.flatMap((b) => (typeof b === 'string' ? [b] : b.list.flat())).join(' ').split(/\s+/).length;
+const prose = (c) => c.story.map((b) => (typeof b === 'string'
+  ? html`<p>${b}</p>`
+  : html`<ul>${b.list.map(([lead, t]) => html`<li><strong>${lead}</strong> ${t}</li>`)}</ul>`));
+
+// The full story sits at the foot of the chapter's timeline, closed until
+// someone opens it. A <details> works without JavaScript and is found by
+// the browser's find-in-page.
+function fullStory(c) {
+  const minutes = Math.max(1, Math.round(words(c) / 220));
+  return html`<li class="tl-more"><span class="tl-year"></span><span class="tl-rail" aria-hidden="true"></span><div class="tl-body">
+<details class="chap-story"><summary><span class="chap-story-label">The full story<span class="sr-only">: ${c.title}</span></span><span class="chap-story-time">${minutes} min read</span>${CHEVRON}</summary>
+<div class="chap-prose">${prose(c)}</div>
+</details></div></li>`;
+}
+
+function chapter(c, i) {
+  return html`<div class="chap" id="${c.id}">
+<div class="chap-side">
+<p class="eyebrow chap-years">Chapter ${i + 1} · ${c.years}</p>
+<h3>${c.title}</h3>
+<p class="body">${c.summary}</p>
+${c.image ? html`<figure>${picture(c.image, c.alt, { sizes: '(min-width: 901px) 380px, 100vw' })}</figure>` : ''}
+${c.facts?.length ? html`<dl class="chap-facts">${c.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${lines(v)}</dd></div>`)}</dl>` : ''}
 </div>
-<ol class="tl">${d.items.map(entry)}</ol>
+<ol class="tl">${c.items.filter((x) => x.kind !== 'next').map(entry)}${fullStory(c)}${c.items.filter((x) => x.kind === 'next').map(entry)}</ol>
 </div>`;
 }
 
+const source = ([title, url, note]) => html`<li>${url ? html`<a class="lnk" href="${url}" rel="noopener">${title}</a>` : html`<span>${title}</span>`}<span>${note}</span></li>`;
+
 function body() {
+  const H = story.history;
   return html`
 <section class="phero story-hero">
 <div class="wrap story-hero-grid">
@@ -35,7 +63,7 @@ function body() {
 <p class="eyebrow">Our story</p>
 <h1 class="disp">A place to rest, talk and think, in the middle of Black Rock City.</h1>
 <p class="lede">Soft Landing is a collaborative, community-based art project and Burning Man camp, with members in the Bay Area, Colorado and well beyond. We value cooperation, transparency, creativity and radical self-reliance.</p>
-<nav class="jump" aria-label="On this page"><a href="#today">Camp today</a><a href="#history">History, 2002 to now</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#today">Camp today</a><a href="#history">Our history</a></nav>
 </div>
 <figure class="arch-fig">${picture('dusk-camp', 'Sunrise over camp and the mountains beyond', { eager: true, sizes: '(min-width: 901px) 40vw, 100vw' })}<figcaption>Sunrise over camp</figcaption></figure>
 </div>
@@ -59,12 +87,17 @@ function body() {
 
 <section class="sec sec-alt story-history" id="history" aria-labelledby="history-h">
 <div class="wrap history">
-<div class="history-title"><p class="eyebrow">History</p><h2 class="disp" id="history-h">Twenty-odd years of tea and talk.</h2></div>
-<div class="history-intro"><p class="body">From a lecture series in the dust to a 24-hour teahouse and more than a hundred campers. Every year gets a line, and an address when we know it.</p>
-<nav class="jump" aria-label="Jump to a decade">${story.decades.map((d) => html`<a href="#${d.id}">${d.decade}</a>`)}</nav>
+<div class="history-title"><p class="eyebrow">History</p><h2 class="disp" id="history-h">${H.title}</h2></div>
+<div class="history-intro"><p class="body">${H.intro}</p>
+<ul class="threads" aria-label="Three roots">${H.threads.map(([key, name]) => html`<li class="thr-${key}">${name}</li>`)}</ul>
+<nav class="jump" aria-label="Jump to a chapter">${H.chapters.map((c) => html`<a href="#${c.id}">${c.nav}</a>`)}</nav>
 </div>
-<div class="decades">${story.decades.map(decade)}</div>
-<aside class="there" aria-labelledby="there-h"><h3 class="h4" id="there-h">Were you there?</h3><p class="body">Send us a line, a photo or a correction. We'll add it to the year.</p><a class="lnk" href="${mail('info')}">${site.email.info}</a></aside>
+<aside class="there" aria-labelledby="there-h"><h3 class="h4" id="there-h">Were you there?</h3><p class="body">Send us a story, a photo or a correction, and we'll add it to the chapter.</p><a class="lnk" href="${mail('info')}">${site.email.info}</a></aside>
+<div class="chapters">${H.chapters.map(chapter)}</div>
+<div class="history-end">
+<div class="history-close"><p class="eyebrow">${H.close.eyebrow}</p><p class="disp">${H.close.title}</p><p class="body">${H.close.text}</p></div>
+<details class="sources"><summary>Sources and further reading${CHEVRON}</summary><ul>${H.sources.map(source)}</ul></details>
+</div>
 </div>
 </section>
 
@@ -87,7 +120,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/our-story/',
     title: 'Our story',
-    description: 'The story of Camp Soft Landing: from Palenque Norte, a lecture series on playa since 2002, to a 24-hour teahouse and about 150 campers at Burning Man.',
+    description: 'The story of Camp Soft Landing: from Palenque Norte, a lecture series on playa since 2003, to a 24-hour teahouse and about 150 campers at Burning Man.',
     current: 'story',
     image: 'dusk-camp',
     assets,

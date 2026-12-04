@@ -1,74 +1,548 @@
 {
   "stats": [
-    ["2002", "Palenque Norte on playa since"],
-    ["150", "campers, give or take"],
-    ["9", "pods in 2026"],
-    ["5 to 75+", "the youngest and the oldest"],
-    ["24", "hours a day the kettle's on"],
-    ["8", "days and nights the teahouse stays open"]
+    [
+      "2003",
+      "Palenque Norte on playa since"
+    ],
+    [
+      "150",
+      "campers, give or take"
+    ],
+    [
+      "9",
+      "pods in 2026"
+    ],
+    [
+      "5 to 75+",
+      "the youngest and the oldest"
+    ],
+    [
+      "24",
+      "hours a day the kettle's on"
+    ],
+    [
+      "8",
+      "days and nights the teahouse stays open"
+    ]
   ],
   "promises": [
     "A safe space for hard moments.",
     "Knowledge and conversation about transformation.",
     "A loving place to live and serve."
   ],
-  "decades": [
-    {
-      "id": "h2000s",
-      "decade": "2000s",
-      "image": "sign-pn",
-      "alt": "The Palenque Norte sign",
-      "caption": "[Swap for a photo from the 2000s]",
-      "summary": "Palenque Norte starts as a lecture series in the dust: talks on altered states, psychedelic medicine and the mystical experience. [Two lines on the early years.]",
-      "facts": [
-        ["Began", ["Palenque Norte, 2002"]],
-        ["Where we camped", ["[Addresses to find]"]]
+  "history": {
+    "title": "Three roots, one camp.",
+    "intro": "Soft Landing is three stories that grew together: a lecture series born at a gathering in the Mexican jungle, a teahouse born from Ranger work on the playa, and a camp that grew up to hold them both. Here are the highlights. Open any chapter for the full story.",
+    "threads": [
+      [
+        "talks",
+        "Palenque Norte"
       ],
-      "items": [
-        { "year": "2002", "title": "Palenque Norte is born on playa", "text": "The first talks in Black Rock City. [Who gave them, and where.]", "kind": "big" },
-        { "year": "[Year]", "title": "Podville and the Entheobotany crowd", "text": "[Two lines on the camps and conferences Palenque Norte grew out of.]" },
-        { "year": "2003 to 2010", "title": "[More years to come]", "text": "[Each year gets a line, and an address if we know it.]" }
+      [
+        "tea",
+        "The Teahouse, and care"
+      ],
+      [
+        "camp",
+        "The camp"
       ]
+    ],
+    "chapters": [
+      {
+        "id": "h-jungle",
+        "nav": "The jungle",
+        "years": "1990s to 2007",
+        "title": "From the jungle to the desert",
+        "summary": "Palenque Norte begins as a reunion of friends from a gathering in the Mexican jungle, and becomes one of the first big speaker series on the playa.",
+        "image": "sign-pn",
+        "alt": "The Palenque Norte sign on the playa",
+        "facts": [
+          [
+            "Where the talks were",
+            [
+              "Beside a hotel pool in Palenque, Mexico, in the 1990s",
+              "Black Rock City, from 2003",
+              "The Esplanade, with MAPS, 2005",
+              "Entheon Village, 2006"
+            ]
+          ]
+        ],
+        "items": [
+          {
+            "year": "1990s",
+            "thread": "talks",
+            "title": "Talks by the pool",
+            "text": "Terence McKenna, Sasha and Ann Shulgin and others gather for the Entheobotany Seminars at the Chan-Kah hotel in Palenque, Mexico."
+          },
+          {
+            "year": "1996",
+            "thread": "camp",
+            "title": "Annie Oak's first burn",
+            "text": "Soft Landing's future co-founder comes to Burning Man for the first time, as press."
+          },
+          {
+            "year": "2003",
+            "thread": "talks",
+            "kind": "big",
+            "title": "Palenque Norte is born",
+            "text": "Lorenzo and Marycie Hagerty hold a Palenque reunion in Black Rock City. It's one of the first big speaker series on the playa."
+          },
+          {
+            "year": "2005",
+            "thread": "talks",
+            "title": "On the Esplanade with MAPS",
+            "text": "MAPS runs its first theme camp and hosts the talks as MAPS/Palenque Norte."
+          },
+          {
+            "year": "2007",
+            "thread": "talks",
+            "title": "A long pause",
+            "text": "The first run ends, and the talks go quiet for four years."
+          }
+        ],
+        "story": [
+          "Palenque Norte's roots are in the Entheobotany Seminars of the 1990s, held at the Chan-Kah hotel near the Mayan ruins of Palenque, Mexico. People like Terence McKenna, Jonathan Ott and Sasha and Ann Shulgin gave talks around the hotel pool, and the gatherings left behind a lasting circle of friends.",
+          "Lorenzo Hagerty, later the host of the Psychedelic Salon podcast, came to his first burn in 2002 with his wife Marycie. In 2003 they and a few other Palenque alumni held a Palenque reunion in Black Rock City, with a theme camp and a lecture series to carry the tradition north. Recordings of those first talks became some of the earliest episodes of the Psychedelic Salon. (Our old website gave 2002 as the start, the year of their first burn. Most records say the talks began in 2003.)",
+          "The series ran five years in a row and grew close to MAPS, the Multidisciplinary Association for Psychedelic Studies. In 2005 MAPS ran its first-ever theme camp with Chicago Burners from Bop Camp: two domes, a teepee and a kitchen on the Esplanade, home to more than 50 people. Rick Doblin, Daniel Pinchbeck, Bruce Damer, John Halpern and Johns Hopkins researchers Matthew Johnson and Brian Richards spoke that year. In 2006 the talks moved to MAPS's Entheon Village, beside art galleries and a cardboard meditation zendo built by Zen practitioners led by Vanja Palmers.",
+          "Over those five years the stage hosted the Shulgins, Erik Davis, Jon Hanna, Alex and Allyson Grey, Michael and Annie Mithoefer and many more. Meanwhile MAPS volunteers were staffing the Rangers' Sanctuary, sitting with people through hard experiences. Big ideas on one side, care on the other: that pairing would come back. After 2007, Palenque Norte went quiet for four years."
+        ]
+      },
+      {
+        "id": "h-tea",
+        "nav": "First tea",
+        "years": "2011",
+        "title": "The first teahouse",
+        "summary": "Some campers at Above the Limit were Green Dot Rangers. They saw how many people needed a calm place before things got hard, so they built one and put the kettle on.",
+        "image": "sign-enso",
+        "alt": "The Full Circle Teahouse sign with its brushed ensō circle",
+        "facts": [
+          [
+            "Names along the way",
+            [
+              "Camp Above the Limit, 2011",
+              "Saraswati Tea House, 2011",
+              "Full Circle Tea House, from 2012"
+            ]
+          ]
+        ],
+        "items": [
+          {
+            "year": "2011",
+            "thread": "camp",
+            "title": "Camp Above the Limit",
+            "text": "Annie Oak and DarkStar co-coordinate the camp that becomes Soft Landing, on the same spot in the city."
+          },
+          {
+            "year": "2011",
+            "thread": "tea",
+            "kind": "big",
+            "title": "The Saraswati Tea House",
+            "text": "Inspired by Green Dot Ranger work, Annie and fellow tea lovers open a place for gongfu tea, water and rest. It pours almost 1,000 gallons of tea and water."
+          },
+          {
+            "year": "2011",
+            "thread": "tea",
+            "kind": "story",
+            "title": "A pre-crisis space",
+            "text": "Never a medical service: free tea and water, shade, pillows and blankets, no bar and a quiet invitation to sit down. A long night could end in a nap and a conversation instead of an emergency.",
+            "image": "tea-tray",
+            "alt": "A bamboo gong fu tea tray with glass pitchers and celadon cups"
+          },
+          {
+            "year": "2012",
+            "thread": "tea",
+            "title": "Full Circle",
+            "text": "Off the playa, the teahouse grows into the Full Circle Tea House and starts serving at festivals and gatherings."
+          }
+        ],
+        "story": [
+          "Soft Landing's direct ancestor is Camp Above the Limit, which sat on the same spot in the city and, in its day, ran a lively bar. In 2011 it was co-coordinated by Annie Oak and DarkStar. Annie, a San Francisco journalist, first came to the playa as press in 1996. She later served as a Black Rock Ranger and founded the Women's Visionary Congress.",
+          "Some Above the Limit campers were doing Green Dot Ranger work, and they kept seeing the same thing: people needed a calm place to rest, drink water and be looked after before things got hard. At Burning Man 2011, Annie and a group of California tea lovers built one, the Saraswati Tea House, with the Chinese gongfu tea ritual at its heart. It served almost 1,000 gallons of tea and water, and a great deal of kind company.",
+          "It was never a medical service. Free tea and water, shade, pillows and blankets, no electronic music, no bar, and a quiet invitation to sit down. The team called it a pre-crisis space: somewhere a long night could end in a nap and a conversation instead of an emergency.",
+          "Its makers took it home with them, and off the playa it became the Full Circle Tea House, serving at festivals and gatherings. For a while it had both names: in 2012 Annie gave a playa talk on \"The Tea House as Community Artform\" as Full Circle, while MAPS's report that year still called it Saraswati."
+        ]
+      },
+      {
+        "id": "h-home",
+        "nav": "One home",
+        "years": "2012 to 2013",
+        "title": "Two gifts, one home",
+        "summary": "Palenque Norte comes back, Above the Limit becomes Soft Landing, and the talks move in next door to the tea.",
+        "image": "signage",
+        "alt": "The camp's signs on the playa: Full Circle Teahouse, Camp Soft Landing and Palenque Norte",
+        "facts": [
+          [
+            "Where we camped",
+            [
+              "9:15 & B, in the early years"
+            ]
+          ]
+        ],
+        "items": [
+          {
+            "year": "2012",
+            "thread": "talks",
+            "kind": "big",
+            "title": "Palenque Norte returns",
+            "text": "With Lorenzo Hagerty's blessing, Chris Pezza's team brings the talks back, in the Crystal Cavern dome at Above the Limit. Paul Stamets, Alex and Allyson Grey and Rick Doblin are among the speakers."
+          },
+          {
+            "year": "2013",
+            "thread": "camp",
+            "kind": "big",
+            "title": "Soft Landing",
+            "text": "The camp registers under its own name, \"formerly Camp Above the Limit,\" with Annie Oak and Chris Pezza as camp managers."
+          },
+          {
+            "year": "2013",
+            "thread": "talks",
+            "title": "Tea and talks, side by side",
+            "text": "The Teahouse and Palenque Norte share a home for the first time. Roland Griffiths of Johns Hopkins is one of the new voices."
+          }
+        ],
+        "story": [
+          "In 2012, with Lorenzo Hagerty's blessing, a team led by Chris Pezza brought Palenque Norte back to Burning Man for the first time since 2007. Camp Above the Limit hosted the talks in the Crystal Cavern, a 40-foot dome at 9:15 & B, billed as \"TED talks for psychedelics.\" Paul Stamets, Alex and Allyson Grey, Amanda Sage, Bruce Damer, Daniel Pinchbeck, John Gilmore, Rick Doblin and Annie Oak all spoke, and every session was recorded for the Psychedelic Salon.",
+          "Annie Oak and Chris Pezza were Soft Landing's camp managers from the very start, which Annie dates to 2011. In 2013 the camp registered with Burning Man Placement under its own name, and that year's official listings called it \"Soft Landing (formerly Camp Above the Limit).\"",
+          "For the first time, the tea and the talks had one home. Palenque Norte moved into a revival tent next door to the Teahouse, and new voices that year included Roland Griffiths of Johns Hopkins, The Teafaerie and Michael Garfield. From then on, the camp has held both: one gift for the body and one for the mind."
+        ]
+      },
+      {
+        "id": "h-zendo",
+        "nav": "The Zendo",
+        "years": "2012 to 2014",
+        "title": "Sister spaces",
+        "summary": "When MAPS opened the Zendo Project, the Teahouse helped shape how it cared for people. For a few years the two worked as a pair.",
+        "image": "tea-pour",
+        "alt": "Hands pouring tea into blue and white cups beside jars of loose-leaf tea",
+        "facts": [
+          [
+            "Across the city, 2012",
+            [
+              "The Zendo at 2:00",
+              "The Teahouse at 9:00"
+            ]
+          ]
+        ],
+        "items": [
+          {
+            "year": "2012",
+            "thread": "tea",
+            "kind": "big",
+            "title": "The Zendo Project opens",
+            "text": "Annie Oak teaches at its very first volunteer training, and shares the Teahouse's code of ethics."
+          },
+          {
+            "year": "2013",
+            "thread": "tea",
+            "title": "Rainbow Bridge",
+            "text": "An art car shuttles guests between the Teahouse and the Zendo, serving tea on the way."
+          },
+          {
+            "year": "2013",
+            "thread": "tea",
+            "title": "Several thousand guests",
+            "text": "The Teahouse serves several thousand guests over two weeks and trains about 300 tea servers."
+          },
+          {
+            "year": "2014",
+            "thread": "tea",
+            "title": "Tea houses everywhere",
+            "text": "Sister tea houses grow up off the playa, in cities including Oakland, Austin, Philadelphia and Paris."
+          }
+        ],
+        "story": [
+          "The Zendo Project opened at Burning Man in 2012 as a gift from MAPS: a peer-support space for people going through difficult psychedelic or emotional experiences, coordinated by Linnae Ponté and Kynthia Brunette. It drew on years of MAPS volunteering at Sanctuary and at Portugal's Boom Festival, and took its name from that cardboard meditation zendo.",
+          "The Teahouse was part of it from the start. At Zendo's first volunteer training, on August 28, 2012, Annie Oak taught alongside Rick Doblin, Katherine MacLean and Marcela Ot'alora, sharing the code of ethics she'd built through years of harm-reduction work. Zendo's 2017 training manual credits the Full Circle Tea House manual, with Annie's permission, for its code of ethics, volunteer self-care, compassionate listening and its approach to difficult experiences. MAPS and the Chacruna Institute have both described the Teahouse as an inspiration for the Zendo.",
+          "In 2013 the two worked as a pair. Rainbow Bridge, an art car David Bronner of Dr. Bronner's donated to MAPS, carried guests and volunteers between them and served tea on the move. Someone who needed one-on-one support could go from the Teahouse to the Zendo; someone ready to leave the Zendo could come to the Teahouse to rest, rehydrate and ease back into the city without alcohol. That year the Teahouse served several thousand guests and trained about 300 tea servers, and more than 900 over three years. It kept no records of its guests unless a medical emergency called for it, out of respect for their privacy.",
+          "There were bigger plans too: a crew called the Shura Rangers, named for Sasha Shulgin and trained in psychedelic care, CPR, tea service and peer counseling, and a new teahouse with its own cup-washing. Off the playa, sister tea houses grew up in cities including Oakland, Austin, Philadelphia and Paris.",
+          "The Zendo and the Teahouse are separate projects, and always have been. What they share is people, practices and a long friendship."
+        ]
+      },
+      {
+        "id": "h-last",
+        "nav": "Built to last",
+        "years": "2014 to 2019",
+        "title": "Built to outlast us",
+        "summary": "No bar, no Burning Man money, neighborhoods instead of a hotel, and a handover planned years ahead.",
+        "image": "build",
+        "alt": "A camper raises shade poles during build",
+        "facts": [
+          [
+            "In 2015",
+            [
+              "About 150 campers",
+              "A 200 by 150 ft plot",
+              "A $200 camp fee"
+            ]
+          ],
+          [
+            "Where we camped",
+            [
+              "8:00 & B, 2016"
+            ]
+          ]
+        ],
+        "items": [
+          {
+            "year": "2014",
+            "thread": "talks",
+            "title": "Grover Norquist",
+            "text": "The anti-tax activist closes the Palenque Norte lectures on his first trip to Burning Man, and starts a national debate about who belongs on the playa."
+          },
+          {
+            "year": "2015",
+            "thread": "camp",
+            "title": "150 campers, no bar",
+            "text": "About 150 of us on a 200 by 150 ft plot, in self-reliant neighborhoods, with no bar and no Burning Man funding."
+          },
+          {
+            "year": "2015",
+            "thread": "camp",
+            "title": "The Evapotrons",
+            "text": "Burlap-wrapped columns on top of the box truck let the desert wind evaporate the Teahouse's gray water."
+          },
+          {
+            "year": "2016",
+            "thread": "camp",
+            "kind": "big",
+            "title": "A planned handover",
+            "text": "Annie Oak and Chris Pezza hand the camp to Tryp and Starfox, in a succession planned long before. We camp at 8:00 & B."
+          },
+          {
+            "year": "2017 to 2019",
+            "thread": "talks",
+            "title": "40+ talks a year",
+            "text": "Palenque Norte keeps growing, with Daniel Pinchbeck, Rick Doblin, Zendo's Ryan Beauregard and Android Jones."
+          }
+        ],
+        "story": [
+          "By 2015 Soft Landing had about 150 campers on a 200-by-150-foot plot, and thousands of visitors to its public spaces. In a 2016 piece for the Burning Man Journal, Annie Oak wrote down how the camp ran. Much of it still holds:",
+          {
+            "list": [
+              [
+                "Early and long.",
+                "Camp arrived about a week before the gates opened, to pour tea for the city's builders. The Teahouse ran 24/7 from the moment the gate opened until the Monday after the Burn, and camp stayed on playa for about fifteen days."
+              ],
+              [
+                "Neighborhoods, not a hotel.",
+                "Each neighborhood had its own leader, brought its own power, food and water, and hauled out its own gray water and trash. Today they're called pods, and every camper belongs to one."
+              ],
+              [
+                "Self-reliance.",
+                "Soft Landing has never taken funding or free tickets from Burning Man. A modest camp fee, then $200, paid for camp and art."
+              ],
+              [
+                "Tea, not a bar.",
+                "Alcohol isn't banned, but the camp chose not to run a bar, a clean break from Above the Limit. Tea and water are the gift."
+              ],
+              [
+                "Inventive infrastructure.",
+                "A camper named Wylbur built the Evapotrons: burlap-wrapped wire columns standing in kiddie pools on top of the box truck, where the desert wind evaporates the Teahouse's gray water."
+              ],
+              [
+                "Remembrance.",
+                "When a camper has died during the year, the camp walks to the Temple together and holds a ritual."
+              ]
+            ]
+          },
+          "Palenque Norte kept making headlines of its own. In 2014 its final speaker was Grover Norquist, the anti-tax activist, on his first trip to Burning Man. His visit drew national press and started a debate about which voices belong on the playa. The series has kept the habit of hosting voices from every direction.",
+          "In 2016 Annie and Chris stepped back as camp managers, in a handover planned long before. Tryp, the camp mayor and internal placement director who greeted campers and guided them to their neighborhoods, and Starfox, the camp's truck driver, took over. A founder-run camp became one that could outlast its founders.",
+          "Both gifts kept growing. Palenque Norte now billed more than 40 talks and stories a year, across technology, community organizing, medicine, art, science, design and ethnobotany. Daniel Pinchbeck came back in 2017. In 2018 Rick Doblin gave a long talk on MAPS's research and education work, and Zendo Project manager Ryan Beauregard spoke on harm reduction. The digital artist Android Jones spoke in 2019."
+        ]
+      },
+      {
+        "id": "h-now",
+        "nav": "Today",
+        "years": "2020 to today",
+        "title": "Back in the dust, with neighbors",
+        "summary": "Two years without a city, then back, with Zendo friends in camp, an offshoot next door and a teapot on wheels.",
+        "image": "bikes",
+        "alt": "A camper locks up a bike among the tents at camp",
+        "facts": [
+          [
+            "Where we camped",
+            [
+              "8:30 & Frogbat, 2023",
+              "7:00 & Enchant, 2024",
+              "6:45 & E, 2025",
+              "6:30 & F, 2026"
+            ]
+          ],
+          [
+            "Next door",
+            [
+              "Android Oasis",
+              "The Denver teapot crew"
+            ]
+          ]
+        ],
+        "items": [
+          {
+            "year": "2022",
+            "thread": "camp",
+            "kind": "big",
+            "title": "Back on playa",
+            "text": "After two years with no Black Rock City, we're home. Zendo marks ten years with a talk at Palenque Norte."
+          },
+          {
+            "year": "2024",
+            "thread": "tea",
+            "title": "A Zendo pod",
+            "text": "Zendo, independent since 2023, now has a pod at Soft Landing. Its volunteers are campers, not only guests."
+          },
+          {
+            "year": "2024",
+            "thread": "camp",
+            "title": "Android Oasis",
+            "text": "Our refresh zone grows into a camp next door, with a Brain and Body Spa in its dome every afternoon."
+          },
+          {
+            "year": "2025",
+            "thread": "tea",
+            "title": "haven",
+            "text": "Zendo and the Rangers open haven Harm Reduction, and we recruit volunteers for it."
+          },
+          {
+            "year": "2025",
+            "thread": "camp",
+            "title": "A teapot on wheels",
+            "text": "A crew from Denver brings a small art car shaped like a teapot, and camps right beside us."
+          },
+          {
+            "year": "2026",
+            "thread": "camp",
+            "kind": "big",
+            "title": "Home at 6:30 & F",
+            "text": "Nine pods, gongfu tea around the clock, and Palenque Norte Monday to Friday."
+          },
+          {
+            "year": "2027",
+            "kind": "next",
+            "title": "Your year?",
+            "text": ""
+          }
+        ],
+        "story": [
+          "There was no Black Rock City in 2020 or 2021. When the city came back in 2022, so did we, in the Zendo Project's tenth year. Zendo's Sara Gael and Ryan Beauregard came to Palenque Norte to look back on a decade of psychedelic peer support, and Annie Oak and Rachel Clark gave an update on the risks of today's street drugs.",
+          "In 2023 Zendo became an independent nonprofit, after a decade under MAPS. By 2024 a Zendo pod camped with us, so Zendo volunteers were part of camp, not only guests and speakers. That year Palenque Norte welcomed back Alex and Allyson Grey to talk about building psychedelic communities, and hosted Cory Doctorow, whose talk on the decline of online platforms went out on the Psychedelic Salon.",
+          "Android Oasis is one of our own offshoots. It started as the Android Oasis refresh zone inside Soft Landing, alongside the tea and the talks, and grew into a neighboring camp of its own while staying one of our pods. Its gift is a chill dome. In 2024 it ran a Brain and Body Spa every afternoon, with misters, massages, music and cold drinks. The Teahouse offers warmth and stillness, Android Oasis offers shade and a cool-down, and between them a weary Burner gets looked after from both sides.",
+          "In 2025 the Zendo Project and the Black Rock Rangers opened haven Harm Reduction, a 24/7 peer-support space at 6:30 between Esplanade and Atwood. We helped recruit for it: haven was listed among our pods, and haven volunteers were the one exception to our rule that every new camper is sponsored by a member. The same year the tea theme got wheels. A crew from Denver, part of our long Colorado connection, brought a small art car shaped like a teapot, and now camps right beside us.",
+          "In 2026 we camped at 6:30 & F, in nine pods: Adventure Time, Android Oasis, Da Hive, Dust Hazard, Friends of Zendo, Love Kitchen, Mars, Soul Tribe and WeFew. The Teahouse poured gongfu tea around the clock, with servers on six-hour shifts. Palenque Norte filled the big tent Monday to Friday, and the Love Kitchen gave everyone a place to cook and gather, with supper clubs instead of a meal plan.",
+          "The Zendo Project sat 2026 out, because the funding Burning Man Project first gave it in 2025 was no longer there. The friendship goes on: Friends of Zendo camped with us, and former Zendo and haven volunteers are always welcome."
+        ]
+      }
+    ],
+    "close": {
+      "eyebrow": "Looking back",
+      "title": "Somewhere to simply be.",
+      "text": "Radical hospitality, open inquiry and community care often live in separate corners of the city. Here they share a camp, run by volunteers, paid for by its campers and built to outlast any one of us. In a place made for extraordinary experiences, a cushion, a cup of tea and someone who listens turn out to be just as rare."
     },
-    {
-      "id": "h2010s",
-      "decade": "2010s",
-      "image": "tent-silks",
-      "alt": "Silk drapes inside the big tent",
-      "caption": "[Swap for a photo from the 2010s]",
-      "summary": "The teahouse opens, and Soft Landing becomes a camp of its own. [Two lines on the decade.]",
-      "facts": [
-        ["Along the way", ["Above the Limit, 2011", "Crystal Cavern, 2012", "Soft Landing, from 2013"]],
-        ["Where we camped", ["[Addresses to find]"]]
+    "sources": [
+      [
+        "Doing It Right: Theme Camp Management Insights from Camp Soft Landing",
+        "https://journal.burningman.org/2016/02/black-rock-city/survive-and-thrive/doing-it-right-theme-camp-management-insights-from-camp-soft-landing/",
+        "Annie Oak, Burning Man Journal, February 2016, and its comments"
       ],
-      "items": [
-        { "year": "2011", "title": "Above the Limit, and the Teahouse", "text": "[Two lines on how the teahouse began.]", "kind": "big" },
-        { "year": "[Year]", "title": "A teahouse full of Rangers", "text": "[How the teahouse became a place for Rangers and others coming off a hard shift or a hard night. Check the wording with the people who were there.]", "kind": "story", "image": "sign-enso", "alt": "The Full Circle Teahouse sign with its brushed ensō circle" },
-        { "year": "2012", "title": "Crystal Cavern", "text": "[Two lines from the handbook history.]" },
-        { "year": "2013", "title": "Soft Landing, on its own", "text": "[One line on Soft Landing becoming a camp of its own.]", "kind": "big" },
-        { "year": "2016", "title": "Written up", "text": "[The 2016 journal article, with a link.]" },
-        { "year": "2018", "title": "Placed, and every year since", "text": "[One line on what placement changed for camp. Check the year.]" }
-      ]
-    },
-    {
-      "id": "h2020s",
-      "decade": "2020s",
-      "image": "build",
-      "alt": "Campers building camp in the dust",
-      "caption": "[Swap for a photo from the 2020s]",
-      "summary": "Two years with no burn, then back in the dust, with a new address almost every year.",
-      "facts": [
-        ["Where we camped", ["8:30 & Frogbat, 2023", "7:00 & Enchant, 2024", "6:45 & E, 2025", "6:30 & F, 2026"]]
+      [
+        "Burning Man 2013 event archive",
+        "https://playaevents.burningman.org/2013/playa_events/02/",
+        "lists \"Soft Landing (formerly Camp Above the Limit)\""
       ],
-      "items": [
-        { "year": "2020 and 2021", "title": "No burn in the dust", "text": "Black Rock City goes virtual for two years. [What camp did in the meantime.]" },
-        { "year": "2022", "title": "Back on playa", "text": "[One line on the return.]" },
-        { "year": "2023", "title": "A year at 8:30 & Frogbat", "text": "[One line about the year.]" },
-        { "year": "2024", "title": "A year at 7:00 & Enchant", "text": "[One line about the year.]" },
-        { "year": "2025", "title": "A year at 6:45 & E", "text": "[One line about the year.]" },
-        { "year": "2026", "title": "Home at 6:30 & F", "text": "More than 100 campers in nine pods, and a talent show.", "kind": "big" },
-        { "year": "2027", "title": "Your year?", "text": "Applications open in [MONTH].", "kind": "next" }
+      [
+        "The Tea House as Community Artform",
+        "https://playaevents.burningman.org/2012/playa_event/7609/",
+        "Burning Man playa event, 2012"
+      ],
+      [
+        "Palenque Norte Speaker Series at Above the Limit",
+        "https://playaevents.burningman.org/2012/playa_event/8320/",
+        "Burning Man playa event, 2012"
+      ],
+      [
+        "MAPS at Burning Man 2005",
+        "https://maps.org/news/bulletin/maps-at-burning-man-2005/",
+        "MAPS Bulletin"
+      ],
+      [
+        "MAPS Celebrates \"The Future: Hope and Fear\" Burning Man 2006",
+        "https://maps.org/news-letters/v16n3-html/burning_man_2006.html",
+        "MAPS Bulletin"
+      ],
+      [
+        "Zendo Project 2012: Harm Reduction in the Black Rock Desert",
+        "https://maps.org/news/bulletin/zendo-project-2012-harm-reduction-in-the-black-rock-desert/",
+        "MAPS Bulletin"
+      ],
+      [
+        "Zendo Project 2013: Psychedelic Harm Reduction Update",
+        "https://zendoproject.org/bulletin/zendo-project-2013-psychedelic-harm-reduction-update/",
+        "Zendo Project"
+      ],
+      [
+        "Collaborative Harm Reduction and Psychedelic Education at Burning Man",
+        "https://maps.org/wp-content/uploads/2014/06/v24n1_full.pdf",
+        "Anna Szostek, MAPS Bulletin, Spring 2014 (PDF)"
+      ],
+      [
+        "Zendo Project Training Manual 2017",
+        "https://zendoproject.org/wp-content/uploads/2017/06/Zendo-Manual-2017.pdf",
+        "Zendo Project (PDF)"
+      ],
+      [
+        "Cardboard Yurt Origins: The Zendo",
+        "https://zendoproject.org/?p=222755",
+        "Zendo Project"
+      ],
+      [
+        "Zendo Project Celebrates a Decade at Burning Man",
+        "https://maps.org/news/bulletin/zendo/",
+        "MAPS"
+      ],
+      [
+        "Brain and Body Spa at the Android Oasis",
+        "https://playaevents.burningman.org/2024/playa_event/47356",
+        "Burning Man playa event, 2024"
+      ],
+      [
+        "Android Oasis",
+        "https://directory.burningman.org/camps/1119/",
+        "Burning Man Playa Info Directory"
+      ],
+      [
+        "Camp Soft Landing on Facebook",
+        "https://www.facebook.com/softlandingcamp/",
+        "mentions the Android Oasis refresh zone"
+      ],
+      [
+        "Introducing haven Harm Reduction",
+        "https://zendoproject.org/bulletin/arch-under-the-arch/",
+        "Zendo Project, 2025"
+      ],
+      [
+        "Burning Man 2026",
+        "https://zendoproject.org/bulletin/burning-man-2026/",
+        "Zendo Project, June 2026"
+      ],
+      [
+        "Soft Landing's July 2025 newsletter",
+        "",
+        "from our old website"
+      ],
+      [
+        "Palenque Norte",
+        "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Palenque_Norte",
+        "Wikipedia, archived copy"
+      ],
+      [
+        "Psychedelic Salon podcast archive",
+        "https://psychedelicsalon.com/podcasts/",
+        "Lorenzo Hagerty"
+      ],
+      [
+        "Burning Man 2.0",
+        "https://qualiacomputing.com/2018/09/09/burning-man-2-0-the-eigen-schelling-religion-entrainment-metronomes-and-the-eternal-battle-between-consciousness-and-replicators/",
+        "Qualia Computing, September 2018"
       ]
-    }
-  ]
+    ]
+  }
 }

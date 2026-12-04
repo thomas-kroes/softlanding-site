@@ -39,7 +39,7 @@ function chapters() {
       label: 'Palenque Norte',
       eyebrow: '02 · Palenque Norte',
       title: 'Ideas worth staying up for.',
-      text: 'Our thoughtful speaker series, born on playa in 2002. Altered states, psychedelic medicine and the mystical experience by day; ceremonies, comedy and dance floors by night.',
+      text: 'Our thoughtful speaker series, born on playa in 2003. Altered states, psychedelic medicine and the mystical experience by day; ceremonies, comedy and dance floors by night.',
       cta: is.burnNear ? ['See the program', '/palenque-norte/#program'] : ['About the series', '/palenque-norte/'],
       aside: html`<a class="lnk" href="/palenque-norte/#speak">Propose a talk</a>`
     },
@@ -230,7 +230,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/',
     title: 'Soft Landing',
-    description: 'Camp Soft Landing at Burning Man: the Full Circle Teahouse, open 24 hours, and Palenque Norte, a visionary lecture series since 2002. Always free.',
+    description: 'Camp Soft Landing at Burning Man: the Full Circle Teahouse, open 24 hours, and Palenque Norte, a visionary lecture series since 2003. Always free.',
     current: 'home',
     over: true,
     image: 'tea-pour',

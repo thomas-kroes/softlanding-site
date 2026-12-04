@@ -31,7 +31,8 @@ src/content/        everything you'd edit for a new year, as JSON
   site.json         season, dates, addresses, links, form endpoints
   program-2026.json the Palenque Norte program, one row per talk
   donate.json       amounts, funds, wishlist, this year's focus
-  story.json        numbers, promises and the history timeline
+  story.json        numbers, promises, and the history: six chapters of dated highlights,
+                    each with its full story behind a disclosure, and the sources
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
 src/parts.js        small shared pieces: email forms, chips, icons
@@ -72,7 +73,9 @@ placeholder. It renders highlighted so nobody mistakes it for finished copy, and
 history that needs the people who were there.
 
 Facts about real people (bios, quotes, photos) stay placeholders until the person has said
-yes. The program lists speakers by name only, with initials instead of photos.
+yes. The 2026 program's bios and photos come from the official Palenque Norte site, where
+the speakers published them. The history comes from the camp's own written history, with
+its sources listed at the end of the page.
 
 ## Not connected yet
 
