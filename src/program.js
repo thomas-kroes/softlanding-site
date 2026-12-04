@@ -12,6 +12,19 @@ export function clock(t) {
   return t === '12p' ? 'noon' : t.replace(/a$/, ' am').replace(/p$/, ' pm');
 }
 
+// "3–4 pm", "noon–1 pm", "9:30 pm–3:30 am".
+export function span(t, end) {
+  if (!end) return clock(t);
+  const from = clock(t);
+  const to = clock(end);
+  const half = (x) => x.slice(-1);
+  if (from !== 'noon' && to !== 'noon' && half(t) === half(end)) return `${from.replace(/ [ap]m$/, '')}–${to}`;
+  return `${from}–${to}`;
+}
+
+// "Monday to Friday": the first and last day of a program.
+export const dayRange = (program) => `${program.days[0].name} to ${program.days[program.days.length - 1].name}`;
+
 function minutes(t) {
   const m = t.match(/^(\d{1,2})(?::(\d{2}))?([ap])$/);
   if (!m) throw new Error(`Program time "${t}" should look like 9:30a or 12p`);
@@ -35,47 +48,61 @@ export function tone(name) {
   return h % TONES;
 }
 
-function firstName(name) {
-  const c = name.replace(/\(.*?\)/g, '').replace(/"[^"]*"/g, '').trim();
-  return c.startsWith('Dr.') ? c : c.split(/\s+/)[0];
+// A speaker's name without the nickname in quotes or brackets, for "About …".
+function plainName(name) {
+  return name.replace(/\(.*?\)/g, '').replace(/"[^"]*"|“[^”]*”/g, '').replace(/\s+/g, ' ').trim();
 }
 
 // Where one item's own calendar file is published.
 export const talkIcs = (program, id) => `/palenque-norte/${program.year}/talks/${id}.ics`;
 
+// A speaker's face: a square photo stored at 200 and 400 px, when the
+// program has one for them.
+const facePhoto = (program, name) => {
+  const slug = program.people?.[name]?.photo;
+  return slug ? { photo: slug, src: `/assets/img/${slug}-200.jpg` } : {};
+};
+
+// Each row is [start, title, who, kind, details]. details is optional and
+// holds the end time, the people on stage (keys into program.people) and
+// "about", the description the speaker wrote.
 export function items(program) {
   const out = [];
   program.days.forEach((d) => {
-    d.rows.forEach(([t, title, who, kind], i) => {
+    d.rows.forEach(([t, title, who, kind, extra = {}], i) => {
       if (!KIND[kind]) throw new Error(`Program ${program.year} ${d.day}: unknown kind "${kind}"`);
       const person = !(who in program.notPeople);
-      const people = person ? splitPeople(who) : [];
+      const people = person ? extra.people || splitPeople(who) : [];
+      for (const p of extra.people || []) {
+        if (!program.people?.[p]) throw new Error(`Program ${program.year} ${d.day}: "${p}" is not in "people"`);
+      }
       const isTalk = kind === 'Talk';
       const id = `${d.day.toLowerCase()}-${i}`;
+      const speakers = people.map((p) => ({ name: p, ini: initials(p), tone: tone(p), ...facePhoto(program, p) }));
+      // Two people in one photo show one face.
+      const faces = speakers.filter((s, k) => !s.photo || speakers.findIndex((o) => o.photo === s.photo) === k);
+      const bios = people.filter((p) => program.people?.[p]?.bio).map((p) => ({
+        name: p, text: program.people[p].bio, credit: program.people[p].photoCredit || ''
+      }));
       out.push({
         id, dayKey: d.day.toLowerCase(),
-        day: d.day, dayName: d.name, date: d.date, t, time: clock(t), start: minutes(t),
+        day: d.day, dayName: d.name, date: d.date, t, end: extra.end || null, time: span(t, extra.end), start: minutes(t),
         title, who, kind, kindLabel: KIND[kind], group: GROUP[kind], icon: ICON[kind],
-        person, people, whoLine: person ? who : program.notPeople[who],
-        // What the talk dialog shows. Bios and abstracts come from the speaker form.
+        person, people, faces, whoLine: person ? who : program.notPeople[who],
+        // What the talk details show, from the official program.
         detail: {
           day: d.day.toLowerCase(),
           icon: ICON[kind],
           ics: talkIcs(program, id),
           recorded: isTalk,
-          eyebrow: `${d.name} · ${clock(t)} · ${KIND[kind]}`,
+          eyebrow: `${d.name} · ${span(t, extra.end)} · ${KIND[kind]}`,
           title,
-          speakers: person
-            ? people.map((p) => ({ name: p, role: '[Role or organisation]', ini: initials(p), tone: tone(p) }))
-            : [{ name: program.notPeople[who], role: '', ini: '', tone: tone(title) }],
+          speakers: person ? speakers : [{ name: program.notPeople[who], ini: '', tone: tone(title) }],
+          faces: person ? faces : [],
           aboutLabel: isTalk ? 'About the talk' : 'What to expect',
-          about: isTalk
-            ? '[Two or three sentences from the speaker form: the question, and why it matters out here.]'
-            : '[What happens, what to bring, and whether to come early. No experience needed.]',
-          bioLabel: people.length > 1 ? 'About the speakers' : person ? `About ${firstName(people[0])}` : 'Hosted by',
-          bio: person
-            ? people.length > 1 ? '[One line on each speaker, in their own words, with a link.]' : '[Short bio in their own words, with one link to their work.]'
-            : 'The Palenque Norte crew and friends of camp.'
+          about: extra.about || '',
+          bioLabel: bios.length > 1 ? 'About the speakers' : bios.length ? `About ${plainName(bios[0].name)}` : '',
+          bios: bios.map((b) => ({ ...b, name: bios.length > 1 ? b.name : '' }))
         }
       });
     });
@@ -97,8 +124,8 @@ export function featured(program) {
 }
 
 // An iCalendar file for the week, or for just the items with the given ids
-// (one per talk, for "Add to my calendar"). Talks run an hour unless the next
-// item on the same day starts sooner; parties run until 4am.
+// (one per talk, for "Add to my calendar"). Items end when the program says;
+// without an end time a talk runs an hour, or until the next item.
 export function ics(program, origin, only = null) {
   const all = items(program);
   const pad = (n) => String(n).padStart(2, '0');
@@ -119,7 +146,10 @@ export function ics(program, origin, only = null) {
     const sameDay = all.filter((y) => y.day === x.day && y.start > x.start);
     const next = sameDay.length ? Math.min(...sameDay.map((y) => y.start)) : null;
     let end = x.start + 60;
-    if (x.kind === 'Party') end = 28 * 60;
+    if (x.end) {
+      end = minutes(x.end);
+      if (end <= x.start) end += 24 * 60;
+    } else if (x.kind === 'Party') end = 28 * 60;
     else if (next !== null && next < end) end = next;
     lines.push('BEGIN:VEVENT',
       `UID:pn-${program.year}-${x.id}@campsoftlanding.co`,

@@ -24,6 +24,7 @@ inline styles or scripts, and anything loaded from another domain.
    real people; write `[DATE]` or `[What this needs]` and let the camp fill it in.
 8. **Role addresses only**: info@campsoftlanding.co and care@campsoftlanding.co. No
    personal emails, phone numbers, or the playa names of leads.
-9. **Images** go in `public/assets/img` as `<name>-800.jpg` and `<name>-1600.jpg` and are
-   placed with `picture()` from `src/lib/img.js`, which sets width, height and srcset.
+9. **Images** go in `public/assets/img` as `<name>-800.jpg` and `<name>-1600.jpg` (speakers'
+   square faces as `<name>-200.jpg` and `<name>-400.jpg`) and are placed with `picture()`
+   from `src/lib/img.js`, which sets width, height and srcset.
 10. Use they/them for people unless their pronouns are known.

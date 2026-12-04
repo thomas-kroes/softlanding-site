@@ -223,6 +223,7 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .ftr-form label { color: var(--foot-fg); }
 .ftr-form input { background: var(--foot-in); border-color: var(--foot-inb); color: var(--foot-fg); }
 .ftr-form .btn { background: var(--foot-btn); color: var(--foot-btn-fg); }
+.ftr-form .form-hint { color: var(--foot-mut); }
 .ftr .form-status { color: var(--foot-fg); }
 .ftr-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; font-size: 15px; }
 .ftr-cols > * { display: flex; flex-direction: column; }
@@ -386,6 +387,7 @@ h2.hero-title { line-height: 0.98; }
 /* ---------------------------------------------------------------- Palenque Norte */
 /* Each program day has a colour. Anything marked with data-day picks it up as
    --day, and faces drawn on it get a ring in the same colour. */
+[data-day='mon'] { --day: color-mix(in srgb, var(--acc) 55%, var(--cream)); }
 [data-day='tue'] { --day: var(--acc); }
 [data-day='wed'] { --day: var(--olive); }
 [data-day='thu'] { --day: var(--sand); }
@@ -415,8 +417,9 @@ h2.hero-title { line-height: 0.98; }
 .day-jump ul { list-style: none; margin: 0; padding: 0; }
 .pn-print-title { display: none; }
 
-/* The four days. */
-.program { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+/* The days of the program, side by side. */
+.days-3 { --days: 3; } .days-4 { --days: 4; } .days-5 { --days: 5; }
+.program { display: grid; grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr)); gap: 14px; align-items: start; }
 .pday { --ring: var(--day); --pday-ink: var(--day); background: var(--day); color: var(--ink); border: 1px solid var(--line2); border-radius: 28px; padding: 24px 12px 10px; scroll-margin-top: calc(var(--sticky-top, 0px) + 84px); }
 .pday:focus { outline: none; }
 .pday-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 8px 10px; }
@@ -440,6 +443,15 @@ h2.hero-title { line-height: 0.98; }
 .talk-meta { display: block; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 11px; line-height: 1.45; letter-spacing: 0.06em; text-transform: uppercase; }
 .talk-title { display: block; font-weight: 700; font-size: 15px; line-height: 1.3; }
 .talk-who { display: block; font-size: 13px; line-height: 1.35; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+/* Without JS, a talk's description and bios open in place. With JS they move
+   into the talk panel, and site.js removes these. */
+.talk-more { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; }
+.talk-more summary { cursor: pointer; font-weight: 700; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.talk-more summary + * { margin-top: 10px; }
+.talk-more p + p { margin-top: 8px; }
+.talk-more p + .eyebrow { margin-top: 14px; }
+.talk-more .eyebrow { font-size: 11px; color: inherit; }
+.talk-more .small { font-size: 12px; opacity: 0.8; }
 .program-note { margin-top: 20px; font-size: 15px; color: var(--fg4); }
 
 /* Faces: initials until speakers send a photo with their OK. */
@@ -448,9 +460,11 @@ h2.hero-title { line-height: 0.98; }
 .av + .av { margin-left: -14px; }
 .avs .av:nth-child(1) { z-index: 3; } .avs .av:nth-child(2) { z-index: 2; } .avs .av:nth-child(3) { z-index: 1; }
 .av-more { background: var(--cream); color: var(--ink); }
+.avs .av-more { z-index: 4; }
 .av-icon { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 40%, transparent); }
 .av-lg { width: 58px; height: 58px; font-size: 21px; }
 .av-lg + .av-lg { margin-left: -18px; }
+.av .av-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .tone-0, .tone-1, .tone-2, .tone-3, .tone-4 { background-image: radial-gradient(120% 90% at 30% 20%, rgba(250,248,240,0.24), rgba(250,248,240,0) 58%); }
 .tone-0 { background-color: #1C1A14; } .tone-1 { background-color: #4A4320; } .tone-2 { background-color: #6B3E0C; } .tone-3 { background-color: #33402F; } .tone-4 { background-color: #5A2F22; }
 
@@ -487,9 +501,14 @@ h2.hero-title { line-height: 0.98; }
 .dlg-people li { display: flex; flex-wrap: wrap; gap: 6px; }
 .dlg-people span { color: var(--fg3); }
 .dlg-about { display: flex; flex-direction: column; gap: 4px; }
+.dlg-about[hidden] { display: none; }
 .dlg-people + .dlg-about { border-top: 1px solid var(--line); padding-top: 12px; }
 .dlg-about .eyebrow { font-size: 11px; }
 .dlg-about p { font-size: 15px; line-height: 1.6; color: var(--fg3); }
+.dlg-about p + p { margin-top: 6px; }
+.dlg-about strong { color: var(--fg); }
+.dlg-about small { display: block; font-size: 12px; color: var(--fg4); }
+.dlg-bio + .dlg-bio { margin-top: 10px; }
 .dlg-foot { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 22px 22px; }
 .dlg-foot .btn { min-height: 46px; padding: 0 18px; font-size: 13px; }
 .dlg-rec { font-size: 13px; color: var(--fg3); }
@@ -524,6 +543,7 @@ h2.hero-title { line-height: 0.98; }
 .pn-notify { margin-top: 16px; padding: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 28px 64px; }
 .pn-notify-copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
 .pn-notify h3.disp { font-size: clamp(30px, 3.4vw, 44px); }
+.pn-notify-act { flex: 0 0 auto; }
 .pn-notify-form { flex: 0 1 440px; }
 .pn-notify-form .email-row { flex-direction: column; align-items: flex-start; }
 .pn-notify-form .email-row input { flex: none; width: 100%; border-radius: 14px; }
@@ -605,7 +625,7 @@ h2.hero-title { line-height: 0.98; }
   .filters::-webkit-scrollbar { display: none; }
   .filters button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; font-size: 14px; scroll-snap-align: start; scroll-margin-left: 16px; }
   .day-jump { display: block; position: sticky; top: var(--sticky-top, 0px); z-index: 5; margin-inline: calc(-1 * clamp(16px, 4vw, 56px)); padding: 10px clamp(16px, 4vw, 56px); background: var(--bg); border-bottom: 1px solid var(--line2); }
-  .day-jump ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .day-jump ul { display: grid; grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr)); gap: 6px; }
   .day-jump a { min-height: 48px; border-radius: 16px; border: 1.5px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-decoration: none; color: var(--fg); }
   .day-jump a[aria-current='true'] { background: var(--day); border-color: var(--day); color: var(--ink); }
   .dj-day { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100; font-size: 17px; line-height: 1; }
@@ -662,7 +682,7 @@ h2.hero-title { line-height: 0.98; }
   .pn-program .wrap { max-width: none; padding: 0; }
   .pn-program .pn-head-row, .pn-program .filters, .pn-program .day-jump, .pn-program .program-note, .talk-dlg { display: none !important; }
   .pn-print-title { display: block; margin: 0 0 3mm; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 9pt; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
-  .program { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 3mm; }
+  .program { display: grid !important; grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr)) !important; gap: 3mm; }
   .pday { background: none; color: var(--ink); border-radius: 3mm; padding: 2mm; }
   .pday-head { background: var(--day); color: var(--ink); border-radius: 2mm; padding: 1.5mm 2.5mm; margin-bottom: 1mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pday-head :is(h2, h3) { font-size: 15pt; }
@@ -686,6 +706,7 @@ h2.hero-title { line-height: 0.98; }
 h2.disp.h2-48 { font-size: clamp(32px, 4vw, 48px); }
 h2.disp.h2-52 { font-size: clamp(30px, 4vw, 52px); }
 /* An arch-cropped photo. (.arch alone is the Palenque Norte speaker placeholder.) */
+.arch .arch-img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 50% 25%; }
 img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 999px 999px 32px 32px; object-fit: cover; }
 .dot-olive { background: var(--olive); }
 /* An ink focus ring on the amber and olive blocks, where the amber ring would vanish. */

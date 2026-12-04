@@ -1,10 +1,16 @@
 import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, is, programs, currentProgram, mail } from '../content.js';
-import { emailForm, ICONS } from '../parts.js';
+import { site, is, programs, currentProgram, isUpcoming, mail } from '../content.js';
+import { ICONS } from '../parts.js';
 import { programGrid, talkDialog, voices, printButton, GLYPH } from '../pn.js';
-import { talkCount, ics, items, talkIcs } from '../program.js';
+import { talkCount, ics, items, talkIcs, featured, dayRange } from '../program.js';
+
+const NUMBER = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+const daysWord = (program) => NUMBER[program.days.length] || String(program.days.length);
+const shortRange = (program) => `${program.days[0].day} to ${program.days[program.days.length - 1].day}`;
+// Every email sign-up on the site is the newsletter, in the footer.
+const NEWSLETTER = '#ftr-news';
 
 const PAST = ['Rick Doblin', 'Roland Griffiths', 'George Greer', 'Bruce Damer', 'Daniel Pinchbeck', 'Cory Doctorow', 'John Gilmore'];
 const TOPICS = ['Psychedelic research', 'Harm reduction', 'Consciousness and the brain', 'Healing and bodywork', 'Spiritual practice', 'Building on the playa', 'Energy and off-grid tech', 'Community and care'];
@@ -24,21 +30,21 @@ function programSection(program) {
 <h2 class="disp" id="program-h">The week in the big tent</h2>
 <p class="body pn-head-text"><span data-talk-hint hidden>Click any talk for more about it and the people giving it. </span>Times are playa time. There's barely any signal out there, so save a copy before you go.</p>
 </div>
-<div class="pn-actions"><a class="btn btn-ghost" href="/palenque-norte/${program.year}/program.ics">${ICONS.calendar}Add the week to your calendar</a>${printButton()}</div>
+${isUpcoming(program) ? html`<div class="pn-actions"><a class="btn btn-ghost" href="/palenque-norte/${program.year}/program.ics">${ICONS.calendar}Add the week to your calendar</a>${printButton()}</div>` : ''}
 </div>
 ${programGrid(program, { id: `program-${program.year}` })}
 <p class="program-note">Every talk is also in the Burning Man guide. Dust and weather can move things around, so check the board at the tent.</p>`;
 }
 
 function explainer() {
-  return html`<div class="sec-head pn-explain-head"><p class="eyebrow">Palenque Norte, explained</p><h2 class="disp" id="program-h">Four days, three moods, one big tent.</h2>
-<p class="lede">From Tuesday to Friday of burn week, the big tent at Soft Landing fills up from morning until the small hours. It's all free and open to everyone, Burner or first-timer. Just wander in.</p></div>
+  return html`<div class="sec-head pn-explain-head"><p class="eyebrow">Palenque Norte, explained</p><h2 class="disp" id="program-h">${daysWord(currentProgram)} days, three moods, one big tent.</h2>
+<p class="lede">From ${dayRange(currentProgram)} of burn week, the big tent at Soft Landing fills up from morning until the small hours. It's all free and open to everyone, Burner or first-timer. Just wander in.</p></div>
 <ol class="pn-moods">${MOODS.map(([day, icon, when, title, text]) => html`<li class="pn-mood on-color" data-day="${day}"><div class="pn-mood-top"><p class="eyebrow">${when}</p>${GLYPH(icon, 30)}</div><h3 class="h3">${title}</h3><p>${text}</p></li>`)}</ol>
 <div class="pn-about">
 <div class="card pn-topics"><h3 class="eyebrow">What the talks are about</h3><p class="body">Altered states, psychedelic medicine and the mystical experience, and everything they touch. Last year's program ranged from brain science to feeding Black Rock City.</p>${plainChips(TOPICS)}</div>
 <dl class="card pn-facts">
 <div><dt>on playa since</dt><dd>2002</dd></div>
-<div><dt>of burn week</dt><dd>Tue to Fri</dd></div>
+<div><dt>of burn week</dt><dd>${shortRange(currentProgram)}</dd></div>
 <div><dt>and open to everyone</dt><dd>Free</dd></div>
 <div><dt>talks last year</dt><dd>${talkCount(currentProgram)}</dd></div>
 </dl>
@@ -47,9 +53,9 @@ function explainer() {
 <div class="pn-notify-copy">
 <p class="eyebrow">Next program · burn week ${site.campYear}</p>
 <h3 class="disp">Program announced in ${site.pnProgramOut}.</h3>
-<p class="body">We post the full schedule about a month before the burn. Leave your email and we'll send it the day it's out. Until then, <a href="/palenque-norte/${currentProgram.year}/">here's the whole ${currentProgram.year} program</a>.</p>
+<p class="body">We post the full schedule about a month before the burn, and the newsletter tells you the day it's out. Until then, <a href="/palenque-norte/${currentProgram.year}/">here's the whole ${currentProgram.year} program</a>.</p>
 </div>
-${emailForm({ id: 'pn-notify', label: 'Email me the program', button: 'Notify me', action: site.forms.programNotify, cls: 'pn-notify-form' })}
+<div class="pn-notify-act"><a class="btn btn-acc" href="${NEWSLETTER}">Get the newsletter</a></div>
 </div>`;
 }
 
@@ -73,7 +79,7 @@ function mainBody() {
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
 <h1 class="disp">A thoughtful speaker series, born on playa in 2002.</h1>
 <p class="lede">Talks and performances on altered states, psychedelic medicine and the mystical experience, in the big tent at Soft Landing.<span class="pn-more"> Bring your questions. Mornings start with ceremony and movement; nights end on the dance floor.</span></p>
-<ul class="chips pn-hero-chips"><li class="chip"><span class="dot" aria-hidden="true"></span>Tuesday to Friday of burn week</li><li class="chip"><span class="dot dot-olive" aria-hidden="true"></span>${site.address}</li><li class="chip"><span class="dot" aria-hidden="true"></span>Free and open to everyone</li></ul>
+<ul class="chips pn-hero-chips"><li class="chip"><span class="dot" aria-hidden="true"></span>${dayRange(currentProgram)} of burn week</li><li class="chip"><span class="dot dot-olive" aria-hidden="true"></span>${site.address}</li><li class="chip"><span class="dot" aria-hidden="true"></span>Free and open to everyone</li></ul>
 <div class="row pn-hero-cta"><a class="btn btn-acc" href="#program">${burn ? "See this year's program" : 'What happens in the big tent'}</a><a class="btn btn-ghost" href="#listen">Listen to past talks</a></div>
 </div>
 <div class="pn-media">
@@ -91,7 +97,7 @@ ${picture('pn-screen', 'The words palenque norte projected inside the lit tent',
 <div class="wrap">
 <div class="pn-head-row"><div class="sec-head"><p class="eyebrow">${burn ? 'Featured voices' : 'Last year in the big tent'}</p>
 <h2 class="disp" id="voices-h">${burn ? 'A few voices from this year' : `A few voices from ${currentProgram.year}`}</h2></div>
-${burn ? html`<a class="lnk" href="#program">Everyone is in the program above</a>` : html`<a class="lnk" href="#notify">Get the ${site.campYear} program by email</a>`}</div>
+${burn ? html`<a class="lnk" href="#program">Everyone is in the program above</a>` : html`<a class="lnk" href="/palenque-norte/${currentProgram.year}/">Everyone from ${currentProgram.year}</a>`}</div>
 ${voices(currentProgram)}
 </div>
 </section>
@@ -124,7 +130,7 @@ ${plainChips(PAST)}
 <p class="eyebrow">Speak at Palenque Norte</p>
 <h2 class="disp" id="speak-h">Got something worth staying up for?</h2>
 <p>We're choosing fewer, stronger talks for ${site.campYear}, with room for speakers from our own camp. ${speakState}</p>
-${is.appsOpen ? speakOpen() : emailForm({ id: 'speak-notify', label: 'Email me when the speaker call opens', button: 'Notify me', action: site.forms.programNotify })}
+${is.appsOpen ? speakOpen() : html`<p>The newsletter tells you when the call opens.</p><div class="row"><a class="btn btn-ink" href="${NEWSLETTER}">Get the newsletter</a></div>`}
 <p class="pn-guide">[Link to the speaker guide]</p>
 </div>
 <dl class="pn-speak-list">
@@ -143,7 +149,7 @@ ${is.appsOpen ? speakOpen() : emailForm({ id: 'speak-notify', label: 'Email me w
 <div class="card stack"><h2 class="h3">Help run it</h2><p class="body">Sound and A/V, recording and emcee shifts are real camp jobs. Campers pick them when they choose their shifts.</p><a class="lnk" href="/camp-with-us/">Camp with us</a></div>
 </div>
 </section>
-${talkDialog(currentProgram)}`;
+${talkDialog(currentProgram, { upcoming: burn && isUpcoming(currentProgram), only: burn ? null : featured(currentProgram).map((x) => x.id) })}`;
 }
 
 function archiveBody(program) {
@@ -153,8 +159,8 @@ function archiveBody(program) {
 <div class="phero-copy">
 <p class="eyebrow">Palenque Norte · ${program.year}</p>
 <h1 class="disp">The ${program.year} program.</h1>
-<p class="lede">Four days in the big tent at ${program.where}: ${talkCount(program)} talks, plus ceremonies, workshops, music and shows. Talks we recorded are on our <a href="${site.social.youtube}">YouTube channel</a>.</p>
-<div class="row pn-actions"><a class="btn btn-ghost" href="/palenque-norte/${program.year}/program.ics">${ICONS.calendar}Download the calendar</a>${printButton()}<a class="lnk" href="/palenque-norte/">About Palenque Norte</a></div>
+<p class="lede">${daysWord(program)} days in the big tent at ${program.where}, ${dayRange(program)}: ${talkCount(program)} talks, plus ceremonies, workshops, music and shows. Talks we recorded are on our <a href="${site.social.youtube}">YouTube channel</a>.</p>
+<div class="row pn-actions">${isUpcoming(program) ? html`<a class="btn btn-ghost" href="/palenque-norte/${program.year}/program.ics">${ICONS.calendar}Download the calendar</a>${printButton()}` : ''}<a class="lnk" href="/palenque-norte/">About Palenque Norte</a></div>
 </div>
 </div>
 </section>
@@ -164,7 +170,7 @@ ${programGrid(program, { id: `program-${program.year}`, headingLevel: 2 })}
 <p class="program-note">Times are playa time.</p>
 </div>
 </section>
-${talkDialog(program)}`;
+${talkDialog(program, { upcoming: isUpcoming(program) })}`;
 }
 
 export const pages = [
@@ -173,7 +179,7 @@ export const pages = [
     render: (assets) => page({
       path: '/palenque-norte/',
       title: 'Palenque Norte',
-      description: 'Palenque Norte, the visionary lecture series at Camp Soft Landing since 2002: talks on altered states, psychedelic medicine and the mystical experience, Tuesday to Friday of burn week. Free and open to everyone.',
+      description: `Palenque Norte, the visionary lecture series at Camp Soft Landing since 2002: talks on altered states, psychedelic medicine and the mystical experience, ${dayRange(currentProgram)} of burn week. Free and open to everyone.`,
       current: 'pn',
       image: 'sign-pn',
       assets,
@@ -186,15 +192,18 @@ export const pages = [
       render: (assets) => page({
         path: `/palenque-norte/${program.year}/`,
         title: `Palenque Norte ${program.year}`,
-        description: `The full ${program.year} Palenque Norte program at Camp Soft Landing, Burning Man: every talk, ceremony, workshop and set, Tuesday to Friday.`,
+        description: `The full ${program.year} Palenque Norte program at Camp Soft Landing, Burning Man: every talk, ceremony, workshop and set, ${dayRange(program)}.`,
         current: 'pn',
         image: 'sign-pn',
         assets,
         body: archiveBody(program)
       })
     },
-    { path: `/palenque-norte/${program.year}/program.ics`, body: ics(program, site.origin) },
-    // One small calendar per item, for "Add to my calendar" in the talk details.
-    ...items(program).map((x) => ({ path: talkIcs(program, x.id), body: ics(program, site.origin, [x.id]) }))
+    // Calendars only for the coming burn's program: the week, and one small
+    // file per item for "Add to my calendar" in the talk details.
+    ...(isUpcoming(program) ? [
+      { path: `/palenque-norte/${program.year}/program.ics`, body: ics(program, site.origin) },
+      ...items(program).map((x) => ({ path: talkIcs(program, x.id), body: ics(program, site.origin, [x.id]) }))
+    ] : [])
   ])
 ];

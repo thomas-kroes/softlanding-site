@@ -67,6 +67,21 @@
     }, { passive: true });
   });
 
+  // ---------------------------------------------------------- the newsletter
+  // Every "Get the newsletter" link goes to the one sign-up form, in the
+  // footer, and puts the cursor in its email field.
+  var news = document.getElementById('ftr-news');
+  if (news) {
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('a[href$="#ftr-news"]') : null;
+      if (!link || link.pathname !== location.pathname) return;
+      e.preventDefault();
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      news.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      news.focus({ preventScroll: true });
+    });
+  }
+
   // ---------------------------------------------------------- the home hero
   // Four chapters that play once through on wide screens while the brushed
   // ensō draws itself closed. Hovering holds the current chapter; clicking a
@@ -270,11 +285,27 @@
     var openId = null;
     var triggers = [];
     var isTbd = function (s) { return /^\[.*\]$/.test(s); };
-    var face = function (cls, text) {
+    var face = function (cls, text, src) {
       var span = document.createElement('span');
       span.className = 'av av-lg ' + cls;
-      span.textContent = text;
+      if (src) {
+        var img = document.createElement('img');
+        img.className = 'av-img';
+        img.src = src;
+        img.alt = '';
+        span.appendChild(img);
+      } else {
+        span.textContent = text;
+      }
       return span;
+    };
+    // Text with blank lines between paragraphs, written into `box` as paragraphs.
+    var paras = function (box, text) {
+      text.split(/\n\s*\n/).forEach(function (t) {
+        var p = document.createElement('p');
+        p.textContent = t.trim();
+        box.appendChild(p);
+      });
     };
     var fill = function (id, t) {
       dlg.setAttribute('data-day', t.day);
@@ -282,10 +313,10 @@
       $('[data-dlg-title]', dlg).textContent = t.title;
       // Up to three faces; four or more people show two and a count, as in the rows.
       var faces = $('[data-dlg-faces]', dlg);
-      var people = t.speakers.filter(function (s) { return s.ini; });
+      var people = t.faces || [];
       var many = people.length > 3;
       faces.textContent = '';
-      people.slice(0, many ? 2 : 3).forEach(function (s) { faces.appendChild(face('tone-' + s.tone, s.ini)); });
+      people.slice(0, many ? 2 : 3).forEach(function (s) { faces.appendChild(face('tone-' + s.tone, s.ini, s.src)); });
       if (many) faces.appendChild(face('av-more', '+' + (people.length - 2)));
       faces.hidden = !people.length;
       // Nobody in particular on stage: the line icon for what it is instead.
@@ -307,18 +338,40 @@
         }
         list.appendChild(li);
       });
+      // What the talk is about, and who is giving it, when the program says.
+      var about = $('[data-dlg-about]', dlg);
+      about.textContent = '';
+      if (t.about) paras(about, t.about);
       $('[data-dlg-about-label]', dlg).textContent = t.aboutLabel;
-      $('[data-dlg-about]', dlg).textContent = t.about;
-      $('[data-dlg-about]', dlg).classList.toggle('tbd', isTbd(t.about));
+      $('[data-dlg-about-box]', dlg).hidden = !t.about;
+      var bio = $('[data-dlg-bio]', dlg);
+      bio.textContent = '';
+      (t.bios || []).forEach(function (b) {
+        if (b.name) {
+          var who = document.createElement('p');
+          var strong = document.createElement('strong');
+          strong.textContent = b.name;
+          who.appendChild(strong);
+          bio.appendChild(who);
+        }
+        paras(bio, b.text);
+        if (b.credit) {
+          var credit = document.createElement('p');
+          credit.className = 'small';
+          credit.textContent = 'Photo: ' + b.credit;
+          bio.appendChild(credit);
+        }
+      });
       $('[data-dlg-bio-label]', dlg).textContent = t.bioLabel;
-      $('[data-dlg-bio]', dlg).textContent = t.bio;
-      $('[data-dlg-bio]', dlg).classList.toggle('tbd', isTbd(t.bio));
+      $('[data-dlg-bio-box]', dlg).hidden = !(t.bios && t.bios.length);
+      // The coming burn's talks can go in a calendar; past ones point to the recordings.
       var ics = $('[data-dlg-ics]', dlg);
-      if (t.ics) {
+      if (ics && t.ics) {
         ics.setAttribute('href', t.ics);
         ics.setAttribute('download', 'palenque-norte-' + id + '.ics');
       }
       $('[data-dlg-rec]', dlg).hidden = !t.recorded;
+      $('.dlg-foot', dlg).hidden = !ics && !t.recorded;
     };
 
     // ------------------------------------------------ talk details: pop-over beside the row
@@ -472,6 +525,8 @@
       btn.className = item.getAttribute('data-talk-class') || 'talk-btn';
       btn.setAttribute('aria-haspopup', 'dialog');
       btn.setAttribute('aria-expanded', 'false');
+      // The details now open in the dialog, so the no-script disclosure goes.
+      $$('.talk-more', item).forEach(function (el) { el.parentNode.removeChild(el); });
       while (item.firstChild) btn.appendChild(item.firstChild);
       var hint = document.createElement('span');
       hint.className = 'sr-only';

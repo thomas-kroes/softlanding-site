@@ -28,5 +28,9 @@ export const is = {
 export const currentProgram = programs[site.programYear];
 if (!currentProgram) throw new Error(`site.json programYear ${site.programYear} has no program file`);
 
+// Only the program for the coming burn can be added to a calendar or saved
+// for offline. Past programs are an archive.
+export const isUpcoming = (program) => is.burnNear && program.year === site.programYear;
+
 export const membersUrl = site.membersUrl;
 export const mail = (key) => `mailto:${site.email[key]}`;

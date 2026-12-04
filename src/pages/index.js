@@ -1,9 +1,10 @@
 import { html, raw } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, is, currentProgram, donate, membersUrl } from '../content.js';
+import { site, is, currentProgram, isUpcoming, donate, membersUrl } from '../content.js';
 import { chips, ICONS } from '../parts.js';
 import { programGrid, sampleTalks } from '../pn.js';
+import { dayRange } from '../program.js';
 
 // ---------------------------------------------------------------- the hero
 // Four chapters, one photo each. On wide screens site.js turns this into a
@@ -129,37 +130,31 @@ const DAY = [
 ];
 
 // ---------------------------------------------------------------- Palenque Norte
-const SAMPLE = [
-  ['Fri · 5 pm', 'Psychedelic Research Update, with Q&A'],
-  ['Wed · noon', 'Feeding Black Rock City'],
-  ['Tue · 7:30 pm', 'Harm Reduction as a Spiritual Practice'],
-  ['Thu · 9 pm to 4 am', 'PN Presents: Nectarpalooza!']
-];
-
 function pnBlock() {
   const year = currentProgram.year;
   const ics = `/palenque-norte/${year}/program.ics`;
   if (is.burnNear) {
     return html`<div class="pn-home-head">
 <div class="sec-head"><p class="eyebrow">Palenque Norte · visionary lecture series</p><h2 class="disp pn-home-title">The week in the big tent</h2>
-<p class="body">Tuesday to Friday at ${site.address}. Times are playa time.</p></div>
+<p class="body">${dayRange(currentProgram)} at ${site.address}. Times are playa time.</p></div>
 <div class="pn-home-act">
-<a class="btn btn-ghost" href="${ics}">${ICONS.calendar}Add the week to your calendar</a>
+${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${ICONS.calendar}Add the week to your calendar</a>`}
 <a class="btn btn-acc" href="/palenque-norte/#program">Full program and speakers</a>
 </div>
 </div>
 <div class="pn-home-grid">${programGrid(currentProgram, { id: 'home-program', interactive: false })}</div>`;
   }
-  const talks = sampleTalks(currentProgram, SAMPLE.map((s) => s[1]));
+  // A taste of last year, chosen in the program file.
+  const talks = sampleTalks(currentProgram, currentProgram.taste);
   return html`<div class="pn-home-off">
 <div class="pn-home-intro">
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
 <h2 class="disp pn-home-title">Back in the big tent next burn</h2>
 <p class="body">We post the full program about a month before the burn. Until then, here's a taste of ${year}.</p>
-<div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="/palenque-norte/#notify">Email me the program</a></div>
+<div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="#ftr-news">Get the newsletter</a></div>
 </div>
-<ul class="pn-taste">${talks.map((x, i) => html`<li class="taste-${i}"><span class="eyebrow">${SAMPLE[i][0]}</span><span class="serif">${x.title}</span><span>${x.person ? x.who : 'Dance floor'}</span></li>`)}</ul>
-<div class="pn-home-cta-m m-only"><a class="btn btn-acc" href="/palenque-norte/#notify">Email me the program</a><a class="btn btn-ghost" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a></div>
+<ul class="pn-taste">${talks.map((x, i) => html`<li class="taste-${i}"><span class="eyebrow">${x.day} · ${x.time}</span><span class="serif">${x.title}</span><span>${x.person ? x.who : 'Dance floor'}</span></li>`)}</ul>
+<div class="pn-home-cta-m m-only"><a class="btn btn-acc" href="#ftr-news">Get the newsletter</a><a class="btn btn-ghost" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a></div>
 </div>`;
 }
 
@@ -192,7 +187,7 @@ ${chips(['Open 24 hours', 'Always free', site.address, 'Bay Area · Colorado · 
 
 <section class="sec sec-alt day" aria-labelledby="day-h">
 <div class="wrap">
-<div class="day-head"><h2 class="disp" id="day-h">A day at Soft Landing</h2><p class="body">During burn week, from Tuesday to Friday. The Teahouse keeps pouring in between.</p></div>
+<div class="day-head"><h2 class="disp" id="day-h">A day at Soft Landing</h2><p class="body">During burn week, from ${dayRange(currentProgram)}. The Teahouse keeps pouring in between.</p></div>
 <ol class="day-list">${DAY.map(([icon, when, title, text]) => html`<li>${DAY_ICONS[icon]}<p class="eyebrow">${when}</p><h3 class="h3">${title}</h3><p class="body">${text}</p></li>`)}</ol>
 </div>
 </section>

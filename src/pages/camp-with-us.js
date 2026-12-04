@@ -2,7 +2,7 @@ import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site, is, membersUrl, mail } from '../content.js';
-import { chips, emailForm } from '../parts.js';
+import { chips } from '../parts.js';
 
 const FIT = [
   'like to serve, and find joy in a well-made cup',
@@ -60,16 +60,17 @@ const FAQ = [
 
 function body() {
   const { campYear, applications } = site;
-  const applyCta = is.appsOpen ? `Apply for ${campYear}` : 'Get a heads-up when we open';
-  // Out of season, the heads-up is the newsletter: the one email form for
-  // updates on the page is the footer's "Dusty dispatches" (id ftr-news).
-  // While applications are open, "Just get updates" links there too.
+  const applyCta = is.appsOpen ? `Apply for ${campYear}` : 'Get the newsletter';
+  // Every email sign-up on the site is the newsletter, the footer's
+  // "Dusty dispatches" form (id ftr-news). Out of season it is how people
+  // hear that applications are open; while they are open, "Just get
+  // the newsletter" links there too.
   const updatesHref = '#ftr-news';
   const applyHref = is.appsOpen ? membersUrl : updatesHref;
   const status = is.appsOpen ? `Applications for ${campYear} close ${applications.closes}` : `Applications for ${campYear} open in ${applications.opens}`;
   const readyNote = is.appsOpen
     ? `${status}.`
-    : `${status}. Leave your email and we'll write the day they do.`;
+    : `${status}. The newsletter tells you the day they do.`;
   return html`
 <section class="phero">
 <div class="wrap phero-grid join-grid">
@@ -151,7 +152,7 @@ ${chips(PODS, '', { plain: true })}
 <li><strong>Catch a talk at Palenque Norte</strong> and stay for the tea.</li>
 <li>[An off-season tea in the Bay Area or Colorado, if we host one this year.]</li>
 </ul>
-${emailForm({ id: 'meet-email', label: 'Tell me when you host a meet-up', button: 'Meet us', action: site.forms.meetUs })}
+<p class="body">We announce meet-ups in the newsletter. <a href="#ftr-news">Get the newsletter</a></p>
 </div>
 </div>
 <p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip straight to your pod.</p>
@@ -176,7 +177,7 @@ ${FAQ.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>
 <div class="ready-banner on-color">
 <div class="ready-top">
 <div class="ready-copy"><h2 class="disp h2-52" id="ready-h">Ready when you are.</h2><p>${readyNote}</p></div>
-<div class="row ready-ctas"><a class="btn btn-ink cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ink-line cta-lg" href="#meet">Meet us</a>${is.appsOpen && html`<a class="lnk" href="${updatesHref}">Just get updates</a>`}</div>
+<div class="row ready-ctas"><a class="btn btn-ink cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ink-line cta-lg" href="#meet">Meet us</a>${is.appsOpen && html`<a class="lnk" href="${updatesHref}">Just get the newsletter</a>`}</div>
 </div>
 </div>
 </div>

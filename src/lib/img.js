@@ -1,5 +1,6 @@
 // Responsive images from public/assets/img. Each photo is stored as
 // <name>-800.jpg and, when the original was big enough, <name>-1600.jpg.
+// Speakers' faces are small squares, stored as <name>-200.jpg and <name>-400.jpg.
 // The real pixel sizes are read from the files, so width and height are always right.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -34,14 +35,14 @@ export function dimensions(file) {
 }
 
 export function largestImage(name) {
-  const files = [1600, 800].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
+  const files = [1600, 800, 400, 200].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
   if (!files.length) throw new Error(`No image called "${name}" in public/assets/img`);
   return files[0];
 }
 
 // picture('tea-pour', 'Hands pouring tea', { sizes: '(min-width: 900px) 50vw, 100vw', eager: true })
 export function picture(name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
-  const files = [800, 1600].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
+  const files = [200, 400, 800, 1600].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
   if (!files.length) throw new Error(`No image called "${name}" in public/assets/img`);
   const variants = files.map((file) => ({ file, ...dimensions(file) }));
   const small = variants[0];

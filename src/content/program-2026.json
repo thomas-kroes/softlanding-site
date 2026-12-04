@@ -3,38 +3,324 @@
   "where": "6:30 & F",
   "timezone": "America/Los_Angeles",
   "utcOffset": "-07:00",
-  "note": "Times are playa time. Each row is [time, title, who, kind]. kind is Talk, Practice, Workshop, Music, Show or Party.",
+  "source": "https://palenquenorte.vercel.app/",
+  "note": "From the official Palenque Norte 2026 site. Times are playa time. Each row is [start, title, who, kind, details]; details holds the end time, the people (keys into \"people\"), and \"about\", the talk description. kind is Talk, Practice, Workshop, Music, Show or Party.",
   "notPeople": {
-    "Morning practice": "All levels welcome",
     "Everyone welcome": "Open to everyone",
     "Comedy": "A comedy night",
-    "Until 4am": "Dancing until 4am"
+    "Seven sets": "Seven DJ sets, late into the night"
   },
   "featured": [
     "Psychedelic Research Update, with Q&A",
-    "Harm Reduction as a Spiritual Practice",
+    "Harm Reduction as a Spiritual Practice — building a post-prohibition world",
     "Feeding Black Rock City",
     "One Brain Per Customer",
-    "Epigenetics and Stem Cells Reprogramming"
+    "Epigenetics and Stem Cells reprogramming / evidence based longevity"
   ],
+  "taste": [
+    "Psychedelic Research Update, with Q&A",
+    "Feeding Black Rock City",
+    "The Creative Muse: What She Is and How to Lure Her In",
+    "Da Palenque Norte Presents: Nectarpalooza"
+  ],
+  "people": {
+    "Charles Michel": {
+      "bio": "Charles Michel is a Colombian-French food educator, experience designer, and food systems strategist working at the intersection of multisensory design, behavioral science and regenerative culture. A former Chef-in-Residence at the University of Oxford’s Crossmodal Research Laboratory, his work explores how food shapes perception, behavior, and our relationship to living systems. He collaborates internationally on projects connecting food innovation, sustainability, culture and systems change for private and public entities.",
+      "photo": "pn-charles-michel",
+      "photoCredit": "@KyleKesterson"
+    },
+    "Lindsay Kent": {
+      "bio": "Lindsay Kent is a filmmaker, journalist, author and psychedelic historian exploring counterculture and the stories humans use to construct reality. Writing as The Hallucinarrator, she has contributed to High Times, DoubleBlind Magazine, and Psychedelic Pathways, and spent years investigating MKUltra, the war on drugs and the cultural history of psychedelics. Her debut psychological thriller, My Twin the Murderer, asks what might happen if the machinery of psychedelic mind control never really disappeared. She’ll have copies of the book on hand for the audience.",
+      "photo": "pn-lindsay-kent"
+    },
+    "Lei Ling “Ling”": {
+      "bio": "Ling is a German–Hong Kong Chinese community builder drawn to the intersection of culture, heritage and ancestry. A 200-hour certified yoga teacher, she blends movement, breath, meditation, and sound into a practice that invites people to slow down, listen inward, and reconnect. She co-runs Metaphormosa, a nonprofit for Taiwanese artists and art cars.",
+      "photo": "pn-lei-ling"
+    },
+    "Anastasia Miron": {
+      "bio": "Anastasia Miron is a Moldova-born, Italy-raised, and United States-seasoned mompreneur, growth strategist, and executive consultant with low ego and high drive and passion for innovation and transformative ideas. She is a recognized expert in ecosystems architecture, bridging communities, start-ups, and investors to catalyze growth across sectors such as AI, wellness, longevity, biotech, medtech, and venture capital.\n\nAs a founder and co-founder of ventures including GlobeIn, Girls Go IT, Human Nurture Salon amongst others, Anastasia excels at aligning big ideas with hands on implementation and strategic funding opportunities. She has worked with organizations like Singularity University, WEF, UNDP and Mondragon University, forging relationships that drive meaningful impact.\n\nHer work has been featured in Forbes, CNBC, and Business Insider, highlighting her expertise in fostering collaboration and innovation in emerging industries. A TEDx speaker and unapologetic eco-feminist, Anastasia combines strategic vision with a personal commitment to shaping the future of knowledge and human potential.\n\nShe loves being a mom, she likes spending time in nature and with friends while exploring unheard of ideas and speculating about unknown futures.",
+      "photo": "pn-anastasia-miron"
+    },
+    "Micah Baylor “Bolognese”": {
+      "bio": "Micah Baylor works at the intersection of two worlds that rarely talk to each other: traditional employee benefits and decentralized finance. As Fiduciary Trust Officer and Principal Producer at Health 3.0 Alliance, he brings employers onto self-funded health plans and holds direct fiduciary duty to them — no split loyalty to an insurer. As Lead Benefits Steward at Opolis, \"The Employment Commons,\" he does something more radical: building the infrastructure that lets freelancers and 1099 workers access W2-grade benefits — group health insurance, 401k, disability — through a Decentralized Employment Organization.\n\nAlongside a decade in the insurance and benefits world — including national sales leadership at Aflac and training the next generation of benefits professionals — Micah has spent years as a Chief Strategy Officer across multiple Web3 ventures, working hands-on in DeFi strategy, NFTs, and crypto wealth coaching, and advising on Web3 payroll for globally distributed teams.",
+      "photo": "pn-micah-baylor"
+    },
+    "Bryan Watson": {
+      "bio": "Bryan is a Security Operations Center engineer, incident responder, and threat hunter on a global corporate information security team, working across FortiSOAR, FortiEDR, FortiSIEM, FortiAnalyzer, FortiSandbox, and FortiDeceptor. He has held senior technical roles at Fortinet, including IT InfoSec Engineer, Technical Marketing Engineer, Technical Account Manager for federal accounts, and Escalation Manager for the Americas.\n\nA seasoned network engineer, Bryan brings deep experience in intrusion detection, penetration testing, and malware remediation across networks ranging from small business to carrier-scale. He has led security audits, vulnerability testing, and disaster resiliency planning, successfully penetrating networks in every contracted engagement and translating findings into stronger, better-monitored systems.\n\nHis specialties include network security, firewall configuration, and vulnerability assessment across the Fortinet product line. Bryan has worked in IT since 1981 and in RF electronics since 1976, when he earned his amateur radio license.",
+      "photo": "pn-bryan-watson"
+    },
+    "David Hua “Chairman Bao”": {
+      "bio": "David Hua is the CEO and co-founder of Meadow, a cannabis retail technology platform, and has spent over a decade at the intersection of technology, regulation, and sustainable business practices in California. Outside the boardroom, he's turned his attention to renewable energy — bringing the same systems-thinking that's shaped his career in tightly regulated industries to questions of energy independence and off-grid living.",
+      "photo": "pn-david-hua"
+    },
+    "Marcus De Paula “Next Level”": {
+      "bio": "Marcus Vinícius De Paula is a multidisciplinary creative leader bridging the art, culture, and business worlds. With a 20 year career arc spanning film/tv, agency creative, management consulting, and tech product leadership, De Paula is a unique leader able to envision and drive culture-defining projects.\n\nDe Paula's work has been at the top tier of every industry and world he has occupied, with Telly winning video projects, Fast Company and AdAge-featured SXSW exhibition, an Interior Design Magazine award nomination for curation, a sculpture installation at Burning Man and a solo show in Chelsea both recognized by Surface Magazine, and Dezeen, and even held key positions driving AI and big-data projects for one of the largest music companies in the world.",
+      "photo": "pn-marcus-de-paula"
+    },
+    "Matthew Sundquist": {
+      "bio": "Matthew Sundquist is the Director of Fly Ranch, Burning Man Project's 5.6-square-mile rural center — once a dump and junkyard, now an interactive art park, campground, and regenerative community garden stewarded by 2,500 volunteers a year. He works at the intersection of land, community, and long-term vision, coordinating with founding donors, government agencies, and Burning Man's board to turn a junkyard into shared infrastructure for the next century of the culture.\n\nBefore Fly Ranch, Matthew co-founded and served as COO of Plotly, scaling the open-source data visualization company to a billion downloads, and led product for Water.org's WaterEquity platform, which has delivered clean water to 9.7 million people through microloans, 98% to women. He's also a Harvard-trained legal researcher whose Supreme Court analysis was cited by the NYT and top law reviews, a Fulbright Scholar, and — outside the org chart — an ordained minister and Zen land steward who has kept a daily meditation practice since 2020.\n\nMatthew's talk explores what it actually takes to hold 5.6 square miles of raw land for a community that reinvents itself every year — the unglamorous mix of permits, patience, soil, and trust that turns a junkyard into sacred ground.",
+      "photo": "pn-matthew-sundquist"
+    },
+    "Zac Cirivello": {
+      "bio": "Zac Cirivello is the General Manager of Fly Ranch, Burning Man Project's 5.6-square-mile high desert property dedicated to creativity, sustainability, and community-driven experimentation. He leads the teams and partnerships that turn Fly Ranch into a living laboratory — balancing ecological preservation with land use, and building the events and infrastructure where artists and visionaries actually get to test ideas.\n\nZac's path to Fly Ranch ran through a decade in James Beard–award kitchens as a classically trained chef, four years building and restoring Black Rock City itself with Burning Man's Department of Public Works, and years producing media and storytelling across the global festival circuit — including Envision, Lucidity, and his own documentary collective, The Bloom Series. He joined Fly Ranch at its earliest stage in 2017, helping shape it from a newly acquired parcel of desert into the campground, art park, and regenerative garden it is today.\n\nZac's talk explores what it takes to run a place built on both radical hospitality and radical infrastructure — the lessons a kitchen and a construction crew can teach you about building culture that lasts.",
+      "photo": "pn-zac-cirivello"
+    },
+    "Jaymie Braun": {
+      "bio": "Jaymie Braun is the Program Manager for Burners Without Borders, Burning Man Project's grassroots, volunteer-driven organization that channels the creativity of local communities into disaster relief and resiliency work around the world. It's a role built on a career-long instinct for turning big ideas into functioning, well-run operations.\n\nBefore Burning Man, Jaymie spent nearly a decade in corporate event marketing and retail leadership at Nordstrom, then pivoted toward deeper community and healing work — serving as Director of Operations at Soltara Healing Center in Costa Rica, holding space for guests in sacred ceremony and trauma-informed care, and later leading community outreach for the Arts Council of Placer County.\n\nJaymie's talk explores what a career spent moving between corporate scale, sacred healing spaces, and disaster relief teaches about building resilient, creative communities — no matter the setting.",
+      "photo": "pn-jaymie-braun"
+    },
+    "Christopher Breedlove": {
+      "bio": "Christopher Breedlove is Burning Man Project's Director of Global Activation, where he leads the organization's work translating radical creativity into civic action around the world. Over nearly 11 years with Burning Man, Christopher built and led Burners Without Borders — the grassroots disaster-relief and community-resiliency arm of the organization — before moving into Director of Civic Activation, a role he held for six years shaping how Burning Man's principles show up in real-world communities.\n\nBefore Burning Man, Christopher spent over a decade as an experiential producer, installation artist, and creative director — designing large-scale work for Electric Forest, running educational programming at Infrasound Music Festival, and co-founding the creative studio Remixed Ink in the Bay Area.\n\nChristopher's talk explores what it takes to move civic engagement from a single event's temporary city into a global, year-round practice — and why disaster relief and radical art-making draw on the same creative muscle.",
+      "photo": "pn-christopher-breedlove"
+    },
+    "Eva Frye": {
+      "bio": "Eva Frye is an experience designer, strategist, storyteller and ocean conservationist. She builds a bridge between people and the more-than-human world with awe and wonder, by letting these creatures speak for themselves. Bioacoustics is the most direct route she's found to people’s hearts. It moves past the intellect and lands in the body.\n\nEva hosts the Climate Shifted Podcast about artivism and psychology in climate movements, and produces events around the globe. Her whale bioacoustic events with Center for Biological Diversity, Project CETI, SFSU, and The Marine Mammal Center sell out and sometimes require second seatings. She brings global working relationships with ecologists, scientists, designers, and artists.",
+      "photo": "pn-eva-frye"
+    },
+    "Mitchell Gomez": {
+      "bio": "Mitchell Gomez is the founder of the Temple of Harm Reduction and the former Executive Director of DanceSafe, one of the country's most established harm-reduction organizations serving music and festival communities. A graduate of New College of Florida and CU Denver's Masters in Urban and Regional Planning program, Mitchell has spent over two decades at the intersection of drug policy, festival culture, and public health — starting as a professional fire spinner in the electronic music scene in the late '90s before becoming one of the field's most cited voices, appearing in Rolling Stone, The Guardian, and books including Fentanyl, Inc. and I Feel Love.\n\nMitchell joined DanceSafe as National Outreach Director in 2014 and was promoted to Executive Director in 2017, building the organization's drug-checking services, peer education programs, and a dedicated harm-reduction outreach vehicle for events like Burning Man. In 2026, after longtime Burning Man harm-reduction provider Zendo Project stepped back from the event, Mitchell launched the Temple of Harm Reduction to fill the gap — an organization launched April 5, 2026, with a long-range mission to build harm reduction into the spiritual fabric of festival communities. Its founding principles: saving a life is holy, harm reduction is a ministry, and the stranger is family.",
+      "photo": "pn-mitchell-gomez"
+    },
+    "Adam Alloy": {
+      "bio": "Adam Alloy is an artist and ideas guy. He’s reimagining a future of community forward, AI assisted systems change to revolutionize the way we problem solve on a local, national, and international level. But he’s mostly a filmmaker and this is all new territory, so he needs help and advice.",
+      "photo": "pn-adam-alloy"
+    },
+    "Mani “trytab”": {
+      "photo": "pn-mani"
+    },
+    "Grover Norquist": {
+      "bio": "Grover Norquist is the founder and president of Americans for Tax Reform (ATR), the influential anti-tax advocacy organization he launched in 1985 at Ronald Reagan's request. ATR works to limit the size and cost of government, opposes higher taxes at the federal, state, and local levels, and supports tax reform aimed at taxing consumed income once at one rate.\n\nNorquist is best known as the architect of the Taxpayer Protection Pledge, which asks candidates for federal and state office to commit in writing to oppose all tax increases — a pledge that, at its peak, has been signed by hundreds of members of Congress and over a thousand state legislators. He also chairs the Wednesday Meeting, a weekly Washington gathering of elected officials, activists, and movement leaders that has been running since 1993 and is widely described as a central hub of the conservative movement.\n\nBorn in 1956 in Sharon, Pennsylvania, Norquist holds an AB and MBA from Harvard University. Over four decades, he has been a central figure in nearly every major U.S. tax reform debate since the Reagan era, and has authored several books on limited government and economic policy.",
+      "photo": "pn-grover-norquist"
+    },
+    "Dr. Liane Gabora": {
+      "bio": "Dr. Liane Gabora is an interdisciplinary cognitive scientist and Full Professor in the Department of Psychology at the University of British Columbia (Okanagan Campus). Her research investigates how creativity works, how minds organize knowledge into coherent worldviews, and how these processes drive cultural evolution. She is known for her work on honing theory, concept combination, cross-domain thinking, and the application of autocatalytic network models to cognition. She has over 200 scholarly publications, and has given invited talks across the world. She has a book forthcoming from Cambridge University Press titled Dawn of the Creative Mind: The Origin and Evolution of Culture and Innovation. In addition to her academic work, she has published eight short stories, and recently completed a novel, Quilandria: A Novel about Minds, Ideas, and Other Worlds.",
+      "photo": "pn-dr-liane-gabora"
+    },
+    "Maryzelle Ungo": {
+      "bio": "Maryzelle is a California-based DJ, vinyl selector, drummer in a punk band, and founder of a Bay Area wellness business, with a soft spot for disco, boogie, funk, soul, and house. Trained in Curanderismo, she serves as a Mujer Medicina del Cacao — bringing deep respect for rhythm, ritual, and community to everything she does.\n\nBeyond music, she’s trained in Curanderismo and serves as a Mujer Medicina del Cacao, bringing a deep respect for rhythm, ritual, and community into everything she does. Whether she’s behind turntables or a drum kit, her sets are groove-driven, eclectic, and built around great records, good energy, and keeping people moving",
+      "photo": "pn-maryzelle-ungo"
+    },
+    "Taylor Andrews “Tay”": {
+      "bio": "Taylor Andrews is the Chief Spark of Rising Sparks, the next-generation community igniting new voices within the Burning Man ecosystem. At the intersection of culture-building, governance innovation, and grassroots organizing, Taylor has spent years cultivating spaces where emerging leaders can experiment, fail forward, and build the future of participatory community.\n\nAs Chief Spark, Taylor leads Rising Sparks' mission to bridge generational knowledge with fresh energy — reimagining what decentralized leadership, radical inclusion, and collective governance can look like in practice. Their work sits at the crossroads of community design and systems thinking, translating Burning Man's ten principles into scalable models for the next era of self-organizing culture.\n\nTaylor's talk explores what it means to lead without hierarchy, why community trust is a currency more valuable than capital, and how the next generation is rewriting the rules of belonging.",
+      "photo": "pn-taylor-andrews"
+    },
+    "Youtian “Splinter” Duan": {
+      "bio": "Youtian \"Splinter\" Duan is an artist, designer, and co-founder of the Soul Garden Art Foundation, where they lead the finance and infrastructure behind large-scale collaborative art — including Ouroboros, the foundation's inflatable art installation debuted at Burning Man 2025. Splinter's practice sits at the intersection of craft and technology: trained in furniture design and fabrication at RISD, digital material systems at Harvard's Graduate School of Design, and tangible interface design at the MIT Media Lab under Hiroshi Ishii.\n\nSplinter co-founded Another.World, a Brooklyn-based studio crafting furniture, objects, and graphics, and has directed exhibitions and publications from Cambridge to New York — including a residency at Colony Gallery and art direction for Harvard GSD faculty research. Their work threads a single question through every medium: how do you build spaces, objects, and organizations that hold a community together?\n\nSplinter's talk explores what it actually takes to turn a piece of art into a functioning nonprofit — the unglamorous, essential work of incorporation, budgets, and grant applications that lets big collaborative visions survive past their first burn.",
+      "photo": "pn-youtian-duan"
+    },
+    "Mario Stepanik": {
+      "bio": "Mario is a PhD student in Neuroscience at Oxford. He is interested in why humans tend to get stuck in repetitive patterns of thought, e.g., in conditions like depression and addiction. His research focuses on modelling non-linear brain dynamics under the influence of psychedelics, which can disrupt entrenched patterns of thought. His ultimate goal is better understanding what role psychedelics, powerful tools to promote free thought, should play in medicine and society.",
+      "photo": "pn-auri-mario"
+    },
+    "Auri": {
+      "bio": "Auri is a researcher and engineer at heart. Having studied Computer Science at University of Birmingham, and now finishing MSc in Software and Systems Security at University of Oxford, while working as an infrastructure software engineer, and later building out a tech startup, he discovered keen interest in neuroscience, and has since used his diverse set of skills to help neuroscientists in Oxford do their work faster, and enable unique experimental designs. Auri's current interests lie in computational modelling of neural behaviour, in order to enable better tools for interfacing with the brain, and ultimately, understanding and alteration of conscious experiences.",
+      "photo": "pn-auri-mario"
+    },
+    "Green Dot Ranger Twilight": {},
+    "Seek Healing": {},
+    "Nikki Vartabedian “Nikki Fiji”": {
+      "bio": "Nikki Vartabedian (aka Nikki Fiji) is a product strategist by day and DJ by night, with a love for bringing people together through music, creativity, and community. Her sets blend house, electronic, indie dance, and whatever else feels good in the moment. She’s part of the Burning Man community through her work with Rising Sparks and is excited to make DJing feel more approachable, playful, and fun for anyone who wants to get behind the decks.",
+      "photo": "pn-nikki-vartabedian"
+    },
+    "Chelsea Borruano": {
+      "bio": "Chelsea is a nonprofit founder, community builder, mental health advocate and empath building social infrastructure for safety and belonging."
+    },
+    "Dr. Naughtilee": {},
+    "Annie Oak": {
+      "bio": "Annie Oak Harrison is a journalist based in San Francisco. She has covered business, science and politics for numerous news organizations including Wired News, Fast Company, Agence France-Presse and several National Public Radio member stations. After working for several years as a technology reporter, Annie began writing about grey market economies. In 2020, Annie co-founded Lucid News where she first served as managing editor. She is now editorial director and founding board member of the nonprofit Lucid News Community Media which manages Lucid News. She has an MS in science reporting from the Columbia University School of Journalism. In 2007, Annie began co-creating companies and organizations under the name Annie Oak. She founded the Women’s Visionary Congress and co-founded its parent organization the Women’s Visionary Council, the first nonprofit for psychedelic women. Recognizing the need to provide a quiet, comfortable space at music festivals, Annie created the Full Circle Tea House as a collaborative community art project. Annie is also the co-founder of Take 3 Presents, a San Francisco-based event production company that produces immersive art experiences. A long-time public health activist, Annie develops risk reduction strategies for event organizers.",
+      "photo": "pn-annie-oak-harrison"
+    },
+    "Trevor Getsla": {
+      "bio": "Trevor is a bodyworker, embodiment teacher, and somatic therapist whose path began with a childhood shaped by ADHD and dyslexia — differences he came to see as sources of a distinct, creative perspective rather than obstacles. That early curiosity about life led him deep into martial arts (Aikido, Brazilian Jiu-Jitsu, medical qi-gong) and eventually into environmental science, clinical bodywork, and somatic psychology, with movement and embodiment as his throughline.\n\nSince 2004, Trevor has practiced with Midline Bodywork in Santa Cruz, and since 2007 has taught at the Midline School of Integrative Bodywork, alongside five years of training with the Hakomi Institute in mindfulness-based therapy. His work sits at the intersection of structural integration, embodiment practice, psychedelics, and modern somatic therapy — all organized around what he calls a core principle: that therapeutic work exists to support our innate wholeness as a moment-by-moment \"way of being.\"\n\nThat inquiry has taken him across Eastern contemplative traditions and Indigenous practices of the Americas, building cross-cultural relationships and deep study alongside teachers across the multicultural Bay Area landscape where he grew up. Psychedelics entered his life in his teenage years and have remained a throughline ever since — one thread among several, alongside dance, functional fitness, spiritual tradition, and earth-based shamanic practice, in a lifelong exploration of consciousness. That exploration has found a natural home in the Burning Man community, whose art and transformational culture he has come to deeply love.\n\nTrevor's talk explores what it means to build a practice — and a life — around the body as the ground for healing: how movement, mindfulness, and prayer converge into a single path when you follow your curiosity far enough.",
+      "photo": "pn-trevor-getsla"
+    },
+    "Pastor Dave": {
+      "bio": "Pastor Dave Hodges is the founder of the Church of Ambrosia and pastor of Zide Door, the Church of Entheogenic Plants in Oakland — now the world's largest psychedelic church, with over 135,000 members who receive psilocybin mushrooms and cannabis as sacrament.\n\nLong before he was a pastor, Dave was a Silicon Valley technologist: he holds a U.S. patent (8,607,328) for automated PC-repair systems, and spent over a decade as CTO/Web Guru at PRx Inc. and CTO at CyberPress. That technical career ran in parallel with two decades of cannabis activism — founding San Jose's first medical marijuana collective in 2009, the All American Cannabis Club, and SaveCannabis.org, directing the 2014 \"Weed for Votes\" campaign, and serving over a decade as a Policy Advisor helping write cannabis-related city and state ballot initiatives.\n\nThat activist streak is what led to Zide Door: what started as a marijuana church in 2019 became something else entirely after a mushroom experience Dave describes as a life-altering vision — three golden beings who told him what he was meant to do. After Oakland police raided the church in 2020, seizing cash and product, membership surged rather than shrinking, and the church now counts more than 135,000 members. Earlier this year, when longtime Burning Man harm-reduction partner Zendo Project stepped back from the event, the church's ecosystem responded again — Dave's peers in the psychedelic-church world, including Mitchell Gomez, launched the Temple of Harm Reduction to fill the gap, a project Dave has supported and spoken alongside at Zide Door's own conferences.\n\nDave continues to host guided high-dose sessions, annual conferences like Spirituality & Beyond, and Easter sermons on purpose, healing, and consciousness — while remaining a prominent, if controversial, voice for religious-liberty arguments around entheogenic plants, earning the Forbes nickname \"Prophet of Shroom.\"",
+      "photo": "pn-pastor-dave"
+    },
+    "Rick Doblin": {
+      "bio": "Rick Doblin, Ph.D., is the founder and president of the Multidisciplinary Association for Psychedelic Studies (MAPS), the organization he built in 1986 to move psychedelic-assisted therapy from the fringes of drug policy into mainstream medicine. He holds a doctorate in Public Policy from Harvard's Kennedy School of Government, where he wrote his dissertation on the regulation of the medical uses of psychedelics and marijuana.\n\nFor nearly four decades, Doblin has pursued a singular mission: developing legal contexts for the beneficial uses of psychedelics, primarily as prescription medicines, but also for the personal growth of otherwise healthy people. His research on MDMA-assisted therapy for PTSD pushed the substance through years of clinical trials and FDA review — work that, despite a 2024 regulatory setback, continues to reshape how the medical and scientific establishment think about trauma treatment. In 2026, MAPS announced a formal research partnership with Columbia University to study how practitioners are facilitating MDMA-assisted therapy, extending that work into new territory.\n\nDoblin's talk explores what it takes to keep pushing an idea decades before the world is ready for it — and why healing trauma at scale may be one of the most important unfinished projects of our time.",
+      "photo": "pn-rick-doblin"
+    }
+  },
   "days": [
+    {
+      "day": "Mon",
+      "name": "Monday",
+      "date": "2026-08-31",
+      "rows": [
+        [
+          "3p",
+          "Feeding Black Rock City",
+          "Charles Michel",
+          "Talk",
+          {
+            "end": "4p",
+            "people": [
+              "Charles Michel"
+            ],
+            "about": "Black Rock City is one of the most ambitious temporary cities ever created — yet beyond art, energy and mobility lies an overlooked system: food. From regenerative sourcing and collaborative kitchens to compost, waste reduction, and shared resources between camps, Charles proposes food as critical civic infrastructure, and introduces the emerging BRC Food Systems initiative."
+          }
+        ],
+        [
+          "4p",
+          "Engineering Reality: Propaganda and the Psychedelic Story",
+          "Lindsay Kent",
+          "Talk",
+          {
+            "end": "5p",
+            "people": [
+              "Lindsay Kent"
+            ],
+            "about": "What if one of the most powerful technologies for changing consciousness isn't a drug at all—but a story?\n\nFilmmaker, author and psychedelic historian Lindsay Kent traces the strange history of how stories about altered states have been used to shape American reality, from Harry Anslinger and the war on drugs to MKUltra, psychedelic prohibition and today's renaissance. But Burning Man offers a very different experiment: tens of thousands of people collectively agreeing, for one week, to create a reality that didn't exist before.\n\nDrawing from years of research into psychedelic history as well as her own experiences inside psychedelic culture, Kent explores propaganda, synchronicity, cognitive liberty and the strange feedback loop between imagination and experience. If human beings can be taught to fear certain states of consciousness, can we also consciously create new stories about what's possible?"
+          }
+        ]
+      ]
+    },
     {
       "day": "Tue",
       "name": "Tuesday",
       "date": "2026-09-01",
       "rows": [
-        ["9:30a", "Sound Bowl Ceremony", "Ling", "Practice"],
-        ["10:30a", "Morning Yoga", "Maryzelle", "Practice"],
-        ["12p", "Epigenetics and Stem Cells Reprogramming", "Anastasia Miron", "Talk"],
-        ["1p", "Nobody's Coming to Save You", "Micah Baylor", "Talk"],
-        ["2p", "Off Grid, On Mesh Network", "Bryan Watson", "Talk"],
-        ["3p", "Your Camp's Guide to Energy Independence", "David Hua & Marcus De Paula", "Talk"],
-        ["4p", "Fly Ranch x Burners Without Borders", "Matt, Zac, Jaymie & Breedlove", "Talk"],
-        ["5p", "Talent Show", "Everyone welcome", "Show"],
-        ["6:30p", "Whale Meditation", "Eva Frye", "Practice"],
-        ["7:30p", "Harm Reduction as a Spiritual Practice", "Mitchell Gomez", "Talk"],
-        ["8:30p", "The Non-Binary State Solution", "Adam Alloy", "Talk"],
-        ["9p", "DJ Set", "Mani", "Music"]
+        [
+          "9:30a",
+          "Sound Bowls",
+          "Lei Ling “Ling”",
+          "Practice",
+          {
+            "end": "10:30a",
+            "people": [
+              "Lei Ling “Ling”"
+            ]
+          }
+        ],
+        [
+          "12p",
+          "Epigenetics and Stem Cells reprogramming / evidence based longevity",
+          "Anastasia Miron",
+          "Talk",
+          {
+            "end": "1p",
+            "people": [
+              "Anastasia Miron"
+            ],
+            "about": "Aging is not a destiny. It is a program. And programs can be rewritten. Epigenetic clocks are now precise enough to measure biological age down to the tissue level; stem cell engineering is restoring function in systems once thought irreversible. This chamber convenes the researchers doing the hard, exacting work of understanding what drives cellular aging — and what can slow it, reverse it, or render it beside the point."
+          }
+        ],
+        [
+          "1p",
+          "Nobody's Coming to Save You (And They're Billing You For It)",
+          "Micah Baylor “Bolognese”",
+          "Talk",
+          {
+            "end": "2p",
+            "people": [
+              "Micah Baylor “Bolognese”"
+            ],
+            "about": "Knowing how to read who's ripping you off in your health insurance plan. Micah Baylor — Health Insurance Angel, serving the good people of Playa."
+          }
+        ],
+        [
+          "2p",
+          "Off the Grid, On the Network: Your Guide to Mesh",
+          "Bryan Watson",
+          "Talk",
+          {
+            "end": "3p",
+            "people": [
+              "Bryan Watson"
+            ],
+            "about": "What's a mesh network? How does it work? How do you set up your first device? No tech background required. Learn why mesh matters — decentralized, resilient, community-owned — how the daisy-chain concept actually works, and walk out ready to join one. Bring questions."
+          }
+        ],
+        [
+          "3p",
+          "Solar Without the Overwhelm: Your Camp's Guide to Energy Independence",
+          "David Hua “Chairman Bao” & Marcus De Paula “Next Level”",
+          "Talk",
+          {
+            "end": "4p",
+            "people": [
+              "David Hua “Chairman Bao”",
+              "Marcus De Paula “Next Level”"
+            ],
+            "about": "Want your camp — or your personal setup — to run on pure solar? Real-world steps to go green: what equipment actually works, how to size your system without drowning in math, common mistakes to avoid, and how to get your whole camp on board. Practical, no-bullshit guidance for Playa energy independence."
+          }
+        ],
+        [
+          "4p",
+          "Fly Ranch × Burners Without Borders",
+          "Matt, Zac, Jaymie & Breedlove",
+          "Talk",
+          {
+            "end": "5p",
+            "people": [
+              "Matthew Sundquist",
+              "Zac Cirivello",
+              "Jaymie Braun",
+              "Christopher Breedlove"
+            ]
+          }
+        ],
+        [
+          "5p",
+          "Talent Show",
+          "Everyone welcome",
+          "Show",
+          {
+            "end": "6:30p"
+          }
+        ],
+        [
+          "6:30p",
+          "Whale Meditation",
+          "Eva Frye",
+          "Practice",
+          {
+            "end": "7:30p",
+            "people": [
+              "Eva Frye"
+            ],
+            "about": "A ~30-minute spatial audio journey built from humpback whale bubble-net feeding recordings from Gitga'at territory, BC. A whale group spirals upward through its own curtain of bubbles, coordinating with feeding calls and surfacing as one. Spatial audio places listeners inside the pod's acoustic world — from first call to final breach."
+          }
+        ],
+        [
+          "7:30p",
+          "Harm Reduction as a Spiritual Practice — building a post-prohibition world",
+          "Mitchell Gomez",
+          "Talk",
+          {
+            "end": "8:30p",
+            "people": [
+              "Mitchell Gomez"
+            ]
+          }
+        ],
+        [
+          "8:30p",
+          "The Non-Binary State Solution",
+          "Adam Alloy",
+          "Talk",
+          {
+            "end": "9p",
+            "people": [
+              "Adam Alloy"
+            ]
+          }
+        ],
+        [
+          "9p",
+          "DJ trytab",
+          "Mani “trytab”",
+          "Music",
+          {
+            "end": "10p",
+            "people": [
+              "Mani “trytab”"
+            ],
+            "about": "Through intricate textures, unexpected rhythms, and moments of euphoric self-awareness, trytab hopes to recreate the feeling of being young in a bedroom with your best friends, melting into each other until the music says enough on its own. He hopes you leave a little softer than when you arrived."
+          }
+        ]
       ]
     },
     {
@@ -42,10 +328,31 @@
       "name": "Wednesday",
       "date": "2026-09-02",
       "rows": [
-        ["9:30a", "Cacao Ceremony", "Maryzelle Ungo", "Practice"],
-        ["10:30a", "Yoga", "Morning practice", "Practice"],
-        ["12p", "Feeding Black Rock City", "Charles Michel", "Talk"],
-        ["7:30p", "DJ Set", "Maryzelle Ungo", "Music"]
+        [
+          "12p",
+          "The Creative Muse: What She Is and How to Lure Her In",
+          "Dr. Liane Gabora",
+          "Talk",
+          {
+            "end": "1p",
+            "people": [
+              "Dr. Liane Gabora"
+            ],
+            "about": "Creators speak of a force that works through them, dropping ideas into their minds, with little effort on their own part. What is the creative muse: does it come from within the creator, from the creator’s environment, or somewhere else? This talk will explore what the creative muse is, what we know about it (and what we don’t), as well as how to beckon her into your own life. We’ll also look at the potentially therapeutic and transformative nature of creativity, and why creativity is particularly important in times of change, such as the present."
+          }
+        ],
+        [
+          "6:30p",
+          "DJ set",
+          "Maryzelle Ungo",
+          "Music",
+          {
+            "end": "7:30p",
+            "people": [
+              "Maryzelle Ungo"
+            ]
+          }
+        ]
       ]
     },
     {
@@ -53,26 +360,128 @@
       "name": "Thursday",
       "date": "2026-09-03",
       "rows": [
-        ["10:30a", "Yoga", "Morning practice", "Practice"],
-        ["12p", "Organizing for a Free Society", "Grover Norquist", "Talk"],
+        [
+          "10:30a",
+          "Morning Yoga",
+          "Maryzelle Ungo",
+          "Practice",
+          {
+            "end": "11:30a",
+            "people": [
+              "Maryzelle Ungo"
+            ]
+          }
+        ],
+        [
+          "12p",
+          "Organizing for a Free Society",
+          "Grover Norquist",
+          "Talk",
+          {
+            "end": "1p",
+            "people": [
+              "Grover Norquist"
+            ]
+          }
+        ],
         [
           "1p",
-          "Rising Sparks, the Next Generation",
-          "Taylor \"Tay\" Andrews",
-          "Talk"
+          "Rising Sparks, Igniting the Next Generation",
+          "Taylor Andrews “Tay”",
+          "Talk",
+          {
+            "end": "1:30p",
+            "people": [
+              "Taylor Andrews “Tay”"
+            ],
+            "about": "Rising Sparks, Igniting the Next Generation"
+          }
         ],
         [
           "2p",
           "Building for Burning: The Artist's Reality",
-          "Youtian \"Splinter\" Duan",
-          "Talk"
+          "Youtian “Splinter” Duan",
+          "Talk",
+          {
+            "end": "3p",
+            "people": [
+              "Youtian “Splinter” Duan"
+            ]
+          }
         ],
-        ["3p", "Time & Space of Whole-Brain Dynamics", "Mario Stepanik & Aurimas Blažulionis", "Talk"],
-        ["4p", "One Brain Per Customer", "Green Dot Ranger Twilight", "Talk"],
-        ["6p", "Healing Workshop", "Seek Healing", "Workshop"],
-        ["7p", "DJ Workshop", "Nikki Vartabedian", "Workshop"],
-        ["8p", "DJ Set", "Nikki Vartabedian", "Music"],
-        ["9p", "PN Presents: Nectarpalooza!", "Until 4am", "Party"]
+        [
+          "3p",
+          "Time & space of whole-brain dynamics: how music and psychedelics move our minds",
+          "Mario Stepanik & Auri",
+          "Talk",
+          {
+            "end": "4p",
+            "people": [
+              "Mario Stepanik",
+              "Auri"
+            ],
+            "about": "Is the brain a wax tablet, an iceberg, a theater or a computer? It may be none of these, but a whirlpool instead. Brains, like whirlpools, are in continuous flux. They settle into states that remain stable for a while (like whirls), but rearrange constantly in response to external input. Without the right kind of input, both brains and whirlpools would cease to be. A major challenge in neuroscience is figuring out how to capture these dynamics: what kind of flux makes the healthy brain? What happens when our brains stop flowing as they should? How can we keep them moving? Music and psychedelics, two quintessentially human healing activities, may help us answer these questions. Join us for two research case studies and a lot of speculation!"
+          }
+        ],
+        [
+          "4p",
+          "One Brain Per Customer",
+          "Green Dot Ranger Twilight",
+          "Talk",
+          {
+            "end": "5:30p",
+            "people": [
+              "Green Dot Ranger Twilight"
+            ],
+            "about": "A humorously serious workshop on creating psychedelic journeys while minimizing risks, plus Q&A."
+          }
+        ],
+        [
+          "6p",
+          "Healing workshop",
+          "Seek Healing",
+          "Workshop",
+          {
+            "end": "7:30p",
+            "people": [
+              "Seek Healing"
+            ]
+          }
+        ],
+        [
+          "7:30p",
+          "DJ workshop",
+          "Nikki Vartabedian “Nikki Fiji”",
+          "Workshop",
+          {
+            "end": "8:30p",
+            "people": [
+              "Nikki Vartabedian “Nikki Fiji”"
+            ]
+          }
+        ],
+        [
+          "8:30p",
+          "DJ set",
+          "Nikki Vartabedian “Nikki Fiji”",
+          "Music",
+          {
+            "end": "9:30p",
+            "people": [
+              "Nikki Vartabedian “Nikki Fiji”"
+            ]
+          }
+        ],
+        [
+          "9:30p",
+          "Da Palenque Norte Presents: Nectarpalooza",
+          "Seven sets",
+          "Party",
+          {
+            "end": "3:30a",
+            "about": "The lineup: 9:30 pm PPPuPu; 10:30 pm Cursive; 11:30 pm Blue & MyKym; 12:30 am Nectar; 1:30 am Breej & Saint Nick; 2:30 am Monacle; 3:30 am Tryptonic."
+          }
+        ]
       ]
     },
     {
@@ -80,14 +489,102 @@
       "name": "Friday",
       "date": "2026-09-04",
       "rows": [
-        ["10:30a", "Yoga", "Morning practice", "Practice"],
-        ["12p", "The Emotional Trip", "Chelsea Borreauano", "Talk"],
-        ["1p", "Psychedelic Wisdom & the Medicine of Change", "Dr. Naughtilee", "Talk"],
-        ["2p", "Title to be announced", "Annie Oak", "Talk"],
-        ["3p", "Skilled Bodywork in Psychedelic Guiding", "Trevor Getsla", "Talk"],
-        ["4p", "Lessons from 30g & the Psychedelic Church", "Dave Hodges (Pastor Dave)", "Talk"],
-        ["5p", "Psychedelic Research Update, with Q&A", "Rick Doblin PhD", "Talk"],
-        ["6p", "The Tipsy Troll Comedy Show", "Comedy", "Show"]
+        [
+          "10:30a",
+          "Morning Yoga",
+          "Maryzelle Ungo",
+          "Practice",
+          {
+            "end": "11:30a",
+            "people": [
+              "Maryzelle Ungo"
+            ]
+          }
+        ],
+        [
+          "12p",
+          "The Emotional Trip",
+          "Chelsea Borruano",
+          "Talk",
+          {
+            "end": "1p",
+            "people": [
+              "Chelsea Borruano"
+            ],
+            "about": "Emotions constantly alter our consciousness. Fear changes what we see. Desire changes what we seek. Grief bends time. Awe changes our sense of scale.\n\nThe Emotional Trip is a playful, participatory exploration of the realities our emotions create. Through movement, reflection, and connection, we'll get curious about the emotions we seek, the ones we avoid, and what might happen when we stop treating difficult feelings as problems to solve and start treating them as portals worth exploring."
+          }
+        ],
+        [
+          "1p",
+          "Psychedelic Wisdom & the Medicine of Change",
+          "Dr. Naughtilee",
+          "Talk",
+          {
+            "end": "2p",
+            "people": [
+              "Dr. Naughtilee"
+            ]
+          }
+        ],
+        [
+          "2p",
+          "More Than Just OG: The History of Camp Soft Landing",
+          "Annie Oak",
+          "Talk",
+          {
+            "end": "3p",
+            "people": [
+              "Annie Oak"
+            ],
+            "about": "Annie Oak, the founder of Camp Soft Landing, will talk about the history of the camp and its unique social structures that can help efficiently organize other camps and communities outside the Burn."
+          }
+        ],
+        [
+          "3p",
+          "The Journey of Touch: Skilled Bodywork in Psychedelic Guiding",
+          "Trevor Getsla",
+          "Talk",
+          {
+            "end": "4p",
+            "people": [
+              "Trevor Getsla"
+            ],
+            "about": "A lively conversation on the role bodywork and movement therapy play within the evolving models of psychedelic guiding. Trevor is a Structural Integration Practitioner from Santa Cruz, California."
+          }
+        ],
+        [
+          "4p",
+          "Lessons from 30g & the Psychedelic Church",
+          "Pastor Dave (Dave Hodges)",
+          "Talk",
+          {
+            "end": "5:30p",
+            "people": [
+              "Pastor Dave"
+            ]
+          }
+        ],
+        [
+          "5:30p",
+          "Psychedelic Research Update, with Q&A",
+          "Rick Doblin",
+          "Talk",
+          {
+            "end": "7p",
+            "people": [
+              "Rick Doblin"
+            ]
+          }
+        ],
+        [
+          "7p",
+          "The Tipsy Troll Comedy Show",
+          "Comedy",
+          "Show",
+          {
+            "end": "8:30p"
+          }
+        ]
       ]
     }
   ]
