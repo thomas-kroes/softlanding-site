@@ -97,9 +97,10 @@
   }
 
   // ---------------------------------------------------------- the home hero
-  // Four chapters that play once through on wide screens. The brushed ensō
-  // is the timer: each chapter draws its quarter of the circle while it is
-  // on screen, and the circle closes as the last one ends. Resting the
+  // Four chapters that play round and round on wide screens. The brushed
+  // ensō is the timer: each chapter draws its quarter of the circle while it
+  // is on screen; the circle closes as the last one ends, and a fresh one
+  // begins with the first. Resting the
   // pointer on the words holds the show (and the brush) where it is; it
   // carries on from there when the pointer leaves. Clicking a chapter,
   // pressing pause or moving into the hero with the keyboard stops the show.
@@ -107,9 +108,9 @@
   // the hero is off screen or the tab is hidden.
   var hero = $('[data-hero]');
   if (hero) {
-    // How long each chapter stays, in ms. The first gets a beat longer, for
-    // taking in the page.
-    var DURATION = [7000, 6000, 6000, 6000];
+    // How long each chapter stays, in ms. The very first gets a beat longer,
+    // for taking in the page.
+    var FIRST = 7000, EACH = 6000;
     var wide = window.matchMedia('(min-width: 901px)');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var chapters = $$('[data-ch]', hero);
@@ -122,7 +123,7 @@
     var arc = $('.enso-arc', hero);
     var LAST = chapters.length - 1;
     var SHARE = 100 / chapters.length;
-    var step = 0, playing = false, holding = false, inView = true, brush = null;
+    var step = 0, playing = false, holding = false, inView = true, brush = null, fresh = true;
 
     var show = function (n, animate) {
       step = n;
@@ -150,12 +151,11 @@
       lift();
       brush = arc.animate(
         [{ strokeDashoffset: 100 - step * SHARE }, { strokeDashoffset: 100 - (step + 1) * SHARE }],
-        { duration: DURATION[step] || 6000, easing: 'linear', fill: 'forwards' }
+        { duration: fresh ? FIRST : EACH, easing: 'linear', fill: 'forwards' }
       );
       brush.onfinish = function () {
-        // The circle is closed; leave it drawn and stop.
-        if (step >= LAST) { lift(); setPlaying(false); return; }
-        show(step + 1, true);
+        fresh = false;
+        show(step >= LAST ? 0 : step + 1, true);
         draw();
       };
       sync();
@@ -169,6 +169,7 @@
     };
     var start = function () {
       lift();
+      fresh = true;
       if (!wide.matches || still || !arc.animate) { setPlaying(false); show(0, false); return; }
       later.forEach(function (el) { el.hidden = false; });
       show(0, false);
@@ -178,7 +179,6 @@
 
     play.addEventListener('click', function () {
       if (playing) { setPlaying(false); return; }
-      if (step >= LAST && !brush) show(0, true);
       setPlaying(true);
     });
     goes.forEach(function (b, k) {

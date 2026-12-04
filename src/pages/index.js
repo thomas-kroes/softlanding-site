@@ -8,11 +8,13 @@ import { dayRange } from '../program.js';
 
 // ---------------------------------------------------------------- the hero
 // Four chapters, one photo each. On wide screens site.js turns this into a
-// slideshow: every eight seconds the next chapter fades in and the brushed
-// ensō draws a little further, closing on the last one. It plays once, stops
-// on hover, and stops for good once a visitor clicks a chapter, presses pause
-// or moves into the hero with the keyboard. Without JavaScript, and on phones,
-// only the first chapter shows, as a still.
+// slideshow that goes round and round: the brushed ensō draws a quarter of
+// itself while each chapter is on screen (seven seconds for the very first,
+// six after that), and the next chapter fades in as each quarter is done. It
+// holds while the pointer rests on the words, and stops for good once a
+// visitor clicks a chapter, presses pause or moves into the hero with the
+// keyboard. Without JavaScript, and on phones, only the first chapter shows,
+// as a still.
 
 const SLIDES = [
   ['tea-pour', 'Hands pouring tea into blue and white cups beside jars of loose-leaf tea'],
