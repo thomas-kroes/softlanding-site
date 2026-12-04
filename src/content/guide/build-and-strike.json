@@ -1,0 +1,195 @@
+{
+  "slug": "build-and-strike",
+  "title": "Build, strike and gear sort",
+  "nav": "Build and strike",
+  "summary": "How camp goes up at build, comes down at strike, and is sorted and stored between years, and how to take part in each.",
+  "lede": "Camp is built from nothing every year, taken down at the end, and sorted and stored until next time. This page covers build week, strike, gear sort and storage, and how to take part.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Build week", "Usually Monday to Saturday, the week before the event opens"],
+        ["Strike", "Required of every camper. Its days and hours are set each year"],
+        ["Gear sort", "Usually a spring weekend in Empire, Nevada"],
+        ["Sign up", "In the member app: [build arrival](members:build) and [strike](members:strike)"]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Soft Landing stands on the playa, the dry lakebed in the Nevada desert where Burning Man builds Black Rock City each year. The build crew raises camp from nothing before the event. At the end, every camper helps take it down: that's strike. Between years our gear sits in storage, and a crew sorts and restocks it at gear sort."
+    },
+    { "type": "h2", "text": "Build week", "id": "build" },
+    {
+      "type": "p",
+      "text": "Build week usually runs Monday to Saturday in the week before the event opens. The build crew puts up the shade, the Palenque Norte tent, the teahouse, the Love Kitchen and the shower, so camp is ready when everyone else arrives. It takes about 20 to 30 people, and build especially needs people who can stay three to six days."
+    },
+    {
+      "type": "p",
+      "text": "No strength or construction experience is needed. Meals are planned around dietary needs."
+    },
+    {
+      "type": "p",
+      "text": "Build week in {campYear}: [DATE]"
+    },
+    { "type": "h3", "text": "What build crew get" },
+    {
+      "type": "list",
+      "items": [
+        "An early arrival pass (a Setup Access Pass, or SAP), so you can come in before the gates open",
+        "All your food and water during build week",
+        "Shift credit, in years when build counts toward your shifts: the earlier you arrive, the more it counts. That's set each year, and the member app shows what each arrival day is worth. [Shifts](/guide/shifts/) explains what counts.",
+        "Time to settle in before the event begins"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Camp doesn't pay for your travel to the event."
+    },
+    { "type": "h3", "text": "Early arrival passes" },
+    {
+      "type": "p",
+      "text": "Build spots are limited. The build lead confirms who comes and when, and hands out the early arrival passes. [How many early arrival passes there are, and when the build lead hands them out]"
+    },
+    { "type": "h3", "text": "Choosing your build arrival" },
+    {
+      "type": "steps",
+      "items": [
+        "Open [build arrival](members:build) in the member app and choose the day you'll arrive. It shows what each day counts for.",
+        "Add your contact details, dietary needs and allergies, and a note for the build lead if you need one.",
+        "The build lead gets in touch to confirm your days and your pass.",
+        "Once you're confirmed, pay your dues. See [Dues](/guide/dues/)."
+      ]
+    },
+    {
+      "type": "action",
+      "text": "Choose your build arrival",
+      "href": "members:build",
+      "note": "Spots are limited. Wait for the build lead to confirm before you pay your dues."
+    },
+    {
+      "type": "p",
+      "text": "If getting there early is what stops you, tell the build team; they may be able to help. Questions about build go to [Build crew address]."
+    },
+    { "type": "h3", "text": "What a build week looks like" },
+    {
+      "type": "p",
+      "text": "This is how a recent build week went, wind permitting:"
+    },
+    {
+      "type": "table",
+      "head": ["Day", "What goes up"],
+      "rows": [
+        ["Monday", "Bless and flag the space, take in the trailer, start the community shade"],
+        ["Tuesday", "The Palenque Norte tent"],
+        ["Wednesday", "The teahouse and the Love Kitchen"],
+        ["Thursday", "The big tents"],
+        ["Friday", "Decorate the teahouse and Palenque Norte"],
+        ["Saturday", "Finish the shade, set up the shower, signs and flags, and soft-open the teahouse"]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "On that build, the day started with breakfast around 8. The crew worked in three blocks, morning, late afternoon and evening under lights, and rested through the hottest part of the day. Each person worked two of the three."
+    },
+    { "type": "h3", "text": "Buying things for build" },
+    {
+      "type": "p",
+      "text": "Anything you buy for build or gear sort needs the build lead's approval first, or camp can't pay you back. Use the camp debit card where you can; otherwise you're repaid by Zelle. Keep your receipts."
+    },
+    { "type": "h2", "text": "Strike", "id": "strike" },
+    {
+      "type": "p",
+      "text": "Strike is taking camp down at the end of the event and clearing every bit of MOOP (matter out of place: anything left behind that doesn't belong in the desert) from our ground."
+    },
+    {
+      "type": "note",
+      "tone": "important",
+      "text": "Strike is required. Every camper helps, so don't plan to leave before it's done unless you have to. If you must leave before strike and will need to drive out, tell camp when you arrive, before you set up."
+    },
+    { "type": "h3", "text": "Why it matters" },
+    {
+      "type": "p",
+      "text": "Burning Man asks every camp to leave no trace, and strike is how we return our patch of playa to the way we found it. It also sets up next year's build: every piece packed into its spot in the trailer is a piece the build crew can find. Strike has got easier every year since camp got its own trailer in 2024, and it works best when everyone works as a team and talks to each other."
+    },
+    { "type": "h3", "text": "How strike goes" },
+    {
+      "type": "p",
+      "text": "Strike starts before the event ends. The Palenque Norte tent comes down first. Then each pod takes down its own shade and stages the parts by the trailer. After that come the teahouse and the Love Kitchen, packing the trailer, and a final MOOP sweep of our ground."
+    },
+    {
+      "type": "p",
+      "text": "A dedicated strike crew stays to the very end, and the strike leads and crew make the decisions once the event is over. One perk is an easy exodus, the drive out of Black Rock City at the end: leaving once the crowds had gone, in 2025 it took the crew about 20 minutes from camp to pavement."
+    },
+    {
+      "type": "yearly",
+      "text": "Strike's days and hours, and what working it earns, are set each year. The member app shows both when you sign up for strike."
+    },
+    { "type": "h3", "text": "Signing up for strike" },
+    {
+      "type": "p",
+      "text": "Strike sign-up usually opens in June, with shifts and dues. Choose the strike shifts you'll work in the member app, and add a note if you need to. Signing up early helps the strike leads plan."
+    },
+    {
+      "type": "action",
+      "text": "Sign up for strike",
+      "href": "members:strike"
+    },
+    {
+      "type": "p",
+      "text": "Questions about strike go to [Strike crew address]."
+    },
+    { "type": "h3", "text": "Tips from past strikes" },
+    {
+      "type": "list",
+      "items": [
+        "When you take down shade, leave a ratchet strap on each lag (the big screw-in stakes that anchor shade) until the lags are pulled. Bare lags are much harder to find.",
+        "Pack every piece in its set spot in the trailer.",
+        "Leftover food is often given away during strike, and ice sales carry on for a couple of days.",
+        "Some streets keep partying at night, and watching the city come apart can be hard. Look after each other."
+      ]
+    },
+    { "type": "h2", "text": "Gear sort", "id": "gear-sort" },
+    {
+      "type": "p",
+      "text": "Gear sort is a weekend, usually in April or May, at camp's storage in Empire, Nevada. Volunteers sort, organise, record and restock camp's supplies before the trip to the playa, and sometimes improve the trailer, so artistic skills are welcome."
+    },
+    {
+      "type": "p",
+      "text": "Camp pays for your lodging and food at gear sort, but not your travel. If you carry a significant load of camp gear to or from it, camp pays for your gas."
+    },
+    {
+      "type": "p",
+      "text": "Gear sort doesn't count as a shift and doesn't lower your dues. If that's a financial hardship, ask camp leadership about a compromise."
+    },
+    {
+      "type": "p",
+      "text": "Camp plans to move to one gear sort every two years, and to do as much sorting as possible at strike, to save trips and money."
+    },
+    {
+      "type": "yearly",
+      "text": "Whether there's a gear sort this year, and its date, are published each February with the rest of the camp year in [The camp year](/guide/the-camp-year/). Sign up ahead so the crew can plan lodging and food: [How to sign up for gear sort]."
+    },
+    { "type": "h2", "text": "Storage", "id": "storage" },
+    {
+      "type": "p",
+      "text": "Between years, camp's gear is kept in storage in Empire, Nevada, and travels to and from the playa in camp's own trailer. Dues pay for storing and moving it."
+    },
+    {
+      "type": "p",
+      "text": "[Whether campers can store their own gear with camp's, and who to ask]. Questions about storage go to [Gear storage address]."
+    },
+    { "type": "h2", "text": "Questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Where do build crew go when they arrive?", "[Where build crew go when they arrive, and who meets them]"],
+        ["Does camp feed the strike crew?", "[Whether camp provides food for the strike crew]"],
+        ["What if I miss a strike shift I signed up for?", "[What happens if you miss a strike shift]"],
+        ["Does build count toward my shifts?", "It can. Whether build counts can depend on how big camp is that year, so it's set each year. When it does, the earlier you arrive, the more it counts, and the member app shows what each arrival day is worth. [Shifts](/guide/shifts/) explains what counts toward your total."]
+      ]
+    }
+  ],
+  "related": ["shifts", "roles", "dues", "arriving"]
+}

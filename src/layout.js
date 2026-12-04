@@ -9,7 +9,8 @@ const NAV = [
   ['teahouse', '/teahouse/', 'Teahouse'],
   ['pn', '/palenque-norte/', 'Palenque Norte'],
   ['story', '/our-story/', 'Our story'],
-  ['join', '/camp-with-us/', 'Camp with us']
+  ['join', '/camp-with-us/', 'Camp with us'],
+  ['guide', '/guide/', 'Guide']
 ];
 
 const PERSON = raw('<svg class="ic" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 17.5c1.2-3.3 3.6-5 6.5-5s5.3 1.7 6.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>');
@@ -91,7 +92,7 @@ ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hi
 </div>
 <div class="ftr-cols">
 <nav aria-label="Visit"><p class="eyebrow">Visit</p><a href="/teahouse/">Teahouse</a><a href="/palenque-norte/">Palenque Norte</a><a class="ftr-more" href="/palenque-norte/${site.programYear}/">The ${site.programYear} program</a></nav>
-<nav aria-label="Camp"><p class="eyebrow">Camp</p><a href="/camp-with-us/">Camp with us</a><a class="ftr-more" href="/camp-with-us/#meet">Meet us</a><a href="${membersUrl}">Camper sign-in</a></nav>
+<nav aria-label="Camp"><p class="eyebrow">Camp</p><a href="/camp-with-us/">Camp with us</a><a class="ftr-more" href="/camp-with-us/#meet">Meet us</a><a href="/guide/">The camper Guide</a><a class="ftr-more" href="/guide/dispatches/">Past newsletters</a><a href="${membersUrl}">Camper sign-in</a></nav>
 <nav aria-label="About"><p class="eyebrow">About</p><a href="/our-story/">Our story</a><a href="/donate/">Donate</a><a class="ftr-more" href="/donate/#where">Where the money goes</a></nav>
 <div><p class="eyebrow">Write to us</p><a href="${mail('info')}">${site.email.info}</a><a href="${mail('care')}">${site.email.care}</a>
 <span class="ftr-social"><a href="${site.social.facebook}">Facebook</a><a href="${site.social.youtube}">YouTube</a></span></div>

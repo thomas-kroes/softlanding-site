@@ -1,0 +1,158 @@
+{
+  "slug": "love-kitchen",
+  "title": "The Love Kitchen and Supper Club",
+  "nav": "Love Kitchen",
+  "summary": "Camp's shared kitchen: what it has, its house rules, the coolers and ice, how to wash up, and how Supper Club shares dinners. There's no meal plan.",
+  "lede": "The Love Kitchen is camp's shared kitchen and the warm heart of Soft Landing. It isn't a meal plan: you bring and cook your own food, and Supper Club is how campers share dinners.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Meals", "Not provided. Cook your own, or join a Supper Club"],
+        ["Drinking water", "Not provided. Bring your own"],
+        ["Bring", "Your own plate, bowl, cup and cutlery, plus ziplock bags and a marker"],
+        ["Cooking gear", "Free for any camper, at any time during the event"],
+        ["Kitchen shift", "One a day (3 to 9 PM in 2026)"],
+        ["Questions", "[Love Kitchen address]"]
+      ]
+    },
+    { "type": "h2", "text": "What it is, and isn't", "id": "what-it-is" },
+    { "type": "p", "text": "The Love Kitchen is a place for every Soft Lander, not just the kitchen pod or the Supper Clubs, to gather, share stories and cook. It has a chill area where you can relax, eat and recharge." },
+    { "type": "p", "text": "It is not a meal plan. Camp doesn't provide meals or drinking water: you bring your own food and cook it yourself, or share the cooking through [Supper Club](#supper-club). The one exception is build crew, whom camp feeds during build week." },
+    { "type": "h2", "text": "What it has", "id": "what-it-has" },
+    { "type": "p", "text": "Any camper can use the kitchen's cooking gear, free, at any time during the event. Your dues pay for it, along with the kitchen's propane, spices and condiments." },
+    {
+      "type": "list",
+      "items": [
+        "Three propane stoves, one with a griddle",
+        "Prep stations and tables",
+        "Pots and pans, cutting boards and knives",
+        "Prep bowls and plates, serving dishes, and cooking utensils and supplies",
+        "Spices and cooking oil, which everyone shares",
+        "Two community coolers (see [Coolers and ice](#coolers))",
+        "A dish-washing station, with cleaning supplies and a place to collect grey water (used water with soap or food in it)",
+        "Power strips for charging phones",
+        "A lost-and-found area"
+      ]
+    },
+    { "type": "p", "text": "What it doesn't have: plates, bowls, cups and cutlery to eat with (there are very few, so bring your own), drinking water, or any trash, compost or recycling bins." },
+    { "type": "h2", "text": "When it's open", "id": "hours" },
+    { "type": "p", "text": "The kitchen is open to campers at any time during the event. One kitchen shift a day looks after it: in 2026, from 3 to 9 PM. The rest of the time, it runs on everyone following the house rules." },
+    { "type": "yearly", "text": "The kitchen starts packing up for strike (when camp comes down at the end) before the event is over, so the last day may not have a full kitchen. When kitchen strike starts is set each year: [When the Love Kitchen starts its strike this year]" },
+    { "type": "h2", "text": "House rules", "id": "house-rules" },
+    {
+      "type": "list",
+      "items": [
+        "**Clean up anything you touch, and wash your own dishes**, even if you cooked food to share. That goes for Supper Clubs too. In the spirit of radical self-reliance (one of Burning Man's principles: you look after yourself), camp is not responsible for your mess.",
+        "Only cook what you'll eat.",
+        "Label your dishes.",
+        "Have a cleanup plan for every meal. Don't leave uneaten food or unwashed dishes in the kitchen for hours.",
+        "If you cook extra to share, tell people it's there. The dishes and the cleanup are still yours.",
+        "Take care with allergens. Assume some campers have food allergies: nuts, peanuts and peanut oil, wheat and dairy can be really dangerous, and shared utensils can carry traces.",
+        "To leave out extra food, put it on the tables over a trash bag labelled with your pod's name, then come back later to pack up and take your leftovers.",
+        "There's no trash, compost or recycling in the kitchen. Come ready to deal with your own garbage and food waste, and take your trash and grey water with you when you leave the kitchen.",
+        "Leave nothing in the dish station: things get gross fast. The dish station is not a grey water dump. Never put anything in the grey water bins, and never leave dishes in the bins that catch grey water."
+      ]
+    },
+    { "type": "h3", "text": "What stays out of the kitchen" },
+    {
+      "type": "list",
+      "items": [
+        "Your trash, compost and recycling. In 2026 compost went to a composting camp and recycling to the recycling camp in Center Camp (the hub at the middle of the city), which takes crushed aluminium cans. [Where the compost and recycling camps are this year]",
+        "Your own grey water. See [Water and grey water](/guide/water/).",
+        "Meat, anywhere except the meat cooler.",
+        "Food in a cooler that isn't bagged and labelled."
+      ]
+    },
+    { "type": "h2", "text": "Washing up, step by step", "id": "dishes" },
+    { "type": "p", "text": "Wash over the large bin (or baking sheet) that catches the water, so it can be funnelled into grey water jugs." },
+    {
+      "type": "steps",
+      "items": [
+        "Wipe off as much food as you can with a paper towel.",
+        "Spray with soapy water and scrub off the rest.",
+        "Rinse with bleach water to disinfect.",
+        "Give everything a final rinse with clean water.",
+        "Dry your dishes on the rack, with a baking sheet underneath to catch the drips.",
+        "Take your dishes with you. Nothing stays in the dish station."
+      ]
+    },
+    { "type": "p", "text": "The kitchen is communal, but your dishes are not. If someone has left dishes behind and you feel moved to, do a few extra to help the kitchen crew." },
+    { "type": "h2", "text": "Coolers and ice", "id": "coolers" },
+    { "type": "p", "text": "There are two community coolers. One can hold meat and is marked with a sign; the other can't. Meat goes only in the meat cooler." },
+    {
+      "type": "list",
+      "items": [
+        "Everything in a community cooler goes in a ziplock bag, even if it's already packaged, labelled with your name, your pod and the day you leave.",
+        "Food you donate to the kitchen follows the same rule.",
+        "On the morning of the Man Burn (the night the giant Man figure burns, near the end of the week), everything in the coolers goes back to its owner or their pod. If you're staying through the Temple Burn the next night, you can put yours back.",
+        "Food can't be left behind at the end, or donated to strike crew."
+      ]
+    },
+    { "type": "h3", "text": "Ice" },
+    { "type": "p", "text": "Each pod takes a day to fetch ice for the community coolers, and your pod lead organises your pod's turn. If your pod can't make its day, trade with another pod. The kitchen shift keeps an eye on the ice and drains the meltwater into grey water jugs. [Who pays for the pods' ice runs]" },
+    { "type": "p", "text": "Dues don't pay for your ice. Ice is sold at Arctica, in Center Camp and at a couple of other spots around the city. In recent years it has been on sale in the daytime from Monday to Saturday of burn week (the week of the event), and for a couple of days into strike. Bring a bike basket or a wagon to carry it, and water for yourself: it's a hot walk. [Where and when Arctica sells ice this year]" },
+    { "type": "h2", "text": "Supper Club", "id": "supper-club" },
+    { "type": "p", "text": "Supper Club is camp's alternative to a meal plan: a voluntary, self-organising way to share dinners. The Love Kitchen makes room for it, but isn't in charge of it or responsible for it." },
+    { "type": "h3", "text": "How it works" },
+    { "type": "p", "text": "A club is a group of about 8 to 14 people who split the week's cooking. Each member cooks one dinner for the whole group on a day they choose, and eats everyone else's dinners on the other days. Friends or couples can share one cooking day." },
+    { "type": "p", "text": "Your cost is your own dinner: whoever cooks plans, buys, brings and cooks the food for the meal they make." },
+    { "type": "h3", "text": "Joining" },
+    { "type": "p", "text": "[How to join Supper Club this year]" },
+    {
+      "type": "list",
+      "items": [
+        "When you join, you give your cooking day, your name, any allergies or dietary restrictions, and how to reach you on Signal. Each club usually makes its own Signal chat to plan before the event.",
+        "Pick any open day in the first club, unless it's full.",
+        "Join early rather than at the last minute. There's no fixed deadline.",
+        "There are two Sundays to choose from. The first is before the event officially opens, so be sure you'll be in camp by then. The second is Temple Burn day, so be sure you'll still be there."
+      ]
+    },
+    { "type": "h3", "text": "On your cooking day" },
+    {
+      "type": "list",
+      "items": [
+        "Plan, buy and cook one large meal. Respect your club's preferences, and the allergies and restrictions they've listed.",
+        "Use fresh ingredients early in the week, and longer-lasting ones later.",
+        "Serve by the time your club has set, and keep the meal out for members for about 45 minutes. After that, leftovers are offered to other campers.",
+        "You store the leftovers, you clean up, and you decide how long the food stays out.",
+        "Cook enough for that day's kitchen shift too: they may eat the Supper Club meal without being members. You can also take a kitchen shift on the day you cook."
+      ]
+    },
+    { "type": "h3", "text": "Diets and other clubs" },
+    { "type": "p", "text": "Ideally enough people join that clubs can form around diets: omnivore, vegetarian, vegan. A club that cooks meat keeps its own utensils, cutting boards and plates, and takes extra care cleaning and storing leftovers, because vegetarians and vegans are sensitive to traces. [Whether the first Supper Club is meat-free this year]" },
+    { "type": "p", "text": "The Love Kitchen staggers the clubs' meal times so the kitchen is never swamped. Each club handles its own planning, prep and cleanup. Because the kitchen starts its strike before the event ends, each club decides how to handle its last meal; one way is to become a brunch club and eat earlier." },
+    { "type": "p", "text": "Other kinds of club are welcome too. Ideas so far: a smoothie breakfast club, a wine and cheese club, a morning cocktail club, a twilight elixir club, a gratitude and compliment club, and a craft beer club." },
+    { "type": "h2", "text": "Kitchen shifts", "id": "kitchen-shifts" },
+    { "type": "p", "text": "One kitchen shift a day (3 to 9 PM in 2026) looks after the Love Kitchen. It's one of the jobs you can sign up for, and you don't need to be in the Love Kitchen pod to take it. On a kitchen shift you:" },
+    {
+      "type": "list",
+      "items": [
+        "keep the kitchen and dining area tidy and organised, and remind people to clean up after themselves (you guide them to do it; you don't do it for them)",
+        "keep the coolers iced and drained",
+        "watch the shower and the grey water, and empty the kitchen's grey water into jugs",
+        "look after the charging strips, moving them if they crowd people eating, and the lost and found",
+        "help with Supper Club, and may eat that day's meal"
+      ]
+    },
+    { "type": "p", "text": "The Camp Mayor on shift (the camper in charge of camp at the time) backs you up. Kitchen training on playa (the dry lakebed where Burning Man happens) is required before your first kitchen shift; in 2026 it was early on the Monday afternoon of burn week. Before you travel, read the kitchen training doc in the [member app](members:welcome)." },
+    { "type": "yearly", "text": "Some shifts earn a premium and count for more. The member app shows which when you sign up." },
+    { "type": "action", "text": "Find a kitchen shift", "href": "members:schedule", "note": "Sign up for shifts by {dues.deadline}." },
+    { "type": "h2", "text": "Drinking water", "id": "drinking-water" },
+    { "type": "p", "text": "There's no communal drinking water. The kitchen's water jug is for cleaning only, and campers fill it. In real need, a Teahouse manager can fill it from the Teahouse's water. Bring your own drinking water; [Water and grey water](/guide/water/) says how much, and covers the water service camp runs in some years." },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Is there a meal plan?", "No. Camp doesn't provide meals. Bring your own food and cook it in the Love Kitchen, or join a Supper Club and cook one dinner for your club."],
+        ["Do I have to join Supper Club?", "No. It's voluntary, and the kitchen is yours to use either way."],
+        ["I'll be late for my club's dinner. What do I do?", "Arrange it with someone in your club, such as that day's cook."],
+        ["Can I keep my own cooler in the kitchen?", "[Whether personal coolers may be kept in the Love Kitchen, and how much room the community coolers have]"],
+        ["Who do I ask about the kitchen, or a dietary need?", "The Love Kitchen team, at [Love Kitchen address]. On playa, ask your pod lead first, then the Camp Mayor on shift."]
+      ]
+    }
+  ],
+  "related": ["water", "shared-spaces", "what-to-bring", "shifts"]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "power",
+  "title": "Power and generators",
+  "nav": "Power",
+  "summary": "Camp doesn't allow personal generators. Here's why, where to charge your phone, and who to ask if you need power for a medical reason.",
+  "lede": "We run shared power for the Teahouse, Palenque Norte and the Love Kitchen, but personal generators aren't allowed in camp. This page covers the rule, charging, RVs, propane, and what to do if you need power for a medical reason.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Personal generators", "Not allowed"],
+        ["Phone charging", "Power strips in the Love Kitchen"],
+        ["Medical need for power", "Talk to your pod lead, or email [{email.info}](mail:info)"],
+        ["Camp's power and propane", "Paid for by dues, looked after by the Camp Mayor"]
+      ]
+    },
+    { "type": "h2", "text": "No personal generators", "id": "no-generators" },
+    { "type": "p", "text": "Camp Soft Landing doesn't allow personal generators. Their fumes and exhaust get trapped in tents." },
+    { "type": "p", "text": "This has been camp's rule for years, so leave the generator at home." },
+    { "type": "h2", "text": "If you need power for a medical reason", "id": "medical" },
+    { "type": "p", "text": "If you need a generator, or power, for a medical or other reason, talk to your pod lead. They'll put you in touch with camp leadership. Or email [{email.info}](mail:info)." },
+    { "type": "p", "text": "Ask early, while camp is still planning its layout. You can also note it in the member app, under medical or accessibility needs, which only camp leadership sees. More in [Health, safety and access needs](/guide/health-and-access/)." },
+    { "type": "p", "text": "[Whether camp can power medical devices, such as a CPAP machine or a fridge for medication]" },
+    { "type": "h2", "text": "RVs and generators", "id": "rvs" },
+    { "type": "p", "text": "The general rule is no personal generators. [Whether an RV's built-in generator is an exception, and any rules for running it, such as hours]" },
+    { "type": "p", "text": "If your RV has a generator, say so in the member app's Shelter step, so camp can place you. In past years an RV that ran its generator was placed near the road or the fire lane. See [Your space](/guide/your-space/)." },
+    { "type": "h2", "text": "Charging at camp", "id": "charging" },
+    { "type": "p", "text": "There are power strips for charging phones in the Love Kitchen. The kitchen shift looks after them, and moves them if they crowd people who are eating." },
+    { "type": "p", "text": "[What else campers can charge at camp, such as batteries, laptops or e-bikes, and whether e-bike charging is offered this year]" },
+    { "type": "p", "text": "[Camp's rules on personal solar panels and battery power stations]" },
+    { "type": "p", "text": "Batteries are on camp's [packing list](/guide/what-to-bring/)." },
+    { "type": "h2", "text": "Camp's power and propane", "id": "camp-systems" },
+    { "type": "p", "text": "Camp runs shared electrical and propane systems for the Teahouse, Palenque Norte and the Love Kitchen. Your dues pay for them." },
+    { "type": "p", "text": "On the playa, the dry lakebed where Black Rock City stands, the Camp Mayor is in charge of them. That's the camper on shift who keeps camp running. The Mayor also receives any fuel deliveries." },
+    { "type": "p", "text": "The Love Kitchen cooks on three propane stoves, one with a griddle, and any camper can use them. The camp shower is solar-powered." },
+    { "type": "p", "text": "Never pour grey water into the fuel containment system at camp's fuel depot. Someone once did." },
+    { "type": "h3", "text": "Your own propane" },
+    { "type": "p", "text": "[Camp's rules for personal propane: heaters, stoves, storage and fire safety]" },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Can I bring a small generator if I keep it outside my tent?", "No. Camp doesn't allow personal generators. If you need power for a medical reason, talk to your pod lead or email [{email.info}](mail:info)."],
+        ["Where do I charge my phone?", "On the power strips in the Love Kitchen."],
+        ["Who looks after camp's power?", "The Camp Mayor on shift, who is also the person to ask about how camp runs day to day."]
+      ]
+    }
+  ],
+  "related": ["your-space", "health-and-access", "shared-spaces", "what-to-bring"]
+}

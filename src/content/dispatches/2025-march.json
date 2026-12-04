@@ -1,0 +1,49 @@
+{
+  "year": 2025,
+  "slug": "march",
+  "old": "/newsletters-2025/blog-post-title-one-bsle5",
+  "date": "2025-03-18",
+  "title": "March Newsletter",
+  "summary": "Spare tickets, volunteers for the May gear sort in Empire, recruiting for build and strike, a rug drive for the new teahouse, and the dates ahead.",
+  "blocks": [
+    { "type": "h2", "text": "Greetings Soft Landing!" },
+    { "type": "p", "text": "We can’t wait to gather again this fall to share our love, dusty hugs, and tea! Please read below for opportunities to contribute to Soft Landing and create an amazing experience this year. We will send out our official “Intent to Camp / Space Request” form in late May. Start planning now!" },
+
+    { "type": "h2", "text": "Tickets" },
+    { "type": "p", "text": "Soft Landing will likely have extra tickets available for campers. Please send an email to {email.info} if you’d like to be put on the waiting list for a ticket or vehicle pass." },
+
+    { "type": "h2", "text": "Join us for Gear Sort / Trailer Transfer" },
+    { "type": "p", "text": "We need volunteers! Are you able to contribute your time to help improve Soft Landing's trailer? Every year, Soft Landing volunteers gather at our camp storage container to sort, organize, record, and replenish camp supplies in preparation for our journey to the playa." },
+    { "type": "p", "text": "We are planning for May 3-4 in Empire, Nevada. If you are interested, please send us an email at {email.info} by March 31st so that we can coordinate logistics. Lodging will be provided and, as usual, gear sort counts towards your SL shifts." },
+
+    { "type": "h2", "text": "Recruiting Now for Build and Strike!" },
+    { "type": "p", "text": "Build is an opportunity to bring our camp to life, to build new & lasting relationships, and to see the city literally grow before your own eyes! Strike (camp teardown) is essential to return the Playa to its natural state and to ready our infrastructure for future years. In addition to being of great service to our camp (and to the playa!), build and strike count toward your camp shifts." },
+    { "type": "p", "text": "If you are interested in learning more, please reach out to {email.info}." },
+
+    { "type": "h2", "text": "Teahouse Rug Call: Help Us Create Our Cozy Space!" },
+    { "type": "p", "text": "Great news! Our teahouse has a brand new structure this year with more floor space to fill. We need your help sourcing rugs to create our signature cozy vibe." },
+    { "type": "h3", "text": "How You Can Help" },
+    { "type": "list", "items": [
+      "Bring a rug (or several!) with you to the playa",
+      "Focus on smaller rugs (ideally 5'×7' or less) - they're easier to transport and perfect for our patchwork aesthetic",
+      "Source them for free or nearly free from Craigslist, Facebook Marketplace, etc.",
+      "Remember: they don't need to be pristine, just reasonably clean and non-moopy"
+    ] },
+    { "type": "h3", "text": "The Perfect Rug" },
+    { "type": "list", "items": [
+      "If you'd be happy sitting on it, it's perfect for our space",
+      "Try not to spend money, but if you find something under $25, we can reimburse you",
+      "For reimbursement, contact the teahouse lead ASAP at {email.info}"
+    ] },
+    { "type": "p", "text": "Your contributions will help make our teahouse the welcoming oasis we all love. Let's create this beautiful space together!" },
+
+    { "type": "h2", "text": "SL Dates" },
+    { "type": "list", "items": [
+      "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+      "Gear Sort: May 3-4",
+      "Dues and Shift spreadsheets open: June",
+      "Acculturation Meetings (new format this year!): June - July"
+    ] },
+    { "type": "p", "text": "<3 Your Communications Team" }
+  ]
+}

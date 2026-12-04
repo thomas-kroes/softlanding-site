@@ -49,11 +49,12 @@ const STEPS = [
   ['Set up your season:', 'shifts, build and strike, arrival.']
 ];
 
+// Short answers here; the Guide has the whole story.
 const FAQ = [
-  ['Can I bring my kids?', "[Answer from the camp FAQ, rewritten for people who haven't joined yet.]"],
-  ['Can I bring an RV?', '[Answer from the camp FAQ.]'],
-  ['I have medical or access needs', '[Answer from the camp FAQ.]'],
-  ["I'm arriving late or leaving early", '[Answer from the camp FAQ. Strike still applies.]']
+  ['Can I bring my kids?', html`[Whether kids can camp with us.] What we know so far is in the Guide, under <a href="/guide/health-and-access/#kids-and-pets">Kids and pets</a>.`],
+  ['Can I bring an RV?', html`Tell camp about it in the member app by the space deadline. Camp plans its layout from those requests, so an RV nobody asked for may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
+  ['I have medical or access needs', html`Tell camp in the member app, in confidence: the questions are optional, and only camp leadership sees the answers. <a href="/guide/health-and-access/">Health, safety and access needs</a> has more.`],
+  ["I'm arriving late or leaving early", html`Tell camp when you check in, before you set up. Strike is required of everyone, so plan to stay for it. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]
 ];
 
 function body() {
@@ -125,7 +126,7 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <section class="sec sec-cont provide-sec" aria-labelledby="provide-h">
 <div class="wrap provide-grid">
 <div class="card"><h2 class="h3" id="provide-h">Camp provides</h2>${chips(PROVIDES, '', { plain: true })}</div>
-<div class="card"><h2 class="h3">You bring</h2>${chips(BRING, '', { plain: true })}<p class="small">[Link to the packing list in Your first burn.]</p></div>
+<div class="card"><h2 class="h3">You bring</h2>${chips(BRING, '', { plain: true })}<p class="small"><a href="/guide/what-to-bring/">The full packing list</a></p></div>
 </div>
 </section>
 
@@ -153,14 +154,14 @@ ${chips(PODS, '', { plain: true })}
 <p class="body">We announce meet-ups in the newsletter. <a href="#ftr-news">Get the newsletter</a></p>
 </div>
 </div>
-<p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip straight to your pod.</p>
+<p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip straight to your pod. Every step, for new and returning campers, is in the Guide: <a href="/guide/joining/">Joining Soft Landing</a>.</p>
 </div>
 </section>
 
 <section class="sec" aria-labelledby="faq-h">
 <div class="wrap split">
 <div class="stack">
-<div class="sec-head"><h2 class="disp h2-48" id="faq-h">Questions people ask</h2><p class="body">Something else? Write to <a href="${mail('info')}">${site.email.info}</a>.</p></div>
+<div class="sec-head"><h2 class="disp h2-48" id="faq-h">Questions people ask</h2><p class="body">Something else? <a href="/guide/">The camper Guide</a> covers everything from dues to strike, or write to <a href="${mail('info')}">${site.email.info}</a>.</p></div>
 <figure class="quote on-color"><blockquote><p>"[A consented quote from a first-time camper about their first year with us.]"</p></blockquote><figcaption>First-time camper, 2026</figcaption></figure>
 </div>
 <div class="faq">

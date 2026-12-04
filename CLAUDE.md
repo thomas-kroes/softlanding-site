@@ -11,6 +11,11 @@ Facts that change from year to year (dates, dues, deadlines, addresses, what the
 is set to) are tracked in [`YEARLY.md`](YEARLY.md). When you change one, or learn that one
 has changed, update its row there in the same commit.
 
+The camper Guide (`/guide/`) is JSON in `src/content/guide/`, one file per page, with the
+hub in `src/content/guide.json`; the README's "The Guide" section has the format. Leadership's
+settled policy (dues, deadlines, premium shifts, strike, joining, raising a concern) is in
+YEARLY.md, and Guide pages must agree with it.
+
 ## Guardrails
 
 1. **No dependencies.** Node built-ins only. No npm packages, no CDN, no web fonts from

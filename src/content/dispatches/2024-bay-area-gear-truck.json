@@ -1,0 +1,26 @@
+{
+  "year": 2024,
+  "slug": "bay-area-gear-truck",
+  "old": "/newsletters-2024/bayareaburners-special",
+  "date": "2024-08-06",
+  "title": "A Special Message for Bay Area Burners",
+  "summary": "An offer to carry Bay Area campers’ personal gear from Oakland/SF to the burn and back on the teahouse gear truck.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Attn: Burners from the Bay Area!"
+    },
+    {
+      "type": "p",
+      "text": "Are you from the Bay Area and looking for ways to get your stuff out to the Burn?"
+    },
+    {
+      "type": "p",
+      "text": "A camp lead is coordinating the Soft Landing teahouse gear truck and can transport your gear from Oakland/SF to the burn and back. Bringing people's personal gear and such lets us get a bigger truck that's less expensive per cubic foot."
+    },
+    {
+      "type": "p",
+      "text": "Just fill out this form and we'll go places together!"
+    }
+  ]
+}

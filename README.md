@@ -33,6 +33,10 @@ src/content/        everything you'd edit for a new year, as JSON
   donate.json       amounts, funds, wishlist, this year's focus
   story.json        numbers, promises, and the history: six chapters of dated highlights,
                     each with its full story behind a disclosure, and the sources
+  guide.json        the Guide's hub: its sections and their pages, "start where you are",
+                    and what "Right now" says in each season
+  guide/            one file per Guide page (see "The Guide" below)
+  dispatches/       past newsletters, one file per issue, for the archive
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
 src/parts.js        small shared pieces: email forms, chips, icons
@@ -56,6 +60,50 @@ scripts/            build, dev server, checks
 
 Change it, commit, and the site redeploys.
 
+## The Guide
+
+`/guide/` explains how camp works, from joining to strike, in 26 pages grouped into seven
+sections. The Guide explains; the member app is where campers act (apply, choose shifts, pay
+dues), and Guide pages link into it. Past newsletters live at `/guide/dispatches/`.
+
+Each page is `src/content/guide/<slug>.json`:
+
+```json
+{
+  "slug": "dues", "title": "Dues, and what they pay for", "nav": "Dues",
+  "summary": "One sentence for the hub, search and the meta description.",
+  "lede": "The opening sentence or two.",
+  "for": "everyone | new | camper | lead",
+  "checked": "December 2026",
+  "blocks": [{ "type": "h2", "text": "How much" }, { "type": "dues" }, { "type": "p", "text": "…" }],
+  "related": ["shifts", "the-camp-year"]
+}
+```
+
+Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`, `facts`
+(`rows` of label and value), `table` (`head`, `rows`), `note` (`tone`: `info` or
+`important`), `yearly` (a "Set each year" note), `action` (a button: `text`, `href`, `note`),
+`faq` (`items` of question and answer), and `dues` (the tiers from `site.json`).
+
+Text is escaped, and may use:
+- `**bold**`
+- `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or
+  `members:<screen>` for the member app, `mail:info` or `mail:care`, or a public `https://` page
+- tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{email.info}`, `{email.care}`,
+  and `{email.<key>}` for any role address added to `site.json` → `email`
+
+Any other `[square brackets]` are placeholders.
+
+To add a page, write its file and add its slug to a section in `guide.json`. The build stops
+if the two disagree, or if a page links to something that doesn't exist. When you check a
+page against this year's facts, update its `checked`; every page shows it, with an address
+for corrections.
+
+To add a newsletter to the archive, add `src/content/dispatches/<year>-<slug>.json` with
+`year`, `slug`, `date` (YYYY-MM-DD), `title`, `summary`, `blocks` and, for issues from the
+old site, `old` (its old address, which then redirects here). Names of people become their
+roles, and personal emails and phones come out.
+
 ## A new year
 
 1. Add `src/content/program-2027.json` (copy the 2026 file; one row per talk:
@@ -65,14 +113,17 @@ Change it, commit, and the site redeploys.
    speaker-call dates, and the donation focus.
 3. Go through [`YEARLY.md`](YEARLY.md): every fact that changes from year to year,
    where it lives (here, in the Guide or in the member app) and what is still to fix.
-4. `npm run check`.
+4. Check each Guide page, update its `checked`, and set "Right now" in `guide.json`.
+5. `npm run check`.
 
 ## Copy still to write
 
 Anything in square brackets, such as `[DATE]` or `[Two lines on the early years.]`, is a
 placeholder. It renders highlighted so nobody mistakes it for finished copy, and
-`npm run placeholders` lists every one. About sixty are left, mostly dates, figures, and
-history that needs the people who were there.
+`npm run placeholders` lists every one. About 190 are left. Most are in the Guide: dates for
+the coming year, role addresses that don't exist yet, and details leadership hasn't settled
+(YEARLY.md lists those questions). The rest are dates, figures, and history that needs the
+people who were there.
 
 Facts about real people (bios, quotes, photos) stay placeholders until the person has said
 yes. The 2026 program's bios and photos come from the official Palenque Norte site, where

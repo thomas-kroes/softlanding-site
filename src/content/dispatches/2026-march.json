@@ -1,0 +1,54 @@
+{
+  "year": 2026,
+  "slug": "march",
+  "old": "/newsletters-2026/march",
+  "date": "2026-03-09",
+  "title": "March Newsletter",
+  "summary": "The Intent to Camp form, due March 15, and the dates ahead, including Gear Sort on April 18.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Greetings Soft Landing!"
+    },
+    {
+      "type": "p",
+      "text": "We're so glad you're considering coming back to be part of our magical Soft Landing community this fall!"
+    },
+    {
+      "type": "p",
+      "text": "Before we can submit our Theme Camp Statement of Intent and placement requirements to the BORG, we need to know who's with us and what to plan for. This form does that. It should take about five minutes."
+    },
+    {
+      "type": "p",
+      "text": "This form will collect information on intentions for camp, and we know that plans change. Getting a rough idea of camp needs for this year will help us prepare and plan ahead. This form will ask about camp layout, participation, and arrival and departure plans. You can always update later if things change. Detailed requests will follow in a separate form, watch for that in May."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Intent to Camp deadline: March 15th."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "We look forward to hearing from and getting dusty with you!"
+    },
+    {
+      "type": "p",
+      "text": "SL Leadership Team"
+    },
+    {
+      "type": "h2",
+      "text": "Upcoming Dates"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+        "March 15: Intent to Camp Form for initial planning",
+        "Gear Sort: April 18",
+        "Dues and Shift Sign-Up: TBD",
+        "Pod Leaders: initial layouts/space requests due June 15; final layouts/space requests due July 15 (firm!)"
+      ]
+    }
+  ]
+}

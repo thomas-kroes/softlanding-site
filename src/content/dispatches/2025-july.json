@@ -1,0 +1,57 @@
+{
+  "year": 2025,
+  "slug": "july",
+  "old": "/newsletters-2025/july-newsletter",
+  "date": "2025-07-11",
+  "title": "July Newsletter",
+  "summary": "Spare tickets and vehicle passes, the three required acculturation meetings, shifts and dues, a water and gray water service, the Bay Area gear truck, haven volunteers, and Love Kitchen.",
+  "blocks": [
+    { "type": "h2", "text": "Greetings Soft Landing!" },
+    { "type": "p", "text": "Though you may already be knee-deep in pre-playa preparations, please take a minute to review these key reminders as you prepare for Burning Man 2025 with Soft Landing. We have some exciting new opportunities for Soft Landing campers – continue reading to learn more!" },
+
+    { "type": "h2", "text": "Tickets and Vehicle Passes Available" },
+    { "type": "p", "text": "We all have that friend, neighbor, or relative who has been talking about going to Burning Man for years. This is the year! We currently have both tickets and vehicle passes available for sale. For more information, write to the camp mayor at {email.info}." },
+
+    { "type": "h2", "text": "Required: Pre-Playa Planning & Acculturation Discussion" },
+    { "type": "p", "text": "In order to build a safe and supportive community at Soft Landing, all new campers and SL veterans will participate in a pre-playa acculturation and consent conversation. Below are different session options; please choose the one most convenient for you and mark your calendars now! We will try to keep the meetings to 1 hour and leave the last 30 minutes for people to connect." },
+    { "type": "list", "items": [
+      "July 20th from 5 pm to 6:30 pm (Pacific)",
+      "July 31st from 5 pm to 6:30 pm (Pacific)",
+      "August 16th from 5 pm to 6:30 pm (Pacific)"
+    ] },
+    { "type": "p", "text": "Zoom link for meetings: (the link went to campers by email)" },
+
+    { "type": "h2", "text": "SHIFTS and DUES!" },
+    { "type": "p", "text": "It takes all of us working together to bring Soft Landing to life. Don’t forget to sign up for shifts and pay your dues!" },
+    { "type": "list", "items": [
+      "Review the “Information Page” on our website. Even if you have camped with Soft Landing in the past, there are always new changes and reminders worth reviewing.",
+      "Sign Up for Shifts!",
+      "Pay Camp Dues!",
+      "Complete the Intent to Camp and Space Request Form ASAP! The deadline for this form has passed, so please know that we may not be able to accommodate all requests."
+    ] },
+
+    { "type": "h2", "text": "Water and Gray Water Service Opportunity(!!!)" },
+    { "type": "p", "text": "This year, we will be offering limited water filling service and gray water disposal service. Check out this link for details, and pay attention to the waitlist deadline of August 1st!" },
+
+    { "type": "h2", "text": "Attn: Burners from the Bay Area" },
+    { "type": "p", "text": "Are you from the Bay Area and looking for ways to get your stuff out to the Burn? A camp lead is coordinating the teahouse gear truck and can transport your gear from Oakland/SF to the burn and back. Bringing people's personal gear and such lets us get a bigger truck that's less expensive per cubic foot. Just fill out this form and we'll go places together!" },
+
+    { "type": "h2", "text": "Harm Reduction Volunteers Wanted" },
+    { "type": "p", "text": "haven Harm Reduction is a collaborative effort with the Zendo Project and Black Rock Rangers to support participants through peer-based emotional care. If you’re passionate about harm reduction and being of service, we’d love to have you. You can read more about this opportunity here, and you can apply through the Volunteer Questionnaire on the Burning Man website (Choose haven Harm Reduction)." },
+
+    { "type": "h2", "text": "Love Kitchen and Supper Club" },
+    { "type": "p", "text": "Hello from Love Kitchen! We are looking forward to seeing all of your beautiful faces at the burn this year!" },
+    { "type": "p", "text": "Love Kitchen: Just like the heart of a home, the Love Kitchen is intended to be a warm place for all Soft Landers to come together, share a story, and cook yummy food! The kitchen is fully stocked with your basic food prep, cooking, and cleanup supplies! Anyone who plans to use the kitchen should follow this link for general info on how to properly make use of this shared space. Also, we’re looking for volunteers to help make the kitchen run smoothly throughout the event (this helps earn credit towards your camp dues!). If you’re interested in volunteering, follow this link. You DO NOT have to be a Love Kitchen pod member to volunteer in the Love Kitchen itself." },
+    { "type": "p", "text": "Supper Club: If you are new to Soft Landing, you may be wondering if the camp offers a meal plan, as some other camps do. We don’t. Instead, the Love Kitchen facilitates a voluntary, self-organizing alternative known as Supper Club. To learn more about this amazing opportunity to share meals with your fellow campmates, please review details here. You can also reach out to the Love Kitchen team at {email.info} if you have any questions, special needs or suggestions." },
+    { "type": "p", "text": "Can’t wait to see you all at home in the dust!" },
+
+    { "type": "h2", "text": "Soft Landing Dates" },
+    { "type": "list", "items": [
+      "Apply to join camp: Applications for new campers are open! Remember that with the exception of haven volunteers, all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+      "Dues and Shift spreadsheets open: NOW!",
+      "Intent to Camp/Space Request Form: ASAP! The deadline for this form has passed, so please know that we may not be able to accommodate all requests.",
+      "Acculturation Meetings: July 20, July 31, or August 16"
+    ] },
+    { "type": "p", "text": "<3 Your Communications Team" }
+  ]
+}

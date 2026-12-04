@@ -1,0 +1,257 @@
+{
+  "slug": "what-to-bring",
+  "title": "What to bring, and what camp provides",
+  "nav": "What to bring",
+  "summary": "What camp provides so you can leave it at home, what you bring yourself, and a full packing list for a week on the playa.",
+  "lede": "Soft Landing runs on self-reliance. Camp shares a kitchen, a shower and some shade, but your food, water and shelter are yours to bring. Here's what camp provides, what it doesn't, and a full packing list.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Food", "Bring all of it. There's no meal plan."],
+        ["Drinking water", "Bring 1 gallon per person per day."],
+        ["Dishes", "Bring your own plate, bowl, cup and cutlery."],
+        ["Shelter", "Bring your tent and any shade you can."],
+        ["Grey water", "Bring resealable containers to carry yours home."],
+        ["Generators", "Leave them at home. Camp doesn't allow them."]
+      ]
+    },
+    { "type": "h2", "text": "What camp provides", "id": "camp-provides" },
+    { "type": "p", "text": "Your dues pay for a few shared things, so you don't need to pack these:" },
+    {
+      "type": "list",
+      "items": [
+        "**The Love Kitchen's cooking gear:** three propane stoves (one with a griddle), prep stations, pots and pans, cutting boards, knives, prep bowls and plates, serving dishes and cooking utensils.",
+        "Communal spices and cooking oil.",
+        "Cleaning supplies, a dish-washing station and a collection point for kitchen grey water.",
+        "Two community coolers, one that can hold meat and one that can't. The pods take turns fetching ice for them.",
+        "A solar-powered camp shower. You bring the water.",
+        "Some community shade.",
+        "Phone charging on power strips in the Love Kitchen.",
+        "Limited WiFi.",
+        "A community fire pit.",
+        "The Teahouse, as a place to sleep if you arrive late at night or need rest before the drive home."
+      ]
+    },
+    { "type": "p", "text": "More about each in [the Love Kitchen](/guide/love-kitchen/) and [shared spaces](/guide/shared-spaces/)." },
+    { "type": "h2", "text": "What camp doesn't provide", "id": "not-provided" },
+    {
+      "type": "list",
+      "items": [
+        "Meals. There's no meal plan.",
+        "Drinking water.",
+        "Personal plates, bowls, cups and cutlery. The kitchen has very few.",
+        "Trash, compost or recycling bins. Your waste is yours to deal with.",
+        "Anything to do with your own grey water. You carry it out yourself.",
+        "Shade for everyone."
+      ]
+    },
+    { "type": "h2", "text": "Prepare for the conditions", "id": "conditions" },
+    { "type": "p", "text": "The playa, the dry desert lakebed where Burning Man builds Black Rock City, is hard on bodies and minds. Pack for:" },
+    {
+      "type": "list",
+      "items": [
+        "**The elements:** heat (often extreme), cold, dryness, dust and wind, bumpy roads, losing your appetite, and dehydration.",
+        "**The event:** noise, the temptation to sleep too little, intense connections, culture shock, loneliness, sadness and anxiety."
+      ]
+    },
+    { "type": "p", "text": "Burning Man's First-Timer's Guide and Survival Guide cover all of this in depth. Read them before you go, even if you've been before. They're on [burningman.org](https://burningman.org/), online or as PDFs to read offline. New to all this? Start with [New to Burning Man](/guide/new-to-burning-man/)." },
+    { "type": "h2", "text": "Food", "id": "food" },
+    { "type": "p", "text": "There's no meal plan. Camp doesn't cook for you, so bring all the food you'll eat. Build crew are the one exception: camp feeds them during build week." },
+    { "type": "p", "text": "You can cook any time in the [Love Kitchen](/guide/love-kitchen/), with camp's stoves, pots and spices. Some campers share dinners through Supper Club, where each member cooks one meal for the group and eats the others' meals on the other days." },
+    { "type": "p", "text": "Food that needs no cooking, or only hot water, is easiest. Some ideas:" },
+    {
+      "type": "list",
+      "items": [
+        "Cereal with soy or almond milk",
+        "Protein powder",
+        "Just-add-hot-water soups, and canned soup",
+        "Canned beans",
+        "Dried fruit and trail mix",
+        "Chips and salsa",
+        "Jerky and salami",
+        "Crackers",
+        "Food bars",
+        "Ready-to-eat Indian meal packets",
+        "An electrolyte drink",
+        "Extra snacky food"
+      ]
+    },
+    { "type": "h3", "text": "Packing your food" },
+    {
+      "type": "list",
+      "items": [
+        "Pack food in zip bags to keep it waterproof.",
+        "Don't bring watermelons.",
+        "Strip off extra packaging before you leave home (see [Before you go](#before-you-go))."
+      ]
+    },
+    { "type": "h3", "text": "The community coolers" },
+    { "type": "p", "text": "Anything you put in a community cooler must be in a zip bag, even if it's already packaged, and labelled with your name, your pod and the day you leave. Bring zip bags and a permanent marker for this. Meat goes only in the cooler marked for it." },
+    { "type": "p", "text": "On the morning of the Man Burn (the Saturday of burn week), food in the coolers goes back to its owner or pod. If you're staying through the Temple Burn on the Sunday, you can put yours back. Food can't be left behind or donated to the strike crew, who pack camp away at the end." },
+    { "type": "p", "text": "Each pod takes a day to fetch ice for the coolers. A bike basket or a wagon helps, and bring water: it's a hot walk." },
+    { "type": "h2", "text": "Water", "id": "water" },
+    { "type": "p", "text": "Bring your own drinking water: **1 gallon per person per day**. Camp has no drinking water for campers. The water jug in the kitchen is for cleaning only, and campers fill it." },
+    { "type": "p", "text": "The camp shower runs on water you bring too, so pack extra if you plan to use it, along with a shower bag (or borrow one) and a jug to pour your used shower water into." },
+    { "type": "yearly", "text": "Some years camp runs a small paid water service for people who can't carry enough. Whether it runs, who gets priority, what it costs and its deadlines are set each year and shown in the member app when you sign up. In 2026 it was meant for people riding Burning Man's Burner Express bus or travelling from far away, and Burner Express riders and carpoolers got priority." },
+    { "type": "h3", "text": "Grey water containers" },
+    { "type": "p", "text": "Grey water is any water you've used: washing up, brushing your teeth, the shower. Not a drop may touch the playa. Camp doesn't evaporate campers' grey water, so you carry yours home, or use camp's grey-water service in the years it runs. More in [Water and grey water](/guide/water/)." },
+    {
+      "type": "list",
+      "items": [
+        "Bring resealable containers. Single-use “suitcase” containers, and gallon jugs with a pop top instead of a twist cap, don't reseal well.",
+        "Spare empty plastic gallon jugs are useful. Campers give them to the kitchen to collect its grey water, and carry them out full at the end.",
+        "[How much grey-water container space one person needs for the week]"
+      ]
+    },
+    { "type": "h2", "text": "The packing list", "id": "packing-list" },
+    { "type": "p", "text": "This list comes from one long-time camper, built up over many burns. Use it as a starting point, not a rule. Make room for the essentials first: water, food and extra socks (and more extra socks). Then the things that bring play and whimsy to the playa." },
+    { "type": "h3", "text": "Tickets, money and ID" },
+    {
+      "type": "list",
+      "items": [
+        "Your ticket, or your ticket confirmation number",
+        "Cash",
+        "ID, plus photocopies of it for bars"
+      ]
+    },
+    { "type": "h3", "text": "Shelter and sleep" },
+    {
+      "type": "list",
+      "items": [
+        "A tent",
+        "Rebar, and tennis balls to mark the rebar",
+        "A shade structure",
+        "Bedding and pillows",
+        "A sheet or tapestry to lay over your bed and keep the dust off",
+        "A camp chair"
+      ]
+    },
+    { "type": "h3", "text": "Eating and drinking" },
+    {
+      "type": "list",
+      "items": [
+        "A plate, bowl and utensils",
+        "Cups",
+        "A knife",
+        "Zip bags",
+        "Extra snacky food",
+        "Water bottles",
+        "Drinking water: 1 gallon per person per day",
+        "Resealable water jugs"
+      ]
+    },
+    { "type": "h3", "text": "Hygiene" },
+    {
+      "type": "list",
+      "items": [
+        "Soap and toiletries",
+        "Single-ply toilet paper",
+        "Hand sanitizer",
+        "Baby wipes, 5 to 10 a day",
+        "Liquid aloe to add to the wipes",
+        "A towel",
+        "Vinegar, to counter the playa's alkalinity"
+      ]
+    },
+    { "type": "h3", "text": "Sun and dust" },
+    {
+      "type": "list",
+      "items": [
+        "Sunscreen",
+        "Lip balm with sunscreen",
+        "Coconut oil for your skin",
+        "A sunhat",
+        "Sunglasses",
+        "Goggles with foam around them, so no dust gets in",
+        "A dust mask (a particulate-grade cotton face mask works best)"
+      ]
+    },
+    { "type": "h3", "text": "Health and comfort" },
+    {
+      "type": "list",
+      "items": [
+        "A first aid kit",
+        "Ear plugs",
+        "Nasal saline spray",
+        "Eye drops"
+      ]
+    },
+    { "type": "h3", "text": "Clothing" },
+    {
+      "type": "list",
+      "items": [
+        "Warm clothes for the night",
+        "Good shoes or boots",
+        "Extra socks, and then more extra socks"
+      ]
+    },
+    { "type": "h3", "text": "Tools and supplies" },
+    {
+      "type": "list",
+      "items": [
+        "Zip ties",
+        "Duct tape",
+        "Bungee cords",
+        "Trash bags",
+        "Scissors",
+        "Batteries",
+        "Permanent markers",
+        "A pen and a small notebook",
+        "A backpack",
+        "A watch or other timepiece"
+      ]
+    },
+    { "type": "h3", "text": "Light and play" },
+    {
+      "type": "list",
+      "items": [
+        "Lights and glowing things",
+        "Things that bring play and whimsy to the playa"
+      ]
+    },
+    { "type": "h3", "text": "For camp life" },
+    {
+      "type": "list",
+      "items": [
+        "Zip bags and a permanent marker, for food in the community coolers",
+        "Resealable containers to carry out your grey water",
+        "Spare empty plastic gallon jugs, to give to the kitchen",
+        "A shower bag (or borrow one), and a jug for your used shower water",
+        "A bike basket or wagon for your pod's ice run, if you have one"
+      ]
+    },
+    { "type": "h2", "text": "Leave at home", "id": "leave-at-home" },
+    {
+      "type": "list",
+      "items": [
+        "**Personal generators.** Camp doesn't allow them: fumes and exhaust get trapped in tents. See [Power](/guide/power/).",
+        "**Watermelons.**",
+        "**Extra packaging.** Strip it off before you leave home.",
+        "**Recording glasses.** Glasses that can record are banned in camp, for campers and guests. If you bring them, keep them stored in your bag."
+      ]
+    },
+    { "type": "h2", "text": "Before you go", "id": "before-you-go" },
+    {
+      "type": "list",
+      "items": [
+        "**Pre-de-MOOP.** MOOP is matter out of place: anything on the ground that doesn't belong there. Strip extra packaging off what you bring before you leave home, so you can't lose it on the playa or have to haul it back.",
+        "**Save your training offline.** If you'll serve tea, save the teahouse training materials from the [member app](members:welcome) before you travel. Camp WiFi is limited."
+      ]
+    },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Do I need to bring cooking gear?", "Not the big things. The Love Kitchen has stoves, pots and pans, knives, cutting boards and utensils, and anyone in camp can use them. Bring your own plate, bowl, cup and cutlery, because the kitchen has very few."],
+        ["Should I bring my own cooler?", "Camp has two community coolers for everyone's food. [Whether to bring your own cooler, and how much room the community coolers have]"],
+        ["Can I get water at camp?", "Camp has no drinking water for campers, so bring your own. Some years camp runs a small paid water service, shown in the member app when you sign up. See [Water and grey water](/guide/water/)."],
+        ["Should I bring a bike?", "[Camp's advice on bikes, bike lights and locks]"],
+        ["Can I charge my phone?", "Yes, on the power strips in the Love Kitchen. For anything else, see [Power](/guide/power/)."]
+      ]
+    }
+  ],
+  "related": ["love-kitchen", "water", "shared-spaces", "power"]
+}

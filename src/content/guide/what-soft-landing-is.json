@@ -1,0 +1,135 @@
+{
+  "slug": "what-soft-landing-is",
+  "title": "What Soft Landing is",
+  "nav": "About Soft Landing",
+  "summary": "A Burning Man service camp of about 150 people that runs a 24-hour teahouse and the Palenque Norte talks: what we give, who we are and what we value.",
+  "lede": "Soft Landing is a Burning Man theme camp and a collaborative, community-based art project. This page covers what we give, who camps here, what we value and what a day in camp looks like.",
+  "for": "everyone",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["What", "A Burning Man theme camp, and a service camp"],
+        ["What we give", "The Full Circle Teahouse and the Palenque Norte talks"],
+        ["Size", "About 150 campers, aged 5 to over 75"],
+        ["From", "The Bay Area, Colorado and beyond"],
+        ["Values", "Cooperation, transparency, creativity and radical self-reliance"],
+        ["Where", "Black Rock City, the temporary city built each year for Burning Man. [This year's camp address]"]
+      ]
+    },
+    { "type": "h2", "text": "A service camp", "id": "service-camp" },
+    {
+      "type": "p",
+      "text": "Burning Man happens for about a week each year on the **playa**, the dry lake bed in Nevada's Black Rock Desert. Its participants build **Black Rock City** there, and the city is gone again after Labor Day."
+    },
+    {
+      "type": "p",
+      "text": "Soft Landing is a **service camp**. Everyone who camps with us helps make one or more of our gifts to the playa happen. That is why people camp here: they want to take part in making them."
+    },
+    {
+      "type": "p",
+      "text": "Our vision is a comfortable setting for visionary discussion, tea service and a connecting community camp experience amid the mayhem of Black Rock City."
+    },
+    {
+      "type": "p",
+      "text": "Camp dues and campers' shifts pay for and run those gifts, not comforts for campers. Dues never put money in anyone's pocket. We're all hosts here."
+    },
+    { "type": "h2", "text": "What we give", "id": "what-we-give" },
+    { "type": "h3", "text": "The Full Circle Teahouse" },
+    {
+      "type": "p",
+      "text": "A 24-hour refuge in the dust: tea, a listening ear and space for thoughtful conversation. It pours round the clock through burn week, starting the Sunday the event opens. In 2026 that was eight days and nights, until the following Sunday morning. It is always free, and every cup is poured by a camper. [Visit the teahouse page](/teahouse/)."
+    },
+    { "type": "h3", "text": "Palenque Norte" },
+    {
+      "type": "p",
+      "text": "Talks and performances about altered states of consciousness, psychedelic medicines and the mystical experience, born in the Black Rock Desert in 2002. Talks usually run Tuesday to Friday of burn week, and campers run the stage, sound and recording. Past talks are on the [Palenque Norte YouTube channel](https://www.youtube.com/@palenquenorteburningman3289/videos). [See the program](/palenque-norte/)."
+    },
+    { "type": "h3", "text": "The Love Kitchen" },
+    {
+      "type": "p",
+      "text": "For our own campers, camp keeps a shared kitchen with propane stoves, community coolers and a dish station. It's a place to cook, eat and gather, not a meal plan: you bring and cook your own food. Camp also puts up large community shade structures and a solar-powered shower. [How the Love Kitchen works](/guide/love-kitchen/)."
+    },
+    { "type": "h2", "text": "What we value", "id": "values" },
+    {
+      "type": "p",
+      "text": "As a community we value cooperation, transparency, creativity and radical self-reliance."
+    },
+    {
+      "type": "p",
+      "text": "Self-reliance shows up every day. Camp runs on a radically small budget, provides very modest shared resources and spends its money on its gifts. You bring your own food, water and shelter. [How camp runs](/guide/how-camp-runs/)."
+    },
+    {
+      "type": "p",
+      "text": "Soft Landing has been a home for harm reduction at Burning Man since its earliest days. We see community itself as harm reduction, and consent is one way we practise it. [Consent and community care](/guide/community-care/)."
+    },
+    {
+      "type": "p",
+      "text": "We also work to keep camp's environmental footprint small, in thoughtful, balanced ways."
+    },
+    { "type": "h2", "text": "Who camps here", "id": "who" },
+    {
+      "type": "p",
+      "text": "About 150 of us, aged 5 to over 75. Our membership is international, with hubs in the Bay Area, California, and in Colorado. New campers and returning friends join every year."
+    },
+    {
+      "type": "p",
+      "text": "Soft Landing is a year-round community. Friendships last, and campers meet at events beyond Burning Man."
+    },
+    {
+      "type": "p",
+      "text": "Camp is made of **pods**: small groups of campers who camp together and look out for each other. Every camper is in one. [About pods](/guide/pods/)."
+    },
+    { "type": "h2", "text": "A day in camp", "id": "a-day" },
+    {
+      "type": "p",
+      "text": "Each part of camp keeps its own hours, and the details are set each year. In 2026, a day during the burn went like this."
+    },
+    {
+      "type": "table",
+      "head": ["When", "What happens"],
+      "rows": [
+        ["Round the clock", "The teahouse pours tea in six-hour shifts, starting at midnight, 6am, noon and 6pm."],
+        ["Day and night", "A Camp Mayor is on duty in 12-hour shifts, solving problems and welcoming arriving campers."],
+        ["10am to 10pm, Tuesday to Friday", "Palenque Norte talks, in two blocks: 10am to 4pm and 4pm to 10pm."],
+        ["Afternoon into evening", "A camper on Love Kitchen shift keeps the kitchen tidy, the coolers iced and the phones charging, usually 3pm to 9pm."],
+        ["Dinner", "Supper Clubs of 8 to 14 campers share dinners. Each member cooks one meal for the group and eats the others' meals the rest of the week."],
+        ["Evening", "After the talks, the Palenque Norte tent often hosts music or films."]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "On the Monday of burn week, everyone in camp meets for the all-camp meeting. Each pod takes one day to fetch ice for the community coolers. Your shifts take part of your week. The rest is yours to explore."
+    },
+    {
+      "type": "p",
+      "text": "At the end comes **strike**: we take camp down together, pack it away and leave no trace. Every camper helps. [Build and strike](/guide/build-and-strike/)."
+    },
+    { "type": "h2", "text": "Camp with us, or support us", "id": "join" },
+    {
+      "type": "p",
+      "text": "Every new camper comes in with a sponsor: someone already in camp who knows you. Camp leadership or the pod lead approves. [How joining works](/guide/joining/)."
+    },
+    {
+      "type": "action",
+      "text": "Camp with us",
+      "href": "/camp-with-us/",
+      "note": "What we ask, what it costs and how to apply."
+    },
+    {
+      "type": "p",
+      "text": "Anyone can support the teahouse and Palenque Norte with a donation. [Donate](/donate/). For the long version of who we are, [read our story](/our-story/)."
+    },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Can I visit without camping with you?", "Yes. The teahouse is a gift to the whole playa and is always free. Come by at any hour for a cup, and catch a talk at Palenque Norte."],
+        ["Where is camp?", "Burning Man places camps each year, and we learn our address in summer. [This year's camp address in Black Rock City]"],
+        ["Do I have to work if I camp with you?", "Yes. Everyone who camps here takes shifts, helps with strike and pays dues. The more shifts you take, the lower your dues. [Shifts](/guide/shifts/) and [Dues](/guide/dues/) explain how."]
+      ]
+    }
+  ],
+  "related": ["how-camp-runs", "joining", "pods", "new-to-burning-man"]
+}

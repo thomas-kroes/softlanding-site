@@ -1,0 +1,135 @@
+{
+  "slug": "dues",
+  "title": "Dues, and what they pay for",
+  "nav": "Dues",
+  "summary": "The dues tiers, the deadline and refunds, how to pay in the member app, what dues pay for and what they don't, and what to do if money is tight.",
+  "lede": "Every camper takes shifts and pays dues, and together they get camp's gifts to Burning Man. This page covers how much you pay, by when, where the money goes, and what to do if money is tight.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["How much", "Set by how many shifts you take: see the tiers below"],
+        ["Due by", "{dues.deadline}, for shifts and dues together"],
+        ["Refunds", "In full, on request, until {dues.deadline}"],
+        ["Where to pay", "In the member app, after you choose your shifts"],
+        ["Who pays", "Every camper, one payment each"]
+      ]
+    },
+    { "type": "h2", "text": "What dues are", "id": "what-dues-are" },
+    {
+      "type": "p",
+      "text": "Dues are each camper's share of what it costs to bring camp to Black Rock City, the temporary city Burning Man builds each year in the Nevada desert. They pay for camp's gifts, the 24-hour Full Circle Teahouse and the Palenque Norte talks, and for the gear and crews behind them."
+    },
+    {
+      "type": "p",
+      "text": "Dues aren't a fee for amenities, and they never put money in anyone's pocket. We're all hosts here."
+    },
+    {
+      "type": "p",
+      "text": "Dues go together with shifts. We mix time and money so camp is affordable for everyone: the more shifts you work, the less you pay. Paying your dues is also a promise to work the shifts you signed up for."
+    },
+    { "type": "h2", "text": "How much", "id": "how-much" },
+    { "type": "dues" },
+    {
+      "type": "p",
+      "text": "Count your shifts and find your row. Some shifts earn a premium and count for more, and build week can earn shift credit too. Your total sets your tier, and the member app adds it up for you. [Shifts](/guide/shifts/) explains what counts."
+    },
+    {
+      "type": "p",
+      "text": "Each camper pays for themselves: one payment per person, not per couple or per pod."
+    },
+    { "type": "h2", "text": "How and when to pay", "id": "how-to-pay" },
+    {
+      "type": "p",
+      "text": "Shift sign-up and dues usually open together in June, and the newsletter tells you the day. Every February camp publishes the year's deadlines in [The camp year](/guide/the-camp-year/)."
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Choose your shifts on the [shift schedule](members:schedule).",
+        "Open the [member app](members). It shows your shift total and the dues that go with it.",
+        "Pay there, by {dues.deadline}."
+      ]
+    },
+    {
+      "type": "action",
+      "text": "Pay your dues",
+      "href": "members",
+      "note": "Choose your shifts first. Shifts and dues are due by {dues.deadline}."
+    },
+    {
+      "type": "note",
+      "tone": "important",
+      "text": "Camp checks who has paid against the shift schedule, and campers who haven't paid by {dues.deadline} may be taken off it. Pay before you travel: when you check in at camp, the Camp Mayor or a camp lead checks that your dues are paid and your shifts are signed up."
+    },
+    { "type": "h3", "text": "If you're on build crew" },
+    {
+      "type": "p",
+      "text": "Wait until the build lead confirms your build days before you pay. Build spots are limited, and your build credit changes what you owe. See [Build and strike](/guide/build-and-strike/)."
+    },
+    { "type": "h2", "text": "Refunds", "id": "refunds" },
+    {
+      "type": "p",
+      "text": "You can have a full refund, on request, until {dues.deadline}. After that, refunds are given only in extenuating circumstances."
+    },
+    {
+      "type": "p",
+      "text": "[How to ask for a refund, and how the money comes back]"
+    },
+    { "type": "h2", "text": "If you can't afford dues", "id": "hardship" },
+    {
+      "type": "p",
+      "text": "If dues would be a real financial hardship, ask camp leadership for reduced dues. Depending on how big camp is that year, you may be asked to work more shifts instead."
+    },
+    {
+      "type": "p",
+      "text": "[How to ask for help with dues]"
+    },
+    { "type": "h2", "text": "What dues pay for", "id": "pays-for" },
+    {
+      "type": "list",
+      "items": [
+        "Tea, water and fuel for the event",
+        "The teahouse's water and tea, and removing its grey water (used washing-up water)",
+        "Electricity for the teahouse and power for Palenque Norte",
+        "Propane and electricity for the Love Kitchen, plus its condiments, spices and cooking gear",
+        "Decor, lighting and equipment for the teahouse and Palenque Norte",
+        "Buying, upgrading, moving and storing camp gear, including the storage fees",
+        "Food and water for the build crew, and lodging and meals at gear sort",
+        "Running camp: the website, video calls and payment processing"
+      ]
+    },
+    { "type": "h3", "text": "What dues don't pay for" },
+    {
+      "type": "list",
+      "items": [
+        "Your own food during the event. Camp has no meal plan: see [Love Kitchen](/guide/love-kitchen/).",
+        "Ice",
+        "Getting rid of your own grey water",
+        "Drinking water and grey-water service, which camp offers in some years as separate add-ons. See [Water](/guide/water/)."
+      ]
+    },
+    { "type": "h2", "text": "Strike and your dues", "id": "strike" },
+    {
+      "type": "p",
+      "text": "Strike, taking camp down at the end of the event, is required of every camper. [Build and strike](/guide/build-and-strike/) explains it."
+    },
+    {
+      "type": "yearly",
+      "text": "What working strike earns is set each year. The member app shows it when you sign up for strike."
+    },
+    { "type": "h2", "text": "Questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Can my partner and I pay together?", "No. Each camper pays their own dues, one payment per person."],
+        ["What if I add or drop a shift after I've paid?", "[What happens to your dues if you add or drop a shift after paying]"],
+        ["Does gear sort lower my dues?", "No. Gear sort doesn't count as a shift or lower your dues, though camp covers your lodging and food while you're there. See [Build and strike](/guide/build-and-strike/)."],
+        ["Who can help me with paying?", "Your pod lead keeps the pod on track with shifts and dues, so start there. Or write to [{email.info}](mail:info)."]
+      ]
+    }
+  ],
+  "related": ["shifts", "build-and-strike", "the-camp-year", "water"]
+}

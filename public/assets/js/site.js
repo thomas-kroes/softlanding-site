@@ -1,6 +1,6 @@
 // Small enhancements. Every page works without this file: it only adds the
-// home slideshow, theme switch, program filters and talk details, and the donation form's
-// live summary.
+// home slideshow, theme switch, program filters and talk details, the donation form's
+// live summary, and the Guide's search.
 (function () {
   'use strict';
 
@@ -791,5 +791,44 @@
         if (picked) picked.focus({ preventScroll: true });
       });
     }
+  }
+  // ---------------------------------------------------------- guide search
+  // The Guide's hub lists every page. Typing in the search box hides the
+  // pages that don't match their title, summary or headings, and the blocks
+  // above the list, so the matches sit right under the box.
+  var guideForm = $('[data-guide-search]');
+  var guideIndex = data('guide-index');
+  if (guideForm && guideIndex) {
+    // Both spellings of grey find the same pages.
+    var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\bgray\b/g, 'grey').trim(); };
+    var guideText = {};
+    guideIndex.forEach(function (p) { guideText[p.u] = ' ' + norm(p.x) + ' '; });
+    var guideInput = $('input', guideForm);
+    var guideStatus = $('[data-guide-status]', guideForm);
+    var guideItems = $$('[data-guide-page]');
+    var guideGroups = $$('[data-guide-group]');
+    var guideTimer;
+    guideForm.addEventListener('submit', function (e) { e.preventDefault(); });
+    guideInput.addEventListener('input', function () {
+      var words = norm(guideInput.value).split(' ').filter(Boolean);
+      var shown = 0;
+      guideItems.forEach(function (li) {
+        var text = guideText[li.getAttribute('data-guide-page')] || '';
+        var hit = words.every(function (w) { return text.indexOf(' ' + w) !== -1; });
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      guideGroups.forEach(function (g) {
+        g.hidden = !$$('[data-guide-page]', g).some(function (li) { return !li.hidden; });
+      });
+      document.body.classList.toggle('g-searching', words.length > 0);
+      // Screen readers hear the count once typing pauses, not on every key.
+      clearTimeout(guideTimer);
+      guideTimer = setTimeout(function () {
+        guideStatus.textContent = !words.length ? ''
+          : shown ? shown + (shown === 1 ? ' page matches.' : ' pages match.')
+          : 'Nothing matches. Try another word, or write to us: the address is at the bottom of the page.';
+      }, 400);
+    });
   }
 })();

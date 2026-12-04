@@ -1,0 +1,35 @@
+{
+  "year": 2025,
+  "slug": "august",
+  "old": "/newsletters-2025/august-newsletter",
+  "date": "2025-08-14",
+  "title": "August Newsletter",
+  "summary": "A last call for dues, shifts and the final acculturation meeting on August 16, and arrival instructions for camp on E Street between 6:30 and 7:00.",
+  "blocks": [
+    { "type": "h2", "text": "Greetings Soft Landing!" },
+    { "type": "p", "text": "Are you Excited? Nervous? Anxious? No matter what, you are coming home and have nothing to worry about! We cannot wait to see you all and reconnect, have fun, heal, and explore new adventures! Soft Landing’s family reunions are the best!" },
+    { "type": "p", "text": "By now, you should have done all the things:" },
+    { "type": "list", "items": [
+      "paid dues",
+      "signed up for shifts",
+      "attended an acculturation meeting"
+    ] },
+    { "type": "p", "text": "We have a final opportunity on August 16th at 5:00 p.m. (Pacific). Zoom link for meetings: (the link went to campers by email)" },
+
+    { "type": "h2", "text": "Procrastinators Alert!" },
+    { "type": "p", "text": "You can find information on each of these very important tasks in our past newsletters, [archived on the Soft Landing website](/guide/dispatches/)." },
+
+    { "type": "h2", "text": "Arrival Instructions" },
+    { "type": "p", "text": "As you come to Playa, please be vigilant with speed limits and darkwads that are in the city. It will be dusty and hard to see when you arrive! As you approach camp (on E Street, in the middle of 6:30 and 7:00), there are a few important items to help you with your arrival." },
+    { "type": "p", "text": "The front of the camp is on E Street." },
+    { "type": "p", "text": "When you arrive:" },
+    { "type": "list", "items": [
+      "Please park in the GREEN area (in front of the Tea House and Palenque Norte Tent). DO NOT park in the street or in the fire lanes!",
+      "Check in to the Tea House. The Tea House will find the Camp Mayor, who will give you a big dusty hug and check you in/place you in your camping spot.",
+      "If you arrive after 10:00 PM, please park in the GREEN area and relax in the Tea House or the Palenque Norte Tent until the morning when the Camp Mayor has had some coffee/breakfast and they will welcome you and place you.",
+      "IMPORTANT - Do not drive through camp. Build Crew will have stuff laying around and we don’t want to damage your vehicle. If you do damage your vehicle, we will support you, but plan on staying for a day of Strike Crew.",
+      "Camp Mayor will confirm dues paid, shift sign-ups, so if you haven’t done either, please do that now. Please remember the Radical Self Reliance principle. We don’t recommend challenging the All Knowing Clipboard of Truth!"
+    ] },
+    { "type": "p", "text": "Again, so excited to see you this year, and if you are new to camp, we cannot wait to welcome you!" }
+  ]
+}

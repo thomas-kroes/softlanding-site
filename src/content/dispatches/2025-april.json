@@ -1,0 +1,49 @@
+{
+  "year": 2025,
+  "slug": "april",
+  "old": "/newsletters-2025/okxlcdpaj58ntqncvwhozh36y2cvhh",
+  "date": "2025-04-27",
+  "title": "April Newsletter",
+  "summary": "The Intent to Camp / Space Request form coming in May, the Burning Man ticket sale, recruiting for build and strike, the teahouse rug call, and the dates ahead.",
+  "blocks": [
+    { "type": "h2", "text": "Greetings Soft Landing!" },
+    { "type": "p", "text": "This year’s Burn will be here before we know it! Please read below for opportunities to contribute to Soft Landing and create an amazing experience this year." },
+
+    { "type": "h2", "text": "Intent to Camp / Space Request Form" },
+    { "type": "p", "text": "In late May, we will be sending out an “Intent to Camp / Space Request” form; this will replace the previous forms we’ve used to capture information on RVs, etc. This will help us to begin drafting camp layout and start getting a sense of who is planning to get dusty with us next year! Start planning now so that you can share information on your shade needs, tent / RV / camper size, and pod members. Start planning now!" },
+
+    { "type": "h2", "text": "Tickets" },
+    { "type": "p", "text": "The “tomorrow sale” (formerly known as the “main sale”) registration is open. If you are still looking for a ticket, register NOW. Then set your alarms for April 30 at noon (PDT) to get your ticket. More information can be found at [tickets.burningman.org](https://tickets.burningman.org/)." },
+
+    { "type": "h2", "text": "Recruiting Now for Build and Strike" },
+    { "type": "p", "text": "Build is an opportunity to bring our camp to life, to build new & lasting relationships, and to see the city literally grow before your own eyes! Strike (camp teardown) is essential to return the Playa to its natural state and to ready our infrastructure for future years. In addition to being of great service to our camp (and to the playa!), build and strike count toward your camp shifts." },
+    { "type": "p", "text": "If you are interested in learning more, please reach out to {email.info}." },
+
+    { "type": "h2", "text": "Teahouse Rug Call: Help Us Create Our Cozy Space" },
+    { "type": "p", "text": "Great news! Our teahouse has a brand new structure this year with more floor space to fill. We need your help sourcing rugs to create our signature cozy vibe." },
+    { "type": "h3", "text": "How You Can Help" },
+    { "type": "list", "items": [
+      "Bring a rug (or several!) with you to the playa",
+      "Focus on smaller rugs (ideally 5'×7' or less) - they're easier to transport and perfect for our patchwork aesthetic",
+      "Source them for free or nearly free from Craigslist, Facebook Marketplace, etc.",
+      "Remember: they don't need to be pristine, just reasonably clean and non-moopy"
+    ] },
+    { "type": "h3", "text": "The Perfect Rug" },
+    { "type": "list", "items": [
+      "If you'd be happy sitting on it, it's perfect for our space",
+      "Try not to spend money, but if you find something under $25, we can reimburse you",
+      "For reimbursement, contact the teahouse lead ASAP at {email.info}"
+    ] },
+    { "type": "p", "text": "Your contributions will help make our teahouse the welcoming oasis we all love. Let's create this beautiful space together!" },
+
+    { "type": "h2", "text": "SL Dates" },
+    { "type": "list", "items": [
+      "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+      "Gear Sort: May 3-4",
+      "Intent to Camp/Space Reservation Form: May",
+      "Dues and Shift spreadsheets open: June",
+      "Acculturation Meetings (new format this year!): June - July"
+    ] },
+    { "type": "p", "text": "<3 Your Communications Team" }
+  ]
+}

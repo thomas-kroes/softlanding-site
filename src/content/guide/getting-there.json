@@ -1,0 +1,66 @@
+{
+  "slug": "getting-there",
+  "title": "Getting there and back",
+  "nav": "Getting there",
+  "summary": "How to get yourself and your gear to Black Rock City and home again: driving in, the gate, sharing rides, Burning Man's bus and the gear truck.",
+  "lede": "Black Rock City is the temporary city Burning Man builds each year on the playa, a dry lakebed near Gerlach, Nevada. Camp doesn't arrange or pay for your travel there, but here's what we know about getting in, getting your gear there and getting home.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Travel costs", "Yours. Camp doesn't pay for travel, even for build crew."],
+        ["Gates open", "12:01 AM on the Sunday the event begins"],
+        ["Arriving early", "Only with an early access pass (SAP). Build crew get one through camp."],
+        ["Your first shift", "No sooner than 24 hours after you arrive"],
+        ["Leaving", "After strike (packing camp away), which is required"]
+      ]
+    },
+    { "type": "h2", "text": "Driving in", "id": "driving-in" },
+    { "type": "p", "text": "If you're driving, plan your route and timing before you leave. [Route, drive time, fuel, road conditions and last places to shop on the way]" },
+    { "type": "p", "text": "The gates open at 12:01 AM on the Sunday the event begins. You can't arrive earlier without a Setup/Special Access Pass (SAP), an early entry pass. Build crew get one through camp, and the build lead assigns them. See [Build and strike](/guide/build-and-strike/)." },
+    { "type": "p", "text": "On the way in, keep to the speed limits and watch for people walking or cycling without lights. It can be dusty and hard to see when you arrive." },
+    { "type": "p", "text": "When you reach camp, don't drive through it. [Arriving and leaving](/guide/arriving/) covers where to park, checking in and finding your spot." },
+    { "type": "h2", "text": "Plan your shifts around your travel", "id": "shifts-and-travel" },
+    { "type": "p", "text": "Travel delays happen, and a late arrival leaves your shift-mates stranded. So when you choose shifts:" },
+    {
+      "type": "list",
+      "items": [
+        "Don't take a shift that starts within 24 hours of your arrival.",
+        "Don't sign up for the same shift as the people travelling in your car."
+      ]
+    },
+    { "type": "p", "text": "You choose shifts in the [member app](members:schedule). More in [Shifts](/guide/shifts/)." },
+    { "type": "h2", "text": "Sharing a ride", "id": "rides" },
+    { "type": "p", "text": "If you need a ride, use Burning Man's [rideshare board](https://rideshare.burningman.org/) to find a ride buddy. Camp doesn't match riders with drivers. If you're riding with another camper, say so when you set up your arrival in the member app." },
+    { "type": "p", "text": "Sharing a car can help with water, too: in 2026, carpoolers got priority for camp's water service. Whether it runs, and who gets priority, is set each year." },
+    { "type": "h2", "text": "Without a car", "id": "without-a-car" },
+    { "type": "p", "text": "Burning Man runs its own ways to reach Black Rock City without driving, including the Burner Express bus. Details and tickets are on [burningman.org](https://burningman.org/)." },
+    { "type": "p", "text": "Coming without a car means you can't carry much water. In 2026, camp's water service was meant for Burner Express riders and people travelling from far away. Whether it runs, and who gets priority, is set each year. See [Water and grey water](/guide/water/)." },
+    { "type": "p", "text": "[How Burner Express riders and people flying in get their food, water and gear to camp]" },
+    { "type": "h2", "text": "The Bay Area gear truck", "id": "gear-truck" },
+    { "type": "p", "text": "Some years, camp rents a truck to carry the teahouse gear from Oakland and San Francisco to the burn and back. Bay Area campers have been able to put their own gear on it too. More gear on board lets camp rent a bigger truck, which costs less per cubic foot." },
+    { "type": "p", "text": "In past years the truck was announced in the newsletter in July or August. [Whether the gear truck runs this year]" },
+    { "type": "p", "text": "If it runs: [How to book space on the truck, the price, size limits, and drop-off and pick-up dates and places]. Questions go to [Gear truck address]." },
+    { "type": "h2", "text": "Telling camp how you'll travel", "id": "tell-camp" },
+    { "type": "p", "text": "When you set up your season in the member app, the arrival step asks how you're travelling (by car, RV, Burner Express, plane, or with another camper), whether your car or a tow car stays in camp, and when you'll arrive and leave. The app checks your dates against your shifts and strike." },
+    { "type": "action", "text": "Set up your arrival in the member app", "href": "members" },
+    { "type": "h2", "text": "Getting home", "id": "getting-home" },
+    { "type": "p", "text": "Strike is packing camp away at the end of the burn, and it's required. Everyone helps before they leave. See [Build and strike](/guide/build-and-strike/)." },
+    { "type": "yearly", "text": "Strike's days and hours are set each year and shown in the member app when you sign up. Plan your trip home around them." },
+    { "type": "p", "text": "If you have to leave before strike begins and need road access, tell camp before you set up, so camp can make sure you can get out." },
+    { "type": "p", "text": "If you're exhausted after packing up, sleep in the Teahouse rather than drive." },
+    { "type": "p", "text": "Staying to the end of strike has an upside: you skip Exodus, the long line of cars leaving the city after the burn. In 2025 the strike crew got from camp to pavement in about 20 minutes." },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Does camp pay for my travel?", "No. Camp doesn't pay for anyone's travel to the playa, build crew included."],
+        ["Can I arrive before the gates open?", "Only with an early access pass (SAP). Build crew get one through camp. [Whether other campers can arrive early, and how]"],
+        ["Do I need to tell camp when I'm arriving?", "Yes. Give your arrival and departure in the member app's arrival step, so camp knows when to expect you and the app can check your shifts against them."]
+      ]
+    }
+  ],
+  "related": ["arriving", "build-and-strike", "what-to-bring", "water"]
+}

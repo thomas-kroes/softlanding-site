@@ -9,6 +9,10 @@ This file lists every camp fact that changes from one year to the next, or still
 - **TO FIX** marks something missing or wrong; take the label off once it's sorted.
 - A blank address means nobody has set one up yet.
 
+"Guide: Dues" means the Guide page titled Dues, in `src/content/guide/dues.json`; each page
+file is named after its address (`/guide/dues/`). Year-specific details on Guide pages sit in
+"Set each year" notes, so they're quick to find.
+
 Placeholders in the site copy, such as `[DATE]`, are listed separately by `npm run placeholders`.
 
 Sources: the 2023–2025 camper guides, the 2024–2026 newsletters, the 2026 shift, dues and
@@ -34,6 +38,9 @@ Leadership decides these. They don't change unless leadership changes them.
 ## Role addresses
 
 Every task gets a role address, never a personal one. Only info@ and care@ appear on the site today.
+The Guide shows the rest as placeholders, such as `[Tickets address]`. Once an address exists, add it
+to `site.json` → `email` under a short key (for tickets, `"tickets": "<the new address>"`) and
+replace the placeholder with `{email.tickets}`.
 
 | For | Address | Status |
 |---|---|---|
@@ -85,7 +92,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Burn week | Pod lead meeting, all-camp meeting, trainings, talent show, dance party | Guide: Orientation; member app: on-playa calendar | Mon Aug 31: pod leads 11:30, all-camp noon, trainings 1–2pm |
 | Sep | Strike: days, hours, what it earns | Guide: Build and strike; member app | Sep 6–8; $100 back for staying through Tuesday. Whether all-camp strike ended Sunday or ran into Monday was unclear |
 | After | Debrief survey, refund payouts | Guide: Dues | Survey existed; no date |
-| Each issue | Add the newsletter to the archive | Guide: Staying in touch | 8 issues |
+| Each issue | Add the newsletter to the archive at `/guide/dispatches/` | `src/content/dispatches/<year>-<slug>.json` (see the README) | 8 issues |
 
 ## Set each year in the member app
 
@@ -111,14 +118,51 @@ The site lists nine pods, and the 2026 app has ten.
 - **The app has two the site doesn't:** Crystal Sparkle (the Love Kitchen pod, renamed in August 2026) and Just One More.
 - **TO FIX:** confirm the 2027 list, get a one-line description from each pod, and move the list into `site.json`.
 
+## Questions for leadership from the Guide
+
+Writing and fact-checking the Guide (December 2026) left these open. The Guide gives the safe
+general answer, with a placeholder or "in 2026" where the detail is unsettled. When one is
+decided, update the Guide page named and move the answer into Settled policy above if it holds
+every year.
+
+- **TO FIX: Paying dues.** The Guide (Dues, Shifts) says to pay in the member app. The 2027 app
+  doesn't take payments yet; 2026 dues went through the old site's shop. Connect payments, or change
+  Guide: Dues, before shift sign-up opens.
+- **TO FIX: Community shade.** Guide: Your space says to ask for shade as a special request; the app has
+  no shade option, only "Something else".
+- **Which shifts count.** In 2026 it depended on camp size (build and Love Kitchen counted only
+  at 100 campers or more). The Guide says it's set each year. Decide for 2027.
+- **Late arrivals.** The 2026 policy had minimums (Wednesday 2 shifts, Thursday or later 1), which
+  don't fit the 1-shift tier. The Guide now says "at least one, like every camper". Keep a minimum?
+- **Intent to Camp.** For everyone, or only returning campers (the March 2026 newsletter says
+  everyone)? And is mid-March the standing date (it was June 30 in 2025)?
+- **Stewards Sale places.** Does camp get an allocation every year, or was 2026 a one-off?
+- **Who checks arrivals in and places them:** the camp lead with the arrival clipboard, or the
+  Camp Mayor? (Guide: Arriving and leaving)
+- **Teahouse days.** Until the following Sunday morning (2026) or Labor Day Monday (2023–25)?
+- **Palenque Norte days.** Tuesday to Friday (crew shifts and written sources) or Monday to Friday
+  (the 2026 program)?
+- **Times known only from 2026:** kitchen shift hours (3–9pm), on-playa trainings, shower
+  training (Monday; the slides also list Sunday), the all-camp meeting (11am to 1pm over the years).
+- **Water service priority.** 2026 gave Burner Express riders, carpoolers and people from far away
+  priority. Again in 2027? (Guide: Water, What to bring, Getting there)
+- **RV generators.** Is an RV's built-in generator an exception to the no-generator rule? (Guide:
+  Power, Your space)
+- **Role requirements.** Teahouse and kitchen roles "need no experience beyond the training" is
+  inferred, not sourced; Camp Mayor "must have camped with Soft Landing before" (the app says only
+  "camped before"). (Guide: Camp jobs)
+- **Guests.** Do camp's agreements apply to guests beyond the recording-glasses ban? (Guide:
+  Consent and community care)
+- **Gear storage.** Does camp store campers' own gear? (Guide: Build and strike, Who to ask)
+- **"Ask for a camp host."** The site and Guide tell visitors to ask for one at the Teahouse; no
+  source mentions the role. Confirm it, or reword.
+- **Kids and pets.** Whether either can come. (Guide: Health, safety and access needs; Camp with us)
+- **During the burn:** is care@ read on playa, and is there a debrief survey every year?
+
 ## Known fixes
 
 These are one-off fixes rather than yearly updates.
 
-- **Old addresses.** Redirects in `src/pages/_platform.js` send old resource pages (/greywater, /love-kitchen, /arriving-at-camp and others) to the member app.
-  - The app has none of that content and asks for a login.
-  - **TO FIX:** point them at the matching Guide pages once those exist.
-  - /shift-sign-up, which the 2026 arrival instructions link to, isn't redirected at all.
 - **Arrival parking map.** It exists only as an image in the 2026 arrival newsletter. **TO FIX:** redraw it, or describe it in words.
 - **Old forms.** Before switching off the Google, Baserow and Airtable forms, check their questions against the member app. They couldn't be read from here.
 - **Missing pieces.** These are not in the member app yet:

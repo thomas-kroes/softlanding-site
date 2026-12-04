@@ -1,0 +1,84 @@
+{
+  "year": 2026,
+  "slug": "february",
+  "old": "/newsletters-2026/february",
+  "date": "2026-02-23",
+  "title": "February Newsletter",
+  "summary": "A time-sensitive Stewards Sale ticket offer, a call for campers to lead and serve, and the first dates of the 2026 camp year.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Greetings Soft Landing!"
+    },
+    {
+      "type": "p",
+      "text": "We can’t wait to gather again this fall to share our love, dusty hugs, and tea! For those of you already committed to this year’s Burn: we have a very TIME-SENSITIVE opportunity for you to get a ticket now! See below and respond ASAP if you are interested."
+    },
+    {
+      "type": "h2",
+      "text": "Stewards Sale Tickets: ASAP!"
+    },
+    {
+      "type": "p",
+      "text": "Time-sensitive: BY Thursday, February 26 -- this coming Thursday -- camp needs to fill Stewards Sale slots. If you are interested and committed to contributing to Soft Landing this year, please email camp leadership at {email.info} with this information:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Name/Playa name",
+        "Burner Profile email address",
+        "Number of tickets requested*",
+        "Number of vehicle passes needed"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "*If you need only one ticket, please ask for only one ticket."
+    },
+    {
+      "type": "h2",
+      "text": "Opportunities to Lead and Serve"
+    },
+    {
+      "type": "p",
+      "text": "Here is a link to our Leadership Team Meeting notes from last week. We will continue to host Leadership Team meetings biweekly, likely on Tuesday or Thursday evenings."
+    },
+    {
+      "type": "p",
+      "text": "A significant portion of our conversation centered around ways to build our community around service, creativity, and partnership. We are always looking for folks to participate in bringing Soft Landing alive each year!"
+    },
+    {
+      "type": "h3",
+      "text": "Contribution Opportunities"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Build Apprentices: Looking for Build Lead apprentices and co-leads!",
+        "Strike Lead: A gift to camp and to playa",
+        "Technology Team: Supporting the Comms team and find new ways for shift sign-ups",
+        "Documentation: Seeking support from everyone to capture our best practices, tips, tricks, and guidance. See the notes for more details.",
+        "Welcoming Committee: Ensure our new campers have what they need",
+        "Ratchet Strap Experts: We all could practice a little ratcheting!"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "You can find more details in the meeting notes; please reach out to camp leadership at {email.info} if you’re interested in contributing in one of these (or other!) ways."
+    },
+    {
+      "type": "h2",
+      "text": "SL Dates"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+        "Gear Sort: tbd (late April / early May)",
+        "Intent to Camp / Space Reservation form: tbd",
+        "Dues and Shift Sign-Up: tbd",
+        "Pod Leaders: initial layouts/space requests due June 15; final layouts/space requests due July 15 (firm!)"
+      ]
+    }
+  ]
+}

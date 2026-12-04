@@ -1,0 +1,37 @@
+{
+  "year": 2025,
+  "slug": "may",
+  "old": "/newsletters-2025/may-newsletter",
+  "date": "2025-05-28",
+  "title": "May Newsletter",
+  "summary": "Every camper to complete the Intent to Camp / Space Request form by June 30, pod layouts due from pod leaders, recruiting for build and strike, and the dates ahead.",
+  "blocks": [
+    { "type": "h2", "text": "Greetings Soft Landing!" },
+    { "type": "p", "text": "We can’t wait to gather again and share our love, dusty hugs, and tea! Please see important camp information and action items below." },
+
+    { "type": "h2", "text": "Intent to Camp / Space Request: Complete NOW!" },
+    { "type": "p", "text": "Designing camp layout takes some time and finesse! The earlier we get your space requests and needs, the more innovative and creative we can be with designing a kick-ass camp this year. It’s imperative that we get 100% participation so that our camp designers have the information they need." },
+    { "type": "p", "text": "By June 30th, we need all campers to complete the Intent to Camp and Space Request Form." },
+    { "type": "list", "items": [
+      "You will indicate whether you will be utilizing community shade, staying with a pod, or requesting your own space.",
+      "If this form isn’t completed, we may not be able to accommodate your requests."
+    ] },
+
+    { "type": "h2", "text": "Pod Leaders: Heads Up!" },
+    { "type": "p", "text": "Pod leaders will be responsible for sharing a draft of your pod’s ideal layout to Soft Landing and completing a short survey by June 30th. This layout should take into account all the structures that are connected to your pod (including RVs!). Pod Leaders – be on the look-out for an email with more details!" },
+
+    { "type": "h2", "text": "Recruiting Now for Build and Strike" },
+    { "type": "p", "text": "Build is an opportunity to bring our camp to life, to build new & lasting relationships, and to see the city literally grow before your own eyes! Strike (camp teardown) is essential to return the Playa to its natural state and to ready our infrastructure for future years. In addition to being of great service to our camp (and to the playa!), build week and strike shifts count toward your camp shifts." },
+    { "type": "p", "text": "We get many (many!) logistical questions about Build and Strike each year, so our leads have crafted this informational document with tons of important details. Please take the time to review and consider joining one of these two important efforts." },
+    { "type": "p", "text": "If you are interested in learning more, please reach out to {email.info}." },
+
+    { "type": "h2", "text": "SL Dates" },
+    { "type": "list", "items": [
+      "Apply to join camp: Applications for new campers are open! Remember that all new campers must be sponsored by an existing camper. Please direct them to apply here. Make sure any new camper reads camp orientation guidelines here.",
+      "Intent to Camp/Space Reservation Form: due June 30",
+      "Dues and Shift spreadsheets open: June",
+      "Acculturation Meetings (new format this year!): June - July"
+    ] },
+    { "type": "p", "text": "<3 Your Communications Team" }
+  ]
+}

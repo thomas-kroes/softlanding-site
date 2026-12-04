@@ -2,14 +2,24 @@
 // Set the season in src/content/site.json, or preview another one with
 // SEASON=burn-is-near npm run build
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`./content/${name}.json`, import.meta.url), 'utf8'));
+// Every .json file in a folder of src/content, in file-name order.
+const loadAll = (dir) => readdirSync(new URL(`./content/${dir}/`, import.meta.url))
+  .filter((f) => f.endsWith('.json')).sort()
+  .map((f) => load(`${dir}/${f.slice(0, -5)}`));
 
 export const site = load('site');
 export const donate = load('donate');
 export const story = load('story');
 export const programs = { 2026: load('program-2026') };
+
+// The Guide: the hub (sections, starting points, what's on now), one file per
+// page, and the past newsletters.
+export const guide = load('guide');
+export const guidePages = loadAll('guide');
+export const dispatches = loadAll('dispatches');
 
 export const SEASONS = ['off-season', 'applications-open', 'burn-is-near'];
 export const season = process.env.SEASON || site.season;

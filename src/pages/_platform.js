@@ -1,8 +1,10 @@
 // Files for Cloudflare Pages, generated so they stay in step with site.json:
 // security headers (the form providers you add are allowed automatically),
 // redirects from the old Squarespace addresses, robots.txt and the sitemap.
+// The Guide's pages and newsletter archive come from guide.js.
 
 import { site, membersUrl } from '../content.js';
+import { guideUrls, oldIssueUrls, issueYears } from './guide.js';
 
 const formOrigins = [...new Set(Object.values(site.forms).filter(Boolean).map((u) => new URL(u).origin))];
 
@@ -44,36 +46,52 @@ const headers = `/*
 `;
 
 // Old Squarespace address → new home. 301 where the page has truly moved;
-// 302 where a proper home is still to come (the journal, camper resources).
+// 302 where the new home is a stand-in (the member app's front door).
 const MOVED = [
   ['/home', '/', 301],
   ['/projects', '/', 301],
   ['/full-circle-teahouse', '/teahouse/', 301],
   ['/palenquenorte', '/palenque-norte/', 301],
   ['/new-campers', '/camp-with-us/', 301],
-  ['/campfaqs-2025', '/camp-with-us/', 301],
-  ['/other-faqs', '/camp-with-us/', 301],
-  ['/participation-opportunities', '/camp-with-us/', 301],
-  ['/camp-dues-info', '/camp-with-us/#dues-h', 301],
-  ['/cart', '/donate/', 301],
-  ['/newsletters-2024/*', '/our-story/', 302],
-  ['/newsletters-2025/*', '/our-story/', 302],
-  ['/newsletters-2026/*', '/our-story/', 302],
-  ['/newsletters-2024', '/our-story/', 302],
-  ['/newsletters-2025', '/our-story/', 302],
-  ['/newsletters-2026', '/our-story/', 302]
+  ['/cart', '/donate/', 301]
 ];
-// Pages for people already in camp now live in the member app.
-const MEMBERS = [
-  '/returning-campers', '/2023-camper-info', '/2024-camper-info', '/pay-dues', '/pay-dues/*', '/camper-add-ons', '/camper-add-ons/*',
-  '/arriving-at-camp', '/welcome-location', '/camp-preparation-timeline', '/shared-camp-resources', '/camp-resources',
-  '/greywater', '/love-kitchen', '/pre-playa-orientation'
+// The old camper pages, FAQs and resources now live in the Guide.
+const TO_GUIDE = [
+  ['/returning-campers', 'joining'],
+  ['/2023-camper-info', ''],
+  ['/2024-camper-info', ''],
+  ['/campfaqs-2025', ''],
+  ['/welcome-location', ''],
+  ['/camp-resources', ''],
+  ['/camp-preparation-timeline', 'the-camp-year'],
+  ['/pre-playa-orientation', 'orientation'],
+  ['/participation-opportunities', 'roles'],
+  ['/camp-dues-info', 'dues'],
+  ['/pay-dues', 'dues'],
+  ['/pay-dues/*', 'dues'],
+  ['/camper-add-ons', 'water'],
+  ['/camper-add-ons/*', 'water'],
+  ['/arriving-at-camp', 'arriving'],
+  ['/shared-camp-resources', 'shared-spaces'],
+  ['/greywater', 'water'],
+  ['/love-kitchen', 'love-kitchen'],
+  ['/other-faqs', 'what-to-bring']
 ];
+// Each old newsletter has its own page in the archive; anything else under
+// the old newsletter addresses lands on the archive's year.
+const NEWSLETTERS = [
+  ...oldIssueUrls.map(([from, to]) => [from, to]),
+  ...issueYears.flatMap((y) => [[`/newsletters-${y}`, `/guide/dispatches/#y${y}`], [`/newsletters-${y}/*`, `/guide/dispatches/#y${y}`]])
+];
+// Things you do, rather than read about, happen in the member app.
+const MEMBERS = ['/shift-sign-up'];
 
 // Exact addresses go first: Cloudflare matches them faster when no wildcard
 // rule comes before them (it says so in the build log otherwise).
 const rules = [
   ...MOVED.map(([from, to, code]) => `${from}  ${to}  ${code}`),
+  ...TO_GUIDE.map(([from, slug]) => `${from}  /guide/${slug ? `${slug}/` : ''}  301`),
+  ...NEWSLETTERS.map(([from, to]) => `${from}  ${to}  301`),
   ...MEMBERS.map((from) => `${from}  ${membersUrl}  302`)
 ];
 const isWildcard = (rule) => rule.split(' ')[0].includes('*');
@@ -89,7 +107,7 @@ Allow: /
 Sitemap: ${site.origin}/sitemap.xml
 `;
 
-const PUBLIC_PAGES = ['/', '/teahouse/', '/palenque-norte/', '/camp-with-us/', '/donate/', '/our-story/', `/palenque-norte/${site.programYear}/`, '/privacy/'];
+const PUBLIC_PAGES = ['/', '/teahouse/', '/palenque-norte/', '/camp-with-us/', '/donate/', '/our-story/', `/palenque-norte/${site.programYear}/`, '/privacy/', ...guideUrls];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PUBLIC_PAGES.map((p) => `  <url><loc>${site.origin}${p}</loc></url>`).join('\n')}

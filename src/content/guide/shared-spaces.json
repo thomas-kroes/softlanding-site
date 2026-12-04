@@ -1,0 +1,97 @@
+{
+  "slug": "shared-spaces",
+  "title": "Shade, shower and shared spaces",
+  "nav": "Shared spaces",
+  "summary": "What camp shares with its campers (community shade, the shower, the fire pit, charging, WiFi, the Teahouse in a pinch) and how to use each one well.",
+  "lede": "Camp runs on self-reliance, but a few things are shared. Here's what they are, and the rules that keep them working for everyone.",
+  "for": "camper",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Community shade", "Limited. First come, first served, and by special need"],
+        ["Camp shower", "Solar-powered. Training required before you use it"],
+        ["Where you sleep", "Your own shelter. The Teahouse only in a pinch"],
+        ["Charging", "Phones, on power strips in the Love Kitchen"],
+        ["WiFi", "Limited"],
+        ["Fire pit", "One, shared by camp"]
+      ]
+    },
+    { "type": "h2", "text": "What camp shares", "id": "what-camp-shares" },
+    { "type": "p", "text": "Soft Landing exists to serve the wider playa (the dry lakebed where Burning Man happens), and it runs on its members being self-reliant. For its own campers, camp shares:" },
+    {
+      "type": "list",
+      "items": [
+        "the [Love Kitchen](/guide/love-kitchen/) and Supper Club",
+        "community shade",
+        "the camp shower",
+        "a community fire pit",
+        "phone charging in the Love Kitchen",
+        "limited WiFi",
+        "a lost-and-found area in the Love Kitchen",
+        "the Teahouse, as a place to sleep in a pinch and a shelter in bad weather"
+      ]
+    },
+    { "type": "p", "text": "Everything else, from your shelter to your water, you bring yourself. See [What to bring](/guide/what-to-bring/)." },
+    { "type": "h2", "text": "Shade", "id": "shade" },
+    { "type": "p", "text": "Camp puts up large shade structures. Some campers can camp under them, first come, first served, and by special need. Not everyone fits, so bring any shade structure you can." },
+    { "type": "p", "text": "If you'd like a spot under community shade, ask for it when you tell us about your shelter in the [member app](members), so camp can plan enough room. See [Your space](/guide/your-space/)." },
+    { "type": "p", "text": "Pods have their own shade too, and each pod takes its own down at strike (when camp comes down at the end of the event)." },
+    { "type": "h2", "text": "The shower", "id": "shower" },
+    { "type": "p", "text": "Camp has a solar-powered shower. You bring the water." },
+    { "type": "note", "tone": "info", "text": "You must be trained by camp leadership before you use the shower." },
+    {
+      "type": "list",
+      "items": [
+        "Training happens on playa early in burn week (the week of the event). In 2026 it was on the Monday afternoon, after the all-camp meeting. [Shower training times this year, and how to get trained if you miss them]",
+        "Bring your own water and a shower bag, or borrow one from a friend.",
+        "After you shower, funnel your used water back into your own jug, and take all of it home with you. See [Water and grey water](/guide/water/).",
+        "Never leave grey water jugs or trash in the shower area."
+      ]
+    },
+    { "type": "p", "text": "The kitchen shift checks that the shower is clean and empties its catch bucket into jugs. [Shower hours, if it has any]" },
+    { "type": "h2", "text": "Sleeping", "id": "sleeping" },
+    { "type": "p", "text": "You sleep in your own shelter, or under community shade if you have a spot there. The Teahouse is a place to sleep only in a pinch:" },
+    {
+      "type": "list",
+      "items": [
+        "If you arrive after 10 PM, sleep in the Teahouse or the Palenque Norte tent until morning, when you're placed. See [Arriving and leaving](/guide/arriving/).",
+        "If you're exhausted after packing up at the end, sleep in the Teahouse rather than drive."
+      ]
+    },
+    { "type": "p", "text": "[Whether campers may sleep in the Teahouse at other times]" },
+    { "type": "h3", "text": "In bad weather" },
+    { "type": "p", "text": "If the weather turns, come to the Teahouse. Leadership warns camp hours ahead of severe weather and gathers everyone there for a head count. If you'd rather shelter in an RV, tell leadership beforehand. What to do in a whiteout (a dust storm you can't see through) or rain is on [Health and access](/guide/health-and-access/)." },
+    { "type": "h2", "text": "The fire pit", "id": "fire-pit" },
+    { "type": "p", "text": "Camp has a community fire pit. [Fire pit rules: when it's lit, who may light it, and what may be burned]" },
+    { "type": "h2", "text": "Charging and WiFi", "id": "charging" },
+    { "type": "p", "text": "Charge your phone on the power strips in the Love Kitchen. The kitchen shift looks after them, and moves them if they crowd people eating. [What else campers may charge there, such as batteries or e-bikes]" },
+    { "type": "p", "text": "Personal generators aren't allowed in camp: fumes and exhaust get trapped in tents. See [Power](/guide/power/)." },
+    { "type": "p", "text": "Camp WiFi is limited. [How to connect to camp WiFi, and who may use it]" },
+    { "type": "p", "text": "During burn week, the online member app is read-only. Shift changes happen at camp.local, on camp WiFi." },
+    { "type": "h2", "text": "Keeping shared spaces clean", "id": "clean" },
+    { "type": "p", "text": "Everyone keeps shared spaces clean: if you see something, do something. The Camp Mayor (the camper in charge of camp at the time) and the kitchen shift keep the kitchen and shower clean and organised, but the kitchen shift's job is to help people clean up after themselves, not to do it for them." },
+    {
+      "type": "list",
+      "items": [
+        "In the Love Kitchen, clean up anything you touch and wash your own dishes. See its [house rules](/guide/love-kitchen/).",
+        "Take your own trash and grey water with you. The Love Kitchen has no trash, compost or recycling bins.",
+        "Leave nothing behind in the shower or the dish station."
+      ]
+    },
+    { "type": "p", "text": "Quiet hours: [Whether camp has quiet hours, and when]" },
+    { "type": "h3", "text": "Lost and found" },
+    { "type": "p", "text": "The kitchen shift keeps a lost-and-found area in the Love Kitchen. Burning Man's own Lost and Found is at Playa Info, the event's information point." },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Can I use the shower without training?", "No. Everyone is trained by camp leadership before their first shower."],
+        ["Is there drinking water in camp?", "No. Bring your own: 1 gallon per person per day. See [Water and grey water](/guide/water/)."],
+        ["Can I sleep in the Teahouse?", "In a pinch: if you arrive after 10 PM, or if you're too tired to drive after packing up. See [Sleeping](#sleeping)."]
+      ]
+    }
+  ],
+  "related": ["love-kitchen", "water", "your-space", "power"]
+}

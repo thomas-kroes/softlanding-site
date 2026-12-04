@@ -1,0 +1,158 @@
+{
+  "slug": "how-camp-runs",
+  "title": "How camp runs",
+  "nav": "How camp runs",
+  "summary": "Who leads Soft Landing, how the do-ocracy works, where the money goes and how decisions get made, so you know who decides what and how to step up.",
+  "lede": "Soft Landing has no hierarchy. It runs on a leadership team of campers, on pods, and on everyone doing what needs doing. Here is who does what, where the money goes and how to step up.",
+  "for": "new",
+  "checked": "December 2026",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Leadership", "A team of campers; most roles are shared by two or more people"],
+        ["The basic unit", "Pods: small groups who camp together"],
+        ["During the burn", "The Camp Mayor on duty is in charge of camp"],
+        ["Money", "A radically small budget, spent on what we give"],
+        ["Your part", "Shifts, dues, strike (packing camp away after the event), and stepping up when you can"]
+      ]
+    },
+    { "type": "h2", "text": "A do-ocracy", "id": "do-ocracy" },
+    {
+      "type": "p",
+      "text": "Camp aims to be a **do-ocracy**: if you see something, do something. Pick up MOOP (matter out of place: litter, and anything else that wasn't there before we came). Help someone raise their shade. Fetch ice when camp runs low. Tell the Camp Mayor when a situation is more than you can handle."
+    },
+    {
+      "type": "p",
+      "text": "If you catch yourself asking 'Why doesn't camp do ___?', you have been chosen to do it."
+    },
+    {
+      "type": "p",
+      "text": "Every member is expected to care for their campmates' well-being and the smooth running of camp, and to step up, or step back, when they can."
+    },
+    { "type": "h2", "text": "The leadership team", "id": "leadership" },
+    {
+      "type": "p",
+      "text": "Soft Landing runs on an interlocking leadership team that any camper can grow into, step back from, return to and innovate on. There is no hierarchy. **Camp Leads** give structure and accountability. They are long-time campers who built much of the camp, and they're a resource for anyone learning how it works. Some are also pod leads."
+    },
+    {
+      "type": "p",
+      "text": "These were the leadership roles in 2026. Most were held by two or more people."
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Camp**: the Camp Leads.",
+        "**Build**: plans the layout, the build crew and early access, and raises camp before the event.",
+        "**Teahouse**: plans the teahouse all year, orders teas, opens it on the playa and trains campers to run it.",
+        "**Palenque Norte**: the speaker series.",
+        "**Love Kitchen**: the shared kitchen.",
+        "**Acculturation**: gets every camper ready, through the yearly orientation, and works with the Community Care Team on consent.",
+        "**Communications**: newsletters, the website, social media and new-camper intake.",
+        "**Website and camp signage**.",
+        "**Strike**: plans and runs strike and the strike crew.",
+        "**Treasurer**: camp's money.",
+        "**Pod Lead Lead**: coordinates the pod leads.",
+        "**Pod leads**: two or more for each pod. [Pods](/guide/pods/)."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Starting in 2027, the Communications lead role splits into four: Communications Coordinator, Newsletter Content Creator, New Camper Coordinator and Acculturation Coordinator."
+    },
+    {
+      "type": "p",
+      "text": "Camp aims for several people in each role, ideally three or four. More people get a chance, knowledge is shared, role holders support each other, and a leader can skip a burn without leaving the role empty."
+    },
+    { "type": "h2", "text": "Stepping up", "id": "step-up" },
+    {
+      "type": "p",
+      "text": "Many leadership roles don't need you on the **playa**, the desert lake bed where Burning Man happens. Off-playa help is a real contribution. In 2026, camp began recruiting for the next year's roles in August. It especially wants new campers in leadership. Roles are shared, so you learn alongside people who have done them before."
+    },
+    {
+      "type": "p",
+      "text": "There are smaller ways to help too. In 2026 they included a Welcoming Committee for new campers, documenting camp know-how, a Technology Team, and teaching people to use ratchet straps. You can also propose your own idea. [Camp jobs and leadership roles](/guide/roles/)."
+    },
+    {
+      "type": "p",
+      "text": "To take on a role or propose an idea, talk to your pod lead or write to [{email.info}](mail:info)."
+    },
+    { "type": "h2", "text": "On the playa", "id": "on-playa" },
+    {
+      "type": "p",
+      "text": "During the burn, the **Camp Mayor** is in charge of camp and the teahouse for a 12-hour shift. The Mayor solves problems, places arriving campers, answers questions and trains servers. Camp Mayors are campers who have camped with us before."
+    },
+    {
+      "type": "p",
+      "text": "The teahouse leads plan the teahouse all year. On the playa, the Camp Mayor on shift runs it. Camp Leads and pod leads are around to help."
+    },
+    {
+      "type": "p",
+      "text": "After the event, the strike leads and the strike crew make the logistics decisions. Strike is when we take camp down and pack it away, and every camper helps. [Build and strike](/guide/build-and-strike/)."
+    },
+    { "type": "h2", "text": "Money", "id": "money" },
+    {
+      "type": "p",
+      "text": "Camp runs on a radically small budget and provides very modest shared resources. Money goes to our gifts to the playa, the Full Circle Teahouse and Palenque Norte, not to comforts for campers. It never goes into anyone's pocket."
+    },
+    {
+      "type": "p",
+      "text": "Camp's money comes from dues, which every camper pays alongside their shifts, and from donations. The more shifts you take, the less you pay. Shifts and dues are due by {dues.deadline}."
+    },
+    { "type": "dues" },
+    { "type": "p", "text": "Dues pay for:" },
+    {
+      "type": "list",
+      "items": [
+        "**Running the gifts**: tea, water and fuel; grey-water removal for the teahouse; power for the teahouse and Palenque Norte; propane, power, spices and cooking gear for the Love Kitchen; and decor, lighting and equipment.",
+        "**Gear and crews**: buying, upgrading, moving and storing camp gear, which lives in a storage container in Empire, Nevada; lodging and meals at gear sort; and food and water for the build crew.",
+        "**Running camp**: the website, video calls and payment processing."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Dues don't pay for your own food during the burn, for ice, or for getting rid of your own grey water (used washing water). [Dues](/guide/dues/) has the details."
+    },
+    {
+      "type": "p",
+      "text": "Anything bought for build or gear sort needs the build lead's approval first if you want it reimbursed. Use the camp debit card where you can, and keep your receipts."
+    },
+    {
+      "type": "p",
+      "text": "[The year's budget, and where campers can see how it is spent]"
+    },
+    { "type": "h2", "text": "Self-reliance", "id": "self-reliance" },
+    {
+      "type": "p",
+      "text": "Radical self-reliance comes first. Camp doesn't provide meals or drinking water. You bring your own food, water and shelter, and you take your own trash and grey water home. [What to bring](/guide/what-to-bring/)."
+    },
+    { "type": "h2", "text": "How decisions get made", "id": "decisions" },
+    {
+      "type": "p",
+      "text": "Camp leadership sets camp policy, such as dues, deadlines and how concerns are raised. Every February, camp publishes the deadlines for the whole year. [The camp year](/guide/the-camp-year/)."
+    },
+    {
+      "type": "p",
+      "text": "[How leadership makes decisions, and whether campers can join or read Leadership Team meetings]"
+    },
+    {
+      "type": "p",
+      "text": "[How leaders are chosen, how long they serve, and how a role is handed on]"
+    },
+    {
+      "type": "p",
+      "text": "Pod leads place their pod's campers and help settle conflicts within the pod. Removing someone from camp is decided through the Community Care process. [Consent and community care](/guide/community-care/)."
+    },
+    { "type": "h2", "text": "Common questions", "id": "questions" },
+    {
+      "type": "faq",
+      "items": [
+        ["Do I need experience to lead?", "No. Roles are shared, so you learn alongside people who have done them before, and camp especially wants new campers in leadership."],
+        ["Does a leadership role count toward my shifts or dues?", "[Whether year-round leadership roles count toward shifts or dues]"],
+        ["Who is in charge if something goes wrong on the playa?", "The Camp Mayor on duty, at the teahouse. Anything about consent, harm or safety goes straight to the Community Care Team at [{email.care}](mail:care)."],
+        ["Who do I ask about a reimbursement?", "For build and gear sort purchases, the build lead, before you buy. [Who to ask about other reimbursements]"]
+      ]
+    }
+  ],
+  "related": ["pods", "roles", "dues", "community-care"]
+}
