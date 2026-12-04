@@ -61,9 +61,11 @@ Change it, commit, and the site redeploys.
 1. Add `src/content/program-2027.json` (copy the 2026 file; one row per talk:
    `[time, title, who, kind]`), then register it in `src/content.js` and set
    `programYear` in `site.json`. The 2026 page and calendar stay online as an archive.
-2. Update `campYear`, `address` (after placement), the application and speaker-call
-   dates, and the donation focus.
-3. `npm run check`.
+2. Update `campYear`, `address` (after placement), `dues`, the application and
+   speaker-call dates, and the donation focus.
+3. Go through [`YEARLY.md`](YEARLY.md): every fact that changes from year to year,
+   where it lives (here, in the Guide or in the member app) and what is still to fix.
+4. `npm run check`.
 
 ## Copy still to write
 

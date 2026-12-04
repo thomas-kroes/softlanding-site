@@ -108,7 +108,7 @@ ${picture('sign-enso', 'The Full Circle Teahouse sign with its brushed ensō cir
 <p class="eyebrow">Serve tea with us</p>
 <h2 class="disp h2-52" id="serve-h">Every cup is poured by a camper.</h2>
 <ul class="th-roles">${ROLES.map(([r, t]) => html`<li><strong>${r}</strong><span>${t}</span></li>`)}</ul>
-<p>Six-hour shifts, training on playa, and somebody experienced on every shift. Night shifts from Thursday to Sunday count one and a half.</p>
+<p>Six-hour shifts, training on playa, and somebody experienced on every shift. Some shifts earn a premium.</p>
 <a class="btn btn-ink" href="/camp-with-us/">Camp with us</a>
 </article>
 <article class="give-card th-give on-color" aria-labelledby="kettle-h">

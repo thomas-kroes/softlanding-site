@@ -30,16 +30,14 @@ const SEASON = [
 ];
 
 const ASK = [
-  ['Shifts', 'Six-hour shifts: serving or running in the Teahouse, sound, recording and emceeing at Palenque Norte, Love Kitchen, or a day as Mayor, keeping camp humming. Teahouse night shifts from Thursday to Sunday count one and a half. The more you take, the lower your dues.'],
-  ['Strike', "Everyone helps pack camp away. It's the hardest work of the year and the part that matters most. Each strike day counts as a shift, and the full strike crew gets up to $100 of their dues back."],
+  ['Shifts', 'Six-hour shifts: serving or running in the Teahouse, sound, recording and emceeing at Palenque Norte, Love Kitchen, or a day as Mayor, keeping camp humming. Some shifts earn a premium and count for more. The more you take, the lower your dues.'],
+  ['Strike', "Everyone helps pack camp away. It's the hardest work of the year and the part that matters most. What strike earns you is set each year, and you'll see it when you sign up."],
   ['An hour of orientation', 'Required for every camper, new and returning. One evening call with your pod in August, covering shifts, culture, arrival, consent and the ten principles, so nobody arrives a stranger.'],
   ['Consent and care', 'Our agreements apply to campers as much as visitors. The Community Care Team is there if something goes wrong.'],
   ['Leave no trace', 'What we bring in, we take home. MOOP sweeps are a camp activity, not a chore.']
 ];
 
-const DUES = [['1 shift', '$450'], ['2 shifts', '$250'], ['3 or more shifts', '$150']];
-
-const PROVIDES = ['Shade', 'Kitchen', 'Shower', 'Fire pit', 'Charging', 'Water, grey water and e-bike charging as add-ons'];
+const PROVIDES = ['Shade', 'Kitchen', 'Shower', 'Fire pit', 'Charging', 'Water and grey-water service, some years'];
 const BRING = ['Your food', 'Your water', 'Your shelter', 'No generators, please'];
 
 const PODS = ['Adventure Time', 'Android Oasis', 'Da Hive', 'Dust Hazard', 'Friends of Zendo', 'Love Kitchen', 'Mars', 'Soul Tribe', 'WeFew'];
@@ -116,10 +114,10 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <div class="faq">${ASK.map(([q, a], i) => html`<details${i === 0 ? html` open` : ''}><summary>${q}</summary><p>${a}</p></details>`)}</div>
 </div>
 <div class="cost">
-<div class="cost-head"><h2 class="h3" id="dues-h">What it costs</h2><span class="chip">${campYear} draft</span></div>
+<div class="cost-head"><h2 class="h3" id="dues-h">What it costs</h2><span class="chip">${campYear}</span></div>
 <p class="price-key" id="dues-key"><span>Shifts you take</span><span>Season dues</span></p>
-<dl class="price" aria-labelledby="dues-key">${DUES.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-<p class="body">It pays for gear storage and transport, build-crew food, tea, water, power, propane and grey-water removal. It doesn't put money in the pocket of anyone; we're all hosts here. Full refunds until [AUG 10].</p>
+<dl class="price" aria-labelledby="dues-key">${site.dues.tiers.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+<p class="body">It pays for gear storage and transport, build-crew food, tea, water, power, propane and grey-water removal. It doesn't put money in the pocket of anyone; we're all hosts here. Sign up and pay by ${site.dues.deadline}; until then, refunds are in full.</p>
 </div>
 </div>
 </section>

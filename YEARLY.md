@@ -1,0 +1,135 @@
+# What changes every year
+
+This file lists every camp fact that changes from one year to the next, or still needs fixing:
+- where the fact lives on this site, in the Guide or in the member app
+- its current value
+- what is still missing
+
+**Keep it current.** When one of these facts changes, update its row in the same commit as the change.
+- **TO FIX** marks something missing or wrong; take the label off once it's sorted.
+- A blank address means nobody has set one up yet.
+
+Placeholders in the site copy, such as `[DATE]`, are listed separately by `npm run placeholders`.
+
+Sources: the 2023–2025 camper guides, the 2024–2026 newsletters, the 2026 shift, dues and
+reimbursement policy, and the member app. All of these were checked in December 2026.
+
+## Settled policy
+
+Leadership decides these. They don't change unless leadership changes them.
+
+| Policy | Current rule | Decided | Shows in |
+|---|---|---|---|
+| Dues tiers | 1 shift $450, 2 shifts $250, 3 or more shifts $150 | Dec 2026, "for now" | `src/content/site.json` → `dues.tiers`; Guide: Dues; member app: Season settings → fee tiers |
+| Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member app: Season settings → deadlines |
+| Refunds | Full refund on request until **August 10**, the same day as the deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
+| Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
+| Strike | What strike earns and when it runs are set each year (see below). The Guide and site only say it's set each year and shown at sign-up | Dec 2026 | Guide: Build and strike; member app |
+| Joining | Every new camper comes in with a sponsor already in camp. Camp leadership or the pod lead approves | Dec 2026 | Guide: Joining; `/camp-with-us/`; member app: application |
+| Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
+| Raising a concern | Sponsor, then pod lead, then camp leadership. Anything for the Community Care Team goes straight to care@campsoftlanding.co | Dec 2026 | Guide: Community care |
+| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up | Dec 2026 | Guide: Water; member app: Season settings → services |
+| Deadlines | Published in **February** for the whole year | Dec 2026 | Guide: The camp year; this file |
+
+## Role addresses
+
+Every task gets a role address, never a personal one. Only info@ and care@ appear on the site today.
+
+| For | Address | Status |
+|---|---|---|
+| General questions, shifts (`[SHIFTS]` in the subject) | info@campsoftlanding.co | In use |
+| Community Care Team | care@campsoftlanding.co | In use |
+| Build crew | build@campsoftlanding.co | On the old site and in 2024–25 newsletters. **TO FIX:** confirm someone reads it |
+| Strike crew | strike@campsoftlanding.co | In 2024–25 newsletters, not since. **TO FIX:** confirm someone reads it |
+| Communications | comms@campsoftlanding.co | On the old site and in 2026 newsletters. **TO FIX:** confirm someone reads it |
+| Love Kitchen and Supper Club | letsspoon@campsoftlanding.co | On the old site and in 2025–26. **TO FIX:** confirm someone reads it |
+| Tickets through camp | | **TO FIX:** went to a personal email in 2026 |
+| Pods, pod layouts, space and RV requests | | **TO FIX:** went to a personal email in 2026 |
+| New campers and sponsors | | **TO FIX** |
+| Harm-reduction volunteers | | **TO FIX** |
+| Talent show | | **TO FIX:** went to a personal email in 2026 |
+| Teahouse, rugs and reimbursements | | **TO FIX:** went to a personal email |
+| Palenque Norte | | **TO FIX** |
+| Gear storage | | **TO FIX:** went to a personal email |
+
+Retire these wherever they still appear:
+- campsoftlanding@gmail.com
+- lovekitchencsl@gmail.com
+- build@campsoftlanding.com
+- letsspoon@campsoftlanding.com
+- info@softlanding.co
+
+## The camp year
+
+Set these dates every February. The 2026 column shows last year's value, for reference.
+
+| When | What | Where to set it | 2026 |
+|---|---|---|---|
+| Feb | Publish the year's deadlines (everything below) | Guide: The camp year; member app: Season settings | Not published as a set. **TO FIX** for 2027 |
+| Feb | First newsletter | Guide: Staying in touch | Feb 23 |
+| Feb | Stewards Sale ticket requests through camp | Guide: Tickets | Requests by Feb 26 |
+| Spring | Burning Man's main ticket sale | Guide: Tickets | Not in any 2026 source. **TO FIX** |
+| Mar | New-camper applications open and close | `site.json` → `applications`; member app | Opened in March; no close date was ever given. **TO FIX** |
+| Mar | Intent to Camp due (returning campers) | Guide: Joining, The camp year; member app | Mar 15 |
+| Spring | Gear sort: date and place | Guide: Build and strike | Apr 18. Place not published. **TO FIX**: will 2027 have one? |
+| Jun | Placement: camp's address in Black Rock City | `site.json` → `address`; member app: Emergency & info | 6:30 & F |
+| Jun | Shift sign-up and dues open | Guide: Shifts, Dues; member app | Jun 14 |
+| Jun–Jul | Space requests: RVs, trailers, extra space, shade | Guide: Your space; member app: setup steps 6–8 | Jul 17 (moved from Jul 3) |
+| Jun–Jul | Pod layouts from pod leads, draft and final | Guide: Pods | Jul 3 and Jul 17 (moved from Jun 15 and Jul 15) |
+| Aug | Water and grey-water service: offered? price, limit, deadlines | Member app: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21) |
+| Aug 10 | Shifts and dues deadline; refunds close | `site.json` → `dues.deadline` | Aug 11 (deadline), Aug 10 (refunds) |
+| Aug | Pod orientation and consent meetings | Guide: Orientation | Weeks of Aug 10 and Aug 17, Tue or Thu, 6–8pm Pacific |
+| Aug | Arrival instructions | Guide: Arriving and leaving | Aug 22 |
+| Aug | Build week | Guide: Build and strike; member app | Aug 24–29 |
+| Aug–Sep | The burn: gates open Sunday, ends Labor Day Monday | Guide: The camp year | Aug 30–Sep 7 |
+| Burn week | Pod lead meeting, all-camp meeting, trainings, talent show, dance party | Guide: Orientation; member app: on-playa calendar | Mon Aug 31: pod leads 11:30, all-camp noon, trainings 1–2pm |
+| Sep | Strike: days, hours, what it earns | Guide: Build and strike; member app | Sep 6–8; $100 back for staying through Tuesday. Whether all-camp strike ended Sunday or ran into Monday was unclear |
+| After | Debrief survey, refund payouts | Guide: Dues | Survey existed; no date |
+| Each issue | Add the newsletter to the archive | Guide: Staying in touch | 8 issues |
+
+## Set each year in the member app
+
+| Setting | Where | 2026 / 2027 draft |
+|---|---|---|
+| Fee tiers | Season settings | 2027 draft matches the policy: $450 / $250 / $150 |
+| Shift deadlines | Season settings → deadlines | **TO FIX:** the 2027 draft says add by Aug 12 and change or cancel by Aug 20. Policy: Aug 10 |
+| Refund requests | Season settings → refund batch date | **TO FIX:** the 2027 draft pays refunds on Sep 30 but has no Aug 10 cut-off |
+| Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
+| Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
+| Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |
+| Services | Season settings → services | **TO FIX:** the 2027 draft has water and grey water at $5/gal, up to 60, and e-bike charging. Set them to what camp will actually offer |
+| Season dates and arrival window | Seasons | 2027 draft: Aug 29–Sep 5, build from Aug 23 (2026 moved forward a year; not confirmed) |
+| On-playa calendar | Seeded events; there is no editor | 2026 events. **TO FIX** for 2027 |
+| Emergency & info | Hard-coded in the app | 2026: 6:30 & F, help points, Arctica ice. **TO FIX:** update after placement; 2026 sources gave ice hours as both 10–5 and 9–6 |
+| Teahouse training videos | Hard-coded list in the app | **TO FIX:** titles were matched to videos by position and never checked |
+| Pods | Admin → Pods | 2026: ten pods |
+| The `/2027/` address | Hard-coded year | Change for 2028 |
+
+## Pods
+
+The site lists nine pods, and the 2026 app has ten.
+- **The app has two the site doesn't:** Crystal Sparkle (the Love Kitchen pod, renamed in August 2026) and Just One More.
+- **TO FIX:** confirm the 2027 list, get a one-line description from each pod, and move the list into `site.json`.
+
+## Known fixes
+
+These are one-off fixes rather than yearly updates.
+
+- **Old addresses.** Redirects in `src/pages/_platform.js` send old resource pages (/greywater, /love-kitchen, /arriving-at-camp and others) to the member app.
+  - The app has none of that content and asks for a login.
+  - **TO FIX:** point them at the matching Guide pages once those exist.
+  - /shift-sign-up, which the 2026 arrival instructions link to, isn't redirected at all.
+- **Arrival parking map.** It exists only as an image in the 2026 arrival newsletter. **TO FIX:** redraw it, or describe it in words.
+- **Old forms.** Before switching off the Google, Baserow and Airtable forms, check their questions against the member app. They couldn't be read from here.
+- **Missing pieces.** These are not in the member app yet:
+  - Supper Club
+  - pod layouts
+  - orientation sign-ups
+  - tickets through camp
+  - gear sort
+  - the Bay Area gear truck
+  - gear storage
+  - the talent show
+  - harm-reduction volunteers
+  - the debrief survey
+- **Community care.** One ladder for raising concerns (see Settled policy) replaces the three different orders in the 2026 slides, the orientation deck and the teahouse sheets.

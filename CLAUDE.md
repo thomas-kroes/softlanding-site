@@ -7,6 +7,10 @@ Run `npm run check` before calling anything done. It builds all three seasons an
 broken links, missing alt text, duplicate ids, heading jumps, unlabelled form controls,
 inline styles or scripts, and anything loaded from another domain.
 
+Facts that change from year to year (dates, dues, deadlines, addresses, what the member app
+is set to) are tracked in [`YEARLY.md`](YEARLY.md). When you change one, or learn that one
+has changed, update its row there in the same commit.
+
 ## Guardrails
 
 1. **No dependencies.** Node built-ins only. No npm packages, no CDN, no web fonts from
