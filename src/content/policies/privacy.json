@@ -14,7 +14,7 @@
       "rows": [
         ["This website", "No accounts, no analytics, no advertising and no tracking. A night or day theme you choose is remembered in your own browser."],
         ["The member portal", "What you tell us so you can apply and camp: contact details, an emergency contact, your shifts and plans, and, only if you choose, health notes. People in camp see only what their job needs."],
-        ["Payments", "Made on Stripe's own secure page. We never see or keep your card or bank account numbers."],
+        ["Payments", "Made on Stripe's own secure page. We never see or keep your full card or bank account number."],
         ["Selling your information", "We don't sell it, rent it or share it for advertising."],
         ["Your say", "See and change most of it yourself in the portal, or ask us at {email.info} for a copy, a correction or deletion."]
       ]

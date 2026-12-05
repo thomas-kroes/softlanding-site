@@ -106,6 +106,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | After | Debrief survey, refund payouts | Guide: Dues | Survey existed; no date |
 | Each issue | Add the newsletter to the archive at `/guide/dispatches/` | `src/content/dispatches/<year>-<slug>.json` (see the README) | 8 issues |
 | Feb | Check every outside link: `npm run links`. Fix or remove broken ones, update moved ones, open the "check" ones in a browser | Wherever the report says | Dec 2026: 44 links, none broken |
+| Feb | Check the policies (`/privacy/`, `/terms/`, `/refunds/`, `/health-data/`) against what the member app and the site do now: providers, cookies, retention, who sees what. Raise `version` and `effective` for any change | `src/content/policies/`; `POLICY-REVIEW.md` | Written Dec 2026; not yet reviewed by counsel. **TO FIX:** fill the placeholders listed in `POLICY-REVIEW.md` |
 | Feb | Update every detail the Guide gives "in 2026": search the Guide for "2026" | Guide pages | Strike refund, kitchen strike, compost camp, Supper Club, shower training, storm updates, internet, peer support |
 
 ## Set each year in the member app

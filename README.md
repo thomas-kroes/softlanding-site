@@ -40,6 +40,9 @@ src/content/        everything you'd edit for a new year, as JSON
   guide.json        the Guide's hub: its sections and their pages, "start where you are",
                     what "Right now" says in each season, and the search's other words
   guide/            one file per Guide page (see "The Guide" below)
+  legal.json        /legal/: registered details, the tax statement, links to the policies
+  policies/         the privacy policy, membership terms, refunds and health data notice,
+                    one file per policy (see "Policies" below)
   dispatches/       past newsletters, one file per issue, for the archive
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
@@ -151,6 +154,21 @@ roles, and personal emails and phones come out.
 5. `npm run links`: fix or remove any broken link, update moved ones, and open the ones it
    can't check in a browser.
 6. `npm run check`.
+
+## Policies
+
+`/privacy/`, `/terms/`, `/refunds/` and `/health-data/` are JSON in `src/content/policies/`,
+one file per policy, written in the Guide's block and text format, and rendered by
+`src/pages/policies.js`. Each has `order` (its place in the footer), `slug`, `path`, `short`
+(its footer label), `title`, `description`, `lede`, `version`, `effective` and `blocks`.
+Every `h2` needs a fixed `id`: the member portal links to sections such as `/terms/#directory`
+and `/refunds/#how-to-ask`, so rename headings freely but never change an id. The footer
+and the sitemap pick up a new policy file by themselves.
+
+When a policy changes, raise its `version`, set `effective`, and tell members (each policy
+says how). [`POLICY-REVIEW.md`](POLICY-REVIEW.md) lists every placeholder in them, the
+drafting choices for the camp's attorney, and what the member portal must do for each
+statement to stay true. Read it before changing what a policy says the software does.
 
 ## Copy still to write
 
