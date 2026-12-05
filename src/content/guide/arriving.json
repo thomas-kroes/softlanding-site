@@ -45,7 +45,7 @@
         "Park in front of camp for now, in front of the Teahouse or the Palenque Norte tent. Don't park on the street, where you'd block traffic, or in the fire lanes at the edge of camp. Cars parked there get towed.",
         "Don't drive through camp. The build crew will have things lying around, and getting a car fixed on the playa can be costly. If you do damage yours, we'll support you, but plan on staying for a day of strike crew.",
         "Head to the Teahouse to check in. Everyone checks in, so we know you've arrived.",
-        "During the day, someone at the Teahouse will find whoever is checking people in, our Champion of the Clipboard. They'll give you a big dusty hug, check that your shifts and dues are done, and show you where to set up.",
+        "During the day, someone at the Teahouse will find the Camp Mayor on shift, our Champion of the Clipboard. They'll give you a big dusty hug, check that your shifts and dues are done, and show you where to set up.",
         "If you'll need to leave before strike starts, tell them now, so we can make sure you can get your car out when you need to.",
         "Wait until you've been placed before you set anything up.",
         "Once you're placed, move your car to the parking area, then set up."
@@ -67,7 +67,7 @@
     },
     { "type": "h2", "text": "Arriving at night", "id": "night" },
     { "type": "p", "text": "Arriving after 10pm? Park in front of the Teahouse (never on the street or in a fire lane), then relax or sleep in the Teahouse or the Palenque Norte tent until morning." },
-    { "type": "p", "text": "Once our Champion of the Clipboard has had their coffee, usually between 8 and 9am, they'll welcome you, check you in and place you." },
+    { "type": "p", "text": "Once the Camp Mayor has had their coffee, usually between 8 and 9am, they'll welcome you, check you in and place you." },
     { "type": "h2", "text": "Arriving early", "id": "early" },
     { "type": "p", "text": "Nobody gets in before the gates open without a SAP. The way to come early with camp is to join the build crew, who put camp up in the week before the event." },
     { "type": "p", "text": "Build crew get an early access pass through camp, all their food and water during build week, and a few days to get used to the desert before the gates open. You don't need any building experience or strength. Camp doesn't pay for your travel. Choose your build arrival in the [member app](members:build), and the build lead will confirm it and send your pass. See [Build and strike](/guide/build-and-strike/)." },
@@ -85,8 +85,8 @@
     },
     { "type": "h2", "text": "Leaving", "id": "leaving" },
     { "type": "p", "text": "At the end of the burn, we take camp down and leave no trace. We call it strike: every structure comes down and gets packed away, and we pick up every bit of MOOP (matter out of place: anything that wasn't on the playa before we came)." },
-    { "type": "p", "text": "Everyone helps on the Sunday, the day of the Temple Burn. After that, strike shifts are voluntary, and we're very grateful to everyone who signs up for one in the [member app](members:strike)." },
-    { "type": "yearly", "text": "In 2026, the Palenque Norte tent came down on the Saturday. On the Sunday, from before 10am, each pod took down its own shade and stacked it by the trailer, and the Teahouse came down. Staying for strike through Tuesday afternoon earned $100 back, paid in cash." },
+    { "type": "p", "text": "The Palenque Norte tent comes down on the Saturday, the day the Man burns, and the Teahouse on the Sunday, the day of the Temple Burn. Everyone helps on the Sunday. After that, strike shifts are voluntary, and we're very grateful to everyone who signs up for one in the [member app](members:strike)." },
+    { "type": "yearly", "text": "In 2026, from before 10am on the Sunday, each pod took down its own shade and stacked it by the trailer. Staying for strike through Tuesday afternoon earned $100 back, paid in cash." },
     { "type": "p", "text": "If you need to leave before strike starts, tell us when you check in, before you set up." },
     { "type": "h3", "text": "Before you drive away" },
     {
@@ -104,7 +104,7 @@
     {
       "type": "faq",
       "items": [
-        ["What if I can't find anyone to check me in?", "Ask whoever is serving in the Teahouse, and they'll help find them. After 10pm, rest in the Teahouse or the Palenque Norte tent and check in in the morning."],
+        ["What if I can't find anyone to check me in?", "Ask whoever is serving in the Teahouse, and they'll help you find the Camp Mayor. After 10pm, rest in the Teahouse or the Palenque Norte tent and check in in the morning."],
         ["Can I set up first and check in later?", "No. Check in, wait to be placed, then set up. Placement is how everyone gets enough space."],
         ["Do I have to stay for strike?", "Everyone helps take camp down on the Sunday. After that, strike shifts are voluntary, and very welcome: sign up in the [member app](members:strike). If you need to leave before strike starts, tell us when you check in."],
         ["Who do I ask on the playa?", "Your pod lead, or camp leadership ({campLeads}), who'll point you in the right direction. Anything about consent, harm or safety goes straight to the Community Care Team: see [Raising a concern](/guide/community-care/#raise). Before the burn, write to {email.info}."]

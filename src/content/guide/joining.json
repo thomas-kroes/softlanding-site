@@ -12,7 +12,7 @@
       "rows": [
         ["New campers", "Need a sponsor who's camping with us this year"],
         ["Where you apply", "The [member app](members)"],
-        ["Who approves", "Camp leadership or your pod lead"],
+        ["Who approves", "Camp leadership, usually as soon as we've checked with your sponsor. Each pod decides who joins it"],
         ["When", "In 2026, applications were open from late February into August. [When {campYear} applications open and close]"],
         ["Returning campers", "Tell us you're coming (Intent to Camp) by [DATE]. In 2026 it was March 15"],
         ["What we ask", "Shifts, dues, orientation with your pod, and help taking camp down on the final Sunday"]
@@ -42,7 +42,7 @@
         "**Read up on camp.** Your sponsor will make sure you've read camp's orientation guidelines before you apply. Start with [Reading and training at home](/guide/orientation/#at-home), then [Shifts](/guide/shifts/), [Dues](/guide/dues/) and [Consent and community care](/guide/community-care/).",
         "**Make your account in the [member app](members).** You'll give your name, your email, a password and, if you like, your playa name (the nickname lots of people go by at the burn). Then confirm your email address.",
         "**Apply.** Choose your pod, name your sponsor, and agree to camp's principles: show up for your commitments, help with strike, care for camp and leave no trace.",
-        "**Wait to hear.** Camp leadership or your pod lead approves your application, and the member app shows how it's going. [How long a decision usually takes, and how you hear back]"
+        "**Wait to hear.** Camp leadership approves new campers, usually as soon as we've checked with your sponsor. The pod you chose decides whether you join it. The member app shows how it's going. [How long a decision usually takes, and how you hear back]"
       ]
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "type": "p",
-      "text": "Without a sponsor, we may not be able to take you this year. The best thing to do is hang out with us, make friends and stay in touch, so you'll have a sponsor next year."
+      "text": "Without a sponsor, we may not be able to take you this year. We're still working out the best way to welcome new campers who don't have one yet. In the meantime, the best thing to do is hang out with us, make friends and stay in touch, so you'll have a sponsor next year."
     },
     {
       "type": "list",

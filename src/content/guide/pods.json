@@ -48,7 +48,7 @@
         ["Da Hive", "[One line from the pod about itself]"],
         ["Dust Hazard", "[One line from the pod about itself]"],
         ["Friends of Zendo (FoZ)", "[One line from the pod about itself]"],
-        ["Just One More", "[One line from the pod about itself] [Whether Just One More camps with us this year]"],
+        ["Just One More", "[One line from the pod about itself]"],
         ["Mars", "[One line from the pod about itself]"],
         ["Soul Tribe", "[One line from the pod about itself]"],
         ["WeFeW", "[One line from the pod about itself]"]
@@ -72,7 +72,7 @@
       "items": [
         "Talk to your sponsor or pod lead about which pod you'll camp with.",
         "Apply in the [member app](members) and choose your pod from the list.",
-        "Camp leadership or your pod lead approves your application."
+        "Camp leadership approves new campers, and each pod decides who joins it."
       ]
     },
     {

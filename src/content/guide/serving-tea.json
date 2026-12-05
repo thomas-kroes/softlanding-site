@@ -71,7 +71,7 @@
         "Don't take a shift that starts within 24 hours of your arrival, or the same shift as the people in your car. Travel delays are common, and you'd leave your shift-mates stranded.",
         "One seat per person per shift.",
         "Can't make a shift? Cancel it in [your shifts](members:me) the moment you know.",
-        "Before your shift: get trained, set a reminder, and don't miss it!"
+        "Before your shift: get trained and set a reminder. Come sober, and don't miss it!"
       ]
     },
     { "type": "yearly", "text": "Some shifts earn a premium and count for more. The member app shows which when you sign up." },
@@ -91,7 +91,7 @@
     { "type": "h2", "text": "Rugs and caring for the Teahouse", "id": "rugs" },
     { "type": "p", "text": "Runners keep the Teahouse tidy through every shift. The Teahouse also has its own water: camp's water cubes, grey-water cubes and the Evapotron (camp's grey-water evaporator) are for the Teahouse only. See [Water](/guide/water/#evapotron)." },
     { "type": "p", "text": "The floor is a patchwork of rugs. In 2025, when the Teahouse moved into a new, bigger structure, camp asked campers to bring rugs: ideally 5 by 7 feet or smaller, found free or nearly free, reasonably clean and not shedding. If you'd happily sit on it, it's right. Try not to spend money on one. [Whether the Teahouse needs rugs this year]" },
-    { "type": "p", "text": "At strike, the Teahouse comes down too. In 2026 that was the Sunday, the day of the Temple Burn, when everyone helps take camp down. See [Build and strike](/guide/build-and-strike/#strike)." },
+    { "type": "p", "text": "At strike, the Teahouse comes down on the Sunday, the day of the Temple Burn, when everyone helps take camp down. See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "If there's an emergency", "id": "emergency" },
     { "type": "p", "text": "The Teahouse has an emergency radio that reaches BRC 911 (Black Rock City's emergency dispatch) directly. It's for emergencies only, and it stays in the Teahouse." },
     {

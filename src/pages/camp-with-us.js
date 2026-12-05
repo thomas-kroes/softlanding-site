@@ -44,7 +44,7 @@ const PODS = ['Adventure Time', 'Android Oasis', 'Da Hive', 'Dust Hazard', 'Frie
 const STEPS = [
   ['Create your account.', 'Name, playa name if you like, email.'],
   ['Name your sponsor', "and choose this year's pod."],
-  ['Camp says yes, then your pod does.', "We'll email you at each step."],
+  ['We check with your sponsor,', "then camp says yes and your pod welcomes you. We'll email you at each step."],
   ['Set up your season:', 'shifts, build and strike, your space and arrival.']
 ];
 
