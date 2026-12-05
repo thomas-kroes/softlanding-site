@@ -16,7 +16,7 @@ const t = (text, where) => md(text, `${W} → ${where}`);
 const paras = (list, where) => list.map((p, i) => html`<p>${t(p, `${where}[${i}]`)}</p>`);
 
 function body() {
-  const { who, money, coming } = legal;
+  const { who, money, policies } = legal;
   return html`<section class="sec"><div class="wrap wrap-narrow">
 <p class="eyebrow">${legal.eyebrow}</p>
 <h1 class="disp">${legal.heading}</h1>
@@ -31,9 +31,9 @@ ${paras(who.text, 'who.text')}
 <div class="g-note g-important legal-notice"><p class="g-note-label">Not tax-deductible</p><p>${t(money.notice, 'money.notice')}</p></div>
 ${paras(money.text, 'money.text')}
 
-<h2 class="g-h2" id="coming">${coming.title}</h2>
-<p>${t(coming.intro, 'coming.intro')}</p>
-${coming.items.map(([title, text], i) => html`<h3 class="g-h3">${title}</h3><p>${t(text, `coming.items[${i}]`)}</p>`)}
+<h2 class="g-h2" id="policies">${policies.title}</h2>
+<p>${t(policies.intro, 'policies.intro')}</p>
+<ul class="g-cards legal-policies">${policies.items.map(([title, to, text], i) => html`<li><a href="${to}"><strong>${title}</strong><span>${md(text, `${W} → policies.items[${i}]`, false)}</span></a></li>`)}</ul>
 
 <p class="small legal-updated">Last updated ${t(legal.updated, 'updated')}</p>
 </div>

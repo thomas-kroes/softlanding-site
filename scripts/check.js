@@ -114,6 +114,11 @@ function checkSite(season) {
     for (const m of text.matchAll(/\s(href|src|action)="([^"]*)"/g)) {
       const [, attr, url] = m;
       if (attr === 'action' && !url) continue;
+      // Forms that post to a Pages Function: functions/api/donate.js for /api/donate.
+      if (url.startsWith('/api/')) {
+        if (!existsSync(join(root, 'functions', `${url.replace(/\/$/, '')}.js`))) fail(name, `posts to ${url}, but functions${url}.js doesn't exist`);
+        continue;
+      }
       if (/^(https?:|mailto:|tel:)/.test(url)) continue;
       if (url === '' || url === '#') {
         fail(name, `empty ${attr}`);

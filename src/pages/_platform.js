@@ -5,8 +5,14 @@
 
 import { site, membersUrl } from '../content.js';
 import { guideUrls, oldIssueUrls, issueYears } from './guide.js';
+import { policyUrls } from './policies.js';
 
-const formOrigins = [...new Set(Object.values(site.forms).filter(Boolean).map((u) => new URL(u).origin))];
+// Forms that post to this site (such as /api/donate) need nothing extra.
+const formOrigins = [...new Set(Object.values(site.forms).filter((u) => /^https?:\/\//.test(u)).map((u) => new URL(u).origin))];
+// The donate form posts to /api/donate, which answers with a redirect to
+// Stripe's hosted checkout. Some browsers hold that redirect to form-action,
+// so Stripe's checkout origin is allowed there, and nowhere else.
+const CHECKOUT = 'https://checkout.stripe.com';
 
 const csp = [
   "default-src 'self'",
@@ -15,7 +21,7 @@ const csp = [
   "script-src 'self'",
   "font-src 'self'",
   "connect-src 'self'",
-  `form-action 'self'${formOrigins.map((o) => ` ${o}`).join('')}`,
+  `form-action 'self'${[...formOrigins, CHECKOUT].map((o) => ` ${o}`).join('')}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'"
@@ -107,7 +113,7 @@ Allow: /
 Sitemap: ${site.origin}/sitemap.xml
 `;
 
-const PUBLIC_PAGES = ['/', '/teahouse/', '/palenque-norte/', '/camp-with-us/', '/donate/', '/our-story/', `/palenque-norte/${site.programYear}/`, '/privacy/', '/legal/', ...guideUrls];
+const PUBLIC_PAGES = ['/', '/teahouse/', '/palenque-norte/', '/camp-with-us/', '/donate/', '/our-story/', `/palenque-norte/${site.programYear}/`, ...policyUrls, '/legal/', ...guideUrls];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PUBLIC_PAGES.map((p) => `  <url><loc>${site.origin}${p}</loc></url>`).join('\n')}

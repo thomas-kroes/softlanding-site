@@ -1,0 +1,134 @@
+{
+  "order": 2,
+  "slug": "terms",
+  "path": "/terms/",
+  "short": "Membership terms",
+  "title": "Membership terms",
+  "description": "What joining Camp Soft Landing asks of you and what you can expect from camp: applying and approval, commitments, dues, conduct, your account, member information and the member portal.",
+  "lede": "What joining Soft Landing asks of you, what you can expect from camp, and the ground rules for the member portal. The Guide explains how camp works day to day; these terms are the agreement underneath it.",
+  "version": "1",
+  "effective": "[DATE]",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Who can join", "Adults 18 and over, by application, with a sponsor. Camp decides who camps"],
+        ["What you give", "Your shifts, your dues, and care for camp and each other"],
+        ["Dues", "Paid once a year, in US dollars. They never renew or charge you automatically"],
+        ["Refunds", "In full, if you ask, until {dues.deadline}: see [Refunds](/refunds/)"],
+        ["Concerns", "Consent, harm or safety: {email.care}. Anything else: your sponsor, then your pod lead, then camp leadership"]
+      ]
+    },
+
+    { "type": "h2", "text": "About these terms", "id": "about" },
+    { "type": "p", "text": "These terms are an agreement between you and Camp Soft Landing (\"camp\", \"we\"), the organization described on [Legal information](/legal/). They apply to everyone who applies to camp, camps with us, or uses the [member portal](members)." },
+    { "type": "p", "text": "They go together with our [privacy policy](/privacy/), our [refund policy](/refunds/), the [consumer health data notice](/health-data/), and the camp agreements in the [Guide](/guide/), especially [Consent and community care](/guide/community-care/). Where these terms and the Guide differ, these terms apply." },
+    { "type": "p", "text": "[How the member portal asks you to agree to these terms: a box to tick when you apply and when you pay dues, naming the version]" },
+    { "type": "h3", "text": "What these terms are not" },
+    {
+      "type": "list",
+      "items": [
+        "**Not your Burning Man ticket.** Camp membership and a Burning Man ticket are separate. Burning Man Project's own ticket terms and rules apply to everyone at the event: see [Burning Man tickets](/guide/tickets/).",
+        "**Not a liability waiver.** Going to Burning Man and camping in the desert carry real risks. These terms don't cover them. [Camp may ask you to sign a separate acknowledgement each year: what it covers, and when it is asked for]"
+      ]
+    },
+
+    { "type": "h2", "text": "Joining camp", "id": "membership" },
+    { "type": "p", "text": "Membership is by application, one camp year at a time. Every new camper comes in with a sponsor already in camp, and camp leadership or the pod lead approves. Returning campers apply again each year. [Joining](/guide/joining/) explains each step." },
+    { "type": "p", "text": "Camp decides who camps. Camp leadership may accept or decline any application, at its discretion, for example because camp is full, because of camp's experience with an applicant, or to keep camp safe. [Whether camp gives a reason when it declines an application, and whether there is an appeal]" },
+    { "type": "p", "text": "Your place is yours alone. You can't transfer it, sell it or give it to anyone else." },
+
+    { "type": "h2", "text": "18 and over", "id": "age" },
+    { "type": "p", "text": "You must be 18 or over to apply and to have an account in the member portal. Kids are welcome at camp with a parent or guardian, who tells camp first at {email.info}: see [Kids](/guide/dues/#kids). Burning Man's own rules for under-18s apply too." },
+
+    { "type": "h2", "text": "What you commit to", "id": "commitments" },
+    { "type": "p", "text": "Soft Landing is a service camp, and it works because everyone shows up. When you apply, you agree to camp's principles: to show up for your commitments, help with strike, care for camp and leave no trace. As a camper you agree to:" },
+    {
+      "type": "list",
+      "items": [
+        "sign up for your shifts and pay your dues by {dues.deadline}, then work the shifts you signed up for: see [Shifts](/guide/shifts/)",
+        "help take camp down at the end of the burn: see [Build and strike](/guide/build-and-strike/#strike)",
+        "do an orientation with your pod before the burn: see [Orientation](/guide/orientation/)",
+        "keep camp's agreements on consent and care for each other: see [Consent and community care](/guide/community-care/#agreements)",
+        "follow Burning Man's rules and the law, and leave no trace"
+      ]
+    },
+    { "type": "p", "text": "What counts as a shift, which shifts earn a premium, and what strike earns are set each year and shown in the Guide and the member portal." },
+
+    { "type": "h2", "text": "Dues", "id": "dues" },
+    { "type": "p", "text": "Dues are your share of what it costs to bring camp to Black Rock City: tea, water, power, gear, storage and running camp. [Dues, and what they pay for](/guide/dues/#pays-for) has the full list. Dues are not payment for amenities, and they aren't a charitable donation: see [Legal information](/legal/#money)." },
+    {
+      "type": "list",
+      "items": [
+        "**How much.** Camp leadership sets the dues each year, in US dollars, by how many shifts you take. This year's amounts are in [the Guide](/guide/dues/#how-much), and the member portal works out yours.",
+        "**When.** By {dues.deadline}, together with your shifts. If you haven't paid by then, camp may take you off the shift schedule.",
+        "**How.** In the member portal, through Stripe. US members can usually pay by bank account, which can take up to 4 business days to go through.",
+        "**One person, one payment.** Everyone pays their own dues.",
+        "**Extras.** Add-ons such as water service, and special requests camp agrees to, are added to your bill. If your bill grows after you've paid, you pay the difference.",
+        "**No automatic renewal.** Dues are paid once for one camp year. Nothing is charged again unless you start a new payment yourself.",
+        "**Money tight?** Ask about reduced dues at {email.info}."
+      ]
+    },
+    { "type": "p", "text": "Refunds follow our [refund policy](/refunds/): in full, if you ask, until {dues.deadline}." },
+
+    { "type": "h2", "text": "How we treat each other", "id": "conduct" },
+    { "type": "p", "text": "Camp's agreements on consent, respect and care are in [Consent and community care](/guide/community-care/). They apply to everyone in camp, camp leadership included, before, during and after the burn." },
+    { "type": "p", "text": "If someone breaks them, the outcome depends on what happened. It may be a conversation, mediation and agreed boundaries, or removal from camp, for a time or for good. Camp may remove someone in the middle of the burn if it has to, and may consider conduct at other events and off the playa when it makes decisions about membership. [If someone breaks the agreements](/guide/community-care/#accountability) explains how this works." },
+    { "type": "h3", "text": "Raising a concern" },
+    { "type": "p", "text": "Any assault or misconduct, sexual or otherwise, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. Everything else: your sponsor first, then your pod lead, then camp leadership. See [Raising a concern](/guide/community-care/#raise). In an emergency, get help first: see [In an emergency](/guide/health-and-access/#emergency)." },
+
+    { "type": "h2", "text": "If your membership ends", "id": "ending" },
+    { "type": "p", "text": "You can withdraw at any time. While your application is waiting for a decision, you can withdraw it in the member portal; after that, tell your pod lead or write to {email.info}." },
+    { "type": "p", "text": "Camp leadership may end your membership for the year, or decline future applications, if you break camp's agreements or these terms, don't meet your commitments (such as unpaid dues or missed shifts), put anyone's safety at risk, or for another good reason. Where it can, camp will talk with you first." },
+    { "type": "p", "text": "What happens to your dues is in the [refund policy](/refunds/#ending)." },
+
+    { "type": "h2", "text": "Your account", "id": "account" },
+    {
+      "type": "list",
+      "items": [
+        "Give accurate information, and keep it up to date, especially your emergency contact.",
+        "Have one account, for yourself only. Don't share your password or let anyone else use your account.",
+        "You're responsible for what's done with your account. If you think someone else has used it, change your password, sign out everywhere from the portal, and tell us at {email.info}."
+      ]
+    },
+
+    { "type": "h2", "text": "Other campers' information", "id": "directory" },
+    { "type": "p", "text": "The portal shows you other campers' names, pods and shifts, and leads see more, such as contact details and the pod's playa handbook. Campers trust us with this, so you agree to:" },
+    {
+      "type": "list",
+      "items": [
+        "use it only for camp: organizing shifts, pods, rides, build, strike and looking after each other",
+        "not copy, export, publish or pass it on to anyone outside camp",
+        "not use it to sell, advertise, fundraise for anything else, or add people to mailing lists",
+        "if you're a lead, use the extra details you see only for your role, keep printed copies safe, and destroy them when they're no longer needed"
+      ]
+    },
+    { "type": "p", "text": "Misusing other campers' information can end your membership." },
+
+    { "type": "h2", "text": "The member portal", "id": "portal" },
+    { "type": "p", "text": "Volunteers build and run the member portal for camp. We provide it as it is, and we can't promise it will always be available or free of mistakes. We may change it, or pause it, at any time. During the burn it runs on camp's own computer on the playa, and at times it may be slow, or only let you read and not change things." },
+    { "type": "p", "text": "Please don't try to get into parts of the portal or accounts that aren't yours, collect data from it automatically, or interfere with how it works. Camp may suspend an account that misuses the portal." },
+    { "type": "p", "text": "If something looks wrong, such as a shift or a payment, tell us at {email.info} and we'll put it right." },
+
+    { "type": "h2", "text": "Limits on our responsibility", "id": "liability" },
+    { "type": "p", "text": "Camp is run by volunteers, and does its best. As far as the law allows:" },
+    {
+      "type": "list",
+      "items": [
+        "camp and its volunteers aren't responsible for indirect or knock-on losses that come from using this website or the portal, or from them not working, such as travel plans made around a shift that changed;",
+        "camp's total responsibility to you under these terms is no more than the dues you paid camp for the current year."
+      ]
+    },
+    { "type": "p", "text": "Nothing in these terms limits any responsibility that the law doesn't allow to be limited, or any right you have that the law says can't be taken away." },
+
+    { "type": "h2", "text": "Disagreements, and the law that applies", "id": "law" },
+    { "type": "p", "text": "If something goes wrong between you and camp, please write to {email.info} first. Most things can be sorted out by talking." },
+    { "type": "p", "text": "[These terms are governed by the laws of the State of Nevada, and any dispute about them goes to the state or federal courts in Clark County, Nevada.]" },
+
+    { "type": "h2", "text": "Changes to these terms", "id": "changes" },
+    { "type": "p", "text": "Camp may update these terms. The version and the date they take effect are at the top of this page. If we make an important change, we'll tell members by email or in the member portal before it takes effect. Changes don't alter dues you've already paid for the current year." },
+
+    { "type": "h2", "text": "Contact us", "id": "contact" },
+    { "type": "p", "text": "Questions about these terms: {email.info}. Consent, harm or safety: {email.care}. Our mailing address is on [Legal information](/legal/)." }
+  ]
+}

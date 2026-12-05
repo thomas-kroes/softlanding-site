@@ -1,0 +1,213 @@
+{
+  "order": 1,
+  "slug": "privacy",
+  "path": "/privacy/",
+  "short": "Privacy",
+  "title": "Privacy policy",
+  "description": "What Camp Soft Landing collects on its website and in the member portal, why, who sees it, how long it is kept, the cookies we use, and how to see, correct or delete your information.",
+  "lede": "What we collect on this website and in the member portal, why, who sees it, how long we keep it, and how to ask us to show, correct or delete it. We keep as little as we can, and we never sell it.",
+  "version": "1",
+  "effective": "[DATE]",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["This website", "No accounts, no analytics, no advertising and no tracking. A night or day theme you choose is remembered in your own browser."],
+        ["The member portal", "What you tell us so you can apply and camp: contact details, an emergency contact, your shifts and plans, and, only if you choose, health notes. People in camp see only what their job needs."],
+        ["Payments", "Made on Stripe's own secure page. We never see or keep your card or bank account numbers."],
+        ["Selling your information", "We don't sell it, rent it or share it for advertising."],
+        ["Your say", "See and change most of it yourself in the portal, or ask us at {email.info} for a copy, a correction or deletion."]
+      ]
+    },
+
+    { "type": "h2", "text": "Who we are, and what this covers", "id": "who" },
+    { "type": "p", "text": "Camp Soft Landing (\"Soft Landing\", \"camp\", \"we\") is a theme camp at Burning Man and a nonprofit organization registered in Las Vegas, Nevada. Our registered details are on [Legal information](/legal/)." },
+    { "type": "p", "text": "This policy covers this website, campsoftlanding.co, and the [member portal](members), where campers apply, sign up for shifts and pay dues. It also covers what you send us by email." },
+    { "type": "p", "text": "It doesn't cover Burning Man Project (including its tickets), Stripe's payment pages, or other sites we link to. Each of them has its own privacy policy." },
+    { "type": "p", "text": "Health information has its own notice, which adds to this policy: [Consumer health data notice](/health-data/)." },
+
+    { "type": "h2", "text": "This website", "id": "website" },
+    { "type": "p", "text": "You can read every page of this website without telling us anything about yourself. It has no accounts, no analytics, no advertising and no tracking. Everything it shows, fonts and photos included, comes from this site, so no other company sees your visit through it." },
+    { "type": "p", "text": "Like any website, it is delivered by a hosting company, Cloudflare. To send you pages and keep the site safe from attacks, Cloudflare handles the technical details every visit involves, such as your IP address and the kind of browser you use. We don't use these to identify you, and we haven't turned on any visitor analytics." },
+    { "type": "h3", "text": "What you might send us from this site" },
+    {
+      "type": "list",
+      "items": [
+        "**The newsletter.** If you sign up for Dusty dispatches, your email address goes to [the mailing-list provider], which sends the newsletter for us. We use it only for the newsletter and camp news. Every email has a link to unsubscribe. Until online sign-up is switched on, the form offers to send us an email instead, and we add you by hand.",
+        "**Applying to speak.** The Palenque Norte speaker application is a form run by [the speaker form provider]. We use what you send to choose and schedule speakers. If you're chosen, your name, talk, bio and photo appear in the program, as you agree with us.",
+        "**Donations.** Gifts are made on Stripe's own secure page (see [Payments](#payments)). If you ask to be thanked by name, we list your name on the [Donate](/donate/) page.",
+        "**Email.** When you write to {email.info} or {email.care}, we keep your message so we can answer it and follow up. The camp's mailboxes are hosted by [the camp's email provider]."
+      ]
+    },
+
+    { "type": "h2", "text": "What the member portal collects", "id": "portal" },
+    { "type": "p", "text": "The member portal is where you make an account, apply to camp, and plan your burn. Here is what it keeps, and why." },
+    {
+      "type": "table",
+      "head": ["What", "Including", "Why"],
+      "rows": [
+        ["Your account", "Your name, username and email address; your password, stored only in scrambled (hashed) form that nobody can read back; when you verified your email; and your sign-ins (when, and whether from a phone or a computer)", "So you can sign in, and so your account stays yours"],
+        ["Your application", "The pod you choose, your sponsor's name, your agreement to camp's principles and when you gave it, and camp's decisions on your application. Optional: how you heard about us and what drew you to camp", "To decide on applications and welcome new campers"],
+        ["Contact details", "First and last name, email, phone, and an emergency contact's name and phone (their email and how they know you are optional). Optional: playa name, country, state and city", "To reach you, and someone close to you in an emergency"],
+        ["Optional profile details", "A photo of yourself, birthday, postal address, the email on your Burning Man account, and how you'd like to be contacted", "[What camp uses birthday, postal address and the Burning Man account email for]"],
+        ["Health and access notes", "Only if you choose to give them: allergies, dietary needs, medical or access needs, and accessibility requests. The [health data notice](/health-data/) covers these in full", "To keep you safe and plan for what you need"],
+        ["Your season", "Your shifts and camp roles; build and strike plans; your shelter and who shares it; how and when you're arriving and leaving, parking and rides; special requests; add-ons such as water", "To plan and run camp"],
+        ["Money", "Dues owed and paid, refunds, credits, donations made through the portal, and Stripe's reference for each payment. Never card or bank account numbers", "To keep camp's accounts and answer questions about payments"],
+        ["Your camp history", "Years you camped with us before, from camp's own records, when you link them to your account", "So returning campers don't start from scratch"],
+        ["Camp Wi-Fi, on the playa", "If you use camp's Wi-Fi: a scrambled code for each device, when it was connected, and how much data it used", "To share limited Wi-Fi fairly and keep it working"]
+      ]
+    },
+    { "type": "p", "text": "To slow down anyone trying to guess passwords, the portal counts sign-in attempts for a few minutes at a time, using a scrambled form of your IP address. It doesn't store the address itself." },
+    { "type": "p", "text": "The portal sends email only for your account: to check your email address and to reset your password. Camp may also write to you about your membership and the coming burn." },
+
+    { "type": "h2", "text": "How we use it", "id": "use" },
+    { "type": "p", "text": "We use your information to:" },
+    {
+      "type": "list",
+      "items": [
+        "run membership: take applications, decide on them, and keep track of who is camping each year",
+        "plan and run camp: shifts, pods, build and strike, placement, arrival and departure, Wi-Fi and the services camp offers",
+        "look after people: reach you or your emergency contact, plan for health and access needs, and respond to concerns raised with the Community Care Team",
+        "handle money: dues, refunds, credits and donations, and keep the records the law and good bookkeeping require",
+        "keep in touch: account emails, camp news, and the newsletter if you signed up for it",
+        "keep the website and portal secure, and prevent misuse and fraud",
+        "follow the law, enforce our [membership terms](/terms/), and protect camp, its members and others",
+        "plan better next year, using counts and summaries that don't single anyone out"
+      ]
+    },
+    { "type": "p", "text": "We use what we need because you asked to join and camp with us, because you chose to give it (such as health notes or a newsletter sign-up), because running a safe, fair camp depends on it, or because the law requires it. People, not automated systems, decide on applications and membership." },
+    { "type": "p", "text": "We don't use your information for advertising, and we don't build profiles of you." },
+
+    { "type": "h2", "text": "Who in camp can see what", "id": "who-sees" },
+    { "type": "p", "text": "The portal shows each person only what their part in camp needs. Here's who sees what today:" },
+    {
+      "type": "table",
+      "head": ["Who", "What they can see"],
+      "rows": [
+        ["Other approved campers", "Your camp name (usually your first name and last initial), playa name, pod, photo if you add one, the camp roles you hold, and the shifts you've signed up for"],
+        ["Your pod lead", "Your full name, email and phone, your emergency contact, the dietary and allergy notes in your profile, and your shifts, dues status and strike days, for running the pod and its private playa handbook"],
+        ["Leads of other parts of camp", "What they need for their part, such as who is on their shifts or crew and how to reach them"],
+        ["Camp leadership, and the people they appoint to run the portal", "Everything in the portal, including your application, profile, money and special requests. Health and access answers in your application are seen by camp leadership only"],
+        ["The Community Care Team", "What you or others tell them when raising a concern. [How the Community Care Team keeps its records, and who can see them]"]
+      ]
+    },
+    { "type": "p", "text": "Our [membership terms](/terms/#directory) ask everyone who can see someone else's details to use them only for camp, and to keep them private." },
+
+    { "type": "h2", "text": "Who outside camp gets it", "id": "sharing" },
+    { "type": "p", "text": "**We don't sell your personal information, rent it, or share it for advertising.** We share it only in these ways." },
+    { "type": "h3", "text": "Companies that run things for us" },
+    { "type": "p", "text": "We use service providers to host the website and portal, store data, send email and process payments. They may use your information only to provide their service to us, under their contracts and privacy terms. Today they are:" },
+    {
+      "type": "table",
+      "head": ["Provider", "What they do for us"],
+      "rows": [
+        ["Cloudflare", "Hosts this website and the member portal, and stores the portal's database"],
+        ["Stripe", "Processes dues and donations, and sends payment receipts"],
+        ["Resend", "Sends the portal's account emails"],
+        ["[The mailing-list provider]", "Sends the newsletter"],
+        ["[The camp's email provider]", "Hosts the {email.info} and {email.care} mailboxes"]
+      ]
+    },
+    { "type": "p", "text": "When we add or change a provider, we update this list. During the burn, camp also runs a copy of the portal on its own computer on the playa, so it works without the internet; that copy is kept in step with the online one." },
+    { "type": "h3", "text": "Other times we share" },
+    {
+      "type": "list",
+      "items": [
+        "**In an emergency,** with medical, emergency and safety services, so they can help you or someone else.",
+        "**With Burning Man Project,** only what a request you make through camp needs, such as the email on your Burning Man account if you ask for a ticket through camp.",
+        "**When the law requires it,** such as a court order, or to protect the rights, safety or property of camp, its members or others.",
+        "**To answer a payment dispute,** with Stripe and your bank, the records that show what a payment was for.",
+        "**If camp reorganizes,** for example by merging with or handing its work to another nonprofit, with that organization, which must protect your information as this policy does.",
+        "**Anything else, only with your permission.**"
+      ]
+    },
+    { "type": "h3", "text": "What is public" },
+    { "type": "p", "text": "Palenque Norte speakers' names, bios, photos and talks are published, with their agreement. Talks are recorded and published on the Palenque Norte YouTube channel and the Psychedelic Salon podcast, so people in the audience may be heard or seen. Donors who ask to be thanked by name are listed on the Donate page." },
+
+    { "type": "h2", "text": "Payments", "id": "payments" },
+    { "type": "p", "text": "Dues and donations are paid on Stripe's hosted checkout, a page on Stripe's own site. You give your card or bank details to Stripe there, not to us. We never see or store your full card or bank account number." },
+    { "type": "p", "text": "Stripe shows us what we need to keep our accounts, such as your name and email, the amount and date, the kind of card or bank account and its last four digits, and Stripe's reference for the payment. Stripe emails you a receipt." },
+    { "type": "p", "text": "Stripe uses your payment information under its own [privacy policy](https://stripe.com/privacy), including to prevent fraud." },
+
+    { "type": "h2", "text": "Cookies and local storage", "id": "cookies" },
+    { "type": "p", "text": "**We use no advertising, analytics or tracking cookies, on this website or in the portal.** That's why there's no cookie banner. Everything below either makes a site work or remembers a choice you made." },
+    {
+      "type": "table",
+      "head": ["Name", "Where", "What it does", "How long"],
+      "rows": [
+        ["theme", "This website, in your browser's local storage", "Remembers night or day, if you choose one. Never sent to us", "Until you clear it"],
+        ["csl.theme", "The member portal, in local storage", "Remembers night or day, if you choose one. Never sent to us", "Until you clear it"],
+        ["csl_account", "The member portal, a cookie", "Keeps you signed in", "30 days, or until you sign out"],
+        ["csl_season", "The member portal, a cookie", "Links your browser to your application while you're putting it together", "Up to a year, or until you sign out"],
+        ["csl_session", "The member portal's older shift screens, a cookie", "Keeps you signed in to them", "Up to a year, or until you sign out"],
+        ["Stripe's cookies", "Stripe's checkout page only", "Set by Stripe while you pay, to prevent fraud and make checkout work, under Stripe's [cookie policy](https://stripe.com/legal/cookies-policy)", "As Stripe sets them"],
+        ["Cloudflare's security cookies", "Either site, only if needed", "Our host may set one briefly if it has to check that a visitor isn't an automated attack", "Usually minutes to a day"]
+      ]
+    },
+    { "type": "p", "text": "You can clear or block all of these in your browser's settings. Without the portal's cookies you can't sign in, but this website works the same." },
+    { "type": "h3", "text": "Do Not Track, and tracking by others" },
+    { "type": "p", "text": "Some browsers can send a \"Do Not Track\" signal. Because we don't track you, on our sites or across other sites, there's nothing for it to switch off, so our sites work the same whether or not it is on." },
+    { "type": "p", "text": "We don't allow other companies to track you across sites through ours. The one place another company's cookies appear is Stripe's checkout page, under Stripe's policies, when you pay." },
+
+    { "type": "h2", "text": "How long we keep it", "id": "retention" },
+    { "type": "p", "text": "We keep information only as long as camp needs it. Some of it the portal clears automatically; the rest we keep while you're part of camp, or for as long as the law or good bookkeeping requires." },
+    {
+      "type": "table",
+      "head": ["What", "How long"],
+      "rows": [
+        ["Health and access answers in your application, details of special requests, and the emergency-contact step of each year's application", "Cleared automatically a while after each season closes, currently about 90 days. Camp leadership can change this"],
+        ["Unfinished answers you never saved", "Cleared after about 30 days"],
+        ["Sign-ins", "End after 30 days; one-time email links are deleted once used or expired"],
+        ["Camp Wi-Fi connection records", "Deleted about 30 days after each connection ends. The total data you used stays with that year's record"],
+        ["Your account, contact details, emergency contact and profile, including dietary and allergy notes", "Carried forward from year to year so you don't have to retype them, until you change them, or ask us to delete them"],
+        ["Your camp history: which years you camped, your pod and your roles", "Kept as part of camp's history, unless you ask us to remove it"],
+        ["Applications that were declined or withdrawn", "[How long camp keeps declined and withdrawn applications]"],
+        ["Payment and accounting records", "As long as the law and our accountants require, [currently N years]. These can't be deleted on request"],
+        ["Decisions to remove someone from camp, or not to take them back", "As long as needed to keep camp safe"],
+        ["Emails to {email.info} and {email.care}", "[How long camp keeps email]"],
+        ["Newsletter sign-ups", "Until you unsubscribe"]
+      ]
+    },
+    { "type": "p", "text": "Copies in backups are deleted on their own schedule, [currently within N days]." },
+
+    { "type": "h2", "text": "Seeing, correcting and deleting your information", "id": "your-choices" },
+    {
+      "type": "list",
+      "items": [
+        "**See and correct it yourself.** Your contact details, profile, health notes and season answers are all in the [member portal](members), and you can change or clear them there.",
+        "**Ask us.** Write to {email.info} to ask for a copy of what we hold about you, to correct something you can't change yourself, or to delete your information. We'll answer within [N days].",
+        "**Take back a choice.** Clear an optional field, such as a health note, at any time, or unsubscribe from the newsletter from any issue.",
+        "**Delete your account.** We'll delete or anonymize your information, except what we must keep: payment and accounting records, decisions about membership that keep camp safe, and anything the law requires us to keep. Without an account you can't apply to camp."
+      ]
+    },
+    { "type": "p", "text": "To protect you, we may check that a request comes from you, usually by replying to the email address on your account. Asking is free." },
+    { "type": "p", "text": "If you're unhappy with how we've handled your information, please tell us at {email.info} first. You can also complain to the attorney general of your state, or to the privacy regulator where you live." },
+
+    { "type": "h2", "text": "Nevada and California residents", "id": "state-rights" },
+    { "type": "p", "text": "**Nevada:** we don't sell personal information, as Nevada law defines a sale. You can still send us a request not to sell yours, to {email.info}, and we'll record it." },
+    { "type": "p", "text": "**California:** this policy lists what we collect, who we share it with, how to review and correct it, how we tell you about changes, and how we respond to Do Not Track." },
+
+    { "type": "h2", "text": "Members outside the United States", "id": "international" },
+    { "type": "p", "text": "Camp is based in the United States, and so are our service providers. Wherever you live, your information is stored and processed in the United States, and wherever our providers run their systems. Privacy law there may differ from where you live. We apply this policy to everyone, wherever they are." },
+
+    { "type": "h2", "text": "18 and over", "id": "age" },
+    { "type": "p", "text": "The member portal and camp membership are for adults 18 and over. Kids come to camp with a parent or guardian, who tells camp about them first at {email.info}: see [Kids](/guide/dues/#kids). [How campers under 18 are signed up for shifts and dues]" },
+    { "type": "p", "text": "This website isn't aimed at children. If we learn that someone under 13 has given us personal information, we'll delete it." },
+
+    { "type": "h2", "text": "Keeping it safe", "id": "security" },
+    { "type": "p", "text": "We take reasonable care of your information. Online, the portal uses encrypted connections. Passwords are stored only in scrambled form. Repeated sign-in attempts are slowed down. Each person sees only what their part in camp needs, and sensitive notes are cleared after each season, as described above. You can see where you're signed in, and sign out everywhere, from the portal." },
+    { "type": "p", "text": "During the burn, camp's copy of the portal on the playa is reached over camp's own Wi-Fi. [How that copy is protected]" },
+    { "type": "p", "text": "No system is perfectly secure. If a breach exposes your personal information, we'll tell you as quickly as we reasonably can, as the law requires, and say what happened and what you can do." },
+
+    { "type": "h2", "text": "Photos", "id": "photos" },
+    { "type": "p", "text": "[Who took the photos on this site, their credits, and the camp's photo policy.]" },
+    { "type": "p", "text": "If you're in a photo here and would like it taken down, write to {email.info} and tell us which page it's on." },
+    { "type": "p", "text": "In camp, photos and recordings are private by default: ask before you photograph or record anyone. Camp's agreements on this are in [Photos and recording](/guide/community-care/#consent)." },
+
+    { "type": "h2", "text": "Changes to this policy", "id": "changes" },
+    { "type": "p", "text": "We may update this policy as camp and the law change. The version and the date it takes effect are at the top of this page. If we make an important change, we'll tell members by email or in the portal before it takes effect, and where the law requires it, we'll ask for your agreement first." },
+
+    { "type": "h2", "text": "Contact us", "id": "contact" },
+    { "type": "p", "text": "Questions, requests or worries about your privacy: {email.info}. Anything about consent, harm or safety: the Community Care Team at {email.care}. Our mailing address is on [Legal information](/legal/)." }
+  ]
+}

@@ -621,8 +621,14 @@
     var otherMsg = $('[data-other-msg]', give);
     var feeBox = $('input[name="cover_fees"]', give);
     var nameBox = $('input[name="thank_by_name"]', give);
-    var feeMatch = /^\s*(\d+(?:\.\d+)?)\s*%\s*$/.exec(giveData.feePercent || '');
-    var feeRate = feeMatch ? Number(feeMatch[1]) / 100 : null;
+    var nonceInput = $('[data-give-nonce]', give);
+    var fee = giveData.fee || null;
+    var limits = giveData.limits || { min: 1, max: 10000 };
+    // The same sum as grossUp() in src/lib/giving.js, which the server uses:
+    // enough that the camp receives the whole gift after Stripe's fee.
+    var grossUp = function (cents) {
+      return Math.ceil((cents + fee.fixedCents) * 10000 / (10000 - fee.basisPoints));
+    };
     var value = function (name) {
       var el = $('input[name="' + name + '"]:checked', give);
       return el ? el.value : '';
@@ -638,7 +644,7 @@
       if (!text) return { empty: true };
       var clean = text.replace(/[$,\s]/g, '');
       var n = /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(clean) ? Number(clean) : NaN;
-      return { empty: false, ok: n >= 1, n: n };
+      return { empty: false, ok: n >= limits.min && n <= limits.max, n: n };
     };
 
     // Typing an amount lifts the pressed amount buttons; clearing the box puts
@@ -663,14 +669,14 @@
       var fundId = value('fund') || 'any';
       var fund = (giveData.funds.filter(function (f) { return f[0] === fundId; })[0] || giveData.funds[0])[2];
       var fees = !!(feeBox && feeBox.checked);
-      // With a real percentage the fee is added in; while it is still a
-      // [placeholder], the line says so instead of inventing a number.
-      var total = fees && feeRate !== null ? Math.round(amount * (1 + feeRate) * 100) / 100 : amount;
+      // Covering the fee adds it in, and the line says exactly how much.
+      var cents = Math.round(amount * 100);
+      var total = fees && fee && amount ? grossUp(cents) / 100 : amount;
       var when = freq === 'once' ? ' once' : ' every month';
-      var feeNote = !fees ? '' : feeRate !== null
-        ? ' (' + money(amount) + ' plus ' + money(total - amount) + ' for fees)'
-        : ', plus ' + giveData.feePercent + ' for fees';
-      var shown = fees && feeRate === null ? money(amount) + ' + fees' : money(total);
+      var feeNote = fees && total > amount
+        ? ' (' + money(amount) + ' plus ' + money(Math.round((total - amount) * 100) / 100) + ' for the card fee)'
+        : '';
+      var shown = money(total);
       return {
         freq: freq, t: t, amount: amount, fees: fees,
         line: amount ? money(total) + when + feeNote + ', to ' + fund : '',
@@ -694,7 +700,7 @@
       }
       if (summary) {
         summary.textContent = g.amount ? g.line + '.'
-          : bad ? 'Enter an amount in numbers, $1 or more, to continue.'
+          : bad ? 'Enter an amount in numbers, ' + money(limits.min) + ' to ' + money(limits.max) + ', to continue.'
             : 'Pick an amount to continue.';
       }
     };
@@ -717,7 +723,23 @@
         update();
       });
     }
-    update();
+
+    // A fresh random nonce each time the page is shown, including coming back
+    // from Stripe with the Back button, so /api/donate can tell a second press
+    // of Donate (same checkout) from a second gift (a new one).
+    var freshGift = function () {
+      if (nonceInput && window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        nonceInput.value = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      }
+      give.removeAttribute('data-sent');
+      update();
+    };
+    freshGift();
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) freshGift();
+    });
 
     // "Give" buttons elsewhere on the page pick a fund and bring the form into view.
     $$('[data-pick-fund]').forEach(function (btn) {
@@ -739,7 +761,18 @@
         if (other && !g.t.empty) other.focus();
         return;
       }
-      if (!give.hasAttribute('data-not-connected')) return;
+      if (!give.hasAttribute('data-not-connected')) {
+        // One press, one checkout: the button waits while Stripe's page loads.
+        // (The nonce also lets /api/donate answer a second press with the
+        // same checkout.)
+        if (give.getAttribute('data-sent')) {
+          e.preventDefault();
+          return;
+        }
+        give.setAttribute('data-sent', '1');
+        if (submit) submit.textContent = 'Opening Stripe…';
+        return;
+      }
       e.preventDefault();
       var subject = 'Gift: ' + g.line;
       var text = [

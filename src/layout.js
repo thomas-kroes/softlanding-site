@@ -2,7 +2,7 @@
 
 import { html, raw } from './lib/html.js';
 import { dimensions, largestImage } from './lib/img.js';
-import { site, is, membersUrl, mail, legal } from './content.js';
+import { site, is, membersUrl, mail, legal, policies } from './content.js';
 import { emailForm } from './parts.js';
 
 const NAV = [
@@ -98,7 +98,8 @@ ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hi
 <span class="ftr-social"><a href="${site.social.facebook}">Facebook</a><a href="${site.social.youtube}">YouTube</a></span></div>
 </div>
 <div class="ftr-base">
-<span>© ${year} Camp Soft Landing · <a href="/privacy/">Privacy and photos</a></span>
+<nav class="ftr-policies" aria-label="Policies">${policies.map((p) => html`<a href="${p.path}">${p.short}</a>`)}<a href="/legal/">Legal</a></nav>
+<span>© ${year} Camp Soft Landing</span>
 <span>We value cooperation, transparency, creativity and radical self-reliance. Burning Man is a trademark of Burning Man Project.</span>
 <p class="ftr-legal">${legal.footer} <a href="/legal/">${legal.footerLink}</a></p>
 </div>

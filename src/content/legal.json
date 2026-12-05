@@ -34,13 +34,14 @@
       "For questions about your own taxes, please ask a tax professional."
     ]
   },
-  "coming": {
-    "title": "Still being written",
-    "intro": "These are on their way. Until they are here, write to {email.info} with any question.",
+  "policies": {
+    "title": "Our policies",
+    "intro": "How camp looks after your information, and what membership asks of you and of us. Questions about any of them go to {email.info}.",
     "items": [
-      ["Privacy", "A privacy policy for the camp is coming. What this website keeps about you (almost nothing) is already on [Privacy and photos](/privacy/)."],
-      ["Terms of membership", "What joining camp asks of you, and what you can expect from us. Coming soon."],
-      ["Refunds", "A full refunds policy is coming. For dues, the Guide already says when you can have one back, on [Dues](/guide/dues/#refunds)."]
+      ["Privacy policy", "/privacy/", "What the website and the member portal collect, who sees it, how long we keep it, cookies, and how to see, correct or delete your information. It also covers photos."],
+      ["Membership terms", "/terms/", "What joining camp asks of you and what you can expect from us: applying, commitments, dues, conduct, your account and the member portal."],
+      ["Refund policy", "/refunds/", "When you can have dues back, how to ask, bank payments, and donations."],
+      ["Consumer health data notice", "/health-data/", "The allergy, dietary, medical and access information we ask for, who sees it, and how to take it back."]
     ]
   }
 }

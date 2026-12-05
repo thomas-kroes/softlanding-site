@@ -7,7 +7,9 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 (the `CSL-sign-up` repository), which this site only links to.
 
 - **Zero dependencies.** Node 20 or newer, nothing to install.
-- **Static.** Every page is plain HTML, built once and served from Cloudflare Pages.
+- **Static.** Every page is plain HTML, built once and served from Cloudflare Pages. The
+  one piece of server code is `POST /api/donate`, which hands donors to Stripe (see
+  [Donations](#donations-stripe)).
 - **Works without JavaScript.** Scripts only add the theme switch, program filters,
   talk details and the donation form's live summary.
 - **Self-contained.** Fonts and photos are served from this site; nothing loads from
@@ -18,7 +20,8 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 ```sh
 npm run dev      # http://localhost:8788, rebuilds when you save
 npm run build    # writes the site to dist/
-npm run check    # builds every season and checks every page (run before you commit)
+npm run check    # tests /api/donate, builds every season and checks every page (run before you commit)
+npm test         # only the /api/donate tests
 npm run placeholders   # the same, and lists every bit of copy still to write
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
@@ -45,7 +48,10 @@ src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
 src/lib/html.js     the html`` template tag (escapes everything by default)
 src/lib/img.js      responsive <img> with real width and height
-public/             copied as is: CSS, JS, fonts, photos, favicon
+src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
+src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
+functions/          Cloudflare Pages Functions: only api/donate.js
+public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
 scripts/            build, dev server, checks
 ```
 
@@ -169,13 +175,104 @@ These render and explain themselves politely, but go nowhere until an endpoint i
 |---|---|
 | The newsletter ("Dusty dispatches", in the footer) | `newsletter` |
 | "Apply to speak" | `speak` |
-| Donation checkout | `donate` |
+
+`forms.donate` is set to `/api/donate`, this site's own function (next section). Emptying it
+puts the donate form back to opening an email with the gift filled in.
 
 The newsletter is the only email sign-up. Everything that used to be a separate "tell me
 when" form (the program, the speaker call, applications, meet-ups) links to it instead.
 
 Setting one also allows its host in the security policy automatically (`_headers` is
 generated from `site.json`).
+
+## Donations (Stripe)
+
+The donate form posts to `/api/donate`, a Cloudflare Pages Function
+(`functions/api/donate.js`, with the logic in `src/lib/donate-checkout.js`). It checks the
+gift against `donate.json` (ladder or a typed amount from `limits.min` to `limits.max`, a
+known fund, a name of 80 characters at most), checks the request came from this site, then
+asks Stripe for a hosted Checkout page and redirects the donor there (303). Nothing loads
+from Stripe on our pages; the donor leaves for `checkout.stripe.com` and comes back to
+`/donate/thanks/` (paid) or `/donate/` (cancelled). If the key isn't set, the gift doesn't
+check out, or Stripe fails or takes longer than 10 seconds, the donor lands on
+`/donate/unavailable/`, which says nothing was charged. The donate form works without
+JavaScript; with it, the page shows the total and a random nonce stops a double press from
+making two checkouts.
+
+- **One-time** gifts are `mode=payment` with a "Donate" button on Stripe's page; **monthly**
+  gifts are `mode=subscription` with a monthly price made on the fly. No products or prices
+  need setting up in Stripe.
+- **Covering the fee** adds a second line, worked out so the camp receives the whole gift at
+  2.9% + 30¢ (`donate.json` → `fee`; `$50` becomes `$51.81`).
+- **Payment methods:** card (which includes Apple Pay and Google Pay) and Link only, through
+  `allowed_payment_method_types`. Bank debit (ACH) is off for donations.
+- **What Stripe asks the donor for:** email and card. No phone; an address only if Stripe
+  needs one for a card (`billing_address_collection=auto`).
+- **Metadata** on the session and on the payment or subscription: `fund`, `gift_cents`,
+  `fee_cents`, `cover_fee`, `thank_by_name`, `thank_name`. Filter by them in the Dashboard;
+  that's where to find who asked to be thanked by name.
+- **The disclosure** (not deductible as charitable contributions, the legal name, purpose
+  and contact) sits under the button and above Stripe's Pay button
+  (`custom_text.submit`). Its wording comes from `legal.json`, the purpose from
+  `donate.json` → `disclosure.purpose`. On Stripe's page any `[placeholder]` is left out.
+- **The API version** is pinned in one place, `STRIPE_VERSION` in
+  `src/lib/donate-checkout.js` (`2026-11-18.endive`). `payment_method_types` no longer
+  exists from `2026-09-30.endive`; don't add it back.
+- **Logs** say only what went wrong (`refused: amount`, `stripe-error: 400 …`), never the
+  key, the amount or anything about the donor.
+
+### Set the key
+
+The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only by its value.
+
+1. In Stripe, make a **restricted key** (Developers → API keys → Create restricted key) with
+   **Checkout Sessions: Write** and nothing else. Its name starts `rk_test_` in a sandbox and
+   `rk_live_` in the live account. (A full `sk_` secret key also works; Stripe advises
+   against it.)
+2. In Cloudflare: Workers & Pages → `softlanding-site` → Settings → Variables and Secrets →
+   Add, type **Secret**, name `STRIPE_SECRET_KEY`. Set it for **Preview** with the sandbox
+   key and for **Production** with the live one.
+3. Redeploy (Deployments → the latest → Retry deployment, or push a commit). A secret takes
+   effect from the next deployment.
+
+Until the key is set, Donate leads to the "didn't go through" page.
+
+### Try it against a sandbox, on your own computer
+
+```sh
+STRIPE_SECRET_KEY=rk_test_… npm run dev
+```
+
+`npm run dev` runs `/api/donate` too. Open <http://localhost:8788/donate/>, give, and pay
+with card `4242 4242 4242 4242`, any future date and any CVC. Then look for the payment (or
+subscription) and its metadata in the sandbox Dashboard. Without a key, the same steps end on
+`/donate/unavailable/`, which is a quick check that the redirect works. Keep the key in your
+shell, never in a file in this repository. (Cloudflare's own `npx wrangler pages dev dist`,
+with the key in a `.dev.vars` file, also works, but needs Wrangler.)
+
+### Moving from a sandbox to the camp's live account
+
+Nothing in Stripe carries over between accounts or from a sandbox to live, and nothing here
+needs to: prices are made per gift. In the camp's live account:
+
+1. Make the restricted key (above) and put it in the **Production** secret; redeploy.
+2. **Settings → Payment methods:** card, Apple Pay, Google Pay and Link on. The form only
+   ever asks for card and Link, so other methods can stay as they are for the member portal.
+3. **Settings → Business → Business details → Public details:** the legal name,
+   `info@campsoftlanding.co` as support email, a support address, and the privacy policy
+   address. Stripe requires these on receipts.
+4. **Settings → Business → Customer emails:** turn on **Successful payments** (and, for
+   monthly gifts, the subscription emails you want). Receipts are only sent in live mode.
+5. **Settings → Business → Customer emails: switch off "Donation disclosure".** Stripe adds
+   it to receipts of US accounts with merchant category 8398 or 8661, and it says the camp
+   is "a registered 501(c)(3)" and the gift "tax-deductible", which is wrong for a
+   501(c)(6). The switch only appears on accounts that get it; if it's there, turn it off.
+   Better still, make sure the account's category isn't 8398 (charities).
+6. **Settings → Billing → Customer portal:** turn it on, allow cancelling and updating the
+   payment method (and changing the amount, if wanted), and copy its login link into
+   `site.json` → `donorPortal`. The thank-you page links to it.
+7. **Statement descriptor:** something donors will recognise, such as `SOFT LANDING CAMP`.
+8. Give once with a real card, check the receipt, then refund it from the Dashboard.
 
 ## Deploy: Cloudflare Pages
 
@@ -193,6 +290,12 @@ Workers & Pages, created through the "Pages" option.
 
 `dist/_headers` (security headers, caching) and `dist/_redirects` (every old Squarespace
 address) are generated by `src/pages/_platform.js`.
+
+Cloudflare finds Pages Functions in `functions/` at the root of the repository, beside the
+output directory (not inside `dist`), so none of the settings above changes for
+`/api/donate`. `public/_routes.json` (copied to `dist/`) runs the function only for `/api/*`;
+every other address is served as a static file. The `STRIPE_SECRET_KEY` secret is described
+under [Donations](#donations-stripe).
 
 ### Domains
 
@@ -217,5 +320,5 @@ also comes from.
 
 - No tracking, analytics or cookies. (The theme choice is kept in the visitor's browser.)
 - No CMS. Content is JSON in this repository; editing it on GitHub is enough.
-- No accounts, payments or personal data. Those live in the member portal and with the
-  payment provider.
+- No accounts, payments or personal data. Those live in the member portal and with Stripe:
+  `/api/donate` passes a gift to Stripe and keeps nothing.

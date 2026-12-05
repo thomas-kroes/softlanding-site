@@ -1,7 +1,9 @@
 import { html, raw } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, donate, mail } from '../content.js';
+import { site, donate, legal, mail } from '../content.js';
+import { md } from './guide.js';
+import { disclosure, dollars } from '../lib/giving.js';
 
 const WAYS = [
   ['Monthly', 'A small amount every month smooths the camp’s budget more than one big gift.'],
@@ -16,14 +18,17 @@ const LOCK = raw('<svg class="ic" width="16" height="16" viewBox="0 0 20 20" ari
 
 function giveForm() {
   const d = donate;
+  // forms.donate is /api/donate, the Pages Function in functions/, which
+  // sends the donor on to Stripe. Empty, the form falls back to email.
   const action = site.forms.donate;
+  const range = `${dollars(d.limits.min * 100)} to ${dollars(d.limits.max * 100)}`;
   const target = action ? html` action="${action}" method="post"` : raw(' data-not-connected');
   // Until checkout is connected, say so before anyone presses Donate. With
   // JavaScript the button opens an email with the gift filled in (site.js
   // swaps the two sentences); without it, the address is right there.
   const notice = !action && html`<p class="give-notice"><span class="give-notice-nojs">Online giving isn’t switched on yet. To give now, write to <a href="${mail('info')}">${site.email.info}</a> and we’ll send you the details.</span><span class="give-notice-js">Online giving isn’t switched on yet. Pressing Donate opens an email to <a href="${mail('info')}">${site.email.info}</a> with your choices filled in.</span></p>`;
   const ladder = (freq) => html`<div class="pills amounts ladder-${freq}">${d.ladders[freq].map((n) => html`<label><input type="radio" name="amount_${freq}" value="${n}"${n === d.defaults[freq] ? raw(' class="dflt" checked') : ''}><span>$${n}</span></label>`)}</div>`;
-  const json = JSON.stringify({ impact: d.impact, funds: d.funds, feePercent: d.feePercent, email: site.email.info }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ impact: d.impact, funds: d.funds, fee: d.fee, limits: d.limits, email: site.email.info }).replace(/</g, '\\u003c');
   return html`<form class="give" id="give" data-give${target} aria-labelledby="give-h">
 <h2 class="sr-only" id="give-h">Make a gift</h2>
 <fieldset>
@@ -41,15 +46,19 @@ ${ladder('once')}${ladder('monthly')}
 <div class="other">
 <label for="give-other">Or another amount</label>
 <input id="give-other" name="other" type="text" inputmode="decimal" autocomplete="off" placeholder="$">
-<p class="other-msg" id="give-other-msg" data-other-msg hidden>Enter an amount in numbers, $1 or more.</p>
+<p class="other-msg" id="give-other-msg" data-other-msg hidden>Enter an amount in numbers, ${range}.</p>
 </div>
 <fieldset>
 <legend>Where should it go?</legend>
 <div class="pills funds">${d.funds.map(([id, label], i) => html`<label><input type="radio" name="fund" value="${id}"${i === 0 ? raw(' checked') : ''}><span>${label}</span></label>`)}</div>
 </fieldset>
 <div class="checks">
-<label><input type="checkbox" name="cover_fees"><span>Add ${d.feePercent} to cover the payment fees</span></label>
+<label><input type="checkbox" name="cover_fees"><span>${d.coverFee.replace('{fee}', d.fee.label)}</span></label>
 <label><input type="checkbox" name="thank_by_name"><span>Thank me by name on this page</span></label>
+<div class="thank-name">
+<label for="give-thank-name">${d.thankName}</label>
+<input id="give-thank-name" name="thank_name" type="text" maxlength="80" autocomplete="name">
+</div>
 </div>
 <p class="monthly-note">${d.monthlyNote}</p>
 <div class="give-go">
@@ -57,13 +66,23 @@ ${notice}
 <button type="submit" class="btn btn-acc btn-wide" data-give-submit>Donate $${d.defaults.once}</button>
 <p class="give-summary" data-give-summary aria-live="polite">$${d.defaults.once} once, to ${d.funds[0][2]}.</p>
 </div>
+${disclosurePara()}
 <div class="give-fine">
 <p class="give-lock">${LOCK}<span>${d.checkout}</span></p>
-<p>${d.tax}</p>
-<p>Questions about giving? <a href="${mail('info')}">${site.email.info}</a></p>
 </div>
+<input type="hidden" name="nonce" value="" data-give-nonce>
 <script type="application/json" id="give-data">${raw(json)}</script>
 </form>`;
+}
+
+// The disclosure the law asks for wherever we ask for money (Nevada NRS
+// 82A.200, IRC 6113): its own paragraph, in body-size type, right under the
+// button. The not-deductible sentence leads, as IRS Notice 88-120 asks. The
+// wording and the name come from legal.json, shared with /legal/; the purpose
+// from donate.json. Stripe's page repeats it (src/lib/giving.js).
+function disclosurePara() {
+  const x = disclosure(legal, donate);
+  return html`<p class="give-disclosure">${md(x.notice, 'src/content/legal.json → money.notice')} ${x.name} is a ${x.kind} organization registered in ${x.place}. ${x.purpose} Questions: <a href="${mail('info')}">${site.email.info}</a>. <a href="/legal/">Who we are, on paper</a>.</p>`;
 }
 
 // One bar split by category. The shares come from donate.json; until they are

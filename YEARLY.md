@@ -126,6 +126,23 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Pods | Admin → Pods | 2026: ten pods |
 | The `/2027/` address | Hard-coded year | Change for 2028 |
 
+## Donations (Stripe)
+
+Online gifts go through `/api/donate` to Stripe Checkout (README → Donations). Check these each
+February, and whenever Stripe writes about a change.
+
+| What | Where | Now |
+|---|---|---|
+| Card fee that "cover the fee" adds | `src/content/donate.json` → `fee` | 2.9% + 30¢ (Stripe's US card rate, Dec 2026). Check stripe.com/pricing |
+| Smallest and largest gift | `donate.json` → `limits` | $1 to $10,000 |
+| Stripe API version | `STRIPE_VERSION` in `src/lib/donate-checkout.js` | `2026-11-18.endive`. Read Stripe's changelog before raising it, then run `npm test` and a sandbox gift |
+| Which Stripe account the key belongs to | Cloudflare → `softlanding-site` → Variables and Secrets → `STRIPE_SECRET_KEY` | **TO FIX:** not set. Preview: a sandbox key; Production: the camp's live account |
+| Link where monthly donors change or stop a gift | `site.json` → `donorPortal` | **TO FIX:** Stripe customer portal not set up yet |
+| "Donation disclosure" on Stripe receipts | Stripe → Settings → Business → Customer emails | Must be off (it claims 501(c)(3) deductibility). **TO FIX:** check once the live account exists |
+| The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | **TO FIX:** placeholder. Nevada (NRS 82A.200) asks for it wherever we ask for money |
+| Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
+| This year's focus and the wishlist | `donate.json` → `focus`, `wishlist` | A new camp shower |
+
 ## Pods
 
 The site lists ten pods: the nine on the 2026 slides (with Crystal Sparkle, the Love Kitchen pod
