@@ -13,6 +13,10 @@ const loadAll = (dir) => readdirSync(new URL(`./content/${dir}/`, import.meta.ur
 export const site = load('site');
 export const donate = load('donate');
 export const story = load('story');
+export const legal = load('legal');
+// The privacy policy, membership terms, refunds and the health data notice:
+// one file per policy, shown in the order of each file's `order`.
+export const policies = loadAll('policies').sort((a, b) => a.order - b.order);
 export const programs = { 2026: load('program-2026') };
 
 // The Guide: the hub (sections, starting points, what's on now), one file per

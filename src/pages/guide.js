@@ -89,8 +89,9 @@ function inline(text, where, links = true) {
   }
   return out + esc(text.slice(last));
 }
-const md = (text, where, links = true) => raw(inline(text, where, links));
-const plain = (text) => text.replace(INLINE, (whole, label, target, bold, token) => label ?? bold ?? TOKENS[token] ?? whole);
+// Also used by other pages whose copy is JSON in the same format (legal.js).
+export const md = (text, where, links = true) => raw(inline(text, where, links));
+export const plain = (text) => text.replace(INLINE, (whole, label, target, bold, token) => label ?? bold ?? TOKENS[token] ?? whole);
 
 // Ids for the h2s, for "On this page". An id given in the JSON wins; the rest
 // come from the heading's words.
@@ -126,7 +127,8 @@ function duesTable(n) {
 </div>`;
 }
 
-function block(b, i, where) {
+// Also used by the policy pages (policies.js), whose copy is in the same format.
+export function block(b, i, where) {
   const w = `${where}, block ${i} (${b.type})`;
   const t = (s) => md(s, w);
   switch (b.type) {
