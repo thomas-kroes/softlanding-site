@@ -7,12 +7,11 @@ import { chips } from '../parts.js';
 const FIT = [
   'like to serve, and find joy in a well-made cup',
   'love a 4am conversation with a stranger',
-  'can stay for strike and help pack camp away',
+  'can stay for the Sunday strike and help pack camp away',
   'want a home base that looks after its people'
 ];
 const NOT_YET = [
-  'want a party base to sleep at',
-  "can't stay for strike",
+  'want somewhere to crash between parties',
   'expect meals to be cooked for you',
   'would rather not take shifts'
 ];
@@ -20,41 +19,41 @@ const NOT_YET = [
 // [when, what, detail, on playa, a note phones show under it]
 const SEASON = [
   ['Mar', 'Apply', 'Account, sponsor, pod', false, 'Applications and Intent to Camp'],
-  ['Apr', 'Gear sort', 'Meet the crew at storage'],
-  ['Jun', 'Placement', 'We learn our address', false, 'Pods send their layouts'],
-  ['Jul', 'Shifts', 'Pick shifts, pay your share', false, 'Shifts first, then dues'],
+  ['Apr', 'Gear sort', 'Help sort camp gear, some years'],
+  ['Jun', 'Placement', 'We learn our address', false, 'Pod leads send layouts'],
+  ['Jul', 'Shifts', 'Pick shifts, pay dues', false, 'Shifts first, then dues'],
   ['Aug', 'Orientation', 'One hour with your pod', false, 'Required for everyone'],
-  ['Build', 'Raise camp', 'Pick your arrival day', true, 'Or come early and help raise camp'],
+  ['Build', 'Raise camp', 'The build crew puts camp up', true, 'Join them to arrive early'],
   ['Burn', 'Pour and listen', 'Your shifts, then play', true],
-  ['Strike', 'Pack it out', 'Leave no trace, together', true, 'Everyone helps pack camp away']
+  ['Strike', 'Pack it out', 'Everyone helps on Sunday', true, 'Leave no trace, together']
 ];
 
 const ASK = [
-  ['Shifts', 'Six-hour shifts: serving or running in the Teahouse, sound, recording and emceeing at Palenque Norte, Love Kitchen, or a day as Mayor, keeping camp humming. Some shifts earn a premium and count for more. The more you take, the lower your dues.'],
-  ['Strike', "Everyone helps pack camp away. It's the hardest work of the year and the part that matters most. What strike earns you is set each year, and you'll see it when you sign up."],
-  ['An hour of orientation', 'Required for every camper, new and returning. One evening call with your pod in August, covering shifts, culture, arrival, consent and the ten principles, so nobody arrives a stranger.'],
-  ['Consent and care', 'Our agreements apply to campers as much as visitors. The Community Care Team is there if something goes wrong.'],
-  ['Leave no trace', 'What we bring in, we take home. MOOP sweeps are a camp activity, not a chore.']
+  ['Shifts', 'Most shifts are six hours: serving tea or running in the Teahouse, emceeing, sound and recording at Palenque Norte, or keeping the Love Kitchen going. A Camp Mayor shift runs twelve hours. Some shifts earn a premium and count for more. The more shifts you take, the lower your dues.'],
+  ['Strike', "On the Sunday at the end of the burn, everyone helps take camp down. After that, a strike crew finishes the job, and we're hugely grateful to everyone who signs up for a strike shift."],
+  ['An hour of orientation', 'Required for every camper, new and returning. An evening video call with your pod in August, covering shifts, camp culture, arriving, consent and the ten principles.'],
+  ['Consent and care', 'Ask first, be real, be a friend. If something goes wrong, the Community Care Team is there for you.'],
+  ['Leave no trace', 'What we bring in, we take home. Before you leave, sweep your own space for MOOP, and every car takes home at least one bag of camp trash or recycling.']
 ];
 
 const PROVIDES = ['Shade', 'Kitchen', 'Shower', 'Fire pit', 'Charging', 'Water and grey-water service, some years'];
 const BRING = ['Your food', 'Your water', 'Your shelter', 'No generators, please'];
 
-const PODS = ['Adventure Time', 'Android Oasis', 'Da Hive', 'Dust Hazard', 'Friends of Zendo', 'Love Kitchen', 'Mars', 'Soul Tribe', 'WeFew'];
+const PODS = ['Adventure Time', 'Android Oasis', 'Da Hive', 'Dust Hazard', 'Friends of Zendo', 'Crystal Sparkle', 'Just One More', 'Mars', 'Soul Tribe', 'WeFeW'];
 
 const STEPS = [
   ['Create your account.', 'Name, playa name if you like, email.'],
   ['Name your sponsor', "and choose this year's pod."],
-  ['Camp welcome, then your pod says yes.', "We'll email you at each step."],
-  ['Set up your season:', 'shifts, build and strike, arrival.']
+  ['Camp says yes, then your pod does.', "We'll email you at each step."],
+  ['Set up your season:', 'shifts, build and strike, your space and arrival.']
 ];
 
 // Short answers here; the Guide has the whole story.
 const FAQ = [
   ['Can I bring my kids?', html`Yes, but tell us before you make plans: <a href="${mail('info')}">${site.email.info}</a>. Under 10 camp free; 10 to 15 pay a flat $50, and from 12 they take one shift. From 16, it's full dues and shifts. <a href="/guide/dues/#kids">Kids, dues and shifts</a>`],
-  ['Can I bring an RV?', html`Tell camp about it in the member app by the space deadline. Camp plans its layout from those requests, so an RV nobody asked for may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
+  ['Can I bring an RV?', html`Tell camp about it in the member app by the space deadline. Camp plans its layout from those requests, so an RV nobody registered may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
   ['I have medical or access needs', html`Tell camp in the member app, in confidence: the questions are optional, and only camp leadership sees the answers. <a href="/guide/health-and-access/">Health, safety and access needs</a> has more.`],
-  ["I'm arriving late or leaving early", html`Tell camp when you check in, before you set up. Strike is required of everyone, so plan to stay for it. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]
+  ["I'm arriving late or leaving early", html`Put your dates in the member app. Arriving after 10pm? Rest in the Teahouse and check in in the morning. Leaving before strike? Tell camp when you check in, before you set up, so we can make sure you can drive out. Everyone helps take camp down on the Sunday, so plan to be there for that if you can. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]
 ];
 
 function body() {
@@ -76,7 +75,7 @@ function body() {
 <div class="phero-copy join-copy">
 <p class="eyebrow">Camp with us</p>
 <h1 class="disp">Come for the tea. Stay for the crew.</h1>
-<p class="lede">Soft Landing is a <strong>service camp</strong>. Everyone pours tea, helps run the talks, and builds and strikes camp together. About 150 of us, from the Bay Area, Colorado and beyond, and we value cooperation, transparency, creativity and radical self-reliance.</p>
+<p class="lede">Soft Landing is a <strong>service camp</strong>. We run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. There are about 150 of us, from the Bay Area, Colorado and beyond, and we value cooperation, transparency, creativity and radical self-reliance.</p>
 <p class="status-pill"><span class="dot" aria-hidden="true"></span>${status}</p>
 <div class="row join-ctas"><a class="btn btn-acc cta-lg join-apply" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg join-meet" href="#meet">No sponsor yet? Meet us</a></div>
 <p class="small join-signin">Already a camper? <a href="${membersUrl}">Sign in</a> to choose your shifts.</p>
@@ -119,7 +118,7 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <div class="cost-head" id="cost"><h2 class="h3" id="dues-h">What it costs</h2><span class="chip">${campYear}</span></div>
 <p class="price-key" id="dues-key"><span>Shifts you take</span><span>Season dues</span></p>
 <dl class="price" aria-labelledby="dues-key">${site.dues.tiers.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-<p class="body">It pays for gear storage and transport, build-crew food, tea, water, power, propane and grey-water removal. It doesn't put money in the pocket of anyone; we're all hosts here. Sign up and pay by ${site.dues.deadline}; until then, refunds are in full.</p>
+<p class="body">Dues pay for storing and moving camp's gear, feeding the build crew, the Teahouse's tea and water, power for the Teahouse and Palenque Norte, and propane for the Love Kitchen. They never put money in anyone's pocket. Sign up and pay by ${site.dues.deadline}. Until then, you can ask for a full refund.</p>
 </div>
 </div>
 </section>
@@ -134,8 +133,8 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <section class="sec sec-alt" id="how" aria-labelledby="how-h">
 <div class="wrap">
 <div class="sec-head how-head"><p class="eyebrow">How joining works</p><h2 class="disp" id="how-h">Every newcomer has someone looking out for them.</h2>
-<p class="body">A sponsor is a camper who knows you and agrees to help you find your feet. It's care, not gatekeeping. No sponsor yet? <a href="#meet">Meet us first.</a></p>
-<p class="body how-pods">Every camper lives in a pod: a small crew that plans, cooks and looks out for each other. Last year's pods:</p>
+<p class="body">A sponsor is someone camping with us this year who knows you and will help you find your feet. No sponsor yet? <a href="#meet">Meet us first.</a></p>
+<p class="body how-pods">Every camper belongs to a pod, a small group that camps together. Pod leads place their campers and look out for them. Last year's pods:</p>
 ${chips(PODS, '', { plain: true })}
 </div>
 <div class="how-grid">
@@ -146,16 +145,16 @@ ${chips(PODS, '', { plain: true })}
 </div>
 <div class="card how-card" id="meet">
 <h3 class="h3"><span class="ph-hide">Not yet</span><span class="ph-only">No sponsor yet?</span></h3>
-<p class="body">Do what most of us did: hang around camp this year and make friends.</p>
+<p class="body">Hang around camp this year, make friends and stay in touch, so you have a sponsor next year.</p>
 <ul class="how-list">
-<li><strong>Come by the Teahouse</strong> at ${site.address}, any hour, and ask for a camp host.</li>
+<li><strong>Come by the Teahouse</strong> at ${site.address}, any hour, for a cup of tea and a chat.</li>
 <li><strong>Catch a talk at Palenque Norte</strong> and stay for the tea.</li>
 <li>[An off-season tea in the Bay Area or Colorado, if we host one this year.]</li>
 </ul>
-<p class="body">We announce meet-ups in the newsletter. <a href="#ftr-news">Get the newsletter</a></p>
+<p class="body">The newsletter is how we keep in touch. <a href="#ftr-news">Get the newsletter</a></p>
 </div>
 </div>
-<p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip straight to your pod. Every step, for new and returning campers, is in the Guide: <a href="/guide/joining/">Joining Soft Landing</a>.</p>
+<p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip camp approval and go straight to your pod. Every step, for new and returning campers, is in the Guide: <a href="/guide/joining/">Joining Soft Landing</a>.</p>
 </div>
 </section>
 
@@ -167,7 +166,7 @@ ${chips(PODS, '', { plain: true })}
 </div>
 <div class="faq">
 ${FAQ.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>`)}
-<details><summary>I used to camp with Zendo or a haven</summary><p>Welcome home. Former Zendo and haven members are welcome here; Friends of Zendo is one of our pods. Write to <a href="${mail('info')}">${site.email.info}</a> and we'll connect you.</p></details>
+<details><summary>I used to camp with Zendo or haven</summary><p>Welcome home. Former Zendo and haven members are welcome to join us, and Friends of Zendo is one of our pods. Write to <a href="${mail('info')}">${site.email.info}</a> and say hello.</p></details>
 </div>
 </div>
 </section>
@@ -189,7 +188,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/camp-with-us/',
     title: 'Camp with us',
-    description: 'Join Camp Soft Landing at Burning Man: a service camp of about 150 people who pour tea, run the talks, and build and strike camp together. How joining works, what we ask, and what it costs.',
+    description: 'Join Camp Soft Landing at Burning Man: a service camp of about 150 people who run a 24-hour teahouse and the Palenque Norte talks. How joining works, what we ask, and what it costs.',
     current: 'join',
     image: 'tent-silks',
     assets,

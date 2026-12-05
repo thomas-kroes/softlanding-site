@@ -2,8 +2,8 @@
   "slug": "health-and-access",
   "title": "Health, safety and access needs",
   "nav": "Health and access",
-  "summary": "How to tell camp about medical or access needs in confidence, what to do in an emergency on playa, and bringing kids or pets.",
-  "lede": "The playa, the dry lakebed where Black Rock City stands, is a hard place to be unwell. This page covers telling camp what you need, heat, emergencies, accessibility, and kids and pets.",
+  "summary": "How to tell camp about medical or access needs, staying safe in heat and storms, what to do in an emergency, and bringing kids or pets.",
+  "lede": "The playa, the dry lakebed where Black Rock City is built, is a hard place to be unwell. Tell camp what you need before you go, and know what to do if something goes wrong.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
@@ -12,21 +12,22 @@
       "rows": [
         ["Medical and access needs", "Tell camp in the member app. Only camp leadership sees them."],
         ["Emergency contact", "Required in the member app"],
-        ["In an emergency", "Shout for a Ranger, or find anyone with a radio"],
+        ["In an emergency", "Shout “I need a Ranger!”, or find anyone with a radio"],
         ["Camp's emergency radio", "In the Teahouse"],
-        ["Where help is", "In the member app's [emergency info](members:info), once camp's placement is known"],
+        ["Where help is", "In the member app's [emergency info](members:info), once camp's address is known"],
         ["Feeling unsafe", "The Community Care Team, at [{email.care}](mail:care)"],
-        ["Kids", "Welcome. Tell us before you make plans"]
+        ["Kids", "Welcome. Tell us first, at [{email.info}](mail:info)"]
       ]
     },
     { "type": "h2", "text": "Telling camp what you need", "id": "telling-camp" },
-    { "type": "p", "text": "When you set up your season in the member app, it asks about your allergies and any other medical or accessibility needs. These questions are optional. Your answers are seen only by you and camp leadership. Your pod lead doesn't see them." },
-    { "type": "p", "text": "The app also asks for an emergency contact, with a name and phone number. That one is required." },
-    { "type": "p", "text": "If you need something arranged, add a special request in the setup: accessibility, a quiet area, or camping near someone. Camp leadership answers each request." },
-    { "type": "p", "text": "Questions before the burn? Talk to your pod lead, who will put you in touch with camp leadership, or email [{email.info}](mail:info)." },
+    { "type": "p", "text": "When you set up your season in the member app, it asks about allergies and any other medical or accessibility needs. Both questions are optional. Only you and camp leadership can see your answers. Your pod lead can't." },
+    { "type": "p", "text": "The app also asks for an emergency contact: someone off the playa who knows you and can help in an emergency. Their name and phone number are required." },
+    { "type": "p", "text": "If you need something arranged, add a special request in the app, such as accessibility, a quiet area or camping near someone. Camp leadership answers each request." },
+    { "type": "p", "text": "Questions before the burn? Ask your pod lead, who can put you in touch with camp leadership, or write to [{email.info}](mail:info)." },
     { "type": "action", "text": "Tell camp in the member app", "href": "members" },
     { "type": "h2", "text": "Medication and medical needs", "id": "medication" },
-    { "type": "p", "text": "Camp runs on self-reliance, so bring everything you need for your whole stay, including any medication and a first aid kit. If you need power for a medical device, see [Power](/guide/power/)." },
+    { "type": "p", "text": "Camp runs on self-reliance, so bring everything you need for your whole stay, including any medication and a first aid kit." },
+    { "type": "p", "text": "If a medication has to stay cold, or a medical device needs power, say so in the app's medical question. For power, see also [Power](/guide/power/#medical)." },
     {
       "type": "list",
       "items": [
@@ -35,55 +36,56 @@
       ]
     },
     { "type": "h3", "text": "Food allergies" },
-    { "type": "p", "text": "In the Love Kitchen, everyone assumes some campers have food allergies. Nuts, peanuts and peanut oil, wheat and dairy can be really dangerous, and shared utensils carry traces. If you join a Supper Club, put your allergies on its sign-up sheet. Build crew give theirs when they sign up, and build meals are planned around them." },
-    { "type": "p", "text": "Questions about food and allergies in the kitchen go to [Love Kitchen address]. More in [the Love Kitchen](/guide/love-kitchen/)." },
+    { "type": "p", "text": "In the Love Kitchen, assume some campers have food allergies. Nuts, peanuts and peanut oil, wheat and dairy can be really dangerous, and shared utensils can carry traces." },
+    { "type": "p", "text": "If you join a Supper Club, put your allergies on its sign-up sheet. Questions about food and allergies go to the Love Kitchen team at [Love Kitchen address]. More in [the Love Kitchen](/guide/love-kitchen/)." },
     { "type": "h2", "text": "Heat", "id": "heat" },
-    { "type": "p", "text": "The playa is hot, often extremely. Drink water through the day, and bring 1 gallon per person per day. Learn the signs of heat illness, in yourself and in others." },
+    { "type": "p", "text": "The playa is hot, often extremely hot. Drink water all day long, and bring 1 gallon per person per day. Learn the signs of heat illness, in yourself and in others." },
     { "type": "h3", "text": "Heat exhaustion: wet, tired, thirsty" },
-    { "type": "p", "text": "Heavy sweating, dizziness, extreme thirst, nausea, tiredness, muscle cramps or a headache. Get the person into shade, give them water and cool them down at once." },
+    { "type": "p", "text": "Heavy sweating, dizziness, extreme thirst, nausea, tiredness, muscle cramps or a headache. Treat it right away: get the person into shade, give them water and cool them down." },
     { "type": "h3", "text": "Heat stroke: dry skin and confusion" },
-    { "type": "p", "text": "No sweating, confusion, dizziness, fainting, a throbbing headache or a rapid pulse. This is a true emergency. Cool them down and get them to Rampart, the playa hospital, now." },
+    { "type": "p", "text": "No sweating, dizziness, confusion, fainting, a throbbing headache or a rapid pulse. This is a true emergency. Cool them down and get them to Rampart, the playa hospital, now. Stay with them the whole time." },
     { "type": "p", "text": "The fastest way to cool someone down is a cloth soaked in cooler water." },
     { "type": "h2", "text": "In an emergency", "id": "emergency" },
     {
       "type": "steps",
       "items": [
-        "Get others involved. Two people stay with the person while one or two go for help.",
-        "Shout “I need a Ranger”, or find Emergency Services (ESD) or anyone with a radio. Rangers are Burning Man's volunteers who help keep the city safe.",
-        "Use camp's emergency radio, in the Teahouse. It reaches BRC 911, the city's emergency line. Say “Camp Soft Landing” and give camp's address. By phone, say “Burning Man, outside Gerlach, Nevada”.",
+        "Get other people involved. Two stay with the person, and one or two go for help. Never leave them alone.",
+        "Shout “I need a Ranger!”, or find Emergency Services (ESD) or anyone with a radio. Rangers are Burning Man's volunteers who help keep the city safe.",
+        "Use camp's emergency radio, in the Teahouse. It reaches BRC 911, Black Rock City's emergency line. Say “Camp Soft Landing” and give camp's address. If you're calling by phone, say “Burning Man, outside Gerlach, Nevada”.",
         "If the radio fails, send two runners to Ranger headquarters, or flag down anyone with a radio."
       ]
     },
-    { "type": "note", "tone": "info", "text": "Never give full names or private medical details over the radio. Anyone can hear." },
+    { "type": "note", "tone": "info", "text": "Anyone can hear the radio, so never give full names or private medical details on it." },
     { "type": "h3", "text": "Where help is" },
-    { "type": "p", "text": "Burning Man runs medical stations around the city and a playa hospital, Rampart, open around the clock. Rangers have a headquarters and outposts, and you can always find them at the Man and the Temple, the city's two great landmarks. These addresses change every year. Once camp's placement is known, they're in the member app's [emergency info](members:info), with camp's own address." },
-    { "type": "p", "text": "The Crisis Intervention Team, staffed by professionals, can be called in by Rangers and Emergency Services. If someone is struggling emotionally, the Green Dot Rangers and Medical can help." },
+    { "type": "p", "text": "Burning Man runs medical stations around the city and a playa hospital, Rampart, open around the clock. Rangers have a headquarters and outposts, and you can always find them at the Man and the Temple. These addresses change every year. Once camp's placement is known, they're in the member app's [emergency info](members:info), with camp's own address." },
+    { "type": "p", "text": "If someone is struggling emotionally, the Green Dot Rangers and Medical can help. Rangers and Emergency Services can also call in the Crisis Intervention Team, who are trained professionals." },
     { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is in the member app's [emergency info](members:info)." },
     { "type": "h2", "text": "Severe weather", "id": "weather" },
-    { "type": "p", "text": "Leadership warns camp when a storm is coming. Come back to camp and gather in the Teahouse for a head count." },
+    { "type": "p", "text": "Wind, rain and lightning storms on the playa can be really dangerous. Leadership will announce a storm hours before it hits. When they do, come back to camp straight away and gather in the Teahouse, so leadership can do a head count." },
     {
       "type": "list",
       "items": [
-        "Use the porta-potties before it arrives. Camp keeps emergency toilets for when no one can get to them.",
-        "Bring what you'll need for a few hours: water, a warm layer, and food that won't make a mess.",
-        "Don't take anything that alters you before a storm. Leadership says what's OK once it's clear how bad it is.",
-        "If you'd rather ride it out in your RV, tell leadership beforehand.",
-        "In a whiteout (a dust storm you can't see through), stop, sit with your back to the wind, and don't walk or drive."
+        "Go to the porta-potties before the storm. Camp will have emergency toilets, but radical self pre-release!",
+        "Bring everything you'll need with you, but no messy food.",
+        "If you'd rather stay in an RV, tell leadership before the storm.",
+        "Don't take anything that alters you before a storm. Leadership decides about alcohol and other substances depending on how bad the storm is and whether medical help can reach camp.",
+        "In a whiteout, when the dust is so thick you can't see, stop where you are, sit with your back to the wind, and don't walk or drive."
       ]
     },
     { "type": "h3", "text": "Rain" },
-    { "type": "p", "text": "Rain turns the playa to sticky mud. Get back to camp, walk only in socks on wet playa, and afterwards empty any potty you keep in your tent. If the roads or gates close, leadership gives updates twice a day: in 2026, at 10am and 5pm." },
+    { "type": "p", "text": "Rain turns the playa to sticky mud. If it rains, come back to camp straight away. Use the porta-potties first, and make sure any potty in your tent is empty. On wet playa, wear only socks." },
+    { "type": "p", "text": "If the roads and gates close, don't panic: we have everything we need. Leadership will gather everyone for updates twice a day (in 2026, at 10am and 5pm)." },
     { "type": "h2", "text": "If you feel unsafe", "id": "feeling-unsafe" },
-    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, or feeling unsafe in camp, goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, camp leadership ({campLeads}) will point you to them. More in [Community care](/guide/community-care/)." },
+    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, find camp leadership ({campLeads}), who will point you in the right direction. More in [Raising a concern](/guide/community-care/#raise)." },
     { "type": "h2", "text": "Accessibility", "id": "accessibility" },
-    { "type": "p", "text": "Tell camp about accessibility needs in the member app, as [above](#telling-camp). Some spots under community shade go to campers with a special need, and you can ask for a quiet area or to camp near someone. See [Your space](/guide/your-space/)." },
-    { "type": "p", "text": "[What accessibility support camp offers, such as placement near the Teahouse or toilets, shade and the shower, and who to ask by when]" },
+    { "type": "p", "text": "Tell camp about accessibility needs in the member app, as [above](#telling-camp), and add a special request for anything that needs arranging, such as a quiet area or camping near someone. See [Your space](/guide/your-space/)." },
+    { "type": "p", "text": "From 2023 to 2025, some places under community shade went to campers with a special need. [What accessibility support camp offers now, such as placement near the Teahouse, shade or the shower, and who to ask by when]" },
     { "type": "h2", "text": "Kids and pets", "id": "kids-and-pets" },
     {
       "type": "list",
       "items": [
-        "**Kids:** Welcome, but tell us before you make plans: write to [{email.info}](mail:info). What they give depends on their age: see [Kids, dues and shifts](/guide/dues/#kids). Burning Man has its own rules for anyone under 18: see [Kids at Burning Man](https://burningman.org/black-rock-city/preparation/playa-living/kids/).",
-        "**Pets:** No. Burning Man doesn't allow dogs, cats or other pets in Black Rock City, and turns people who arrive with one away at the gate. Trained service animals are the one exception: see [Burning Man's page on pets](https://burningman.org/black-rock-city/preparation/playa-living/pets/)."
+        "**Kids** are welcome, but tell us first, at [{email.info}](mail:info), before you make plans. Under 10s come free. Kids aged 10 to 15 pay a flat $50, and from 12 they also do one shift. From 16, it's full dues and shifts, like any camper. See [Kids](/guide/dues/#kids). Burning Man has its own rules for anyone under 18: see [Kids at Burning Man](https://burningman.org/black-rock-city/preparation/playa-living/kids/).",
+        "**Pets** can't come. Burning Man doesn't allow them in Black Rock City, apart from service animals: see [Burning Man's page on pets](https://burningman.org/black-rock-city/preparation/playa-living/pets/)."
       ]
     },
     { "type": "h2", "text": "Common questions", "id": "questions" },

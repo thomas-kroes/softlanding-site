@@ -3,7 +3,7 @@
   "title": "Who to ask about what",
   "nav": "Contacts",
   "summary": "Who to write to about shifts, tickets, pods, build, strike, the kitchen, safety and everything else, and who to find in camp during the burn.",
-  "lede": "Most questions start with your pod lead. For everything else, here is who to write to, and who to find in camp during the burn.",
+  "lede": "Most questions start with your pod lead. For everything else, here's who to write to, and who to find in camp during the burn.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
@@ -12,8 +12,8 @@
       "rows": [
         ["Your first stop", "Your pod lead"],
         ["General questions", "[{email.info}](mail:info)"],
-        ["Community Care Team", "[{email.care}](mail:care)"],
-        ["In camp during the burn", "The Camp Mayor, at the teahouse"],
+        ["Assault, misconduct, consent, harm or safety", "The Community Care Team, at [{email.care}](mail:care)"],
+        ["In camp during the burn", "The Camp Mayor, at the Teahouse"],
         ["Camp leadership", "{campLeads}"]
       ]
     },
@@ -25,66 +25,67 @@
     { "type": "h2", "text": "Who to write to", "id": "addresses" },
     {
       "type": "p",
-      "text": "Your pod lead is the first person to ask about most things, from shifts to where you'll camp. For anything else, write to the address for that job."
+      "text": "Your pod lead is the first person to ask about most things, from shifts to where you'll camp. For anything else, write to the right address below."
     },
     {
       "type": "table",
-      "head": ["Job", "Write to", "About"],
+      "head": ["For", "Write to", "About"],
       "rows": [
         ["General questions", "[{email.info}](mail:info)", "Anything not listed here"],
         ["Shifts and dues", "[{email.info}](mail:info)", "Trouble signing up for shifts or paying dues. Put SHIFTS in the subject line."],
-        ["A medical need for power", "[{email.info}](mail:info)", "A generator for a medical need. Personal generators aren't otherwise allowed."],
-        ["Community Care Team", "[{email.care}](mail:care)", "Assault or misconduct, consent, harm, safety or feeling unsafe, at the burn or away from it; ideas on consent and community care"],
+        ["Refunds and reduced dues", "[{email.info}](mail:info)", "Asking for a refund, or for reduced dues"],
+        ["A medical need for power", "[{email.info}](mail:info)", "A personal generator for a medical need. Otherwise, personal generators aren't allowed in camp."],
+        ["Community Care Team", "[{email.care}](mail:care)", "Assault or misconduct, and anything about consent, harm or safety, at the burn or away from it. Ideas on consent and community care too."],
         ["New campers", "[New campers address]", "Asking to join, sponsoring someone, settling in"],
-        ["Harm-reduction volunteers", "[Harm-reduction volunteers address]", "Volunteering in harm reduction with camp. [How harm-reduction volunteers join, and who to contact]"],
+        ["Harm-reduction volunteers", "[Harm-reduction volunteers address]", "Volunteering in harm reduction with camp. [How harm-reduction volunteers join]"],
         ["Tickets", "[Tickets address]", "Ticket and vehicle pass requests through camp"],
         ["Pods and layouts", "[Pods and layouts address]", "Which pod you're in, leading or starting a pod, pod layouts, space and RV requests"],
         ["Build", "[Build address]", "Joining the build crew, and build questions"],
-        ["Strike", "[Strike address]", "Joining the strike crew, which takes camp down after the event, and strike questions"],
+        ["Strike", "[Strike address]", "Joining the strike crew, and strike questions"],
         ["Love Kitchen", "[Love Kitchen address]", "Supper Club, special dietary needs, suggestions, starting a new club"],
-        ["Teahouse", "[Teahouse address]", "The teahouse, rugs and teahouse reimbursements"],
+        ["Teahouse", "[Teahouse address]", "The Teahouse, rugs and Teahouse reimbursements"],
         ["Palenque Norte", "[Palenque Norte address]", "The talks, speaking, and the Palenque Norte crew"],
         ["Talent show", "[Talent show address]", "Performing, and what your act needs: sound, space, props, setup time"],
-        ["Gear storage", "[Storage address]", "Storage for your own burn gear, in years camp offers it"],
+        ["Gear storage", "[Storage address]", "Whether camp can store your own burn gear"],
         ["Newsletter", "[Newsletter address]", "Newsletters not arriving. Check your spam and promotions folders first."]
       ]
     },
     { "type": "h2", "text": "Before and during the burn", "id": "quiet" },
     {
       "type": "p",
-      "text": "Camp goes quiet before the burn. Once leadership heads out to build camp, they can't answer email or messages until after the burn. Before you go, find a friend or two in camp you can solve problems with."
+      "text": "Once camp leadership heads to the **playa** (the open desert where Burning Man happens) for build week, they can't answer email or messages. Before you go, find a friend or two in camp you can solve problems with."
     },
     {
       "type": "p",
-      "text": "On the playa, camp leadership ({campLeads}) can point you to the Community Care Team. [Whether the Community Care Team reads email during the burn]"
+      "text": "[Whether anyone reads camp email during build week and the burn, including the Community Care Team]"
     },
     { "type": "h2", "text": "On the playa", "id": "on-playa" },
     {
       "type": "p",
-      "text": "On the **playa**, the open desert where Burning Man happens, ask in person."
+      "text": "During the burn, ask in person."
     },
     {
       "type": "list",
       "items": [
-        "**The Camp Mayor**, at the teahouse, is in charge of camp. The Mayor checks arriving campers in and answers questions.",
+        "**The Camp Mayor**, at the Teahouse, is in charge of camp and the Teahouse, answers questions and solves problems.",
         "**Your pod lead** is your first stop for most things.",
-        "**Camp Leads and other pod leads** can help too.",
-        "**The Community Care Team**: ask camp leadership, currently {campLeads}, and they'll point you to a team member. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
+        "**Camp leads and other pod leads** can help too.",
+        "**For the Community Care Team**, find camp leadership ({campLeads}). They'll point you in the right direction. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
       ]
     },
     { "type": "h3", "text": "In an emergency" },
     {
       "type": "p",
-      "text": "The camp radio in the teahouse reaches BRC 911, the emergency line for Black Rock City, Burning Man's temporary city. Tell responders 'Camp Soft Landing' and camp's address: [This year's camp address in Black Rock City]. [Health and emergencies](/guide/health-and-access/) has the rest."
+      "text": "Shout “I need a Ranger!”, or use the emergency radio in the Teahouse. It reaches BRC 911, Black Rock City's emergency line. Tell them “Camp Soft Landing” and give camp's address, which is in the member app's [emergency info](members:info). [In an emergency](/guide/health-and-access/#emergency) has the rest."
     },
     {
       "type": "p",
-      "text": "Family at home can get an urgent message to you through Burning Man. [How family can send an urgent message through Burning Man]"
+      "text": "Family at home can get an urgent message to you through Burning Man. The address for them to use is in the member app's [emergency info](members:info)."
     },
     { "type": "h2", "text": "Feedback", "id": "feedback" },
     {
       "type": "p",
-      "text": "In 2026, camp asked every camper to fill in a debrief survey after the burn. [Where to find the debrief survey, and when it opens and closes]"
+      "text": "In 2026, camp asked every camper to fill in an anonymous debrief survey after the burn, open from September 20 to October 2. [Whether there's a debrief survey this year, and where to find it]"
     },
     {
       "type": "p",
@@ -93,21 +94,21 @@
     { "type": "h2", "text": "Donations", "id": "donate" },
     {
       "type": "p",
-      "text": "Anyone can support the teahouse and Palenque Norte with a donation. [Donate](/donate/)."
+      "text": "Anyone can support the Teahouse and Palenque Norte with a donation: see [Donate](/donate/)."
     },
     { "type": "h2", "text": "Online", "id": "online" },
     {
       "type": "p",
-      "text": "Camp has a [public Facebook page](https://www.facebook.com/softlandingcamp) and a members-only Facebook group, where new campers are invited to introduce themselves. Past newsletters are in the [newsletter archive](/guide/dispatches/). Past Palenque Norte talks are on [YouTube](https://www.youtube.com/@palenquenorteburningman3289/videos)."
+      "text": "Camp has a [public Facebook page](https://www.facebook.com/softlandingcamp) and a members-only Facebook group, where new campers have been invited to introduce themselves. Past newsletters are in the [newsletter archive](/guide/dispatches/), and past Palenque Norte talks are on [YouTube](https://www.youtube.com/@palenquenorteburningman3289/videos)."
     },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
-        ["I used to camp with Zendo or haven. Who do I write to?", "Welcome home. Write to [{email.info}](mail:info) and we'll connect you. Friends of Zendo is one of our pods."],
-        ["Who do I ask about a refund or reduced dues?", "Full refunds are available on request until {dues.deadline}. After that, refunds are given only in extenuating circumstances. For either, write to [{email.info}](mail:info). [Dues](/guide/dues/) has the details."],
-        ["I wrote to an old camp address. Did it arrive?", "Maybe not. Old camp Gmail addresses and anything ending in .com are out of date. Write again to an address on this page."],
-        ["Where do I sign up for things?", "In the [member app](members): applying, shifts, dues, build and strike. This Guide explains; the member app is where you act."]
+        ["I used to camp with Zendo or haven. Who do I write to?", "Write to [{email.info}](mail:info). Friends of Zendo (FoZ) is one of our pods."],
+        ["Who do I ask about a refund or reduced dues?", "Write to [{email.info}](mail:info) for either. Full refunds are available on request until {dues.deadline}. [Dues](/guide/dues/#refunds) has the details."],
+        ["I wrote to an old camp address. Did it arrive?", "It may not have. Old camp Gmail addresses, and anything ending in .com, are out of date. Write again to an address on this page."],
+        ["Where do I sign up for things?", "In the [member app](members): applying, shifts, dues, build and strike. This Guide explains how things work, and the member app is where you do them."]
       ]
     }
   ],

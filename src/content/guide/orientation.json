@@ -2,19 +2,19 @@
   "slug": "orientation",
   "title": "Orientation, the camp meeting and trainings",
   "nav": "Orientation",
-  "summary": "Every camper's one hour with their pod before the burn, the Monday all-camp meeting on playa, and the training you need before your first shift.",
-  "lede": "Every camper, new or returning, does one orientation with their pod before the burn. On playa there's an all-camp meeting, then a short training for each job. Here's what each one is, when it happens and what it covers.",
+  "summary": "Your pod's orientation before the burn, the all-camp meeting on the Monday, and the trainings you need before your first shift.",
+  "lede": "Every camper, new or returning, does an orientation with their pod before the burn. On the playa, there's an all-camp meeting on the Monday, followed by short trainings for each job. Here's what each one is and when it happens.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Pre-playa orientation", "One hour online with your pod, in mid-August"],
-        ["Who goes", "Every camper, every year: new campers, veterans and camp leadership"],
-        ["Who sets the time", "Your pod lead"],
-        ["All-camp meeting", "Monday of burn week, around midday, in the Palenque Norte tent"],
-        ["Trainings", "Straight after the all-camp meeting, before your first shift"]
+        ["Pre-playa orientation", "One hour online with your pod, a few weeks before the burn"],
+        ["Who goes", "Every camper, every year, camp leadership included"],
+        ["When yours is", "Ask your pod lead"],
+        ["All-camp meeting", "The Monday of the burn, around midday, in the Palenque Norte tent"],
+        ["Trainings", "Right after the all-camp meeting. Do yours before your first shift"]
       ]
     },
     {
@@ -24,15 +24,15 @@
     },
     {
       "type": "p",
-      "text": "Before every burn, each camper takes part in one planning, orientation, consent and acculturation discussion. \"Pre-playa\" means before you get to the playa, the desert where Black Rock City is built. Acculturation is how we pass on camp's culture: how to be safe, how to help each other, what camp has this year and what to prepare for."
+      "text": "Before every burn, each camper takes part in one orientation, consent and acculturation meeting with their pod. (\"Pre-playa\" just means before we get to the desert.) It's where we pass on how camp works: how to stay safe, how to look after each other, what camp has this year and what to prepare for."
     },
     {
       "type": "p",
-      "text": "It's required for every camper, every year, with no exceptions. New campers and veterans go, and so does camp leadership."
+      "text": "Everyone comes, every year, without exception: new campers, veterans and camp leadership too."
     },
     {
       "type": "p",
-      "text": "It's an online meeting with your own pod, the small crew you camp with. Your pod lead runs it with a member of the acculturation team. Meeting by pod keeps it short and personal, and leaves more time to talk about camp's values and consent. Small pods sometimes join up. See [Pods](/guide/pods/)."
+      "text": "It's an online meeting with your pod, co-led by your pod lead and a member of the acculturation team. Meeting in pods keeps it short and personal, and leaves more time to talk about camp's values and consent. Small pods sometimes meet together. See [Pods](/guide/pods/)."
     },
     {
       "type": "h3",
@@ -40,7 +40,7 @@
     },
     {
       "type": "p",
-      "text": "Mid-August, in a one-hour slot. In 2026 the meetings were on Tuesday or Thursday evenings, between 6 and 8pm Pacific. Your pod lead picks the slot, so ask them for yours. The weeks are published in February with the rest of the year's dates, and announced again in the newsletter."
+      "text": "Your pod lead sets the time, so ask them when yours is. In 2026, pods met in the weeks of August 10 and 17, for an hour on a Tuesday or Thursday evening between 6 and 8pm Pacific. Camp publishes the year's dates in February, and the newsletter reminds you nearer the time."
     },
     {
       "type": "h3",
@@ -49,11 +49,12 @@
     {
       "type": "list",
       "items": [
-        "Introductions, and who's on the leadership team",
-        "Camp culture, basic expectations, and Burning Man's Ten Principles, the shared values the event is built on",
-        "Camp services and logistics",
-        "Arriving at camp, leaving, and what to do in an emergency",
-        "Your shifts, and getting ready for them",
+        "Introductions, and who's on this year's leadership team",
+        "Camp culture, what we expect of each other, and Burning Man's [Ten Principles](https://burningman.org/about-us/10-principles/)",
+        "What camp offers, from the Love Kitchen to the shower, and the year's logistics",
+        "Arriving, leaving and emergencies",
+        "Shifts",
+        "Getting ready for the playa: heat, dust, too little sleep, and how we sort out conflicts",
         "Consent and community care"
       ]
     },
@@ -63,11 +64,11 @@
     },
     {
       "type": "p",
-      "text": "Consent is part of every orientation, and we come back to it every year. We talk about what consent is and what it looks like in practice, how to support someone in distress, what to do if something happens, and what accountability looks like in camp."
+      "text": "Consent is part of every orientation, and we come back to it every year. We talk about what consent is, what it looks like in practice, how to support someone in distress, what to do if something happens, and what accountability looks like in camp."
     },
     {
       "type": "p",
-      "text": "You'll also hear who's on this year's Community Care Team and how to reach them on playa. Before the burn, you can write to them at [{email.care}](mail:care). See [Community care](/guide/community-care/)."
+      "text": "You'll also hear who's on this year's Community Care Team and how to reach them on the playa. Before the burn, you can write to the team at [{email.care}](mail:care). See [Community care](/guide/community-care/)."
     },
     {
       "type": "h3",
@@ -75,11 +76,11 @@
     },
     {
       "type": "p",
-      "text": "[What to do if you miss your pod's orientation]"
+      "text": "[What to do if you can't make your pod's orientation]"
     },
     {
       "type": "p",
-      "text": "If you get to camp without having done orientation, a member of the Community Care Team meets you before you set up your own camp, so everyone starts from the same shared understanding."
+      "text": "If you get to camp without having done orientation, a member of the Community Care Team will meet with you before you set up, so everyone starts from the same shared understanding."
     },
     {
       "type": "h2",
@@ -88,11 +89,11 @@
     },
     {
       "type": "p",
-      "text": "**New campers** read the New Camper Orientation Guide before they apply, and their sponsor makes sure they have. It covers camp's expectations, your responsibilities, the shifts, logistics and dues. [Where to read the New Camper Orientation Guide] See [Joining](/guide/joining/)."
+      "text": "**New campers:** read the camp orientation guidelines, a slide deck on what camp expects, your responsibilities, the shifts, logistics and dues. Read them before you apply; your sponsor will make sure you have. [Where to read the orientation guidelines] See [Joining](/guide/joining/)."
     },
     {
       "type": "p",
-      "text": "**Teahouse shifts:** before you travel, do the learn-at-home training. It takes about 20 minutes: a training doc on how camp serves tea, diagrams of the serving station (front of house) and the tea kitchen (back of house), and six short tea videos. See [Serving tea](/guide/serving-tea/)."
+      "text": "**Teahouse shifts:** before you travel, do the learn-at-home training. It takes about 20 minutes: a guide to how we serve tea, diagrams of the serving station and the tea kitchen, and six short tea videos. See [Serving tea](/guide/serving-tea/)."
     },
     {
       "type": "p",
@@ -100,7 +101,7 @@
     },
     {
       "type": "p",
-      "text": "Save them offline before you go."
+      "text": "Cell service gives out once the event starts, so save everything to your phone before you go."
     },
     {
       "type": "action",
@@ -109,12 +110,12 @@
     },
     {
       "type": "h2",
-      "text": "On playa: the Monday meetings",
+      "text": "On the playa: the Monday meetings",
       "id": "on-playa"
     },
     {
       "type": "p",
-      "text": "On the Monday of burn week (the week the event runs), camp gathers in the Palenque Norte tent."
+      "text": "On the Monday of the burn, camp gathers in the Palenque Norte tent."
     },
     {
       "type": "h3",
@@ -122,7 +123,7 @@
     },
     {
       "type": "p",
-      "text": "Pod leads already on playa meet in Palenque Norte just before the all-camp meeting."
+      "text": "Pod leads who are on the playa by then meet in the tent just before the all-camp meeting (at 11:30am in 2026)."
     },
     {
       "type": "h3",
@@ -130,11 +131,11 @@
     },
     {
       "type": "p",
-      "text": "Around midday. It's mandatory for every camper on playa by then, and it takes an hour or less: hellos, camp logistics and your questions. You'll get postcards with the Palenque Norte schedule to hand to people you meet in your first days."
+      "text": "Around midday (at noon in 2026). Everyone on the playa by then has to come, and it takes an hour or less: hellos, camp logistics and your questions. In past years, campers have been handed postcards with the Palenque Norte schedule, to give to people they meet in their first days."
     },
     {
       "type": "p",
-      "text": "Arriving after the Monday? Ask your pod lead or someone on camp leadership to fill you in."
+      "text": "Arriving after the Monday? Ask your pod lead or camp leadership to fill you in."
     },
     {
       "type": "h3",
@@ -142,25 +143,25 @@
     },
     {
       "type": "p",
-      "text": "Trainings start right after the all-camp meeting. You need to be trained before your first shift in that area, and before you use the camp shower."
+      "text": "Trainings start right after the all-camp meeting. Get trained before your first shift in each area, and before you use the camp shower. These were the 2026 times."
     },
     {
       "type": "table",
-      "head": ["Training", "When (2026 times)", "Who needs it"],
+      "head": ["Training", "When in 2026", "Who needs it"],
       "rows": [
-        ["Teahouse and Palenque Norte tent", "Monday 1pm; make-ups Tuesday to Friday at noon", "Teahouse and Palenque Norte shifts"],
-        ["Love Kitchen", "Monday 1pm, and again at 2pm", "Love Kitchen shifts"],
+        ["Teahouse and Palenque Norte", "Monday 1pm. For the Teahouse, also Sunday 9pm and Tuesday to Friday at noon", "Teahouse and Palenque Norte shifts"],
+        ["Love Kitchen", "Monday 1pm or 2pm", "Love Kitchen shifts"],
         ["Camp Mayor", "Monday 2pm", "Camp Mayor shifts"],
-        ["Shower", "Sunday 5pm and 6pm, and Monday 2pm", "Anyone using the camp shower"]
+        ["Shower", "Sunday 5pm or 6pm, or Monday 2pm", "Anyone using the camp shower"]
       ]
     },
     {
       "type": "p",
-      "text": "The Camp Mayor is the camper in charge of camp during their 12-hour shift, based at the teahouse. Each outgoing mayor also briefs the next one at the handover. The shower training is run by camp leadership."
+      "text": "Camp leadership runs the shower training. Camp Mayors, the campers in charge of camp for a 12-hour shift, also get a briefing from the outgoing mayor at each handover."
     },
     {
       "type": "yearly",
-      "text": "Meeting and training times are set each year. This year's are in the arrival instructions newsletter and the member app."
+      "text": "Meeting and training times change from year to year. This year's will be in the arrival instructions newsletter and the member app."
     },
     {
       "type": "h2",
@@ -170,8 +171,8 @@
     {
       "type": "faq",
       "items": [
-        ["How do I find out when my pod's orientation is?", "Ask your pod lead. They set the slot with the acculturation team."],
-        ["I've camped with you for years. Do I still go?", "Yes. Everyone goes, every year, veterans and camp leadership included. Each year's covers that year's camp, and consent comes up every time."],
+        ["How do I find out when my pod's orientation is?", "Ask your pod lead. They set the time."],
+        ["I've camped with you for years. Do I still go?", "Yes. Everyone goes, every year, veterans and camp leadership included. Each year's orientation covers that year's camp, and we talk about consent every time."],
         ["Who runs orientation?", "Your pod lead, with a member of the acculturation team. The acculturation team works with the Community Care Team on which consent topics to cover."],
         ["Who do I ask about orientation?", "Your pod lead first. For anything else, write to [{email.info}](mail:info). For the Community Care Team, write to [{email.care}](mail:care)."]
       ]

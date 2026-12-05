@@ -2,17 +2,17 @@
   "slug": "new-to-burning-man",
   "title": "New to Burning Man",
   "nav": "New to Burning Man",
-  "summary": "The ten principles, leave no trace and MOOP, gifting, camp etiquette, and how to get ready for your first burn with Soft Landing.",
-  "lede": "Burning Man has its own culture and its own words. Here are the ten principles in brief, what leave no trace means in practice, how gifting works at Soft Landing, how we behave in camp, and how to get ready for your first burn.",
+  "summary": "Burning Man's words and ten principles, leaving no trace, gifting, how we treat each other in camp, and how to get ready for your first burn.",
+  "lede": "Burning Man has its own culture and its own words. Here's what a first-timer needs to know, and how we do things at Soft Landing.",
   "for": "new",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Burning Man", "A gathering of about a week in Nevada's Black Rock Desert, ending on Labor Day"],
+        ["Burning Man", "About a week in Nevada's Black Rock Desert, ending on Labor Day"],
         ["Read before you go", "Burning Man's First-Timer's Guide and Survival Guide"],
-        ["Required", "Orientation with your pod in mid-August, every year"],
+        ["Required", "An hour of orientation with your pod in August, every year"],
         ["Bring", "Your own food, water and shelter"],
         ["Leave", "No trace"]
       ]
@@ -21,34 +21,34 @@
     {
       "type": "list",
       "items": [
-        "**Playa**: the dry lake bed in Nevada's Black Rock Desert where the event happens.",
-        "**Black Rock City**: the temporary city built on the playa each year. Its addresses are a clock position plus a street letter. Esplanade is the street nearest the Man, then A, B, C and so on outward, so 3:00 & C is where the 3:00 street meets C.",
-        "**The Man**: the giant figure at the centre of the city, burned near the end of the week.",
-        "**The Temple**: a place for reflection and remembrance, burned on the last Sunday.",
-        "**The burn**: the event itself. A **burner** is someone who goes.",
+        "**Playa**: the dry lakebed in the Black Rock Desert where the city goes up.",
+        "**Black Rock City**: the city Burning Man builds on the playa each year. Addresses are a clock position plus a street letter. Esplanade is the street nearest the Man, then come A, B, C and so on, outward, so 3:00 & C is where the 3:00 street meets C Street.",
+        "**The Man**: the giant figure at the center of the city. It burns on the last Saturday.",
+        "**The Temple**: a place for reflection and remembrance. It burns on the last Sunday.",
+        "**The burn**: the event itself. A **burner** is anyone who goes.",
         "**MOOP**: matter out of place. Anything that wasn't on the playa before we came, from a bottle cap to a sequin.",
-        "**Build**: raising camp in the week before the event opens.",
-        "**Strike**: taking camp down after the event and packing it away. Every camper helps."
+        "**Build**: putting camp up, in the week before the event opens.",
+        "**Strike**: taking camp down at the end. Everyone helps on the last Sunday, and volunteers finish the job."
       ]
     },
     { "type": "h2", "text": "The ten principles", "id": "principles" },
     {
       "type": "p",
-      "text": "Burning Man's culture rests on ten principles. Our yearly orientation covers them, along with camp culture and consent. In a sentence each:"
+      "text": "Burning Man's culture rests on ten principles. Our orientation covers them every year, along with camp culture and consent. Here they are in a sentence each:"
     },
     {
       "type": "list",
       "items": [
         "**Radical Inclusion.** Anyone may be part of Burning Man. We welcome and respect the stranger.",
-        "**Gifting.** A gift is unconditional and doesn't ask for anything in return.",
-        "**Decommodification.** No commercial sponsorship, transactions or advertising: we take part rather than consume.",
-        "**Radical Self-reliance.** Discover, exercise and rely on your own inner resources.",
-        "**Radical Self-expression.** Your expression is yours to decide, offered as a gift, with respect for the rights and liberties of others.",
+        "**Gifting.** A gift is unconditional. It doesn't ask for anything in return.",
+        "**Decommodification.** No commercial sponsorship, buying and selling, or advertising. We take part instead of consuming.",
+        "**Radical Self-reliance.** Discover, use and rely on your own inner resources.",
+        "**Radical Self-expression.** Only you decide how you express yourself. Offer it as a gift, and respect other people's rights and freedoms.",
         "**Communal Effort.** We value creative cooperation and collaboration.",
-        "**Civic Responsibility.** Look after public welfare, and follow local, state and federal laws.",
-        "**Leaving No Trace.** Leave no physical trace of our activities, and leave places better than we found them.",
+        "**Civic Responsibility.** Look after the public good, and follow local, state and federal laws.",
+        "**Leaving No Trace.** Leave no physical trace of what we do, and leave places better than we found them.",
         "**Participation.** Everyone is invited to work and to play. Change comes through doing.",
-        "**Immediacy.** Immediate experience matters most. No idea can substitute for it."
+        "**Immediacy.** Experience it directly. No idea can take its place."
       ]
     },
     {
@@ -58,39 +58,39 @@
     { "type": "h2", "text": "Self-reliance at Soft Landing", "id": "self-reliance" },
     {
       "type": "p",
-      "text": "Radical self-reliance is central here. Camp provides minimal amenities and no meals or drinking water. You bring your own food, water and shelter, and you take your own trash and grey water (used washing water) home. [What to bring](/guide/what-to-bring/) and [Water](/guide/water/)."
+      "text": "Radical self-reliance matters a lot here. Camp keeps its own comforts simple and puts its resources into its gifts to the playa, so there are no meals and no drinking water. You bring your own food, water and shelter, and you take your trash and grey water (water you've washed with) home. See [What to bring](/guide/what-to-bring/) and [Water and grey water](/guide/water/)."
     },
     { "type": "h2", "text": "Leave no trace", "id": "leave-no-trace" },
     {
       "type": "p",
-      "text": "Leave no trace means we break down camp and clear every bit of MOOP before we leave the playa. It's communal effort and civic responsibility in practice: everyone works on it together."
+      "text": "Before we leave the playa, we take camp down and pick up every last bit of MOOP. We all do it together."
     },
     {
       "type": "list",
       "items": [
-        "**Pre-de-MOOP at home.** Strip extra packaging before you leave home, so you can't lose it on the playa or have to haul it back.",
-        "**Sort as you go.** There's no trash, compost or recycling in the Love Kitchen. Take compost to the composting camp and recycling to the recycling camp in Center Camp, the city's central gathering place. [Where the composting and recycling camps are this year]",
-        "**Crush your cans.** The recycling camp takes crushed aluminium cans. Don't leave it to the last day.",
-        "**Sweep your space.** Before you leave, do a MOOP line sweep of your own space: walk across it and pick up everything that doesn't belong. This is required.",
-        "**Take a bag home.** Each car takes out at least one bag of camp trash or recycling."
+        "**Pre-de-MOOP at home.** Strip extra packaging off what you bring before you leave home, so you can't lose it on the playa or have to haul it back.",
+        "**Sort as you go.** The Love Kitchen has no trash, compost or recycling bins. Compost goes to a composting camp and recycling to the recycling camp. In 2026 that meant Get Your Shit Together at 7:00 & A for compost, and the recycling camp in Center Camp, the city's central gathering place.",
+        "**Crush your cans.** The recycling camp takes crushed aluminum cans. Don't leave them till the last day.",
+        "**Sweep your space.** Before you leave, walk your own space and pick up everything that doesn't belong. Everyone does this one.",
+        "**Take a bag home.** Every car takes out at least one bag of camp trash or recycling."
       ]
     },
     {
       "type": "p",
-      "text": "Then comes strike. Every camper is required to help take camp down. It's one of the most vital ways to take part, and it's all hands on deck, because it's how we leave no trace together. [Build and strike](/guide/build-and-strike/)."
+      "text": "Then comes strike. On the last Sunday, the day of the Temple Burn, everyone helps take camp down. After that, strike shifts are voluntary, and we're very grateful to everyone who signs up for one in the member app. See [Build and strike](/guide/build-and-strike/)."
     },
     {
       "type": "yearly",
-      "text": "What strike earns you, and when it runs, are set each year. The member app shows both when you sign up."
+      "text": "In 2026, campers who stayed for strike through Tuesday afternoon got $100 back, in cash. This year's strike days, and what they earn, are in the member app when you sign up."
     },
     { "type": "h2", "text": "Gifting", "id": "gifting" },
     {
       "type": "p",
-      "text": "Gifting is one of the ten principles: a gift is unconditional and doesn't ask for anything back."
+      "text": "Gifting is one of the ten principles: a gift is given freely, with nothing expected back."
     },
     {
       "type": "p",
-      "text": "At Soft Landing, the Full Circle Teahouse and the Palenque Norte talks are camp's gifts to the playa. The teahouse is always free. Every camper helps give them through shifts and dues, so your shifts are part of the gift. [About Soft Landing](/guide/what-soft-landing-is/)."
+      "text": "The Full Circle Teahouse and the Palenque Norte talks are Soft Landing's gifts to the playa. Every camper helps give them, with shifts and dues, so your shifts are part of the gift. See [What Soft Landing is](/guide/what-soft-landing-is/)."
     },
     {
       "type": "p",
@@ -100,28 +100,28 @@
     {
       "type": "list",
       "items": [
-        "**Ask first.** Before you touch, photograph or join someone. Photos are private by default, and recording glasses are banned in camp. [Consent and community care](/guide/community-care/).",
-        "**Respect, tolerance and political speech.** Balance the ten principles with compassionate listening and authentic sharing, and take the chance to learn a new perspective.",
-        "**Hard nos.** No political messages on camp infrastructure, no interfering with other campers' property, and no aggressive behaviour.", "**Alcohol.** We're not a high-alcohol camp. You're welcome to drink, with respect for the people around you who don't. [More](/guide/community-care/#alcohol).",
-        "**Raise problems the camp way.** Go to your sponsor, then your pod lead, then camp leadership. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care).",
-        "**If you see something, do something.** Pick up MOOP, help someone with their shade, keep shared spaces clean.",
-        "**Clean up after yourself.** In the Love Kitchen, wash your own dishes, label your food and leave nothing behind. [The Love Kitchen](/guide/love-kitchen/).",
-        "**Quiet and noise.** [Quiet hours and noise in camp]",
-        "**At the Temple.** [Temple etiquette, including Temple Burn night]"
+        "**Ask first.** Before you touch someone, take their photo or join their conversation. Photos and recordings are private unless people say otherwise, and recording glasses aren't allowed in camp. See [Consent and community care](/guide/community-care/).",
+        "**Respect and tolerance.** Listen with compassion, share honestly, and take the chance to learn a new perspective, political ones included.",
+        "**Hard nos.** No political messages on camp infrastructure, no messing with other campers' things, and no aggressive behavior.",
+        "**Alcohol.** We're not a high-alcohol camp. You're welcome to drink in camp, respecting people who'd rather not be around much of it. [More on alcohol](/guide/community-care/#alcohol).",
+        "**If something's wrong, say so.** Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care). For everything else, start with your sponsor, then your pod lead, then camp leadership. On the playa, find camp leadership ({campLeads}), who will point you in the right direction.",
+        "**If you see something, do something.** Camp runs on do-ocracy: pick up MOOP, help someone put up their shade, fetch ice when camp runs low.",
+        "**Clean up after yourself.** In the Love Kitchen, wash your own dishes, label your food and leave nothing in the dish station. See [The Love Kitchen](/guide/love-kitchen/).",
+        "**Quiet and noise.** [Quiet hours and noise in camp]"
       ]
     },
     { "type": "h2", "text": "Getting ready for your first burn", "id": "prepare" },
     {
       "type": "steps",
       "items": [
-        "Read Burning Man's [First-Timer's Guide](https://burningman.org/black-rock-city/preparation/first-timers-guide/) and [Survival Guide](https://survival.burningman.org/). Read them online or download a copy for offline use. Veterans read them too.",
-        "Get your ticket. Camp membership and a Burning Man ticket are separate. [Tickets](/guide/tickets/).",
-        "Sign up for shifts and pay dues by {dues.deadline} in the [member app](members). [Shifts](/guide/shifts/).",
-        "Plan what to bring: your own food, water and shelter. [What to bring](/guide/what-to-bring/).",
-        "Join your pod's orientation in mid-August. It's required for every camper, every year. [Orientation](/guide/orientation/).",
-        "If you have a teahouse shift, do the learn-at-home training, about 20 minutes, and save it offline before you travel. [Serving tea](/guide/serving-tea/).",
-        "Find a friend or two in camp you can solve problems with. Once leadership heads out to build camp, they can't answer email until after the burn.",
-        "Read the arrival instructions, the last newsletter before the burn, before you drive out. [Arriving](/guide/arriving/)."
+        "Read Burning Man's [First-Timer's Guide](https://burningman.org/black-rock-city/preparation/first-timers-guide/) and [Survival Guide](https://survival.burningman.org/), online or downloaded to read offline. Veterans read them too.",
+        "Get your ticket. Camping with us and having a Burning Man ticket are two separate things. See [Tickets](/guide/tickets/).",
+        "Sign up for shifts and pay your dues in the [member app](members) by {dues.deadline}. See [Shifts](/guide/shifts/).",
+        "Plan what to bring: your own food, water and shelter. See [What to bring](/guide/what-to-bring/).",
+        "Come to your pod's orientation in August. Every camper comes, every year. See [Orientation](/guide/orientation/).",
+        "If you have a Teahouse shift, do the training at home (about 20 minutes), and save it to read offline before you travel. See [Serving tea](/guide/serving-tea/).",
+        "Find a friend or two in camp to solve problems with. Once leadership heads out to build camp, they can't answer email.",
+        "Before you drive out, read the arrival instructions in the last newsletter before the burn. See [Arriving and leaving](/guide/arriving/)."
       ]
     },
     {
@@ -130,20 +130,20 @@
       "text": "Ask your sponsor anything. Helping you find your feet is what a sponsor is for."
     },
     { "type": "h2", "text": "Good places to start", "id": "resources" },
-    { "type": "p", "text": "A few trusted places to read up, from Burning Man and from burners who've done it many times. On the playa, tune in to BMIR, the city's radio station, on 94.5 FM." },
+    { "type": "p", "text": "A few trusted places to read up, from Burning Man and from burners who've been many times. Once you're on the playa, tune in to BMIR, the city's radio station, on 94.5 FM." },
     { "type": "links", "items": [
       { "title": "First-Timer's Guide", "to": "https://burningman.org/black-rock-city/preparation/first-timers-guide/", "text": "Burning Man's own introduction: what to expect, and how to get ready." },
       { "title": "Survival Guide", "to": "https://survival.burningman.org/survival-health-and-safety/survival/", "text": "Heat, dust, water, health and safety: looking after yourself on the playa." },
       { "title": "Packing lists", "to": "/guide/what-to-bring/#packing-list", "text": "Lists burners trust, and the few things Soft Landing adds." },
-      { "title": "BRC Dashboard", "to": "https://burningman.org/black-rock-city/preparation/brc-dashboard/", "text": "Weather and gate wait times, live from late August." }
+      { "title": "BRC Dashboard", "to": "https://burningman.org/black-rock-city/preparation/brc-dashboard/", "text": "Weather and gate wait times, live from build week in late August." }
     ] },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
         ["Do I need to have been to Burning Man before?", "No. First-timers camp with us, and your sponsor and pod help you get ready."],
-        ["How will I find camp?", "Camp's address is a clock position and a street letter. Burning Man places camps each year, and we learn our address in summer. [This year's camp address in Black Rock City]"],
-        ["What's the difference between build, the burn and strike?", "Build is the week before the event opens, when the build crew raises camp. The burn is the event itself. Strike is taking camp down afterwards, and every camper helps."]
+        ["How will I find camp?", "By its address, a clock position and a street letter. Burning Man places camps each summer, and we share our address in the newsletter and the member app once we know it. In 2026 we were at 6:30 & F. See [Finding camp](/guide/arriving/#finding-camp)."],
+        ["What's the difference between build, the burn and strike?", "Build is the week before the event opens, when the build crew puts camp up. The burn is the event itself. Strike is taking camp down at the end: everyone helps on the last Sunday, and volunteers finish the job."]
       ]
     }
   ],

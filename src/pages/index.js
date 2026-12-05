@@ -206,8 +206,8 @@ ${picture('build', 'A camper raises shade poles during build', { sizes: '(min-wi
 <p class="eyebrow">Camp with us</p>
 ${is.appsOpen
     ? html`<h2 class="disp">Camp with us in ${site.campYear}.</h2><p>Applications close ${site.applications.closes}. Every new camper comes with a sponsor already in camp; returning campers skip straight to their pod.</p>`
-    : html`<h2 class="disp">Pour tea at 4am. You'll get it.</h2><p>Soft Landing is a service camp: everyone pours tea, helps run the talks, and builds and strikes camp together. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
-${chips(['Six-hour shifts', 'Everyone stays for strike', 'More shifts, lower dues'])}
+    : html`<h2 class="disp">Pour tea at 4am. You'll get it.</h2><p>Soft Landing is a service camp: we run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
+${chips(['Six-hour shifts', 'All hands for Sunday strike', 'More shifts, lower dues'])}
 <div class="join-act">
 ${is.appsOpen ? html`<a class="btn btn-ink" href="${membersUrl}">Apply for ${site.campYear}</a>` : html`<a class="btn btn-ink" href="/camp-with-us/">How joining works</a>`}
 <a class="lnk" href="/camp-with-us/#meet">No sponsor yet? Meet us</a>

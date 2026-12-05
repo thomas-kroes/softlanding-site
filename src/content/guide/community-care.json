@@ -2,46 +2,49 @@
   "slug": "community-care",
   "title": "Consent and community care",
   "nav": "Community care",
-  "summary": "What every Soft Landing camper agrees to: consent, looking out for each other, the Community Care Team, and what happens when someone causes harm.",
-  "lede": "Soft Landing is built on shared agreements, mutual respect and a willingness to care for one another. This page sets out what every camper agrees to, how to raise a concern, and what happens when someone breaks the agreements.",
+  "summary": "The agreements every Soft Landing camper keeps, how consent works in camp, who to go to when something goes wrong, and what happens next.",
+  "lede": "Soft Landing is built on shared agreements, mutual respect and a willingness to care for one another. If something has gone wrong, go straight to [Raising a concern](#raise).",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Community Care Team", "[{email.care}](mail:care)"],
-        ["Assault, misconduct, consent or safety", "Straight to the Community Care Team"],
-        ["On the playa", "Camp leadership ({campLeads}) will point you to the team"],
-        ["Any other concern", "Your sponsor, then your pod lead, then camp leadership"],
-        ["Every year", "A consent and community-safety discussion with your pod, before the burn"]
+        ["Assault, misconduct, consent, harm or safety", "Straight to the Community Care Team, at [{email.care}](mail:care)"],
+        ["Anything else", "Your sponsor, then your pod lead, then camp leadership"],
+        ["On the playa", "Find camp leadership ({campLeads}). They'll point you in the right direction."],
+        ["Every year", "A consent discussion with your pod before the burn"]
       ]
     },
     { "type": "h2", "text": "What we agree to", "id": "agreements" },
     {
       "type": "p",
-      "text": "We want everyone in camp to be safe and to feel safe, in camp and out on the **playa** (the open desert where Burning Man happens), and to be free to explore, play, connect and be themselves. We see community itself as harm reduction, and consent is one expression of that."
+      "text": "We want Soft Landing to be a place where you can explore, play, connect and be yourself, and where everyone is safe and feels safe, in camp and out on the **playa** (the open desert where Burning Man happens). We believe community itself can be an act of harm reduction, and consent is one expression of that."
     },
-    { "type": "p", "text": "Our shared agreements:" },
+    { "type": "p", "text": "Together, we make camp a place where people can:" },
     {
       "type": "list",
       "items": [
-        "Camp is a place to explore freely.",
-        "Express your boundaries with confidence.",
+        "Explore freely.",
+        "Express their boundaries with confidence.",
         "Help build the culture by speaking up.",
-        "Be OK hearing no, and thank people for taking care of themselves."
+        "Be OK hearing no, and thank others for taking care of themselves."
       ]
     },
     {
       "type": "p",
-      "text": "These agreements apply to everyone in camp, camp leadership included."
+      "text": "Everyone is accountable for their actions, camp leadership included."
     },
     { "type": "h2", "text": "Consent", "id": "consent" },
     {
       "type": "p",
-      "text": "Our consent motto: **Ask. Be real. Be a friend. Have fun.** If it's not a HELL YES, it's a no. And no does not mean convince me."
+      "text": "Our consent motto: **Ask. Be real. Be a friend. Have fun!**"
     },
-    { "type": "p", "text": "Consent is FRIES:" },
+    {
+      "type": "p",
+      "text": "If it's not a HELL YES, it's a no. And no doesn't mean \"convince me\"."
+    },
+    { "type": "p", "text": "Remember FRIES. Consent is:" },
     {
       "type": "list",
       "items": [
@@ -49,86 +52,98 @@
         "**Reversible**: any yes can become a no, at any time.",
         "**Informed**.",
         "**Enthusiastic**.",
-        "**Specific** to what you are agreeing to."
+        "**Specific** to what you're agreeing to."
       ]
     },
-    { "type": "p", "text": "An uncertain yes is a no." },
+    { "type": "p", "text": "Treat any uncertain yes as a no." },
     { "type": "h3", "text": "Conversations" },
     {
       "type": "p",
-      "text": "Conversations need consent too. Ask before you join one, especially if it's heavy, emotional or private. Don't take it over with your own agenda. Ask whether someone has the time and energy to listen."
+      "text": "Consent isn't only about sex. Conversations need it too, especially heavy, emotional or private ones. Ask before you join one, don't hijack it with your own agenda, and ask whether someone has the time and energy to hear you out."
     },
     { "type": "h3", "text": "Touch" },
     {
       "type": "p",
-      "text": "Physical consent covers touching, hugging, cuddle puddles and flirting, whether you mean it or not. Watch the other person's body language."
+      "text": "Touching, hugging, cuddle puddles and flirting all need consent, whether you mean to flirt or not. Pay attention to the other person's body language."
     },
     { "type": "h3", "text": "Sex" },
     {
       "type": "p",
-      "text": "Check that you can both consent: are you both sober? Keep checking in, and stop when a yes is withdrawn. A yes given under the influence may be a mistake. Never go ahead with someone who may be unable to consent."
+      "text": "Make sure you both have the capacity to consent. Are you sober? Are they? Keep checking in, and remember a yes can be taken back at any time. A yes given under the influence could be a mistake. Above all, never go ahead with anyone who may be unable to consent."
     },
+    { "type": "p", "text": "Talk these through well before sex:" },
     {
-      "type": "p",
-      "text": "Talk well before sex about how far you both want to go; asking before touching new parts of the body, or blanket consent with safewords; STI testing and how recent it is; barrier protection; other relationships and boundaries; and romance."
+      "type": "list",
+      "items": [
+        "How far you both want to go.",
+        "Asking before touching new parts of the body, or agreeing on blanket consent with safewords.",
+        "STI testing, and how recent it was. Radical honesty!",
+        "Barrier protection.",
+        "Other relationships, and your boundaries around intimacy.",
+        "Whether romance is on the cards."
+      ]
     },
     { "type": "h3", "text": "Photos and recording" },
     {
       "type": "p",
-      "text": "Photos, video and voice recordings are private by default. Burning Man is a private event and its policy is to ask first. Some people don't want anyone to know they went. Ask before you photograph anyone, and especially before you post."
+      "text": "Photos, video, voice recordings and some off-playa conversations are private by default. Burning Man is a private event, and its policy is that you must ask. Some people don't want anyone to know they went. Ask before you photograph anyone, and especially before you post."
     },
     {
       "type": "note",
       "tone": "important",
-      "text": "Recording glasses, such as Meta glasses, are banned in camp for campers and guests alike. Wearing them counts as recording people without their consent. If you wear them, you'll be asked to take them off and put them away in your bag."
+      "text": "Recording glasses, such as Meta glasses, are banned in camp, for campers and guests alike. Wearing them counts as recording people without their consent, which Burning Man also prohibits. If you have them on, we'll kindly ask you to take them off and put them away in your bag."
     },
     { "type": "h2", "text": "The yearly consent discussion", "id": "discussion" },
     {
       "type": "p",
-      "text": "Every camper, camp leadership included, takes part in the consent and community-safety discussion every year before joining camp activities. It is part of the orientation meeting each pod holds before the burn, in mid-August. [Orientation](/guide/orientation/)."
+      "text": "Every camper takes part in a consent and community-safety discussion every year, before joining in camp activities. No exceptions, camp leadership included. We come back to it every year as the community's needs change."
     },
     {
       "type": "p",
-      "text": "It covers what consent is and what it looks like, how to support someone in distress, what to do if something happens, and what accountability looks like in camp. We revisit it every year as the community's needs change."
+      "text": "We talk about what consent is and what it looks like in practice, how to support someone in distress, what to do if something happens, and what accountability looks like in camp."
     },
     {
       "type": "p",
-      "text": "Arriving after orientation? A Community Care Team member meets you before you set up your camp, so everyone starts from the same understanding."
+      "text": "In 2026 the discussion was part of each pod's online orientation meeting in August, led by the pod lead and someone from the acculturation team. See [Orientation](/guide/orientation/#pre-playa)."
+    },
+    {
+      "type": "p",
+      "text": "Arriving after orientation? A member of the Community Care Team will meet you before you set up your own camp, so everyone starts from the same shared understanding."
     },
     { "type": "h2", "text": "Looking out for each other", "id": "bystanders" },
     {
       "type": "p",
-      "text": "If you see, sense or hear something, step in, in camp or on the playa. Let the person tell you no, or that they're OK. Think now about what you would do."
+      "text": "Be someone's hero, in camp and out on the playa. If you see, sense or hear something, step in, and let the person tell you no, or that they're OK. Think now about what you'd do if you saw someone at risk."
     },
     {
       "type": "p",
-      "text": "Speak up and get help for unsafe actions, blatant drug use, or behaviour without consent that puts camp, campers or guests at risk."
+      "text": "We all stand up for camp. Speak up and find help if you see unsafe actions, blatant drug use, or anything without consent that puts camp, campers or guests at risk."
     },
     {
       "type": "p",
-      "text": "Staying silent feeds a culture of silence. Concerns get dismissed, vulnerable people feel powerless, gossip spreads, camp feels unsafe and nobody is accountable."
+      "text": "Silence has a cost. Concerns get brushed aside, vulnerable people feel they can't speak, gossip hurts everyone, camp stops feeling safe, and nobody is held accountable."
     },
     { "type": "h2", "text": "Alcohol and other substances", "id": "alcohol" },
     {
       "type": "p",
-      "text": "We're not a high-alcohol camp. You're welcome to drink in camp, as long as you respect the people around you, including those who don't drink or would rather not be around it much. Offer, don't push, and take no for an answer."
+      "text": "We're not a high-alcohol camp. You're welcome to drink in camp, with respect for the people who'd rather not be around much of it."
     },
     {
       "type": "p",
-      "text": "Come to your shifts, and to strike, sober. When a storm is on its way, don't take anything that alters you: camp needs everyone clear-headed until it passes. See [Severe weather](/guide/health-and-access/#weather)."
+      "text": "When a storm is coming, don't take anything that alters you. Leadership decides about alcohol and other substances during a storm, depending on how bad it is and whether medical help can reach camp. See [Severe weather](/guide/health-and-access/#weather)."
     },
     { "type": "h2", "text": "The Community Care Team", "id": "team" },
     {
       "type": "p",
-      "text": "The Community Care Team helps keep camp respectful, supportive and safe to explore. Its members are trained in camp agreements, harm reduction, consent, restorative approaches and connecting campers with outside help."
+      "text": "The Community Care Team helps make camp a place where people feel respected, supported and able to explore safely. Its members are trained in our camp agreements, harm reduction, consent, restorative approaches, and connecting campers with outside help when that's the right thing."
     },
     {
       "type": "p",
-      "text": "Write to the team at [{email.care}](mail:care). Who is on the team, and how to find them in camp, is announced at orientation and at the all-camp meeting."
+      "text": "You can write to the team at [{email.care}](mail:care). Each year we announce who's on it, and how to reach them on the playa, at orientation and at camp meetings."
     },
     {
       "type": "p",
-      "text": "On the playa, talk to camp leadership, currently {campLeads}. Any of them can point you in the right direction. [Whether the team reads email during the burn]"
+      "text": "On the playa, find camp leadership ({campLeads}). They'll point you in the right direction. [Whether the team reads email during the burn]"
     },
     {
       "type": "action",
@@ -136,59 +151,59 @@
       "href": "mail:care"
     },
     { "type": "h2", "text": "Raising a concern", "id": "raise" },
-    { "type": "h3", "text": "Assault, misconduct, consent or safety: straight to the team" },
+    { "type": "h3", "text": "Assault, misconduct, consent, harm or safety" },
     {
       "type": "p",
-      "text": "Any assault or misconduct, sexual or otherwise, and anything about consent, harm, safety or feeling unsafe, goes straight to the Community Care Team at [{email.care}](mail:care). You don't need to go through anyone else first."
+      "text": "Any assault or misconduct, sexual or otherwise, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care). You don't need to go through anyone else first."
     },
     {
       "type": "p",
-      "text": "On the playa, talk to camp leadership, currently {campLeads}. If you can't find them, go to any pod lead or the Camp Mayor. Whoever you tell will protect the person harmed and bring the Community Care Team in."
+      "text": "On the playa, talk to camp leadership ({campLeads}). They'll point you in the right direction. We stand behind you."
     },
     {
       "type": "note",
       "tone": "important",
-      "text": "Emergencies and assault skip every step. Get help at once from camp leadership or the Community Care Team. For medical help, Rangers and the camp radio, see [Health and emergencies](/guide/health-and-access/)."
+      "text": "Emergencies and assault never wait for the steps below. If someone is hurt or in danger, get help right away: see [In an emergency](/guide/health-and-access/#emergency)."
     },
-    { "type": "h3", "text": "Everything else: one step at a time" },
+    { "type": "h3", "text": "Everything else" },
     {
       "type": "steps",
       "items": [
-        "Go to your sponsor.",
-        "If that doesn't settle it, go to your pod lead.",
+        "Talk to your sponsor.",
+        "If that doesn't settle it, talk to your pod lead.",
         "If it still isn't settled, go to camp leadership."
       ]
     },
     {
       "type": "p",
-      "text": "No sponsor this year? Start with your pod lead. You can ask for a mediator at any point. On the playa, the Camp Mayor on duty at the teahouse is in charge of camp and works with the Camp Leads."
+      "text": "You can ask for a mediator at any point."
     },
-    { "type": "h2", "text": "How the team responds", "id": "response" },
+    { "type": "h2", "text": "What happens next", "id": "response" },
     {
       "type": "p",
-      "text": "The Community Care Team responds within 24 hours. It gives the person harmed unwavering support and belief, and it does not judge. Camp puts the well-being and dignity of every member first."
+      "text": "The Community Care Team responds within 24 hours. They give the person who was harmed unwavering support and belief, without judgment. Camp puts the well-being and dignity of all its members first."
     },
     {
       "type": "p",
-      "text": "Outcomes range from resolution, a teachable moment, mediation or setting boundaries, to removal from camp for a time or for good."
+      "text": "Depending on what happened, the outcome might be a resolution, a teachable moment, mediation and setting boundaries, or removal from camp, for a time or for good."
     },
     { "type": "h2", "text": "If someone breaks the agreements", "id": "accountability" },
     {
       "type": "p",
-      "text": "In a teachable moment, Camp Leads sit down separately with each person involved. The case then goes to the Camp Lead with approval to remove someone from camp. [Which role decides on removal]"
+      "text": "Where it fits, we aim for a teachable moment. Camp leads sit down with each person involved, separately. If it goes further, they take what happened to the camp lead who decides on removal from camp. [Which camp lead decides on removal]"
     },
     {
       "type": "p",
-      "text": "Anyone who keeps making others feel unsafe after clear feedback, or who refuses to engage with this process, is removed from camp and banned from Soft Landing."
+      "text": "Anyone who keeps making others feel unsafe after clear feedback, or refuses to take part in this process, is removed from camp and banned from Soft Landing, straight away."
     },
     {
       "type": "note",
       "tone": "important",
-      "text": "Camp will remove someone in the middle of the burn if it has to. We hope it never does, but we will."
+      "text": "We will remove someone from camp in the middle of the burn if we have to. We hope it never comes to that. But we will."
     },
     {
       "type": "p",
-      "text": "Soft Landing is a year-round community. Campers meet at regional events, in other camps and in daily life, and what happens there matters here. The Community Care Team may weigh concerns from regional events, other camps and off-playa life when it decides on membership."
+      "text": "We're a year-round community. We see each other at other events, in shared spaces and in daily life, and what happens there matters to us. So the Community Care Team may consider concerns from regional events, other camps and off-playa life when it makes decisions about membership."
     },
     {
       "type": "p",
@@ -197,25 +212,25 @@
     { "type": "h2", "text": "Before the burn", "id": "before" },
     {
       "type": "p",
-      "text": "If something involving a fellow camper, on or off the playa, means you don't feel safe camping with them, tell the Community Care Team as soon as you can, ideally before camp begins."
+      "text": "If you've experienced something involving a fellow Soft Landing camper, on or off the playa, and you don't feel safe camping with them, tell the Community Care Team as soon as you can, ideally before camp begins."
     },
     {
       "type": "p",
-      "text": "If you were involved in something that may affect another camper's sense of safety or respect, come to the team before camp begins too. They would rather have an honest conversation early than be surprised on the playa."
+      "text": "If you've been involved in something that may affect another camper's sense of safety or respect, come to the team before camp begins too. They'd rather have an honest conversation early than be surprised on the playa."
     },
     {
       "type": "p",
-      "text": "Not sure whether something matters? Ask anyway. Asking is honourable and respectful."
+      "text": "Worried about another camper, or unsure about something you saw? Reach out at [{email.care}](mail:care). It's honorable and respectful to just ask!"
     },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
-        ["Do these agreements apply to visitors?", "The ban on recording glasses covers guests as well as campers, and the teahouse has its own house agreements at the door; see [the teahouse](/teahouse/). [Whether camp's other agreements apply to guests, and any other rules for guests]"],
-        ["What if something happens with law enforcement?", "Law enforcement patrols the playa all the time, including undercover officers, and federal law is strictly enforced. Camp hosts public talks on controversial topics, so be mindful of strangers in camp. If anything happens, tell camp leadership as soon as you can so camp can support you."],
-        ["Where can I find emotional support on the playa?", "Burning Man's Green Dot Rangers and its medical teams help anyone in distress. Peer-support services such as Zendo and haven change from year to year: neither was on the playa in 2026."],
+        ["Do these agreements apply to visitors?", "The ban on recording glasses covers guests as well as campers, and the Teahouse has its own house agreements, on the sign at the door: see [the Teahouse](/teahouse/). [Whether camp's other agreements apply to guests]"],
+        ["What if something happens with law enforcement?", "Law enforcement is always driving around the playa, undercover officers included, and federal law is strictly enforced. Camp has hosted public talks on controversial topics for many years, so assume we're on their radar, and be mindful of strangers in camp. If anything happens, tell camp leadership as soon as you can, so we can stand behind you and support you."],
+        ["Where can I find emotional support on the playa?", "Burning Man's Green Dot Rangers and its medical teams can help anyone who's struggling. Peer-support services such as Zendo and haven aren't there every year: neither was on the playa in 2026."],
         ["Can I raise a concern without giving my name?", "[An anonymous or low-barrier way to raise a concern]"],
-        ["Can I suggest how camp does this better?", "Yes. Camp rebuilds its systems and culture every year, not only its structures. Send ideas on consent, safety and community care to [{email.care}](mail:care)."]
+        ["Can I suggest how camp does this better?", "Yes, please! Every year we build camp again, not just the structures but the systems and the culture too. Send your ideas on consent, safety and community care to [{email.care}](mail:care)."]
       ]
     }
   ],

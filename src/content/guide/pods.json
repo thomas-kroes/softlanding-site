@@ -2,41 +2,41 @@
   "slug": "pods",
   "title": "Pods: the small crews camp is made of",
   "nav": "Pods",
-  "summary": "Every Soft Landing camper camps in a pod. What a pod is, the pods, how you join one, and what pod leads do through the year.",
-  "lede": "Soft Landing is made of pods: small groups of campers who camp together and look out for each other. Every camper is in one. This page covers the pods, how you join one, and what pod leads do.",
+  "summary": "How pods work at Soft Landing, how you join one and what pod leads do through the year.",
+  "lede": "Soft Landing is made of pods: small groups of campers who camp together and look out for each other. Every camper is in one.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Who is in a pod", "Every camper, no exceptions"],
-        ["New campers", "Usually join their sponsor's pod"],
-        ["Pod leads", "Two or more in every pod"],
-        ["Pod questions", "[Pods and layouts address]"]
+        ["Who's in a pod", "Every camper. You choose your pod when you apply"],
+        ["New campers", "Your sponsor should be ready to welcome you into their pod"],
+        ["Pod leads", "At least two in every pod in 2026"],
+        ["Questions", "Your sponsor, your pod lead, or [{email.info}](mail:info)"]
       ]
     },
     { "type": "h2", "text": "What a pod is", "id": "what" },
     {
       "type": "p",
-      "text": "A pod is a small group of campers who camp together. Camp is made of pods, big and small, and every camper is in one. Pods and sponsors work together, so every camper stays connected and supported through the burn."
+      "text": "A pod is a group of campers who camp together. Pods come big and small, and every camper is in one. Pods and sponsors are how we make sure every camper stays connected and supported through the burn."
     },
     {
       "type": "p",
-      "text": "Your pod is part of your camp identity. Shift sign-ups ask for it, and food in the community coolers is labelled with your name and pod."
+      "text": "You'll use your pod's name a lot. The member app asks for it, and food in the community coolers gets labeled with your name, your pod and the day you're leaving."
     },
     {
       "type": "p",
-      "text": "Each pod camps in the space camp gives it, and its pod leads place the pod's members within that space. Each pod has its own shade, and takes it down itself at **strike**, when camp is packed away after the event."
+      "text": "Camp gives each pod its own space, and the pod leads decide where everyone sets up within it."
     },
     {
       "type": "p",
-      "text": "Pods share camp jobs. Each pod takes one day of burn week to fetch ice for the community coolers. If your pod can't make its day, trade with another pod."
+      "text": "Pods share camp jobs, too. In 2026, each pod took a day of burn week to fetch ice for the community coolers, and some pods paired up. If your pod can't make its day, trade with another pod."
     },
     { "type": "h2", "text": "The pods", "id": "list" },
     {
       "type": "p",
-      "text": "These are the ten pods camp confirmed in August 2026."
+      "text": "These were our pods in 2026."
     },
     {
       "type": "table",
@@ -44,10 +44,10 @@
       "rows": [
         ["Adventure Time", "[One line from the pod about itself]"],
         ["Android Oasis", "[One line from the pod about itself]"],
-        ["Crystal Sparkle", "The Love Kitchen pod, called Love Kitchen until August 2026. It looks after the Love Kitchen and Supper Club."],
+        ["Crystal Sparkle", "The Love Kitchen pod, called Love Kitchen until August 2026. [One line from the pod about itself]"],
         ["Da Hive", "[One line from the pod about itself]"],
         ["Dust Hazard", "[One line from the pod about itself]"],
-        ["Friends of Zendo (FoZ)", "Follows on from the Zendo and haven pods. [One line from the pod about itself]"],
+        ["Friends of Zendo (FoZ)", "[One line from the pod about itself]"],
         ["Just One More", "[One line from the pod about itself] [Whether Just One More camps with us this year]"],
         ["Mars", "[One line from the pod about itself]"],
         ["Soul Tribe", "[One line from the pod about itself]"],
@@ -56,12 +56,12 @@
     },
     {
       "type": "yearly",
-      "text": "Pods confirm themselves each year, and new pods can start. When you apply, you choose from that year's list in the member app."
+      "text": "The list changes from year to year, and new pods can start. When you apply, you pick from that year's list in the member app."
     },
     { "type": "h2", "text": "Joining a pod", "id": "join" },
     {
       "type": "p",
-      "text": "**New campers** usually join their sponsor's pod. A sponsor should be ready to bring their new camper into their own pod."
+      "text": "**New campers**: your sponsor should be ready to welcome you into their own pod."
     },
     {
       "type": "p",
@@ -83,35 +83,31 @@
     },
     {
       "type": "p",
-      "text": "Not sure which pod you're in? Ask your sponsor, or write to [Pods and layouts address]."
+      "text": "Not sure which pod you're in? Ask your sponsor, or write to [{email.info}](mail:info)."
     },
     { "type": "h2", "text": "Leading or starting a pod", "id": "lead" },
     {
       "type": "p",
-      "text": "Any camper can offer to lead a pod or start a new one. Write to [Pods and layouts address], ideally in spring, before pod layouts are due. Camp sets a new pod up with the right amount of space and the resources it needs for a smooth burn."
+      "text": "Want to lead a pod, or start a new one? Write to [{email.info}](mail:info). Camp will set you up with the right amount of space and what you need for a smooth burn."
     },
     {
       "type": "p",
-      "text": "[How to start a new pod: minimum size, who approves it and how its space is decided]"
-    },
-    {
-      "type": "p",
-      "text": "[How pod leads are chosen, and for how long]"
+      "text": "[How a new pod starts (minimum size, who approves it, how its space is decided), and how pod leads are chosen and for how long]"
     },
     { "type": "h2", "text": "What pod leads do", "id": "pod-leads" },
     {
       "type": "p",
-      "text": "Each pod has two or more pod leads, and a Pod Lead Lead coordinates them. Your pod lead is the first person to ask about most things, from shifts to where you'll camp."
+      "text": "In 2026, every pod had at least two pod leads, and a Pod Leader Leader coordinated them. After your sponsor, your pod lead is the person to ask about most things, from shifts to where you'll camp."
     },
     {
       "type": "list",
       "items": [
-        "**Getting the pod ready.** They help new campers learn how camp works and set up the pod's orientation.",
-        "**Planning the pod's space.** They place members within the pod's space and help design the camp layout.",
-        "**Keeping in touch.** They pass on what the pod needs to know and keep things joined up across camp.",
+        "**Getting the pod ready.** They help new campers learn how camp works, and set up the pod's orientation.",
+        "**Planning the pod's space.** They place everyone within the pod's space and help design the camp layout.",
+        "**Keeping in touch.** They pass camp news on to the pod and keep communication flowing across camp.",
         "**Shifts and dues.** They make sure everyone in the pod has signed up for shifts and paid dues by {dues.deadline}.",
-        "**Conflict.** They mediate conflicts within the pod.",
-        "**Emergencies.** They help when something goes wrong in camp. Anything about consent, harm or safety goes straight to the [Community Care Team](/guide/community-care/)."
+        "**Conflict.** They help settle conflicts within the pod.",
+        "**Emergencies.** They help when something goes wrong in camp. Anything about assault or misconduct, consent, harm or safety goes straight to the [Community Care Team](/guide/community-care/#raise)."
       ]
     },
     { "type": "h3", "text": "A pod lead's year" },
@@ -119,32 +115,32 @@
       "type": "table",
       "head": ["When", "What pod leads do"],
       "rows": [
-        ["Early summer, then July", "Send camp a layout for the pod covering every structure, RVs included: a first draft, then a final, firm version. Send it to [Pods and layouts address]."],
+        ["Early summer, then July", "Send camp a first draft of the pod's layout, then a final, firm one. Show every structure, RVs included. Send it to [Pods and layouts address]."],
         ["June to {dues.deadline}", "Check that everyone in the pod has signed up for shifts and paid dues. The member app shows who still needs to."],
-        ["Mid-August", "Schedule the pod's orientation: a one-hour video call co-led with someone from the acculturation team. Small pods can combine."],
+        ["August", "Schedule the pod's orientation, a video call of about an hour, co-led with someone from the acculturation team. Small pods can join up."],
         ["Monday of burn week", "Meet the other pod leads in the Palenque Norte tent, just before the all-camp meeting."],
         ["Burn week", "Make sure the pod does its ice run on its day, or trades days with another pod."],
-        ["Strike", "Lead the pod in taking down its shade and staging the parts by the trailer for packing."]
+        ["Strike Sunday", "Lead the pod in taking down its shade and stacking it by the trailer for packing. In 2026 this started before 10am."]
       ]
     },
     {
       "type": "yearly",
-      "text": "Layout deadlines and orientation weeks are set each year and published in February with the rest of the year's dates. When strike runs is shown in the member app."
+      "text": "Layout deadlines, orientation weeks and burn-week times change each year; the ones above are from 2026. Camp publishes the year's dates in February."
     },
     {
       "type": "p",
-      "text": "The orientation includes the consent and community-safety discussion that every camper takes part in each year. [Orientation](/guide/orientation/)."
+      "text": "The orientation includes the consent and community safety discussion that every camper takes part in, every year. [Orientation](/guide/orientation/)."
     },
     {
       "type": "p",
-      "text": "In the [member app](members), pod leads see their pod's shifts, dues and contacts, and can print a Pod Clipboard: the pod's roster with emergency contacts, its schedule, meetings, trainings and responsibilities."
+      "text": "In the [member app](members), pod leads can see their pod's shifts, dues and contacts, and download a Pod Clipboard to print. It has the pod's roster with emergency contacts, its schedule, meetings, trainings and responsibilities."
     },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
         ["What if my sponsor's pod doesn't suit me?", "[How to change pods]"],
-        ["I used to camp with Zendo or haven. Where do I fit?", "Welcome home. Friends of Zendo is one of our pods. Write to [{email.info}](mail:info) and we'll connect you."],
+        ["I used to camp with Zendo or haven. Where do I fit?", "You're very welcome here. Friends of Zendo was one of our pods in 2026. Write to [{email.info}](mail:info)."],
         ["How big is a pod, and how much space does it get?", "Pods come big and small. [Pod sizes, and how camp decides each pod's space]"],
         ["Where can I see where the pods camp?", "[Camp layout and pod map]"]
       ]

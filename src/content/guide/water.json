@@ -2,8 +2,8 @@
   "slug": "water",
   "title": "Water and grey water",
   "nav": "Water",
-  "summary": "Bring your own drinking water, carry out every drop of your own grey water, and how camp's water and grey-water service works in the years it runs.",
-  "lede": "Camp doesn't supply your drinking water, and it doesn't take away your grey water. This page covers how much water to bring, what to do with the water you've used, and the service camp offers in some years.",
+  "summary": "Bring your own drinking water, carry home every drop of your grey water, and how camp's water and grey-water service works in the years it runs.",
+  "lede": "Camp doesn't supply your drinking water, and it doesn't take away your grey water. Here's how much water to bring, what to do with it once you've used it, and the small service camp runs in some years.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -11,44 +11,45 @@
       "type": "facts",
       "rows": [
         ["Drinking water", "Bring your own: 1 gallon per person per day"],
-        ["Camp's water", "For the Teahouse only"],
+        ["Camp's water", "For the Teahouse"],
         ["Your grey water", "Yours to carry home. Not a drop on the ground"],
-        ["Water service", "Some years only, by sign-up in advance"]
+        ["Water service", "Some years only. Sign up in advance"]
       ]
     },
     { "type": "h2", "text": "Bringing your own water", "id": "your-water" },
-    { "type": "p", "text": "Self-reliance is the rule here. Bring your own drinking water: **1 gallon per person per day**. Camp provides no drinking water, and there's none in the Love Kitchen." },
-    { "type": "p", "text": "You'll need more than that. The camp shower runs on water you bring, and so does washing up. [How much water to bring for washing, cooking and showers, on top of drinking water]" },
-    { "type": "p", "text": "Camp's own water cubes and grey-water cubes are for the Teahouse only. Your dues pay for the tea, water and fuel camp uses to run its gifts, like the Teahouse and the Palenque Norte talks, not for your own water." },
-    { "type": "p", "text": "Bring water bottles and resealable jugs, and keep the empties: they're what you'll carry your grey water home in. Single-use 'suitcase' containers and gallon jugs with a pop-top instead of a screw cap don't reseal well." },
+    { "type": "p", "text": "Self-reliance is key! Bring your own drinking water: **1 gallon per person per day**. Camp provides no drinking water, and there's none in the Love Kitchen." },
+    { "type": "p", "text": "You'll need more than that, because the camp shower and the kitchen's dish station run on water campers bring. [How much water to bring for washing, cooking and showers, on top of drinking water]" },
+    { "type": "p", "text": "Camp's own water, and its grey-water containers, are for the Teahouse. Your dues pay for the tea, water and fuel that camp's gifts run on, not for your own water." },
+    { "type": "p", "text": "Bring water bottles and resealable jugs, and keep the empties: you'll carry your grey water home in them. Single-use \"suitcase\" containers, and gallon jugs with a pop top instead of a screw cap, don't reseal well." },
     { "type": "h2", "text": "The water and grey-water service", "id": "service" },
-    { "type": "p", "text": "In some years camp offers two small paid services, by sign-up in advance: water filled into your own containers in camp, and grey water disposal, where camp takes away some of your grey water. Both are limited." },
-    { "type": "yearly", "text": "Whether camp offers these services in a given year, and their prices, limits and deadlines, are set each year. The [member app](members) shows them when you sign up." },
+    { "type": "p", "text": "In some years camp offers two small paid services: water filled into your own containers in camp, and grey-water disposal. Both are limited, so you sign up in advance." },
+    { "type": "yearly", "text": "Whether the services run, and their prices, limits and deadlines, change from year to year. The [member app](members) shows them when you sign up." },
     { "type": "h3", "text": "Water service" },
     {
       "type": "list",
       "items": [
-        "It's for people who can't easily carry enough water. Burner Express riders (Burning Man's bus), carpoolers and people travelling from far away get priority.",
-        "Water goes into your own containers.",
-        "In 2026 it was handed out early in burn week (the week of the event), with no refills mid-week."
+        "It's for people who can't easily bring enough water, like riders on the Burner Express (Burning Man's bus) and people traveling from far away. In 2026, Burner Express riders and carpoolers got priority.",
+        "Bring your own containers to fill.",
+        "In 2026, water was handed out up to the all-camp meeting on the Monday, with no refills mid-week. Campers arriving later said so when they signed up.",
+        "If you haven't signed up, plan on bringing all your own water."
       ]
     },
-    { "type": "h3", "text": "Grey water disposal" },
+    { "type": "h3", "text": "Grey-water disposal" },
     {
       "type": "list",
       "items": [
-        "You bring and manage your own tanks or jugs, and hand them over at set times during the week.",
-        "Accepted: contaminated cooler water, dish water, kitchen waste water and shower water.",
-        "Never accepted: black water (anything from a toilet), or grey water mixed with it. It would hurt camp's chance of getting the service the next year."
+        "Bring and manage your own tanks or jugs, and drop them off at set times during the week. In 2026 those were Wednesday from 5 to 6pm, and noon to 2pm on Man Burn day (Saturday) and Temple Burn day (Sunday).",
+        "Accepted: cooler water, dish water, kitchen waste water and shower water.",
+        "Never accepted: black water (anything from a toilet), or grey water mixed with it. It would hurt camp's chances of getting the service again next year."
       ]
     },
-    { "type": "p", "text": "[Where in camp the services run, and what containers they accept]" },
-    { "type": "note", "tone": "info", "text": "The disposal service takes only some of your grey water, and only in the years it runs. Plan to carry the rest out yourself." },
+    { "type": "p", "text": "[Where in camp to pick up water and drop off grey water]" },
+    { "type": "note", "tone": "info", "text": "Disposal takes only some of your grey water, and only in the years it runs. Plan to carry the rest home yourself." },
     { "type": "p", "text": "Questions about the services: [Water and grey-water service address]" },
     { "type": "h2", "text": "Your own grey water", "id": "grey-water" },
-    { "type": "p", "text": "Grey water is water with soap, detergent, food scraps, food residue or flakes of skin in it. Your grey water is any water you use that doesn't leave your body as urine or sweat: brushing your teeth, washing dishes in the Love Kitchen, showering in the camp shower, cooking pasta for 20 people." },
+    { "type": "p", "text": "Grey water is water with soap, detergent, food scraps, food residue or flakes of skin in it. Yours is any water you use that doesn't leave your body as urine or sweat: brushing your teeth, washing dishes in the Love Kitchen, showering in the camp shower, cooking pasta for 20 people." },
     { "type": "p", "text": "Soft Landing doesn't evaporate campers' grey water, and dues don't pay to get rid of it. Come prepared to process or pack out all of your own." },
-    { "type": "note", "tone": "info", "text": "Not a single drop of grey water may touch the playa (the dry lakebed Burning Man is built on). You're responsible for all of yours, shower water included, and you take it back out to the default world (life outside Burning Man)." },
+    { "type": "note", "tone": "info", "text": "Not a single drop of grey water may touch the playa (the dry lakebed Burning Man is built on). You're responsible for all of yours, shower water included, and it all goes home with you." },
     { "type": "h3", "text": "Processing grey water, step by step" },
     {
       "type": "steps",
@@ -59,29 +60,29 @@
         "What's left is light grey water. Pour it onto a towel or moving blanket on top of your cooler, for evaporative cooling, or into a swamp cooler to keep your tent pleasant during the day. Whatever you do with it, not a drop goes on the ground."
       ]
     },
-    { "type": "p", "text": "Grey water you haven't filtered goes into an empty container your water came in. Sanitise the container or recycle it when you get home." },
+    { "type": "p", "text": "Grey water you haven't filtered goes into an empty container your water came in. Sanitize the container or recycle it when you get home." },
     { "type": "h3", "text": "Shower and kitchen grey water" },
     {
       "type": "list",
       "items": [
-        "After the camp shower, funnel your used water back into your own jug and take it home with you.",
-        "The kitchen catches dish water in a bin and empties it into gallon jugs. Campers donate used plastic gallon jugs for this, so if you have spares, bring them.",
-        "When you leave, take a jug of camp grey water and a bag of camp trash. Strike crew (the campers who take camp down at the end) have no room to haul out forgotten jugs and trash.",
-        "Never pour grey water into the fuel containment system at camp's fuel depot. Someone did, in a recent year."
+        "After the camp shower, funnel your used water back into your own jug and take it home.",
+        "The kitchen catches dish water in a bin and empties it into gallon jugs. Campers give the kitchen their empty plastic gallon jugs for this.",
+        "When you leave, please take a jug of camp grey water and a bag of camp trash. Strike crew (the campers who stay to take camp down) don't have room to haul out everything that's left behind.",
+        "Never pour grey water into the fuel containment at camp's fuel depot. Someone did, in a recent year."
       ]
     },
     { "type": "h2", "text": "Why it matters", "id": "why" },
-    { "type": "p", "text": "On playa, water doesn't vanish down a drain the way it does at home. Whatever you don't carry out stays behind, and leaving no trace is one of the things camp asks of every camper." },
+    { "type": "p", "text": "On the playa, water doesn't vanish down a drain the way it does at home. Whatever you don't carry out stays behind, and camp asks every camper to leave no trace." },
     { "type": "p", "text": "Burning Man's [guide to grey water](https://burningman.org/black-rock-city/preparation/camping-tips/gray-water/) explains more." },
     { "type": "h2", "text": "The Evapotron", "id": "evapotron" },
-    { "type": "p", "text": "The Evapotron is camp's grey water evaporation setup. It serves the Teahouse only, because it works best that way, so your own grey water can't go in it." },
+    { "type": "p", "text": "The Evapotron is camp's grey-water evaporator. It's set up for the Teahouse only, because it works best that way, so your own grey water can't go in it." },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
         ["Can I pour a little light grey water on the ground?", "No. Not a single drop may touch the playa, filtered or not."],
         ["Do my dues cover my water?", "No. Dues pay for the water camp uses to run the Teahouse and its other gifts. Your drinking water, and getting rid of your grey water, are up to you."],
-        ["Is the Love Kitchen's water jug drinking water?", "No. It's for cleaning only, and campers fill it. See [The Love Kitchen](/guide/love-kitchen/)."],
+        ["Is the Love Kitchen's water jug drinking water?", "No. It's for cleaning only, and campers fill it. See [The Love Kitchen](/guide/love-kitchen/#drinking-water)."],
         ["What if I pay for the service and can't use it?", "[Refunds for the water or grey-water service if you arrive late or don't use it]"]
       ]
     }

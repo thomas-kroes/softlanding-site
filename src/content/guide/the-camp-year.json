@@ -3,7 +3,7 @@
   "title": "The camp year",
   "nav": "The camp year",
   "summary": "Month by month, from February's deadlines to strike: what happens when in the camp year, and what you need to do.",
-  "lede": "The camp year has the same shape every year: tickets and Intent to Camp in late winter, shifts and dues in summer, orientation in August, then build, the burn and strike, when we take camp down. Here's how it usually runs, and what you need to do when.",
+  "lede": "The camp year has the same shape every time: tickets and Intent to Camp in late winter, shifts and dues in summer, orientation in August, then build, the burn and strike. Here's how it usually runs, and what to do when.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
@@ -14,7 +14,7 @@
     },
     {
       "type": "p",
-      "text": "Camp publishes the whole year's deadlines every February. Until they're out, this table shows how each part of the year usually goes. The shifts-and-dues deadline is {dues.deadline}."
+      "text": "Camp publishes the whole year's deadlines every February. Until then, this table shows how the year usually goes. Shifts and dues are due by {dues.deadline}."
     },
     {
       "type": "yearly",
@@ -24,22 +24,22 @@
       "type": "table",
       "head": ["When", "What happens", "For you"],
       "rows": [
-        ["February", "Camp publishes the year's deadlines", "Note your dates, and [get the newsletter](/guide/staying-in-touch/)"],
-        ["February", "Stewards Sale ticket requests through camp, in years camp has places (late February in 2026)", "Need a ticket? [Ask camp](/guide/tickets/)"],
-        ["Spring", "New-camper applications open (March in 2026), and stay open through the summer", "New: [apply with your sponsor](/guide/joining/)"],
-        ["Spring", "Intent to Camp is due (mid-March in 2026)", "Returning: [tell us you're coming](/guide/joining/)"],
-        ["Spring", "Burning Man's main ticket sale, in April in recent years", "[Register before it opens](/guide/tickets/)"],
-        ["April or May", "Gear sort, in years we hold one", "[Lend a hand](/guide/build-and-strike/)"],
-        ["June", "Shift sign-up and dues open", "[Choose shifts](members:schedule), then pay"],
-        ["June and July", "Space requests for shelters, RVs, trailers and extra space. Pod leads send layouts.", "[Tell us what you need](/guide/your-space/)"],
+        ["February", "Camp publishes the year's deadlines", "Note your dates, and [get the newsletter](/guide/staying-in-touch/#newsletter)"],
+        ["February", "Stewards Sale ticket requests through camp, in years camp has places (due February 26 in 2026)", "Need a ticket? [Ask camp](/guide/tickets/)"],
+        ["Spring and summer", "New-camper applications are open (February to August in 2026)", "New? [Apply with your sponsor](/guide/joining/)"],
+        ["March", "Intent to Camp is due (March 15 in 2026)", "Returning? [Tell us you're coming](/guide/joining/#returning)"],
+        ["April", "Burning Man's main ticket sale (April in 2024 and 2025)", "[Register before it opens](/guide/tickets/)"],
+        ["April or May", "Gear sort, in years we hold one (April 18 in 2026)", "[Lend a hand](/guide/build-and-strike/#gear-sort)"],
+        ["June", "Shift sign-up and dues open (June 14 in 2026)", "[Choose shifts](members:schedule), then pay"],
+        ["June and July", "Space requests for RVs, trailers and extra space. Pod leads send their layouts.", "[Tell us what you need](/guide/your-space/)"],
         ["Summer", "Water and grey-water service, in years camp offers it", "See [Water](/guide/water/)"],
-        ["{dues.deadline}", "Shifts and dues deadline. Last day for a full refund.", "[Shifts](/guide/shifts/) and [dues](/guide/dues/) done"],
-        ["Mid-August", "One-hour orientation with your pod, online", "[Required for everyone](/guide/orientation/)"],
+        ["{dues.deadline}", "Shifts and dues deadline, and the last day for a full refund", "[Shifts](/guide/shifts/) and [dues](/guide/dues/) done"],
+        ["August", "Orientation with your pod, online", "[Required for everyone](/guide/orientation/)"],
         ["About a week before the burn", "The arrival instructions newsletter", "[Read it before you drive](/guide/arriving/)"],
-        ["The week before the burn", "Build week. Leadership goes quiet.", "[Join the build crew](/guide/build-and-strike/)"],
-        ["Late August to Labor Day", "The burn, from a Sunday to Labor Day Monday", "Your shifts, the camp meeting, trainings"],
-        ["End of the burn", "Strike", "[Everyone helps](/guide/build-and-strike/)"],
-        ["Autumn and winter", "Camp's quiet season", "Watch for February's deadlines"]
+        ["The week before the burn", "Build week. Leadership goes quiet.", "[Join the build crew](/guide/build-and-strike/#build)"],
+        ["Late August to Labor Day", "The burn, from a Sunday to Labor Day Monday", "Your shifts, the all-camp meeting, trainings"],
+        ["End of the burn", "Strike", "[Help on the Sunday](/guide/build-and-strike/#strike), and stay longer if you can"],
+        ["Fall and winter", "Camp's quiet season", "Watch for February's deadlines"]
       ]
     },
     {
@@ -49,16 +49,16 @@
     },
     {
       "type": "p",
-      "text": "The year starts in February, when camp publishes the year's deadlines. The first newsletter of the year usually follows between late February and April. Returning campers get it automatically; anyone else can sign up with the form at the bottom of any page. See [Staying in touch](/guide/staying-in-touch/)."
+      "text": "The year starts in February, when camp publishes the year's deadlines. The first newsletter usually comes out between late February and April: [Staying in touch](/guide/staying-in-touch/#newsletter) says how to get it."
     },
     {
       "type": "list",
       "items": [
-        "**Stewards Sale, February.** In years camp has places in Burning Man's early Stewards Sale, you can ask for one if you're committed to the burn and to camp. In 2026 requests were due in late February. See [Burning Man tickets](/guide/tickets/).",
-        "**New-camper applications, from spring.** They opened in March in 2026, and they stay open through the summer. Every new camper needs a sponsor. See [Joining](/guide/joining/).",
-        "**Intent to Camp, spring.** It was due in mid-March in 2026. Returning campers tell us they're coming, in the member app, so camp can tell Burning Man how many of us there are and what space we need.",
-        "**Burning Man's main ticket sale, spring.** Make your Burner Profile (your Burning Man account) and register before the sale opens.",
-        "**Gear sort, April or May.** A weekend at camp's storage container in Empire, Nevada, sorting, recording and restocking camp's gear. Camp plans to hold one every two years instead of every year, and to do more sorting at strike. [Whether there's a gear sort in {campYear}, and when]"
+        "**Stewards Sale, February.** In years camp has places in Burning Man's early Stewards Sale, you can ask camp for a ticket if you're committed to coming and to pitching in at camp. In 2026, requests were due February 26. See [Tickets](/guide/tickets/).",
+        "**New-camper applications.** In 2026 they were open from February to August. Every new camper needs a sponsor who's already in camp. See [Joining](/guide/joining/).",
+        "**Intent to Camp, March.** Returning campers tell us they're coming, so camp can tell Burning Man how many of us there will be and what space we need. In 2026 it was due March 15.",
+        "**Burning Man's main ticket sale, spring.** It was in April in 2024 and 2025. Set up your Burner Profile (your Burning Man account) and register before the sale opens.",
+        "**Gear sort, April or May.** A weekend at camp's storage container in Empire, Nevada, sorting and restocking camp's gear. In 2026 it was on April 18. We're moving to one gear sort every two years. [Whether there's a gear sort in {campYear}, and when]"
       ]
     },
     {
@@ -68,19 +68,19 @@
     },
     {
       "type": "p",
-      "text": "Shift sign-up and dues open in June, usually with the June newsletter. Choose your shifts first, then pay your dues. The more shifts you take, the lower your dues. Both are due by {dues.deadline}, and until then you can have a full refund on request. See [Shifts](/guide/shifts/) and [Dues](/guide/dues/)."
+      "text": "Shift sign-up and dues open in June, usually with the June newsletter (June 14 in 2026). Choose your shifts first, then pay: the more shifts you take, the lower your dues. Both are due by {dues.deadline}, and until then you can have a full refund if you ask. See [Shifts](/guide/shifts/) and [Dues](/guide/dues/)."
     },
     {
       "type": "p",
-      "text": "In summer, camp also learns its placement: our address in Black Rock City, the temporary city Burning Man builds each year. In 2026 it was announced in June."
+      "text": "Around June, camp also learns its placement: our address in Black Rock City. In 2026 it was 6:30 & F."
     },
     {
       "type": "p",
-      "text": "Through June and July, tell camp about your shelter and any RV, trailer or extra space, in the member app. Camp plans its layout from these, and RVs that aren't registered get left out. Pod leads send a draft layout for their pod, then a final one, and the final date is firm. [The {campYear} dates for space requests and pod layouts] See [Your space](/guide/your-space/)."
+      "text": "Through June and July, tell us about any RV, trailer or extra space you need, in the member app. We plan the camp layout from these, so if you don't register your RV, there may be no room for it. Pod leads send a draft layout for their pod, then a final one, and the final date is firm. In 2026, space requests were due July 17, and pod layouts July 3 (draft) and July 17 (final). See [Your space](/guide/your-space/)."
     },
     {
       "type": "p",
-      "text": "Some years camp offers a water and grey-water service. Whether it does, the price, the limits and the deadline are set each year and shown in the member app when you sign up. See [Water](/guide/water/)."
+      "text": "Some years camp offers a water and grey-water service. If it does, the price and the deadlines are in the member app when you sign up. See [Water](/guide/water/)."
     },
     {
       "type": "h2",
@@ -89,15 +89,15 @@
     },
     {
       "type": "p",
-      "text": "Shifts and dues are due by {dues.deadline}. After that, refunds are given only in extenuating circumstances. Camp checks dues against the shift list and may take unpaid campers off the schedule."
+      "text": "Shifts and dues are due by {dues.deadline}, and that's also the last day for a full refund. We check who has paid against the shift schedule, and anyone who hasn't paid may be taken off it."
     },
     {
       "type": "p",
-      "text": "In mid-August every camper goes to a one-hour online orientation with their pod. It's required for everyone, every year, and your pod lead sets the time. See [Orientation](/guide/orientation/)."
+      "text": "Every camper, new or returning, goes to an online orientation with their pod, every year. In 2026 they ran in the weeks of August 10 and 17. Your pod lead sets the time. See [Orientation](/guide/orientation/)."
     },
     {
       "type": "p",
-      "text": "About a week before the burn, the arrival instructions newsletter comes out. Read it before you drive out. See [Arriving](/guide/arriving/)."
+      "text": "About a week before the burn, the arrival instructions newsletter comes out. Read it before you drive out. See [Arriving and leaving](/guide/arriving/)."
     },
     {
       "type": "h2",
@@ -106,19 +106,19 @@
     },
     {
       "type": "p",
-      "text": "Build week runs Monday to Saturday, the week before the event. The build crew raises camp from nothing, and gets an early access pass, food and water from camp. See [Build and strike](/guide/build-and-strike/)."
+      "text": "Build week runs Monday to Saturday, the week before the burn. The build crew raises camp from nothing, and camp gives them an early arrival pass, food and water. See [Build and strike](/guide/build-and-strike/#build)."
     },
     {
       "type": "p",
-      "text": "Once leadership heads to the playa (the desert where Black Rock City is built) for build, they can't answer email or messages until after the burn. Get your questions in before then, and find a friend or two you can solve problems with. See [Staying in touch](/guide/staying-in-touch/)."
+      "text": "Once leadership heads out for build, they can't answer email or messages until after the burn. Get your questions in before then, and find a friend or two you can solve problems with. See [Staying in touch](/guide/staying-in-touch/)."
     },
     {
       "type": "p",
-      "text": "The burn runs from a Sunday to Labor Day Monday, in late August and early September. Gates open at 12:01am on the Sunday. The teahouse opens that Sunday and pours around the clock through burn week. In 2026 that was until the next Sunday morning."
+      "text": "The burn runs from a Sunday to Labor Day Monday, in late August and early September. Gates open at 12:01am on the Sunday, and the Teahouse is open 24/7 from that Sunday to the next."
     },
     {
       "type": "p",
-      "text": "On the Monday, every camper on playa comes to the all-camp meeting in the Palenque Norte tent around midday, and trainings follow straight after. See [Orientation](/guide/orientation/)."
+      "text": "On the Monday, every camper who has arrived comes to the all-camp meeting in the Palenque Norte tent (at noon in 2026), and trainings follow straight after. See [Orientation](/guide/orientation/)."
     },
     {
       "type": "h2",
@@ -127,15 +127,11 @@
     },
     {
       "type": "p",
-      "text": "Strike is taking camp down and packing it away, so we leave no trace. It starts in the last days of the burn. Every camper helps take down the big structures and clear MOOP (matter out of place: anything that doesn't belong on the playa). It's one of the most vital ways to take part, and it's all hands on deck."
+      "text": "Strike is taking camp down and packing it away, so we leave no trace. Everyone helps on the Sunday, Temple Burn day. After that, strike shifts are voluntary, and we're very grateful to everyone who signs up for one in the [member app](members:strike). See [Build and strike](/guide/build-and-strike/#strike)."
     },
     {
       "type": "yearly",
-      "text": "When strike runs, and what it earns you, are set each year and shown in the [member app](members:strike) when you sign up."
-    },
-    {
-      "type": "p",
-      "text": "See [Build and strike](/guide/build-and-strike/)."
+      "text": "Strike's days, and what staying earns you, change from year to year. In 2026, staying through Tuesday afternoon earned $100 back on your dues, paid in cash."
     },
     {
       "type": "h2",
@@ -144,7 +140,7 @@
     },
     {
       "type": "p",
-      "text": "After strike, camp goes quiet until February, when the next year's deadlines come out. [What happens after the burn: the debrief survey, when refunds are paid, and when the newsletter starts again]"
+      "text": "After strike, camp goes quiet until February, when the next year's deadlines come out. In 2026, camp asked every camper to fill in an anonymous debrief survey, open from September 20 to October 2. [Whether there's a debrief survey this year, and when refunds are paid]"
     },
     {
       "type": "h2",
@@ -154,9 +150,9 @@
     {
       "type": "faq",
       "items": [
-        ["When is the burn in {campYear}?", "[DATE] Burning Man sets the dates. It runs from a Sunday to Labor Day Monday."],
-        ["When are shifts and dues due?", "By {dues.deadline}. Until then you can have a full refund on request. See [Dues](/guide/dues/)."],
-        ["Can I still join in the summer?", "Yes. New-camper applications usually stay open through the summer. You still need a sponsor. See [Joining](/guide/joining/)."]
+        ["When is the burn in {campYear}?", "[DATE] Burning Man sets the dates. The burn runs from a Sunday to Labor Day Monday."],
+        ["When are shifts and dues due?", "By {dues.deadline}. Until then you can have a full refund if you ask. See [Dues](/guide/dues/)."],
+        ["Can I still join in the summer?", "Usually, yes. In 2026, new-camper applications were still open in August. You'll need a sponsor who's already in camp. See [Joining](/guide/joining/)."]
       ]
     }
   ],

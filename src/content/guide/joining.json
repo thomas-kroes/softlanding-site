@@ -2,25 +2,25 @@
   "slug": "joining",
   "title": "Joining Soft Landing",
   "nav": "Joining",
-  "summary": "How to camp with us: find a sponsor and apply in the member app if you're new, tell us you're coming if you're back, and what comes next.",
-  "lede": "Every new camper comes in with a sponsor: someone already in camp who knows them. This page covers the whole path from curious to approved, for new campers, returning campers and harm-reduction volunteers.",
+  "summary": "How to join Soft Landing as a new camper with a sponsor, how returning campers tell us they're coming, and what happens once you're in.",
+  "lede": "Every new camper comes in with a sponsor: someone already in camp who has agreed to sponsor them. Here's how to go from curious to camping with us, whether you're new or coming back.",
   "for": "new",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["New campers", "Need a sponsor: someone camping with us this year"],
+        ["New campers", "Need a sponsor who's camping with us this year"],
         ["Where you apply", "The [member app](members)"],
         ["Who approves", "Camp leadership or your pod lead"],
-        ["When", "Applications usually open in spring and stay open through the summer"],
-        ["Returning campers", "Tell us you're coming (Intent to Camp) early in the year: [DATE]"],
-        ["What we ask", "Shifts, dues, an hour of orientation, and strike"]
+        ["When", "In 2026, applications were open from late February into August. [When {campYear} applications open and close]"],
+        ["Returning campers", "Tell us you're coming (Intent to Camp) by [DATE]. In 2026 it was March 15"],
+        ["What we ask", "Shifts, dues, orientation with your pod, and help taking camp down on the final Sunday"]
       ]
     },
     {
       "type": "p",
-      "text": "Soft Landing welcomes new campers and returning friends every year. We're a service camp of about 150 people: everyone takes shifts, pouring tea, running the talks or keeping camp going, and everyone helps take camp down at the end. If you're still deciding whether we're for you, start with [What Soft Landing is](/guide/what-soft-landing-is/)."
+      "text": "We welcome new campers and returning friends every year. We're a service camp of about 150 people: everyone takes shifts, pouring tea, running the talks or keeping camp going, and everyone helps take camp down on the final Sunday. Still deciding if we're for you? Start with [What Soft Landing is](/guide/what-soft-landing-is/)."
     },
     {
       "type": "h2",
@@ -29,29 +29,25 @@
     },
     {
       "type": "p",
-      "text": "You need a sponsor: a current camper, camping with Soft Landing this year, who is happy to sponsor you. Sponsorship is how we look after camp's culture, and how we look after you. A sponsor is someone who knows you and helps you find your feet. It's care, not gatekeeping."
+      "text": "You'll need a sponsor: someone camping with Soft Landing this year who's happy to sponsor you. Sponsors help keep camp's culture strong, and they make sure every new camper has someone to turn to."
     },
     {
       "type": "p",
-      "text": "Most new campers find us through a friend, or by wandering into the Full Circle Teahouse one night. Either way, here's how you join."
+      "text": "Most new campers find us through a friend, or by stumbling onto the Teahouse one night. Either way, here's how to join."
     },
     {
       "type": "steps",
       "items": [
-        "**Find your sponsor.** Someone already in camp who knows you and agrees to sponsor you. If you don't have one yet, see [No sponsor yet?](#no-sponsor)",
-        "**Read up on camp.** The New Camper Orientation Guide covers what camp expects, your responsibilities, the shifts, logistics and dues. [Where to read the New Camper Orientation Guide] This Guide covers the same ground: start with [Shifts](/guide/shifts/), [Dues](/guide/dues/) and [Community care](/guide/community-care/). Your sponsor makes sure you've read up before you apply.",
-        "**Create your account in the [member app](members).** Your name, a playa name (the nickname many people go by at the burn) if you like, and your email. Then confirm your email address.",
-        "**Apply.** Choose your pod for the year (usually your sponsor's), name your sponsor, and agree to camp's commitments: show up for your commitments, help with strike (taking camp down at the end), care for camp and leave no trace.",
-        "**Camp leadership or your pod lead approves.** The member app shows where your application is. [How long a decision usually takes, and how you hear back]"
+        "**Find your sponsor.** Someone already in camp who agrees to sponsor you. Don't have one yet? [Here's what to do](#no-sponsor).",
+        "**Read up on camp.** Your sponsor will make sure you've read camp's orientation guidelines before you apply. Start with [Reading and training at home](/guide/orientation/#at-home), then [Shifts](/guide/shifts/), [Dues](/guide/dues/) and [Consent and community care](/guide/community-care/).",
+        "**Make your account in the [member app](members).** You'll give your name, your email, a password and, if you like, your playa name (the nickname lots of people go by at the burn). Then confirm your email address.",
+        "**Apply.** Choose your pod, name your sponsor, and agree to camp's principles: show up for your commitments, help with strike, care for camp and leave no trace.",
+        "**Wait to hear.** Camp leadership or your pod lead approves your application, and the member app shows how it's going. [How long a decision usually takes, and how you hear back]"
       ]
     },
     {
       "type": "p",
-      "text": "Everyone applies separately. If you're coming with a partner or a friend, each of you makes your own account and your own application."
-    },
-    {
-      "type": "p",
-      "text": "Applications usually open in spring and stay open through the summer. [When {campYear} applications open and close] The rest of the year's dates are on [The camp year](/guide/the-camp-year/)."
+      "text": "Everyone applies separately. Coming with a partner or a friend? Each of you makes your own account and sends your own application, and each new camper names a sponsor."
     },
     {
       "type": "action",
@@ -66,9 +62,9 @@
     {
       "type": "list",
       "items": [
-        "Sends you to the application, and makes sure you've read up on camp first.",
-        "Is ready to welcome you into their own pod. A pod is the small crew you camp with; see [Pods](/guide/pods/).",
-        "Is the first person you go to with a question or a concern. After them it's your pod lead, then camp leadership. Anything for the Community Care Team (consent, harm, safety, feeling unsafe) goes straight to them at [{email.care}](mail:care).",
+        "Points you to the application, and makes sure you've read up on camp first.",
+        "Is ready to welcome you into their own pod, the small group you'll camp with. See [Pods](/guide/pods/).",
+        "Is the first person to go to with a question or a worry. After them comes your pod lead, then camp leadership. Anything about assault or misconduct, consent, harm or safety skips the line and goes straight to the Community Care Team at [{email.care}](mail:care).",
         "Is also who camp talks to first if there's a problem."
       ]
     },
@@ -79,19 +75,15 @@
     },
     {
       "type": "p",
-      "text": "Without a sponsor, camp may not be able to take you this year. Do what most of us did: come by, make friends and stay in touch, so you have a sponsor next year."
+      "text": "Without a sponsor, we may not be able to take you this year. The best thing to do is hang out with us, make friends and stay in touch, so you'll have a sponsor next year."
     },
     {
       "type": "list",
       "items": [
-        "Come by the [Full Circle Teahouse](/teahouse/) during the burn, any hour, and ask for a camp host.",
+        "Come by the [Full Circle Teahouse](/teahouse/) during the burn, at any hour, for tea and a chat.",
         "Catch a talk at [Palenque Norte](/palenque-norte/) and stay for the tea.",
-        "Get the newsletter, with the form at the bottom of any page on this site. It's where we announce meet-ups."
+        "Sign up for the newsletter at the bottom of any page on this site."
       ]
-    },
-    {
-      "type": "p",
-      "text": "The \"Meet us\" section of [Camp with us](/camp-with-us/) has more."
     },
     {
       "type": "h2",
@@ -100,18 +92,18 @@
     },
     {
       "type": "p",
-      "text": "Welcome back. Each year we ask you to tell us you're coming. We call this Intent to Camp. In 2026 it was due in mid-March; the {campYear} date is [DATE]."
+      "text": "Welcome back! Each year we ask returning campers to tell us early that they're coming. We call this Intent to Camp. In 2026 it was due March 15, and the {campYear} date is [DATE]. You tell us in the member app."
     },
     {
       "type": "p",
-      "text": "Why so early: camp needs a rough headcount, and a rough idea of what people need, before it sends Burning Man its Theme Camp Statement of Intent and placement requirements. That's how camps ask for their space in Black Rock City, the temporary city Burning Man builds each year. A rough idea is enough at this stage, and you can change your answers later."
+      "text": "Why so early? Before camp can ask Burning Man for its spot in Black Rock City, we need to know roughly who's coming and what we'll need. A rough idea is plenty at that stage, and you can update your answers later."
     },
     {
       "type": "steps",
       "items": [
-        "Sign in to the [member app](members). If you haven't made an account yet, create one with the email you used before, so the app can find your earlier camp record.",
+        "Sign in to the [member app](members). New to the app? Make an account with the email you used before, so it can find your camp record.",
         "Choose this year's pod and send your application. Your pod lead confirms it.",
-        "Then set up your season: shifts, build and strike, your shelter, and your arrival and departure."
+        "Then set up your season: shifts, build and strike, your shelter, and when you're arriving and leaving."
       ]
     },
     {
@@ -121,11 +113,11 @@
     },
     {
       "type": "p",
-      "text": "[How harm-reduction volunteers join, and who to contact]"
+      "text": "Harm-reduction volunteers join camp by a different path. [How harm-reduction volunteers join, and who to contact]"
     },
     {
       "type": "p",
-      "text": "Former Zendo Project and haven members are welcome here, and Friends of Zendo has been one of our pods. Write to [{email.info}](mail:info) and we'll connect you."
+      "text": "Former Zendo Project and haven members are welcome here, and Friends of Zendo was one of our pods in 2026. Write to [{email.info}](mail:info)."
     },
     {
       "type": "h2",
@@ -134,19 +126,19 @@
     },
     {
       "type": "p",
-      "text": "Once you're approved, you're a camper for the year. Here's what comes next, roughly in order. The member app walks you through most of it."
+      "text": "Once you're approved, you're a camper for the year! Here's what comes next, roughly in order. The member app walks you through most of it."
     },
     {
       "type": "list",
       "items": [
-        "**Get your ticket.** Camp membership and a Burning Man ticket are separate. See [Burning Man tickets](/guide/tickets/).",
-        "**Get to know your pod.** Every camper is in one. See [Pods](/guide/pods/).",
+        "**Get your ticket.** Camp membership and a Burning Man ticket are separate things. See [Burning Man tickets](/guide/tickets/).",
+        "**Get to know your pod.** See [Pods](/guide/pods/).",
         "**Choose your shifts, then pay your dues,** by {dues.deadline}. See [Shifts](/guide/shifts/) and [Dues](/guide/dues/).",
         "**Tell us about your shelter,** and any RV, trailer or extra space you need. See [Your space](/guide/your-space/).",
-        "**Plan for build and strike.** Everyone helps with strike. See [Build and strike](/guide/build-and-strike/).",
-        "**Go to orientation with your pod** in August. It's required for everyone, every year. See [Orientation](/guide/orientation/).",
+        "**Plan for build and strike.** Everyone helps take camp down on the final Sunday. Staying on for strike after that is voluntary, and hugely appreciated. See [Build and strike](/guide/build-and-strike/).",
+        "**Go to orientation with your pod.** In 2026 it was in August. It's required for everyone, every year. See [Orientation](/guide/orientation/).",
         "**Pack and plan your trip.** See [What to bring](/guide/what-to-bring/) and [Getting there](/guide/getting-there/). First burn? Read [New to Burning Man](/guide/new-to-burning-man/).",
-        "**Read the arrival instructions** before you drive out. When you check in at camp, we confirm your dues are paid and your shifts are signed up. See [Arriving](/guide/arriving/)."
+        "**Read the arrival instructions** before you head out. When you check in at camp, we'll check that your dues are paid and your shifts are signed up. See [Arriving and leaving](/guide/arriving/)."
       ]
     },
     {
@@ -157,12 +149,11 @@
     {
       "type": "faq",
       "items": [
-        ["Can I sponsor someone?", "Yes, if you're camping with us this year. Send them to the application, make sure they read up on camp first, and be ready to welcome them into your pod. [How many new campers one sponsor can take on]"],
-        ["My partner is coming too. Do we apply together?", "No. Each of you makes your own account and your own application, and each new camper names a sponsor."],
+        ["Can I sponsor someone?", "Yes, if you're camping with us this year. Point them to the application, make sure they read up on camp first, and be ready to welcome them into your pod. [How many new campers one sponsor can take on]"],
+        ["Does being accepted get me a ticket?", "No. Your ticket comes from Burning Man, separately. See [Burning Man tickets](/guide/tickets/)."],
         ["I skipped a year. Am I a returning camper?", "[Who counts as a returning camper, for example after a year away]"],
         ["I missed the Intent to Camp date. What now?", "[What happens if a returning camper misses Intent to Camp]"],
-        ["Does being accepted get me a ticket?", "No. Your ticket comes from Burning Man, separately. See [Burning Man tickets](/guide/tickets/)."],
-        ["Who do I ask about joining?", "Your sponsor first. New-camper questions go to [New campers address]. Anything general goes to [{email.info}](mail:info)."]
+        ["Who do I ask about joining?", "Your sponsor first. New-camper questions go to [New campers address], and anything general to [{email.info}](mail:info)."]
       ]
     }
   ],

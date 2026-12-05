@@ -2,233 +2,203 @@
   "slug": "roles",
   "title": "Camp jobs",
   "nav": "Camp jobs",
-  "summary": "Every job campers do, on playa and year-round: what each involves, who it suits, the training, and whether you need experience.",
-  "lede": "Camp is run by the people camped in it, a few hours each. Here is every job, from pouring tea to leading the build, so you can choose your shifts and see where you might lead.",
+  "summary": "Every job campers do, on the playa and year-round: what it involves, when it runs and how you train for it.",
+  "lede": "Camp is run by the people camped in it, a few hours each. Here's every job, from pouring tea to leading the build, so you can pick your shifts and see where you might lead.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "p",
-      "text": "On playa, the dry lakebed where Burning Man builds Black Rock City, you take shifts in one or more parts of camp: the Full Circle Teahouse, Camp Mayor, Palenque Norte, the Love Kitchen, build, and strike (taking camp down at the end). You sign up for all of them in the [member app](members:schedule). Off playa, a year-round leadership team plans it all, and many of those roles need no time on playa."
+      "text": "On the playa (the dry lakebed where Burning Man happens), you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member app](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
     },
     {
       "type": "p",
-      "text": "How many shifts to take, and how they count, is on [Shifts](/guide/shifts/). Some shifts earn a premium; the member app marks them when you sign up."
+      "text": "How many shifts to take, and how they count, is on [Shifts](/guide/shifts/). Some shifts earn a premium, and the member app marks them when you sign up."
     },
     { "type": "h2", "text": "Full Circle Teahouse", "id": "teahouse" },
     {
       "type": "p",
-      "text": "The teahouse is the backbone of camp, and most shifts are here. It serves around the clock for the whole event, in six-hour blocks: midnight to 6am, 6am to noon, noon to 6pm and 6pm to midnight. A busy shift needs 7 or 8 people and a quiet one 3 to 5."
+      "text": "The Teahouse is the backbone of camp, and most shifts are here. It's open around the clock, Sunday to Sunday, in six-hour shifts: midnight to 6am, 6am to noon, noon to 6pm and 6pm to midnight. Busy times need 7 or 8 people on a shift, quiet times 3 to 5."
     },
     {
       "type": "p",
-      "text": "**Training**, whatever your role: required before your first teahouse shift. About 20 minutes of reading and videos at home, then the on-playa training early in the event. See [Serving tea](/guide/serving-tea/)."
+      "text": "**Training** is required before your first Teahouse shift, whatever your role: about 20 minutes of reading and videos at home, then a session on the playa. See [Serving tea](/guide/serving-tea/#training)."
     },
     { "type": "h3", "text": "Server" },
     {
       "type": "p",
-      "text": "Servers brew and pour tea gong fu style, one small cup at a time, and share tea and empathy with guests."
-    },
-    {
-      "type": "list",
-      "items": [
-        "**Who it suits:** anyone who likes to serve and would enjoy a 4am conversation with a stranger.",
-        "**Experience:** none needed beyond the training."
-      ]
+      "text": "Servers work front of house. They brew and pour tea in the gong fu style and share tea and empathy with guests."
     },
     { "type": "h3", "text": "Runner" },
     {
       "type": "p",
-      "text": "Runners work back of house and keep the servers stocked: washing cups and teapots, refilling the jars of herbs and tea, carrying water and tidying."
-    },
-    {
-      "type": "list",
-      "items": [
-        "**Who it suits:** anyone who likes to keep busy behind the scenes.",
-        "**Experience:** none needed beyond the training."
-      ]
+      "text": "Runners work back of house and keep the servers stocked. They wash cups and teapots, refill the jars of herbs and tea, carry water and tidy up."
     },
     { "type": "h3", "text": "Backup" },
     {
       "type": "p",
-      "text": "The backup is on call for the whole shift, ready to step in if someone doesn't show. Each block has one backup seat, and backup seats open only once every other seat is full."
-    },
-    {
-      "type": "list",
-      "items": [
-        "**Who it suits:** campers who are happy to be on call.",
-        "**Experience:** none needed beyond the training."
-      ]
+      "text": "The backup covers anyone who doesn't show up, so stay flexible for the whole six hours. Backup seats open only once every other seat is full."
     },
     { "type": "h2", "text": "Camp Mayor", "id": "camp-mayor" },
     {
       "type": "p",
-      "text": "The Camp Mayor, once called Mayor of the Day, is in charge of camp and the teahouse for a twelve-hour shift. There are two shifts a day. You stay in camp the whole time, and you're allowed to sleep. The Camp Mayor:"
+      "text": "The Camp Mayor is in charge of camp and the Teahouse for a 12-hour shift, midnight to noon or noon to midnight. In 2026 the old Mayor of the Day and the Teahouse lead shift became this one job. You stay in camp for the whole shift, and you're allowed to sleep. The Camp Mayor:"
     },
     {
       "type": "list",
       "items": [
-        "checks in arriving campers, confirms their shifts and dues, and places them in camp",
-        "trains teahouse servers",
-        "looks after camp's electrical and propane systems",
-        "keeps the kitchen and shower clean and organised, with the Love Kitchen crew",
-        "takes in any fuel or water deliveries",
-        "answers campers' questions and solves problems",
-        "helps pod leads settle disagreements, as experience allows, and works with the camp leads"
+        "welcomes new arrivals and shows them where to set up",
+        "trains new Teahouse servers",
+        "answers questions and solves problems",
+        "looks after camp's electrical and propane systems, and takes in any fuel or water deliveries",
+        "helps the Love Kitchen crew keep the kitchen and shower clean and organized",
+        "helps pod leads settle disagreements, as far as their experience allows, and works with camp leadership",
+        "mingles with campers and guests"
       ]
     },
     {
       "type": "list",
       "items": [
-        "**Who it suits:** someone who enjoys meeting people and doesn't mind being the one others turn to. Mark your mayorhood with a fun hat or a staff.",
-        "**Training:** an on-playa Camp Mayor training early in the event, and a briefing from the outgoing mayor at each handover.",
-        "**Experience:** you need to have camped with Soft Landing before. It's best if you've been a Camp Mayor or a teahouse lead."
+        "**Who it suits:** someone who enjoys meeting people. Mark your mayorhood with a fun hat or a magickal staff.",
+        "**Experience:** you need to have camped with Soft Landing before. It's best if you've been a Camp Mayor or a Teahouse lead.",
+        "**Training:** a Camp Mayor training on the playa (in 2026, Monday at 2pm), and a briefing from the mayor before you at each handover."
       ]
     },
     { "type": "h2", "text": "Palenque Norte", "id": "palenque-norte" },
     {
       "type": "p",
-      "text": "Palenque Norte is camp's talks tent, with speakers Tuesday to Friday. Each shift is one or two people, from 10am to 4pm or from 4pm to 10pm. See [Palenque Norte crew](/guide/palenque-norte-crew/)."
+      "text": "Palenque Norte is camp's speaker series, in the big tent. Crew shifts run Tuesday to Friday, 10am to 4pm or 4pm to 10pm. See [Palenque Norte crew](/guide/palenque-norte-crew/)."
     },
     { "type": "h3", "text": "MC and A/V" },
     {
       "type": "p",
-      "text": "The MC, once called the emcee or “fluffer”, announces each speaker, works the crowd and makes sure the speaker is heard and respected, shushing noisy passers-by if needed. The A/V side keeps the speakers, mic and recording working. One shift covers both, so be ready to help with either."
+      "text": "One crew shift covers both jobs. The MC (emcee, or “fluffer”) welcomes and introduces the speakers, works the crowd and makes sure every speaker is heard and respected, which can mean shushing noisy passers-by. A/V keeps the sound, the mics and the recording working. In 2026 each shift had one seat, so be ready to do both."
     },
     {
       "type": "list",
       "items": [
         "**Who it suits:** anyone curious about the talks. It's a good way to catch every speaker that day.",
-        "**Training:** an on-playa Palenque Norte training early in the event. In 2026 it ran at the same time as the teahouse one.",
-        "**Experience:** [Whether MC and A/V shifts need sound or recording experience]"
+        "**Training:** a Palenque Norte training on the playa. In 2026 it was Monday from 1 to 2pm, at the same time as the Teahouse training."
       ]
     },
     { "type": "h2", "text": "Love Kitchen", "id": "love-kitchen" },
     {
       "type": "p",
-      "text": "The Love Kitchen is the kitchen campers share. Its shift runs every day from 3pm to 9pm, with one or two people, and it also keeps watch on the shower and grey water (used washing-up water). See [Love Kitchen](/guide/love-kitchen/)."
+      "text": "The Love Kitchen is the kitchen campers share. In 2026 it had one shift a day, 3pm to 9pm, with one sous chef. You don't have to be in the Love Kitchen pod to take it. See [Love Kitchen](/guide/love-kitchen/)."
     },
     { "type": "h3", "text": "Sous chef" },
     {
       "type": "p",
-      "text": "The sous chef, once two roles called Kitchen Keeper and Water Protector, keeps the kitchen and dining area organised and tidy. The job is to help campers clean up after themselves, not to clean up after them. If dishes pile up, make sure they get done, and ask everyone to wash one extra. The sous chef also:"
+      "text": "The sous chef keeps the kitchen welcoming and organized. It used to be two roles, Kitchen Keeper and Water Protector. You're not there to clean up after people, but to help them clean up after themselves. If dishes pile up, make sure they get done, and ask everyone to wash one extra. The sous chef also:"
     },
     {
       "type": "list",
       "items": [
-        "watches the ice chests, and drains their meltwater and the kitchen's grey water into jugs",
-        "checks the shower",
-        "buys ice for camp",
-        "runs device charging, and moves the power strips if they crowd people eating",
-        "supports Supper Club, the shared meals campers organise themselves",
-        "keeps the lost and found",
-        "refills the spray bottles before the shift ends: a quarter cup of soap, or half a teaspoon of bleach, per full bottle of water"
+        "keeps an eye on the two ice chests, and drains their meltwater into grey-water jugs (grey water is used washing water)",
+        "empties the kitchen's grey-water bucket into jugs when it's two-thirds full, and keeps 3 or 4 empty gallon jugs on hand",
+        "watches over device charging, and moves the power strips if they crowd people eating",
+        "helps Supper Club, the shared meals campers organize themselves, run smoothly",
+        "keeps a lost and found",
+        "refills the spray bottles before the shift ends: 5 drops of soap, or half a teaspoon of bleach, per full bottle of water"
       ]
     },
     {
       "type": "p",
-      "text": "You can eat that day's Supper Club meal during your shift even if you're not a member, and you don't have to be in the Love Kitchen pod to take a shift. The Camp Mayor can help if you need it."
+      "text": "You can eat that day's Supper Club meal during your shift, even if you're not a member."
     },
     {
       "type": "list",
       "items": [
-        "**Who it suits:** anyone who likes a tidy, friendly kitchen and a chat while they work.",
-        "**Training:** read the sous chef training guide at home, then go to the on-playa kitchen training before your first shift.",
-        "**Experience:** none needed beyond the training."
+        "**Training:** read the sous chef training doc in the [member app](members:welcome) at home, then come to a kitchen training on the playa before your first shift. In 2026 there were two, on Monday at 1pm and 2pm."
       ]
     },
     { "type": "h2", "text": "Build and strike crews", "id": "build-strike" },
     {
       "type": "p",
-      "text": "Camp goes up in the week before the event and comes down at the end. [Build and strike](/guide/build-and-strike/) has the details, including what each earns and how to sign up. [What training build and strike crews get]"
+      "text": "Camp goes up in the week before the event and comes down at the end. [Build and strike](/guide/build-and-strike/) has the details, including what each earns and how to sign up."
     },
     { "type": "h3", "text": "Build crew" },
     {
       "type": "p",
-      "text": "Build crew arrive early and raise camp from nothing: shade, the Palenque Norte tent, the teahouse, the kitchen and the shower. It takes about 20 to 30 people. Camp gives build crew an early arrival pass and all their food and water during build week."
+      "text": "Build crew arrive early and raise camp from nothing: shade, the Palenque Norte tent, the Teahouse, the kitchen and the shower. In 2025 it took about 20 to 30 people. Camp provides food and water during build week, and early arrival passes while they last. If camp runs out, you're still very welcome with a pass from elsewhere."
     },
     {
       "type": "list",
       "items": [
         "**Who it suits:** anyone who can arrive early and wants to watch a city grow from nothing. Build especially needs people who can stay three to six days.",
-        "**Experience:** no strength or construction experience needed."
+        "**Experience:** none needed, and no strength or construction skills either."
       ]
     },
     { "type": "h3", "text": "Strike crew" },
     {
       "type": "p",
-      "text": "Strike is every camper's job. On top of that, a dedicated strike crew stays to the very end, to pack everything away for next year and leave our ground as we found it."
+      "text": "Everyone helps take camp down on the Sunday, the day of the Temple Burn. After that, strike shifts are voluntary, and camp is very grateful to everyone who signs up for one. The strike crew packs everything away for next year and leaves no trace on our patch of playa. In 2026, staying for strike through Tuesday afternoon earned $100 back, paid in cash."
     },
     {
       "type": "list",
       "items": [
-        "**Who it suits:** anyone who can stay after the event ends.",
-        "**Experience:** [Whether strike crew need any experience]"
+        "**Who it suits:** anyone who can stay after the event ends. It's a lot more fun than sitting in Exodus, the long line of cars leaving the city."
       ]
     },
     { "type": "h2", "text": "Leadership roles", "id": "leadership" },
     {
       "type": "p",
-      "text": "Camp runs on a leadership team that any camper can grow into, step back from and come back to. We look for three or four people for each role, so no one carries it alone. Roles come with training, many need no time on playa, and we especially want new campers to step up."
+      "text": "Camp's leadership team plans the year, and we'd love more campers to join it, new campers included. We look for three or four people for each role, so the know-how is shared, everyone has support, and no leader has to come to the burn every year. Many of the roles need no time on the playa."
     },
     {
       "type": "p",
-      "text": "The team covers camp, build, teahouse, Palenque Norte, Love Kitchen, acculturation, communications, website and camp signage, strike and treasurer, plus the pod leads and a pod lead lead who coordinates them. These are the roles camp has asked for help with."
+      "text": "The team covers camp, build, Teahouse, Palenque Norte, Love Kitchen, acculturation, communications, website and camp signage, strike and treasurer, plus the pod leads and a Pod Leader Leader who coordinates them. These are the roles camp asked for help with in 2026."
     },
     { "type": "h3", "text": "Build co-lead" },
     {
       "type": "p",
-      "text": "Work with the camp and build leads all year and learn how camp works inside. Help plan the camp layout, the build crew and what we order for playa; plan and hand out early arrival passes; help run or come to gear sort. About an hour a month until June, then about ten hours a month, plus the gear sort weekend."
+      "text": "Work with the camp and build leads all year and learn how camp works inside. Help plan the camp layout, the build crew and what we order for the playa; plan and hand out early arrival passes; help run or come to gear sort. It comes with leadership training. About an hour a month until June, then about ten hours a month, plus the gear sort weekend in April or May."
     },
     { "type": "h3", "text": "Teahouse lead and co-lead" },
     {
       "type": "p",
-      "text": "Learn to plan and run the teahouse. Off playa, order teas and check supplies. On playa, help open the teahouse, mostly on the first Sunday and Monday, and train campers to run it. About four hours a month from June. This year-round role is separate from the Camp Mayor shift."
+      "text": "Learn to plan and run the Teahouse. Off the playa, order teas and check supplies. On the playa, help open the Teahouse, mostly on the first Sunday and Monday, and train campers to run it. About four hours a month from June. This is the year-round role; the on-playa Teahouse lead shift became part of Camp Mayor in 2026."
     },
     { "type": "h3", "text": "Strike lead and co-lead" },
     {
       "type": "p",
-      "text": "Plan and run the strike crew. Work with pod leads on taking down, sorting and staging gear for packing; help the build lead keep the gear inventory; list what needs replacing next year; and do as much of the gear sort as possible at strike. [How much time the strike lead role takes]"
+      "text": "Plan and run the strike crew. Work with pod leads on taking down, sorting and staging gear for packing; help the build lead keep the gear inventory; list what needs replacing next year; and do as much of the gear sort as possible at strike, to save camp trips. [How much time the strike lead role takes]"
     },
     { "type": "h3", "text": "Communications team" },
     {
       "type": "p",
-      "text": "Three roles, each about one or two hours a month in the quiet season and one or two hours a week as the event gets close:"
+      "text": "The team looks after the newsletters, the website, social media, acculturation (getting campers ready for the burn) and new campers. It takes about one or two hours a month in the quiet season, and one or two hours a week as the burn gets close."
     },
     {
       "type": "list",
       "items": [
         "**Communications coordinator:** runs the team and helps camp leadership keep the year's schedule.",
-        "**Newsletter content creator:** writes the monthly newsletter and looks after the mailing lists.",
-        "**New camper coordinator:** answers requests to join camp and helps new campers settle in."
+        "**Newsletter content creator:** writes the monthly newsletters and looks after the mailing lists.",
+        "**New camper coordinator:** answers requests to join camp and helps new campers settle in.",
+        "**Acculturation coordinator:** the first contact campers have before the burn. Teach them how to stay safe, help each other, find what's on offer that year and get ready, and work with the Community Care Team on which consent topics to cover. About two or three hours in July and August updating the presentation, then about an hour for each pod's meeting in mid-August. See [Orientation](/guide/orientation/)."
       ]
-    },
-    { "type": "h3", "text": "Acculturation coordinator" },
-    {
-      "type": "p",
-      "text": "Acculturation is camp's word for getting campers ready. The coordinator runs campers' first meeting before the event: how to stay safe, how to help each other, what's on offer that year and what to prepare. They work with the Community Care Team on which consent topics to cover. About two or three hours in July and August updating the presentation, then about an hour per meeting in mid-August. See [Orientation](/guide/orientation/)."
     },
     { "type": "h3", "text": "Pod lead" },
     {
       "type": "p",
-      "text": "A pod is a small crew of campers who camp together, and each pod has two or more pod leads. Pod leads plan their pod's layout and place their campers in it, co-lead the pod's orientation, help with communications, keep the pod on track with shifts and dues, help resolve disagreements, and step in in emergencies. See [Pods](/guide/pods/)."
+      "text": "Each pod (a small group of campers who camp together) has two or more pod leads. Pod leads plan their pod's layout and place their campers, co-lead the pod's orientation meeting, help with communications, keep the pod on track with shifts and dues, help sort out disagreements, and help in emergencies. See [Pods](/guide/pods/)."
     },
     { "type": "h3", "text": "Other ways to help" },
     {
       "type": "list",
       "items": [
         "**Build apprentice:** learn the build lead's job alongside them.",
-        "**Technology team:** support communications and find better ways to run shift sign-up.",
+        "**Technology team:** support the communications team and find better ways to run shift sign-up.",
         "**Documentation:** help write down camp's know-how, tips and best practices.",
         "**Welcoming committee:** make sure new campers have what they need.",
-        "**Ratchet strap expert:** help campers practise using ratchet straps.",
-        "**Your own idea:** propose it."
+        "**Ratchet strap expert:** help campers practice with ratchet straps.",
+        "**Your own idea:** tell us!"
       ]
     },
     { "type": "h2", "text": "How to take a role", "id": "take-a-role" },
     {
       "type": "p",
-      "text": "Claim on-playa shifts in the member app. Sign-up usually opens in June."
+      "text": "Pick your on-playa shifts in the member app. Sign-up usually opens in June."
     },
     {
       "type": "action",
@@ -237,7 +207,7 @@
     },
     {
       "type": "p",
-      "text": "For a leadership role, or to propose your own idea, start a conversation with camp leadership: [How to volunteer for a leadership role]. General questions go to [{email.info}](mail:info)."
+      "text": "For a leadership role, or to suggest your own idea, start a conversation with camp leadership at [{email.info}](mail:info)."
     }
   ],
   "related": ["shifts", "serving-tea", "palenque-norte-crew", "build-and-strike"]

@@ -2,8 +2,8 @@
   "slug": "shifts",
   "title": "Shifts",
   "nav": "Shifts",
-  "summary": "What a shift is, how many to take, the kinds of shift, how to sign up in the member app, and the rules that keep the schedule working.",
-  "lede": "Soft Landing runs on its campers. Every camper takes shifts, and this page covers what a shift is, how many to take, how to sign up and what to do if your plans change.",
+  "summary": "What a shift is, how many to take, the kinds of shift, how to sign up in the member app, and what to do if your plans change.",
+  "lede": "Soft Landing runs on its campers. Everyone takes at least one shift, and the more you take, the less you pay in dues.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -14,61 +14,69 @@
         ["How many", "At least one. The more you take, the lower your dues."],
         ["Where", "In the member app, usually from June"],
         ["Due by", "{dues.deadline}, for shifts and dues together"],
-        ["Training", "Required before your first shift in each part of camp"]
+        ["Training", "Do it before your first shift"]
       ]
     },
     { "type": "h2", "text": "What a shift is", "id": "what-a-shift-is" },
     {
       "type": "p",
-      "text": "The teahouse and the Palenque Norte talks are camp's gifts to Black Rock City, the temporary city Burning Man builds each year on the playa, a dry lakebed in the Nevada desert. They, and the kitchen we share, are run by the people camped here, a few hours each. A shift is your part of that."
+      "text": "The Teahouse and the Palenque Norte talks are our gifts to Black Rock City, the city Burning Man builds in the Nevada desert each year. We run them ourselves, along with the kitchen we share, each of us giving a few hours. Your shifts are your part of that."
     },
     {
       "type": "p",
-      "text": "A shift is six hours, and you're there for all six: a shift can't be split. Camp Mayor shifts are the exception, at twelve hours."
+      "text": "A shift is six hours, and you're there for all six: you can't split a shift. Camp Mayor shifts are twelve hours."
     },
     { "type": "h2", "text": "How many shifts, and your dues", "id": "how-many" },
     {
       "type": "p",
-      "text": "Every camper takes at least one shift. You choose how many, and that sets your dues: the more shifts you work, the less you pay."
+      "text": "Everyone takes at least one shift. You choose how many, and that sets your dues: the more shifts, the less you pay."
     },
     { "type": "dues" },
     {
       "type": "p",
-      "text": "Paying your dues is a promise to work the shifts you signed up for. [Dues](/guide/dues/) covers what they pay for, how to pay and refunds."
+      "text": "Paying your dues is a promise to work the shifts you signed up for. [Dues](/guide/dues/) has what they pay for, how to pay, and refunds."
     },
     { "type": "h3", "text": "What counts" },
     {
       "type": "p",
-      "text": "Teahouse, Palenque Norte and Camp Mayor shifts always count. Whether other kinds, such as build week and Love Kitchen shifts, count too can depend on how big camp is that year. It's set each year, and the member app shows what counts when you sign up. Some shifts earn a premium and count for more: see [Premium shifts](#premium). Strike, when every camper helps take camp down at the end, is required, and what it earns is set each year: see [Build and strike](/guide/build-and-strike/)."
+      "text": "In 2026, Teahouse, Palenque Norte and Camp Mayor shifts always counted. Build week and Love Kitchen shifts counted once camp had 100 campers or more. [Which shifts count in {campYear}] The member app shows what counts when you sign up."
     },
     {
       "type": "p",
-      "text": "Your total sets your dues, and the member app adds it up for you on [your shifts page](members:me)."
+      "text": "Some shifts earn a premium and count for more: see [Premium shifts](#premium)."
+    },
+    {
+      "type": "p",
+      "text": "Strike works differently. Everyone helps take camp down on the Sunday, and strike shifts after that are voluntary. In 2026 they earned money back on your dues instead of counting as shifts. See [Build and strike](/guide/build-and-strike/#strike)."
+    },
+    {
+      "type": "p",
+      "text": "The member app adds up your total for you on [your shifts page](members:me)."
     },
     { "type": "h2", "text": "Kinds of shift", "id": "kinds" },
     {
       "type": "p",
-      "text": "There are shifts in four parts of camp, plus build week, when we put camp up, and strike. Each part keeps its own hours. [Camp jobs](/guide/roles/) says what each role involves and who it suits."
+      "text": "There are shifts in four parts of camp, plus build week and strike. [Camp jobs](/guide/roles/) says what each role involves and who it suits. These were the 2026 hours:"
     },
     {
       "type": "table",
       "head": ["Part of camp", "Roles", "When"],
       "rows": [
-        ["Full Circle Teahouse", "Server, runner, backup", "Round the clock, in blocks starting at midnight, 6am, noon and 6pm"],
+        ["Full Circle Teahouse", "Server, runner, backup", "Around the clock, Sunday to Sunday, in blocks starting at midnight, 6am, noon and 6pm"],
         ["Palenque Norte", "MC and A/V", "Tuesday to Friday, 10am to 4pm or 4pm to 10pm"],
         ["Love Kitchen", "Sous chef", "Every day, 3pm to 9pm"],
         ["Camp Mayor", "Camp Mayor", "Two twelve-hour shifts a day"],
-        ["Build week", "Build crew", "The week before the event; your arrival day sets your credit"],
-        ["Strike", "Strike crew", "Set each year"]
+        ["Build week", "Build crew", "The week before the burn: your arrival day sets your credit"],
+        ["Strike", "Strike crew", "Sunday to Tuesday, at the end of the burn"]
       ]
     },
     {
       "type": "p",
-      "text": "The teahouse opens on the Sunday the event begins and serves until the next Sunday morning, so most seats are there. A busy teahouse shift needs 7 or 8 people, a quiet one 3 to 5."
+      "text": "Most seats are at the Teahouse. A busy Teahouse shift needs 7 or 8 people, a quiet one 3 to 5."
     },
     {
       "type": "p",
-      "text": "Build and strike have their own sign-up and their own page: [Build and strike](/guide/build-and-strike/)."
+      "text": "Build and strike have their own sign-up: see [Build and strike](/guide/build-and-strike/)."
     },
     { "type": "h2", "text": "Premium shifts", "id": "premium" },
     {
@@ -77,19 +85,19 @@
     },
     {
       "type": "yearly",
-      "text": "Which shifts earn a premium, and how much they count for, are set each year. The member app marks them when you sign up."
+      "text": "Which shifts earn a premium, and what they count for, changes from year to year. The member app marks them when you sign up."
     },
     { "type": "h2", "text": "How to sign up", "id": "sign-up" },
     {
       "type": "p",
-      "text": "Shift sign-up usually opens in June, and the newsletter tells you the day. Every February camp publishes the year's deadlines in [The camp year](/guide/the-camp-year/)."
+      "text": "Shift sign-up usually opens in June, and the newsletter tells you when. Camp publishes the whole year's deadlines in February, in [The camp year](/guide/the-camp-year/)."
     },
     {
       "type": "steps",
       "items": [
         "Read up first, even if you've camped with us before: something changes every year. Start with [Camp jobs](/guide/roles/) and [the rules](#rules) below.",
-        "Open the [shift schedule](members:schedule) in the member app and choose your shifts, one seat per shift.",
-        "Pay your dues for that number of shifts. Your dues depend on your shifts, so shifts come first. If you're on build crew, wait for the build lead to confirm your build days before you pay.",
+        "Open the [shift schedule](members:schedule) in the member app and pick your shifts.",
+        "Pay your dues for that number of shifts. Shifts come first, because they set your dues. On build crew? Wait until the build lead confirms your days.",
         "Do your [training](#training) before your first shift."
       ]
     },
@@ -103,40 +111,40 @@
     {
       "type": "list",
       "items": [
-        "**Leave a day after you arrive.** Don't take a shift that starts within 24 hours of when you plan to arrive on playa. Travel delays happen, and a late arrival leaves your shift-mates short.",
-        "**Split up your car.** Don't put everyone you're travelling with on the same shift, in case you're all held up together.",
-        "**One seat per shift.** A shift means being there for all of it, so check that your shifts don't overlap.",
-        "**Cancel early.** If your plans change, cancel the shift on [your shifts page](members:me) the moment you know, so someone else can take it.",
-        "**Sign up and pay by {dues.deadline}.** Camp checks dues against the schedule, and campers who haven't paid may be taken off it.",
-        "**Arrive with it done.** When you check in at camp, the Camp Mayor or a camp lead checks that your shifts are signed up and your dues are paid."
+        "**Give yourself a day.** Don't take a shift that starts within 24 hours of when you plan to arrive. Travel delays happen, and a late arrival leaves your shift-mates short.",
+        "**Split up your car.** Don't put everyone you're traveling with on the same shift, in case you're all held up together.",
+        "**One seat per shift.** You're there for the whole shift, so check that your shifts don't overlap.",
+        "**Cancel early.** If your plans change, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat.",
+        "**Sign up and pay by {dues.deadline}.** We check who has paid against the schedule, and anyone who hasn't paid may be taken off it.",
+        "**Arrive with it done.** When you check in at camp, we check that your shifts are signed up and your dues are paid."
       ]
     },
     { "type": "h2", "text": "Training", "id": "training" },
     {
       "type": "p",
-      "text": "You need training before your first shift in each part of camp. Some of it you do at home; the rest happens on playa in the first days of the event."
+      "text": "Get trained before your first shift. Some of it you do at home, and the rest happens on the playa early in the week."
     },
     {
       "type": "list",
       "items": [
-        "**Teahouse:** about 20 minutes at home before you travel: a guide to how we serve tea, diagrams of the serving station and the tea kitchen, and a few short videos. Then the on-playa teahouse training early in the event. In 2026 it was on the first Monday, right after the all-camp meeting, with make-up sessions at noon later in the week.",
-        "**Palenque Norte:** an on-playa training early in the event. In 2026 it ran at the same time as the teahouse one.",
-        "**Love Kitchen:** read the sous chef training guide at home, then go to the on-playa kitchen training before your first kitchen shift.",
-        "**Camp Mayor:** an on-playa Camp Mayor training, and a briefing from the outgoing mayor each time you take over."
+        "**Teahouse:** about twenty minutes at home, with a short guide, diagrams of the Teahouse and a few videos on how we pour. Then a training on the playa. In 2026 it was on the first Monday, right after the all-camp meeting, with make-up sessions at noon Tuesday to Friday.",
+        "**Palenque Norte:** a training on the playa. In 2026 it was at the same time as the Teahouse one.",
+        "**Love Kitchen:** read the sous chef training guide at home, then come to a kitchen training on the playa before your first kitchen shift.",
+        "**Camp Mayor:** a Camp Mayor training on the playa. In 2026 it was on the Monday afternoon."
       ]
     },
     {
       "type": "p",
-      "text": "The at-home materials are in the [member app](members:welcome). Save them to your phone before you travel, so you can read them offline. Training times for the year are in [Orientation](/guide/orientation/)."
+      "text": "The at-home materials are in the [member app](members:welcome). Save them to your phone before you leave home, because there's next to no phone signal on the playa. Training times for the year are in [Orientation](/guide/orientation/)."
     },
     { "type": "h2", "text": "If you can't make a shift", "id": "cant-make-it" },
     {
       "type": "p",
-      "text": "The people on shift with you are counting on you. Set a reminder, and make sure you're trained before you start."
+      "text": "Your shift-mates are counting on you. Set a reminder, and make sure you're trained."
     },
     {
       "type": "p",
-      "text": "If you can't make it, cancel on [your shifts page](members:me) as soon as you know, so the seat opens for someone else. Each teahouse shift has a backup to cover a no-show, but there's only one."
+      "text": "If you can't make it after all, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat."
     },
     {
       "type": "p",
@@ -146,12 +154,12 @@
     {
       "type": "faq",
       "items": [
-        ["Can I take more than three shifts?", "Yes. Three or more shifts is the lowest dues tier. [Whether working more than three shifts earns anything more]"],
-        ["I'm arriving late in the week. How many shifts do I take?", "You still take at least one, like every camper, and your dues follow the same tiers as everyone's. [Whether late arrivals have their own shift minimum this year] [Arriving and leaving](/guide/arriving/) has more on arriving late."],
-        ["Can I change my shifts once I'm at camp?", "During the event the online member app can be read but not changed. Sign-ups move to the copy of the app that runs at camp, on camp's own WiFi. [How to reach the member app at camp]"],
-        ["Does gear sort count as a shift?", "No. Gear sort doesn't count as a shift or lower your dues. See [Build and strike](/guide/build-and-strike/)."],
-        ["Do harm-reduction shifts count?", "[Whether harm-reduction shifts count toward your Soft Landing shifts] Harm-reduction volunteers join camp by a different path: see [Joining](/guide/joining/)."],
-        ["Who do I ask about shifts?", "Your pod lead first. Pod leads help their pod with shifts and dues, and can sign you up for a shift. Or write to [{email.info}](mail:info) with SHIFTS in the subject line."]
+        ["Can I take more than three shifts?", "Yes, and thank you! Three or more is the lowest dues tier. [Whether more than three shifts earns anything more]"],
+        ["I'm arriving late in the week. How many shifts do I take?", "At least one, like everyone, and your dues follow the same tiers. [Whether late arrivals have their own shift minimum this year] [Arriving and leaving](/guide/arriving/#late) has more on arriving late."],
+        ["Can I change my shifts once I'm at camp?", "During the burn, sign-ups move to a copy of the member app that runs at camp, on camp's WiFi. You can still read the online one, but you can't change anything there. [How to reach the member app at camp]"],
+        ["Does gear sort count as a shift?", "No. Gear sort doesn't count as a shift or lower your dues. See [Build and strike](/guide/build-and-strike/#gear-sort)."],
+        ["Do harm-reduction shifts count?", "[Whether harm-reduction shifts count toward your Soft Landing shifts] Harm-reduction volunteers join camp a different way: see [Joining](/guide/joining/#harm-reduction)."],
+        ["Who do I ask about shifts?", "Your pod lead first: pod leads help their pod with shifts and dues. Or write to [{email.info}](mail:info) with SHIFTS in the subject line."]
       ]
     }
   ],

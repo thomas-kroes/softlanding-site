@@ -2,8 +2,8 @@
   "slug": "staying-in-touch",
   "title": "Newsletters and staying in touch",
   "nav": "Staying in touch",
-  "summary": "How camp keeps in touch: the Dusty dispatches newsletter, the quiet weeks while leadership is on playa, and how to reach us.",
-  "lede": "Most of what camp needs to tell you arrives in the newsletter. This page covers how to get it, when it comes, the quiet period around the burn, and how to reach us.",
+  "summary": "How camp keeps in touch: the Dusty dispatches newsletter, the quiet weeks while leadership is on the playa, and how to reach us.",
+  "lede": "Most of what camp needs to tell you arrives in our newsletter, Dusty dispatches. Get your questions in early: once leadership heads out to build camp, email goes quiet.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
@@ -12,10 +12,10 @@
       "rows": [
         ["The newsletter", "Dusty dispatches, by email"],
         ["How to sign up", "The form at the bottom of any page on this site"],
-        ["Past issues", "The [dispatches archive](/guide/dispatches/)"],
+        ["Past issues", "The [newsletter archive](/guide/dispatches/)"],
         ["General questions", "[{email.info}](mail:info)"],
         ["Community Care Team", "[{email.care}](mail:care)"],
-        ["Quiet period", "From build week until after the burn"]
+        ["Quiet period", "From when leadership leaves for build week"]
       ]
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "type": "p",
-      "text": "Dusty dispatches is how camp tells you dates, deadlines and changes. It goes out by email, and every issue is kept in the [archive](/guide/dispatches/), so you can go back to anything you missed."
+      "text": "Dusty dispatches is how camp tells you about dates, deadlines and changes. It comes by email, and every issue goes into the [archive](/guide/dispatches/), so you can catch up on anything you missed."
     },
     {
       "type": "p",
@@ -42,7 +42,7 @@
     },
     {
       "type": "p",
-      "text": "The first issue of the year usually comes out between late February and April. After that, issues come every few weeks, and more often from mid-July as the burn gets close. Camp publishes the whole year's deadlines in February; see [The camp year](/guide/the-camp-year/)."
+      "text": "The first issue of the year has come out between late February and April. After that, expect about one a month, and often one a week in the last month or so before the burn. Camp publishes the whole year's deadlines in February: see [The camp year](/guide/the-camp-year/)."
     },
     {
       "type": "h3",
@@ -50,17 +50,18 @@
     },
     {
       "type": "p",
-      "text": "Most issues have a list of upcoming dates, plus whatever needs doing now:"
+      "text": "Most issues have a list of upcoming dates, plus whatever needs doing now, such as:"
     },
     {
       "type": "list",
       "items": [
-        "tickets, and Stewards Sale requests through camp",
+        "tickets, including Stewards Sale requests through camp",
         "Intent to Camp and new-camper applications",
         "space requests for RVs, trailers and extra space",
         "shifts and dues",
         "orientation",
-        "Supper Club (campers who take turns cooking dinner for their group, with help from the [Love Kitchen](/guide/love-kitchen/)) and, in years camp offers it, the water service",
+        "Supper Club, where campers take turns cooking dinner for their club in the [Love Kitchen](/guide/love-kitchen/)",
+        "the water service, in years camp offers it",
         "calls for volunteers and leaders"
       ]
     },
@@ -70,7 +71,7 @@
     },
     {
       "type": "p",
-      "text": "The last issue before the burn, about a week before the event, is the arrival instructions: where to park, how to check in, and how leaving and strike (taking camp down at the end) work. Every camper must read it before driving out. See [Arriving](/guide/arriving/)."
+      "text": "The last issue before the burn, about a week before the event, is the arrival instructions: where to park, how to check in, and how leaving and strike (taking camp down) work. Every camper must read it before driving out. See [Arriving](/guide/arriving/)."
     },
     {
       "type": "h3",
@@ -91,32 +92,32 @@
     },
     {
       "type": "p",
-      "text": "Once camp leadership heads to the playa (the desert where Black Rock City is built) for build week, they can't answer email or other messages until after the burn. Get your questions in before build week starts."
+      "text": "Once camp leadership heads to the **playa** (the open desert where Burning Man happens) for build week, they can't answer email or other messages. Get your questions in before then."
     },
     {
       "type": "p",
-      "text": "Before you go, find a friend or two in camp you can solve problems with while leadership can't be reached. It's radical self-reliance, one of Burning Man's principles, in action."
+      "text": "Before you go, find a friend or two in camp you can solve problems with while leadership is out of reach. It's radical self-reliance in action!"
     },
     {
       "type": "p",
-      "text": "[Whether anyone reads camp email during build and the burn, and who to contact if something is urgent]"
+      "text": "[Whether anyone reads camp email during build week and the burn, and who to contact if something is urgent]"
     },
     {
       "type": "h3",
-      "text": "On playa"
+      "text": "On the playa"
     },
     {
       "type": "p",
-      "text": "Ask in person. The Camp Mayor, the camper in charge of camp on that shift, is at the teahouse and answers questions. Camp leads and pod leads can help too."
+      "text": "Ask in person. The Camp Mayor, at the Teahouse, is in charge of camp and answers questions. Camp leads and pod leads can help too."
     },
     {
       "type": "list",
       "items": [
-        "Announcements come at the all-camp meeting on the Monday of burn week. See [Orientation](/guide/orientation/).",
-        "Before severe weather, leadership warns everyone hours ahead and gathers camp in the teahouse.",
-        "If roads or gates close, leadership gives updates at 10am and 5pm.",
-        "BMIR, the event's radio station on 94.5 FM, carries announcements and storm and emergency updates.",
-        "In an emergency, the camp radio in the teahouse reaches BRC 911, Black Rock City's emergency line. Emergency and camp information is in the [member app](members:info)."
+        "Everyone comes to the all-camp meeting on the Monday of burn week (in 2026, at noon), where camp shares its news. See [Orientation](/guide/orientation/#on-playa).",
+        "Before a storm, leadership warns everyone hours ahead and gathers camp in the Teahouse. See [Severe weather](/guide/health-and-access/#weather).",
+        "If the roads and gates close, leadership gathers everyone for updates twice a day (in 2026, at 10am and 5pm).",
+        "BMIR, the event's radio station on 94.5 FM, carries announcements and updates during storms and emergencies.",
+        "In an emergency, the radio in the Teahouse reaches BRC 911, Black Rock City's emergency line. The member app's [emergency info](members:info) has the rest."
       ]
     },
     {
@@ -127,11 +128,11 @@
     {
       "type": "list",
       "items": [
-        "**Most things:** your pod lead is your first contact, from shifts to placement.",
+        "**Most things:** your pod lead, from shifts to where you'll camp.",
         "**General questions,** and trouble with shift sign-up or dues: [{email.info}](mail:info). For shifts, put SHIFTS in the subject line.",
-        "**The Community Care Team** (consent, harm, safety, feeling unsafe): [{email.care}](mail:care).",
-        "**A concern about someone or something in camp:** go to your sponsor, then your pod lead, then camp leadership. Anything for the Community Care Team goes straight to them.",
-        "**Everything else** has its own contact. See [Contacts](/guide/contacts/)."
+        "**Assault, misconduct, consent, harm or safety:** straight to the Community Care Team, at [{email.care}](mail:care).",
+        "**Any other concern about someone or something in camp:** your sponsor, then your pod lead, then camp leadership.",
+        "**Everything else:** see [Contacts](/guide/contacts/)."
       ]
     },
     {
@@ -149,7 +150,7 @@
     },
     {
       "type": "p",
-      "text": "Supper Clubs usually set up their own Signal chat to plan before the event. [Whether camp has a camp-wide group chat]"
+      "text": "Each Supper Club usually sets up its own Signal chat to plan before the event. [Whether camp has a camp-wide group chat]"
     },
     {
       "type": "h2",
@@ -158,7 +159,7 @@
     },
     {
       "type": "p",
-      "text": "Camp's Communications Team looks after the newsletter, the website, social media, orientation and welcoming new campers. Its work is split across a few roles, from writing the newsletter to looking after new campers. It takes about an hour or two a month in the quiet season, and an hour or two a week near the burn. If you'd like to help, see [Roles](/guide/roles/)."
+      "text": "Camp's Communications Team looks after the newsletter, the website, social media, orientation and new campers. In 2026, camp started splitting the team lead's work into a few roles, from making the newsletter to welcoming new campers. It takes an hour or two a month in the quiet season, and an hour or two a week as the burn gets close. Want to help? See [Roles](/guide/roles/)."
     }
   ],
   "related": ["contacts", "the-camp-year", "orientation"]

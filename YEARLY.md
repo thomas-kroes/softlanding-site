@@ -28,13 +28,13 @@ Leadership decides these. They don't change unless leadership changes them.
 | Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member app: Season settings → deadlines |
 | Refunds | Full refund on request until **August 10**, the same day as the deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
 | Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
-| Strike | What strike earns and when it runs are set each year (see below). The Guide and site only say it's set each year and shown at sign-up | Dec 2026 | Guide: Build and strike; member app |
+| Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below) | Dec 2026 | Guide: Build and strike, Dues, The camp year; `/camp-with-us/`; home page; member app |
 | Joining | Every new camper comes in with a sponsor already in camp. Camp leadership or the pod lead approves | Dec 2026 | Guide: Joining; `/camp-with-us/`; member app: application |
 | Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
 | Raising a concern | Any assault or misconduct (sexual or otherwise), and anything about consent, harm or safety, goes straight to the Community Care Team (care@campsoftlanding.co). Everything else: sponsor, then pod lead, then camp leadership. On the playa, camp leadership points people to the team | Dec 2026 | Guide: Community care, Contacts, Health and access, New to Burning Man |
 | Reduced dues and refunds | Ask by email, at info@campsoftlanding.co | Dec 2026 | Guide: Dues, Contacts |
 | Kids | Welcome, but parents tell camp first, at info@. Under 10 free; 10–15 a flat $50; 12–15 also one shift; 16 and over full dues and shifts. Burning Man's own rules for under-18s apply | Dec 2026 (the leadership agenda still listed it as a proposal: confirm it's final) | Guide: Dues → Kids, Health and access; `/camp-with-us/` FAQ |
-| Alcohol | Not a high-alcohol camp. Drinking in camp is fine with respect for people who don't; come to shifts and strike sober; nothing that alters you before a storm | Dec 2026 | Guide: Community care → Alcohol, New to Burning Man |
+| Alcohol | Not a high-alcohol camp. Drinking in camp is fine, with respect for people who'd rather not be around much of it. Nothing that alters you before a storm | Dec 2026 | Guide: Community care → Alcohol, New to Burning Man |
 | Toilets | Camp has none of its own; Burning Man's porta-potties are always close. Emergency toilets for storms | Dec 2026 | Guide: Shared spaces → Toilets, Health and access → Severe weather |
 | Teahouse days | Open 24/7, Sunday to Sunday | Dec 2026 | Home page; `/teahouse/`; Guide: What Soft Landing is, Serving tea, The camp year |
 | Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up | Dec 2026 | Guide: Water; member app: Season settings → services |
@@ -128,9 +128,12 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 
 ## Pods
 
-The site lists nine pods, and the 2026 app has ten.
-- **The app has two the site doesn't:** Crystal Sparkle (the Love Kitchen pod, renamed in August 2026) and Just One More.
-- **TO FIX:** confirm the 2027 list, get a one-line description from each pod, and move the list into `site.json`.
+The site lists ten pods: the nine on the 2026 slides (with Crystal Sparkle, the Love Kitchen pod
+renamed in August 2026), plus Just One More, which is in the 2026 app and shift roster but not on
+the slides.
+- **TO FIX:** confirm the 2027 list, and whether Just One More still camps with us. Get a one-line
+  description from each pod, and move the list into `site.json`. Today it's written out twice: in
+  Guide: Pods and in `src/pages/camp-with-us.js`.
 
 ## Questions for leadership from the Guide
 
@@ -152,17 +155,25 @@ every year.
   everyone)? And is mid-March the standing date (it was June 30 in 2025)?
 - **Stewards Sale places.** Does camp get an allocation every year, or was 2026 a one-off?
 - **Who checks arrivals in and places them:** the 2026 slides say the Camp Mayor; the 2026
-  arrival instructions say a Camp Lead with the arrival clipboard. The Guide says the Mayor.
-  (Guide: Arriving and leaving)
-- **Kitchen spray bottles.** Guide: Camp jobs (sous chef) says a quarter cup of soap per bottle;
-  the 2025 kitchen volunteer sheet says 5 drops. Check which is right.
-- **Brewing.** Guide: Serving tea sums up the five steps from the 2019 Teahouse training doc.
-  Check it against this year's training.
-- **Palenque Norte days.** The site follows each year's program: 2026 had two Monday talks, so
-  it says Monday to Friday. Crew shifts, the slides and the speaker schedule say Tuesday to
-  Friday. Decide which the crew pages should say.
+  arrival instructions say a Camp Lead with the arrival clipboard. The Guide says "whoever is
+  checking people in, our Champion of the Clipboard", and lists welcoming arrivals among the Camp
+  Mayor's jobs. (Guide: Arriving and leaving, Camp jobs)
+- **Who approves new campers.** `/camp-with-us/` says camp says yes, then the pod (the app's
+  order); Guide: Joining and Settled policy say "camp leadership or the pod lead". Which is it?
+- **Coming to shifts sober.** The 2026 policy doc ends with an unfinished note to add guidance
+  such as "show up sober". The Guide doesn't ask it. Should it? (Guide: Consent and community care
+  → Alcohol, New to Burning Man)
+- **Missed strike shifts.** The 2026 policy doc gives a penalty for missing a strike shift, written
+  for the years strike counted as shifts. Strike is voluntary after the Sunday now, so the Guide
+  gives none. Retire the penalty, or say what happens instead. (Guide: Build and strike)
+- **When the Teahouse comes down.** The Guide says the Sunday in 2026, following the slides; another
+  2026 camp document says the Monday. Confirm each year. (Guide: Serving tea, Arriving and leaving)
+- **Palenque Norte days.** The Guide says the talks and crew shifts run Tuesday to Friday (crew
+  shifts, the slides, the speaker schedule) and notes 2026's two Monday talks; the program page
+  shows each year's real days. Check the crew days each year.
 - **Times known only from 2026:** kitchen shift hours (3–9pm), on-playa trainings, shower
-  training (2026: Sunday 5pm and 6pm, Monday 2pm), the all-camp meeting (11am to 1pm over the years).
+  training (2026: Sunday 5pm and 6pm, Monday 2pm), Teahouse training (2026: Sunday 9pm, Monday
+  1pm, make-ups at noon Tuesday to Friday), the all-camp meeting (11am to 1pm over the years).
 - **Water service priority.** 2026 gave Burner Express riders, carpoolers and people from far away
   priority. Again in 2027? (Guide: Water, What to bring, Getting there)
 - **RV generators.** Is an RV's built-in generator an exception to the no-generator rule? (Guide:
@@ -173,8 +184,6 @@ every year.
 - **Guests.** Do camp's agreements apply to guests beyond the recording-glasses ban? (Guide:
   Consent and community care)
 - **Gear storage.** Does camp store campers' own gear? (Guide: Build and strike, Who to ask)
-- **"Ask for a camp host."** The site and Guide tell visitors to ask for one at the Teahouse; no
-  source mentions the role. Confirm it, or reword.
 - **During the burn:** is care@ read on playa? (Guide: Community care, Contacts.) And is there a
   debrief survey every year? (2026: yes, anonymous, Sep 20 to Oct 2.)
 - **Refunds:** how the money comes back, and how long it takes (Guide: Dues). In 2026 the strike
@@ -197,4 +206,7 @@ These are one-off fixes rather than yearly updates.
   - the talent show
   - harm-reduction volunteers
   - the debrief survey
+- **The CSL Orientation deck** (the orientation guidelines new campers read before applying)
+  predates 2026 and disagrees with the Guide in places, such as parking. **TO FIX:** update it
+  from the Guide, or retire it in favor of the Guide.
 - **Community care.** One ladder for raising concerns (see Settled policy) replaces the three different orders in the 2026 slides, the orientation deck and the teahouse sheets.

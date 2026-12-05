@@ -2,50 +2,49 @@
   "slug": "serving-tea",
   "title": "Serving in the Teahouse",
   "nav": "Serving tea",
-  "summary": "What a Teahouse shift is like, the server, runner and backup roles, the training to do at home and on playa, and how to look after guests.",
-  "lede": "The Full Circle Teahouse is the backbone of Soft Landing, and every cup in it is poured by a camper on shift. This page covers what a shift is like and how to get ready for one.",
+  "summary": "What a Teahouse shift is like, how we serve tea, and the training to do before your first shift.",
+  "lede": "The Full Circle Teahouse is the backbone of Soft Landing, and every cup in it is poured by a camper on shift. Most of camp's shifts are here, so chances are you'll pour a few.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Open", "24 hours a day through the event. In 2026, from the Sunday it opened to the following Sunday morning"],
-        ["Shifts", "Six hours: 6 AM to noon, noon to 6 PM, 6 PM to midnight, midnight to 6 AM"],
+        ["Open", "24/7, Sunday to Sunday"],
+        ["Shifts", "Six hours: midnight to 6am, 6am to noon, noon to 6pm, 6pm to midnight"],
         ["Roles", "Server (front of house), runner (back of house), backup"],
-        ["Training", "About 20 minutes at home, then one session at camp before your first shift"],
+        ["Training", "About 20 minutes at home, then one session on the playa before your first shift"],
         ["Sign up", "In the member app, by {dues.deadline}"]
       ]
     },
     { "type": "h2", "text": "What the Teahouse is", "id": "what-it-is" },
-    { "type": "p", "text": "The Full Circle Teahouse is one of camp's main gifts to the playa (the dry lakebed where Burning Man happens): tea served around the clock in the Gong Fu Cha style, a traditional Chinese way of preparing tea, along with nourishing herbal blends. Camp takes pride in doing it properly." },
-    { "type": "p", "text": "It serves day and night through the event: in 2026, from the Sunday the event opened until the following Sunday morning. It's also camp's front door and refuge: campers check in there when they arrive, late arrivals sleep there, and everyone gathers there in bad weather." },
-    { "type": "p", "text": "For the Teahouse as guests see it, and its story, read the [Teahouse page](/teahouse/)." },
+    { "type": "p", "text": "The Full Circle Teahouse is one of camp's two big gifts to the playa (the dry lakebed where Burning Man happens), along with the Palenque Norte talks. We serve tea around the clock in the gong fu cha style, a Chinese way of “making tea with skill”, along with nourishing herbal blends, and we take pride in doing it properly." },
+    { "type": "p", "text": "It's also camp's front door and shelter. Campers check in there when they arrive, late arrivals sleep there, and everyone gathers there when a storm is coming." },
+    { "type": "p", "text": "For the Teahouse as guests see it, read the [Teahouse page](/teahouse/)." },
     { "type": "h2", "text": "A shift in the Teahouse", "id": "shift" },
-    { "type": "p", "text": "Teahouse shifts are six hours long: 6 AM to noon, noon to 6 PM, 6 PM to midnight, or midnight to 6 AM. You're there for the whole shift; shifts can't be split." },
-    { "type": "p", "text": "Each shift has servers, runners and a backup. In 2026 each shift had three servers, two runners, one seat that did both, and a backup. Busy times need 7 to 8 people; slower times need 3 to 5." },
+    { "type": "p", "text": "Shifts are six hours: midnight to 6am, 6am to noon, noon to 6pm, or 6pm to midnight. You're there for the whole shift, and shifts can't be split." },
+    { "type": "p", "text": "Busy times need 7 or 8 people on a shift, quieter times 3 to 5. In 2026 each shift had seats for three servers, two runners, one person doing both, and a backup." },
     {
       "type": "table",
       "head": ["Role", "Where", "What you do"],
       "rows": [
         ["Server", "Front of house", "Serve tea and talk with guests"],
         ["Runner", "Back of house", "Wash cups and teapots, refill the tea and herb jars, carry water, tidy, keep the servers stocked"],
-        ["Backup", "On call", "Cover anyone who doesn't show up"]
+        ["Backup", "On call", "Cover anyone who doesn't show up, and stay flexible for the whole shift"]
       ]
     },
-    { "type": "p", "text": "Backup seats open only once every other seat is full. Whatever your role, know its duties before your shift starts." },
-    { "type": "p", "text": "On playa, the Camp Mayor on shift is in charge of camp and the Teahouse, and trains servers. Find them if you need help during your shift. [Whether a Teahouse lead also runs the Teahouse this year, and what they do]" },
+    { "type": "p", "text": "Backup seats open only once every other seat is full. Whatever your role, know what it involves before your shift starts." },
+    { "type": "p", "text": "The Camp Mayor on shift is in charge of camp and the Teahouse, and trains new servers. Find them if you need help. In 2026 the on-playa Teahouse lead shift became part of the Camp Mayor's job." },
     { "type": "h2", "text": "How we serve tea", "id": "how-we-serve" },
-    { "type": "p", "text": "Tea is served in the Gong Fu Cha style, with herbal blends alongside. The training doc is the complete guide to how camp does it, and two diagrams show the serving station (front of house) and the tea kitchen (back of house)." },
-    { "type": "p", "text": "In short, from the training doc:" },
+    { "type": "p", "text": "The training doc is the full guide to how we make tea, and two diagrams show the serving station (front of house) and the tea kitchen (back of house). Here are its five steps of service, in short:" },
     {
       "type": "steps",
       "items": [
         "Wash your hands.",
-        "Make two pots: at least one caffeinated puer in a clay pot, and one caffeine-free herbal blend in a glass pot. Use a heaping scoop of dry tea, and break tea cakes apart with a tea pick, not your fingers.",
-        "Set the tray: each pot with its glass pitcher, clean cups, a thermos of hot water, and a tray for used cups.",
-        "Steep for 10 seconds to a minute, pour into the pitcher, then into the cups, so everyone drinks the same steeping. Pour away the first steeping of aged puer: it's a rinse. Offer each guest puer or herbal, keep cups full, and refresh the pot when the flavour fades.",
-        "Clean up: compost the leaves, and wash glass and cups with soap, then bleach, then rinse and dry. Clay pots get water only."
+        "Prepare your pots: always at least one caffeinated puer, in a clay pot, and one caffeine-free herbal tea, in a glass pot. Use a heaping scoop of dry tea. Break up tea cakes with a tea pick, and touch the leaves as little as you can. Deep Heaven, a strong sedative blend, is served only when someone asks for it.",
+        "Set up your tray: the pots, a glass pitcher beside each one, plenty of clean cups, at least one thermos of hot water, and a service tray for dirty cups. Keep clean and dirty cups apart.",
+        "Steep the tea and taste as you go: try 10 seconds, try a minute. Pour each steeping into the pitcher, then into the cups, so everyone drinks the same steeping. Always pour away the first steeping of an aged puer, which rinses the tea. Keep the tea hot and tasty and the cups full, offer each guest puer or herbal, and refresh the pot when the flavor fades.",
+        "Clean up: compost the used tea. Wash glass pots, pitchers and cups with soap, then bleach, then a rinse, and dry them. Clay pots get water only, because the clay soaks up soap and bleach."
       ]
     },
     { "type": "h2", "text": "Training", "id": "training" },
@@ -54,72 +53,72 @@
     {
       "type": "list",
       "items": [
-        "The training doc: the complete guide to how camp serves tea. A must-read, about 10 minutes.",
+        "The training doc: the full guide to how we serve tea. A must-read, about 10 minutes.",
         "The front of house diagram, of the serving station. About 2 minutes.",
         "The back of house diagram, of the tea kitchen. About 2 minutes.",
-        "Six one-minute videos on the tea tradition: the pitcher, the ceremony, awakening the tea, purpose (to taste, not just to drink), shu puer, and discipline."
+        "Six one-minute videos on the tea tradition: the pitcher, the ceremony, awakening the tea, purpose (to taste tea, not just drink it), shu puer, and discipline."
       ]
     },
-    { "type": "action", "text": "Open the training materials", "href": "members:welcome", "note": "About 20 minutes. Save them for offline use before you travel." },
-    { "type": "h3", "text": "On playa" },
-    { "type": "p", "text": "Then do the tea training on playa before your first shift. In 2026 the main session was at 1 PM on the Monday of burn week (the week of the event), right after the all-camp meeting, with make-up sessions at noon, Tuesday to Friday." },
-    { "type": "yearly", "text": "Training times are set each year and listed in the on-playa calendar in the [member app](members:welcome)." },
+    { "type": "action", "text": "Open the training materials", "href": "members:welcome", "note": "About 20 minutes. There's often no internet in the Teahouse at 3am, so read and watch them before you travel, or save them for offline." },
+    { "type": "h3", "text": "On the playa" },
+    { "type": "p", "text": "Then come to tea training on the playa before your first shift. In 2026 the main session was at 1pm on the Monday of burn week (the week of the event), right after the all-camp meeting. There were make-up sessions at noon, Tuesday to Friday, and an early one on the Sunday at 9pm for anyone already there." },
+    { "type": "yearly", "text": "Training times change each year. They're on the on-playa calendar in the [member app](members:welcome)." },
     { "type": "h2", "text": "Signing up", "id": "signing-up" },
     {
       "type": "list",
       "items": [
-        "Sign up for shifts in the [member app](members:schedule) by {dues.deadline}, the same day your dues are due.",
-        "Don't take a shift that starts within 24 hours of your arrival, or the same shift as the people in your car. Travel delays leave your shift-mates stranded.",
+        "Sign up in the [member app](members:schedule) by {dues.deadline}, the same day your dues are due.",
+        "Don't take a shift that starts within 24 hours of your arrival, or the same shift as the people in your car. Travel delays are common, and you'd leave your shift-mates stranded.",
         "One seat per person per shift.",
-        "If you can't make a shift, cancel it in [your shifts](members:me) the moment you know.",
-        "Before your shift: get trained, set a reminder, and don't miss it."
+        "Can't make a shift? Cancel it in [your shifts](members:me) the moment you know.",
+        "Before your shift: get trained, set a reminder, and don't miss it!"
       ]
     },
     { "type": "yearly", "text": "Some shifts earn a premium and count for more. The member app shows which when you sign up." },
-    { "type": "p", "text": "Questions about shifts: ask your pod lead, or write to {email.info} with SHIFTS in the subject line. More on how shifts work is on [Shifts](/guide/shifts/)." },
+    { "type": "p", "text": "Questions about shifts? Ask your pod lead, or write to {email.info} with SHIFTS in the subject line. More on how shifts work is on [Shifts](/guide/shifts/)." },
     { "type": "h2", "text": "Looking after guests", "id": "guests" },
-    { "type": "p", "text": "The Teahouse is a refuge. As a server you serve tea and talk with guests: you share tea and empathy." },
+    { "type": "p", "text": "The Teahouse offers tea, a listening ear and space for conversation. As a server, you share tea and empathy with guests." },
     {
       "type": "list",
       "items": [
-        "Consent applies here as everywhere in camp. Ask before you photograph anyone, and ask before joining a conversation, especially a heavy or private one.",
-        "Recording glasses (Meta and similar) aren't allowed in camp, for campers or guests. Anyone wearing them is asked to put them away.",
-        "The house agreements guests are asked to follow are on the [Teahouse page](/teahouse/).",
-        "If a guest is struggling: [What a server does when a guest needs more than tea, and who to find]"
+        "Consent applies here as everywhere in camp. Ask before you join a conversation, especially a heavy or private one, and ask before you photograph anyone.",
+        "Recording glasses (Meta and similar) aren't allowed in camp, for campers or guests. Anyone wearing them is kindly asked to put them away in their bag.",
+        "The house agreements we ask guests to follow are on the [Teahouse page](/teahouse/).",
+        "If a guest needs more than tea, find the Camp Mayor on shift. For heat illness, see [Health and access](/guide/health-and-access/#heat); for an emergency, use the radio (below)."
       ]
     },
-    { "type": "p", "text": "Anything for the Community Care Team (consent, harm, safety, or someone feeling unsafe) goes straight to them at {email.care}. See [Community care](/guide/community-care/)." },
+    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. On the playa, talk to camp leadership ({campLeads}), who will point you in the right direction. See [Community care](/guide/community-care/#raise)." },
     { "type": "h2", "text": "Rugs and caring for the Teahouse", "id": "rugs" },
-    { "type": "p", "text": "Runners keep the Teahouse tidy through every shift. The Teahouse has its own water: camp's water cubes, grey-water cubes and the Evapotron (camp's grey water evaporator) serve it alone." },
-    { "type": "p", "text": "Its floor is a patchwork of rugs. When the Teahouse moved into a new, larger structure in 2025, camp asked campers to bring rugs. If it asks again: smaller is better (5 by 7 feet or less), sourced free or nearly free, reasonably clean and not shedding MOOP (matter out of place: litter of any kind). If you'd happily sit on it, it's right. Try not to spend money on one. [Whether the Teahouse needs rugs this year]" },
-    { "type": "p", "text": "At strike, when camp comes down at the end of the event, the Teahouse comes down too. When strike runs is set each year and shown in the [member app](members:strike)." },
+    { "type": "p", "text": "Runners keep the Teahouse tidy through every shift. The Teahouse also has its own water: camp's water cubes, grey-water cubes and the Evapotron (camp's grey-water evaporator) are for the Teahouse only. See [Water](/guide/water/#evapotron)." },
+    { "type": "p", "text": "The floor is a patchwork of rugs. In 2025, when the Teahouse moved into a new, bigger structure, camp asked campers to bring rugs: ideally 5 by 7 feet or smaller, found free or nearly free, reasonably clean and not shedding. If you'd happily sit on it, it's right. Try not to spend money on one. [Whether the Teahouse needs rugs this year]" },
+    { "type": "p", "text": "At strike, the Teahouse comes down too. In 2026 that was the Sunday, the day of the Temple Burn, when everyone helps take camp down. See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "If there's an emergency", "id": "emergency" },
-    { "type": "p", "text": "The Teahouse has an emergency radio that reaches BRC 911 (Black Rock City's emergency dispatch) directly. It's for emergencies only." },
+    { "type": "p", "text": "The Teahouse has an emergency radio that reaches BRC 911 (Black Rock City's emergency dispatch) directly. It's for emergencies only, and it stays in the Teahouse." },
     {
       "type": "steps",
       "items": [
         "Listen first, and never talk over anyone.",
-        "Press and hold the side button, wait a second, then speak slowly, with your mouth a hand's width from the radio.",
-        "Say: 'BRC 911, this is Camp Soft Landing at (camp's address). We have a (medical emergency, fire, or whatever it is). We need (what you need). Over.'",
-        "If nobody answers within 30 seconds, say it again. Then stay by the radio and answer their questions."
+        "Press and hold the side button, wait a second, then speak slowly and clearly, with your mouth a hand's width from the radio.",
+        "Say, word for word: “BRC 911, this is Camp Soft Landing at (camp's address). We have a (medical emergency, fire, or whatever it is). We need (what you need). Over.”",
+        "Let go of the button and wait. If nobody answers within 30 seconds, say it again. Then stay by the radio and answer their questions."
       ]
     },
     {
       "type": "list",
       "items": [
-        "Keep it short and in plain words, with no codes.",
-        "Never give full names or private medical details: anyone can hear.",
-        "Say 'Copy' to acknowledge, and 'Over' when you've finished.",
+        "Keep it short, in plain words, with no codes.",
+        "Anyone can hear you, so never give full names or private medical details.",
+        "Say “Copy” to acknowledge, and “Over” when you've finished.",
         "Don't change the channel, switch the radio off or take it out of the Teahouse."
       ]
     },
-    { "type": "p", "text": "If the radio fails, send two runners to Rangers HQ (the base of Burning Man's volunteer Rangers), or flag down anyone with a radio. If you call by phone, say 'Burning Man, outside Gerlach, Nevada'. More on emergencies is on [Health and access](/guide/health-and-access/)." },
+    { "type": "p", "text": "If the radio fails, send two people to Rangers HQ, the base of Burning Man's volunteer Rangers (in 2026, straight down our street at Esplanade & 6:30), or flag down anyone with a radio. If you call by phone, say “Burning Man, outside Gerlach, Nevada”. More on emergencies is on [Health and access](/guide/health-and-access/#emergency)." },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
         ["What if I can't make my shift?", "Cancel it in [your shifts](members:me) the moment you know."],
-        ["Who do I ask about the Teahouse?", "On playa, the Camp Mayor on shift. Before the event, [Teahouse address]. Questions about shifts go to {email.info}."]
+        ["Who do I ask about the Teahouse?", "On the playa, the Camp Mayor on shift. Before the event, [Teahouse address]. Questions about shifts go to {email.info}."]
       ]
     }
   ],

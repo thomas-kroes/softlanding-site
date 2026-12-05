@@ -1,26 +1,26 @@
 {
   "title": "Guide",
   "heading": "How camp works, from hello to strike.",
-  "lede": "Everything you need to camp with Soft Landing, from your first question to the last tent pole at strike. The Guide explains how things work; the member app is where you apply, choose shifts and pay dues.",
+  "lede": "Everything you need to camp with Soft Landing, from your first question to the last tent pole at strike. The Guide explains how camp works. The member app is where you apply, choose shifts and pay dues.",
   "checked": "December 2026",
   "now": {
     "off-season": {
-      "text": "It's the off-season. Applications for {campYear} open in {applications.opens}, and the year's deadlines are published every February. A good time to read up on how joining works and what camp asks of you.",
+      "text": "It's the off-season. Applications for {campYear} open in {applications.opens}, and camp publishes the year's deadlines in February. It's a good time to read up on how joining works and what camp asks of you.",
       "pages": ["joining", "the-camp-year", "dues"]
     },
     "applications-open": {
-      "text": "Applications for {campYear} are open until {applications.closes}. New campers need a sponsor; returning campers confirm in the member app. Shifts and dues are due by {dues.deadline}.",
+      "text": "Applications for {campYear} are open until {applications.closes}. New campers need a sponsor, and everyone signs up in the member app. Choose your shifts and pay your dues by {dues.deadline}.",
       "pages": ["joining", "shifts", "dues"]
     },
     "burn-is-near": {
-      "text": "The burn is close. Check your shifts and arrival in the member app, come to your pod's orientation, and pack.",
+      "text": "The burn is close! Check your shifts and arrival dates in the member app, come to your pod's orientation, and start packing.",
       "pages": ["orientation", "what-to-bring", "arriving"]
     }
   },
   "paths": [
     {
       "title": "Curious about camping with us",
-      "text": "What we are, what we ask, and whether it's for you.",
+      "text": "Who we are, what we ask, and whether camp is for you.",
       "pages": ["what-soft-landing-is", "shifts", "dues", "community-care", "joining"]
     },
     {
@@ -30,12 +30,12 @@
     },
     {
       "title": "Coming to camp",
-      "text": "You're in. Here's how to get ready and what to expect.",
+      "text": "You're in! How to get ready, and what to expect.",
       "pages": ["new-to-burning-man", "orientation", "what-to-bring", "arriving", "water", "love-kitchen"]
     },
     {
       "title": "Leading a pod",
-      "text": "How pods work, space and layouts, and looking after people.",
+      "text": "How pods work, planning your pod's space, and looking after your people.",
       "pages": ["pods", "how-camp-runs", "your-space", "community-care"]
     }
   ],
@@ -55,7 +55,7 @@
     {
       "key": "what-you-give",
       "title": "What you give",
-      "intro": "Shifts and dues, the jobs that keep camp going, serving tea and talks, and building and striking camp.",
+      "intro": "Shifts and dues, the jobs that keep camp going, serving tea, crewing the talks, and building and striking camp.",
       "pages": ["shifts", "dues", "roles", "serving-tea", "palenque-norte-crew", "build-and-strike"]
     },
     {
@@ -78,17 +78,17 @@
       "also": [
         {
           "title": "Raise a concern",
-          "summary": "If someone has made you uncomfortable or crossed a line: who to tell, and what happens next.",
+          "summary": "Someone made you uncomfortable, or something else is wrong? Who to tell, and what happens next.",
           "to": "/guide/community-care/#raise"
         },
         {
           "title": "In an emergency",
-          "summary": "What to do on the playa when someone needs help now.",
+          "summary": "What to do on the playa when someone needs help right now.",
           "to": "/guide/health-and-access/#emergency"
         },
         {
           "title": "Past newsletters",
-          "summary": "Old issues of Dusty dispatches, the camp newsletter, kept as a record.",
+          "summary": "Past issues of Dusty dispatches, the camp newsletter.",
           "to": "/guide/dispatches/"
         }
       ]

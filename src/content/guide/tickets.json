@@ -2,8 +2,8 @@
   "slug": "tickets",
   "title": "Burning Man tickets",
   "nav": "Tickets",
-  "summary": "Camp doesn't sell tickets of its own. How Burning Man's sales usually work, what camp can sometimes help with, and how to ask.",
-  "lede": "Being a Soft Landing camper doesn't come with a ticket. You buy your own from Burning Man. This page explains how that usually works, and the few ways camp can sometimes help.",
+  "summary": "Camp doesn't sell tickets. How Burning Man's sales usually work, and the few ways camp can sometimes help.",
+  "lede": "Camping with Soft Landing doesn't come with a ticket: you buy your own from Burning Man. Here's how that usually works, and the few ways camp can sometimes help.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -11,8 +11,8 @@
       "type": "facts",
       "rows": [
         ["Who sells tickets", "Burning Man, not camp"],
-        ["What you need first", "A Burner Profile, and registration before each sale"],
-        ["What camp can sometimes help with", "Stewards Sale tickets and vehicle passes, in years camp has places (in 2026, asked for by late February)"],
+        ["What you need first", "A Burner Profile, and registration for each sale"],
+        ["Where camp can sometimes help", "Stewards Sale tickets and vehicle passes (in 2026, requests were due by February 26)"],
         ["How to ask camp", "[Tickets address]"],
         ["Official dates and rules", "[Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)"]
       ]
@@ -20,7 +20,7 @@
     {
       "type": "note",
       "tone": "info",
-      "text": "Your place in camp and your ticket are separate. Being approved by camp doesn't get you a ticket, and a ticket doesn't make you a camper. You need both. See [Joining](/guide/joining/)."
+      "text": "Your place in camp and your ticket are separate, and you need both. Being accepted into camp doesn't get you a ticket, and a ticket doesn't make you a camper. See [Joining](/guide/joining/)."
     },
     {
       "type": "h2",
@@ -29,27 +29,27 @@
     },
     {
       "type": "p",
-      "text": "Most campers buy their own ticket and vehicle pass in Burning Man's own sales. Burning Man sets the dates, prices and rules each year and announces them on its site."
+      "text": "Most campers buy their own ticket and vehicle pass in Burning Man's sales. Burning Man sets the dates, prices and rules each year, so check its [ticketing page](https://burningman.org/black-rock-city/ticketing-information/) for this year's."
     },
     {
       "type": "steps",
       "items": [
-        "**Make a Burner Profile.** It's your Burning Man account, at [profiles.burningman.org](https://profiles.burningman.org/). You need one to buy in any sale.",
-        "**Register for the sale** before it opens. Registration closes before the sale starts, so don't leave it late.",
-        "**Buy when the sale opens.** Recent sales have opened at noon Pacific time. Set an alarm."
+        "**Make a Burner Profile.** It's your Burning Man account, at [profiles.burningman.org](https://profiles.burningman.org/), and you need one to buy in any sale.",
+        "**Register for the sale.** Registration closes before the sale opens, so don't leave it late.",
+        "**Buy when the sale opens.** In 2024 and 2025, the main sale opened at noon Pacific time. Set an alarm!"
       ]
     },
     {
       "type": "p",
-      "text": "Burning Man's main public sale has been in April in recent years, and its name can change. Check [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/) for this year's sales and dates, and [burningman.org](https://burningman.org) for everything else about the event."
+      "text": "In 2024 and 2025, Burning Man's main sale was in April. It was called the Main Sale in 2024 and the Tomorrow Sale in 2025, so look out for new names too."
     },
     {
       "type": "yearly",
-      "text": "Burning Man sets its sale dates each year. The camp newsletter usually flags them when they're announced."
+      "text": "Burning Man announces its sale dates each year, and the camp newsletter usually passes them on."
     },
     {
       "type": "h2",
-      "text": "What camp can sometimes help with",
+      "text": "Where camp can sometimes help",
       "id": "camp-help"
     },
     {
@@ -58,7 +58,11 @@
     },
     {
       "type": "p",
-      "text": "Camp has had a limited number of places in Burning Man's Stewards Sale, an early ticket sale held in winter. [Whether camp has Stewards Sale places for {campYear}] If you're already committed to the burn and to contributing to Soft Landing, you can ask camp for one. Send:"
+      "text": "Some years, camp gets a few places in Burning Man's Stewards Sale (once called the Directed Group Sale), an early sale that comes before the main one. [Whether camp has Stewards Sale places for {campYear}]"
+    },
+    {
+      "type": "p",
+      "text": "If you're already committed to the burn and to helping make Soft Landing happen, you can ask camp for one. Send:"
     },
     {
       "type": "list",
@@ -71,19 +75,7 @@
     },
     {
       "type": "p",
-      "text": "Send it to [Tickets address] by [DATE]. In 2026 the deadline was late February, because camp had to fill its places by then, so don't wait. Ask only for what you need: if you need one ticket, ask for one."
-    },
-    {
-      "type": "p",
-      "text": "[How camp shares out its Stewards Sale places when there are more requests than places]"
-    },
-    {
-      "type": "h3",
-      "text": "Directed Group Sale"
-    },
-    {
-      "type": "p",
-      "text": "[Whether camp gets Directed Group Sale tickets in {campYear}, who can ask for one, and how]"
+      "text": "Send it to [Tickets address] by [DATE]. Don't wait: in 2026, camp had to fill its places by February 26. And ask only for what you need. If you need one ticket, ask for one."
     },
     {
       "type": "h3",
@@ -91,7 +83,7 @@
     },
     {
       "type": "p",
-      "text": "Ask for vehicle passes in the same Stewards Sale request. Otherwise you buy them from Burning Man, like tickets. [Vehicle pass rules for campers: one per car, and whether an RV or trailer needs its own]"
+      "text": "Each vehicle you drive in needs its own vehicle pass. You can ask camp for them in the same Stewards Sale request. Otherwise, you buy them from Burning Man, like tickets."
     },
     {
       "type": "h3",
@@ -99,7 +91,7 @@
     },
     {
       "type": "p",
-      "text": "In some past years, campers who couldn't go passed their tickets and vehicle passes on through camp, to other campers and their friends, with a waiting list. If you're looking for one, or have one to pass on, write to [Tickets address]."
+      "text": "In 2024 and 2025, campers who couldn't go passed their tickets and vehicle passes on through camp, to other campers and their friends, and camp kept a waiting list. If you're looking for a ticket, or have one to pass on, write to [Tickets address]."
     },
     {
       "type": "h3",
@@ -107,7 +99,7 @@
     },
     {
       "type": "p",
-      "text": "Gates open at 12:01am on the Sunday the event starts. To arrive earlier you need an early access pass, which Burning Man calls a Setup or Special Access Pass (SAP). Camp gives early access passes to its build crew: the build lead and co-lead plan them and hand them out once you've signed up for build in the [member app](members:build). See [Build and strike](/guide/build-and-strike/)."
+      "text": "To get in before the gates open, you need an early access pass, which Burning Man calls a SAP. Camp gives them to its build crew: sign up for build in the [member app](members:build), and the build lead will confirm your arrival and send your pass. A SAP doesn't replace your ticket, so you still need a ticket and a vehicle pass. See [Build and strike](/guide/build-and-strike/) and [Arriving early](/guide/arriving/#early)."
     },
     {
       "type": "h2",
@@ -117,10 +109,10 @@
     {
       "type": "faq",
       "items": [
-        ["I'm a new camper. Can I ask camp for a Stewards Sale ticket?", "[Whether new campers who aren't approved by the Stewards Sale deadline can ask for a ticket]"],
-        ["Can I get an early access pass if I'm not on build crew?", "[How camp shares out early access passes beyond the build crew]"],
-        ["What do I bring to the gate?", "Your ticket, or its confirmation number, and your ID. See [What to bring](/guide/what-to-bring/)."],
-        ["Who do I ask?", "Ticket questions for camp go to [Tickets address]. Questions about Burning Man's own sales go to Burning Man, at [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)."]
+        ["I'm a new camper. Can I ask camp for a Stewards Sale ticket?", "[Whether new campers who haven't been accepted by the Stewards Sale deadline can ask]"],
+        ["Can I get an early access pass if I'm not on build crew?", "Build crew get theirs through camp. For everyone else, see [Arriving early](/guide/arriving/#early)."],
+        ["What do I bring to the gate?", "Your ticket (or its confirmation number), your ID, and a vehicle pass if you're driving. See [What to bring](/guide/what-to-bring/)."],
+        ["Who do I ask?", "Ticket questions for camp go to [Tickets address]. For Burning Man's own sales, see [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)."]
       ]
     }
   ],
