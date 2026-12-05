@@ -240,7 +240,7 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .ftr-base a { color: var(--foot-mut); }
 .ftr-base { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--foot-line); font-size: 14px; color: var(--foot-mut); }
 /* The 501(c)(6) statement: its own line under the copyright, on every page. */
-.ftr-legal { flex: 1 1 100%; max-width: 760px; text-wrap: pretty; }
+.ftr-legal { flex: 1 1 100%; max-width: 62em; text-wrap: pretty; }
 .ftr-legal a { color: var(--foot-fg); text-underline-offset: 3px; white-space: nowrap; }
 
 /* ---------------------------------------------------------------- forms */
