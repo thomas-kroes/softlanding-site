@@ -13,6 +13,7 @@ const loadAll = (dir) => readdirSync(new URL(`./content/${dir}/`, import.meta.ur
 export const site = load('site');
 export const donate = load('donate');
 export const story = load('story');
+export const legal = load('legal');
 export const programs = { 2026: load('program-2026') };
 
 // The Guide: the hub (sections, starting points, what's on now), one file per

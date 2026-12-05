@@ -239,6 +239,9 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .ftr-social a { text-decoration: underline; }
 .ftr-base a { color: var(--foot-mut); }
 .ftr-base { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--foot-line); font-size: 14px; color: var(--foot-mut); }
+/* The 501(c)(6) statement: its own line under the copyright, on every page. */
+.ftr-legal { flex: 1 1 100%; max-width: 760px; text-wrap: pretty; }
+.ftr-legal a { color: var(--foot-fg); text-underline-offset: 3px; white-space: nowrap; }
 
 /* ---------------------------------------------------------------- forms */
 .email-form { display: flex; flex-direction: column; gap: 10px; }
@@ -1670,6 +1673,12 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-important { border-color: var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .g-yearly { background: transparent; border: 1.5px dashed var(--line); }
 .g-note-label { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-t); }
+/* /legal/: the Guide's text styles on a plain page. */
+.legal-body { margin-top: clamp(40px, 6vw, 64px); }
+.legal-lede { margin-top: 20px; }
+.legal-notice { font-size: 18px; }
+.legal-notice strong { color: var(--fg); }
+.g-body > .legal-updated { margin-top: 3em; padding-top: 16px; border-top: 1px solid var(--line2); }
 .g-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-block: 6px; }
 .g-action .small { flex: 1 1 220px; }
 .g-faq summary { font-size: 18px; min-height: 56px; }

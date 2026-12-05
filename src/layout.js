@@ -2,7 +2,7 @@
 
 import { html, raw } from './lib/html.js';
 import { dimensions, largestImage } from './lib/img.js';
-import { site, is, membersUrl, mail } from './content.js';
+import { site, is, membersUrl, mail, legal } from './content.js';
 import { emailForm } from './parts.js';
 
 const NAV = [
@@ -100,6 +100,7 @@ ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hi
 <div class="ftr-base">
 <span>© ${year} Camp Soft Landing · <a href="/privacy/">Privacy and photos</a></span>
 <span>We value cooperation, transparency, creativity and radical self-reliance. Burning Man is a trademark of Burning Man Project.</span>
+<p class="ftr-legal">${legal.footer} <a href="/legal/">${legal.footerLink}</a></p>
 </div>
 </div>
 </footer>`;

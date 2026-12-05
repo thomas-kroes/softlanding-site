@@ -1,0 +1,46 @@
+{
+  "title": "Legal information",
+  "description": "Who Camp Soft Landing is on paper, a Nevada 501(c)(6) organization, and why money you give us is not tax-deductible as a charitable donation.",
+  "eyebrow": "Legal",
+  "heading": "The paperwork, plainly.",
+  "lede": "Behind the teahouse and the talks is a registered organization. Here is who it is, what that means for money you give us, and how to reach us.",
+  "updated": "[DATE]",
+  "footer": "Camp Soft Landing is a Nevada 501(c)(6) organization. Contributions are not tax-deductible as charitable donations.",
+  "footerLink": "Legal information",
+  "who": {
+    "title": "Who we are",
+    "facts": [
+      ["Name", "Camp Soft Landing"],
+      ["Registered legal name", "[Registered legal name, if different]"],
+      ["Kind of organization", "501(c)(6)"],
+      ["Registered in", "Las Vegas, Nevada"],
+      ["Nevada business ID", "[Nevada business ID]"],
+      ["EIN", "[EIN]"],
+      ["Formed", "[Year formed]"],
+      ["Registered agent", "[Registered agent]"],
+      ["Mailing address", "[Mailing address]"]
+    ],
+    "text": [
+      "Questions about the camp as an organization, including anything on this page, go to {email.info}.",
+      "Concerns about consent, harm or safety go to the Community Care Team at {email.care}."
+    ]
+  },
+  "money": {
+    "title": "Money you give us",
+    "notice": "Contributions, gifts and dues paid to Camp Soft Landing are **not deductible as charitable contributions** for U.S. federal income tax purposes.",
+    "text": [
+      "Camp Soft Landing is a 501(c)(6) organization, not a 501(c)(3) charity. Organizations like ours have to say so plainly, so we say it here and at the foot of every page.",
+      "[Anything our accountant asks us to add about dues]",
+      "For questions about your own taxes, please ask a tax professional."
+    ]
+  },
+  "coming": {
+    "title": "Still being written",
+    "intro": "These are on their way. Until they are here, write to {email.info} with any question.",
+    "items": [
+      ["Privacy", "A privacy policy for the camp is coming. What this website keeps about you (almost nothing) is already on [Privacy and photos](/privacy/)."],
+      ["Terms of membership", "What joining camp asks of you, and what you can expect from us. Coming soon."],
+      ["Refunds", "A full refunds policy is coming. For dues, the Guide already says when you can have one back, on [Dues](/guide/dues/#refunds)."]
+    ]
+  }
+}
