@@ -54,7 +54,6 @@ Placeholders render highlighted on the site, and `npm run placeholders` lists th
 | Privacy → Keeping it safe | `[How that copy is protected]` | The playa copy is served over plain HTTP on camp Wi-Fi (`src/session.js`, comment above `COOKIE_FLAGS`). Describe the protections (Wi-Fi password, local network only, and so on) |
 | Privacy → Photos | `[Who took the photos on this site, their credits, and the camp's photo policy.]` | Carried over from the old "Privacy and photos" page |
 | Health data → Who sees it | `[What pod leads do with printed playa handbooks after the burn]` | A rule for printed handbooks, which contain allergies and dietary notes. The terms already ask leads to destroy printed copies when they're no longer needed |
-| Terms → About | `[How the member portal asks you to agree to these terms…]` | Replace once the change in 5.2 is built. Suggested text: "When you apply, and again when you pay dues, the member portal asks you to tick a box agreeing to these terms and the privacy policy. It records which version you agreed to." |
 | Terms → About | `[Camp may ask you to sign a separate acknowledgement each year…]` | Whether camp uses a yearly assumption-of-risk or waiver form, what it covers, and when it is signed. Counsel should draft it; it doesn't belong in these terms |
 | Terms → Joining camp | `[Whether camp gives a reason when it declines an application, and whether there is an appeal]` | A leadership decision. The research brief suggests a short reason and an appeal; the draft promises neither |
 | Terms → Disagreements | `[These terms are governed by the laws of the State of Nevada… Clark County, Nevada.]` | Counsel to confirm, or to change the venue (the event is in Pershing County; Clark County is where camp is registered) |
@@ -80,12 +79,15 @@ accountant wants added about dues.
 2. **Health consent by filling a field.** The health notice says that filling in a health
    field is agreeing to its use (`/health-data/#optional`). Nevada (NRS 603A.500) and
    Washington (RCW 19.373.030) want affirmative consent obtained *before* collection, with
-   the disclosures. An optional field next to a notice is weaker than a checkbox. Build 5.1
-   and replace the sentence; until then, confirm the risk is acceptable.
+   the disclosures. An optional field next to a notice is weaker than a checkbox.
+   **Done (2026-12-05):** 5.1 is built and `/health-data/#optional` now describes the
+   checkbox.
 3. **Terms acceptance.** Today the only thing a member ticks is the principles checkbox
    (portal `src/public/season/app.js`, application form). Without 5.2 the terms are close
    to "browsewrap", which *Berman v. Freedom Financial* (9th Cir. 2022) did not enforce.
    The terms deliberately don't claim "by using this site you agree".
+   **Done (2026-12-05):** 5.2 is built; sign-up, the application and payment each ask
+   with an unticked box, and `/terms/#about` says so.
 4. **Response times.** The health notice uses 45 days, plus one 45-day extension, for rights
    requests and appeals. That is from my reading of RCW 19.373 and NRS 603A.5xx, not from
    the research brief. Confirm both statutes' periods and the appeal requirement.
@@ -190,7 +192,7 @@ accountant wants added about dues.
 | Season data: shelter, travel, build, strike, requests, services | `schema.sql` `season_shelter`, `season_travel`, `season_build_commitment`, `season_strike_commitment`, `season_request`, `season_order` |
 | Camp Wi-Fi: hashed device id, times, data used | `schema.sql` `wifi_session` (`device_hash`, bytes, times), `wifi_usage_summary` |
 | Other approved campers see display name, playa name, pod, photo, roles and shifts | `src/api-me.js` comment above `person()` (tier table); `src/core/dispatch.js` portal gate (approval required). **Depends on 5.7** |
-| Pod lead sees full name, email, phone, emergency contact, dietary and allergies, shifts, dues and strike | `src/api-handbook.js` `podHandbook` (selects `pc.dietary, pc.allergies`, emergency fields, dues); `src/api-me.js` (pod lead `private` block). See 5.3 for an inconsistency |
+| Pod lead sees full name, email, phone, emergency contact, dietary and allergies, shifts, dues and strike | `src/api-handbook.js` `podHandbook` (selects `pc.dietary, pc.allergies`, emergency fields, dues); `src/api-me.js` (pod lead `private` block and the comment above `person()`, fixed in 5.3) |
 | Health answers in the application: camp leadership only; not in exports | `API.md` (Step 1 health); `src/api-season-flow.js` (review payload includes `health_*` only for leadership, ~line 1392); `src/api-admin.js` CSV exports (no health columns) |
 | Accessibility and other special requests: leadership only | `src/api-season-flow.js` ~1400 (`caps.leadership ? …requests`), ~1626 ("Special requests need leadership") |
 | Health fields optional, and can be cleared | `steps.js` ("Optional… Both fields can be left blank"); `API.md` ("explicit empty strings clear them"); profile fields editable in `me.js` |
@@ -225,6 +227,16 @@ the payment build must do to keep these true.
 Ordered by importance. Each item names the statement it supports.
 
 ### 5.1 Health data consent (required by Nevada and Washington; supports `/health-data/#optional`)
+**Done (2026-12-05), portal branch `2027`, migration 0039.** Built as specified in every
+place listed, plus the season app's own profile form (`src/public/season/history.js`).
+The server rule is in `src/core/health-consent.js`; consent time and notice version are
+stored on `camper_season`, `camper_profile` and `person_contact`. Notes saved before the
+change are kept, shown read-only with a one-line explanation until their owner ticks the
+box or clears them. `/health-data/#optional` now describes the checkbox. Its version
+stays at 1 because the notice has not taken effect yet (`[DATE]`); raise it, and
+`HEALTH_NOTICE_VERSION` in the portal's `src/public/lib/payment-terms.js`, on the first
+change after it does.
+
 - **Where:** the step 1 "Health and accessibility" card (`src/public/season/steps.js`, the
   `card("Health and accessibility", …)` block). The profile "Contact & health" group
   (`src/public/screens/me.js` `PROFILE_GROUPS`, key `contact`: `dietary`, `allergies`). The
@@ -252,6 +264,15 @@ Ordered by importance. Each item names the statement it supports.
   fields empty." Raise the version.
 
 ### 5.2 Agreement to the terms and privacy policy (supports the `/terms/#about` placeholder)
+**Done (2026-12-05), portal branch `2027`.** One unticked box at account creation, at the
+application ("I am 18 or over, and I agree to…", the 5.10 age statement in the same
+sentence) and at payment (with the refund policy). The server refuses each without it and
+stores the time, `terms_version` and `privacy_version` on `member_account` (and on
+`camper_season` for the application, and in the payment snapshot). Existing accounts are
+not stopped at sign-in: their next application or payment asks. Asking again when a
+version changes happens at the next application or payment, not at sign-in.
+`/terms/#about` now says how the portal asks.
+
 - **Where:** account creation (`src/api-account.js` `register` and its form), the
   application (`src/public/season/app.js`, next to the principles `check(...)`), and step 5
   "Review and pay" (`steps.js` ~504–592, before "Go to secure checkout").
@@ -264,6 +285,16 @@ Ordered by importance. Each item names the statement it supports.
 - **When a version changes,** ask again at the next sign-in or payment.
 
 ### 5.3 Pod leads and dietary/allergy notes (supports `/privacy/#who-sees`, `/health-data/#who-sees`)
+**Done (2026-12-05): kept as the policies describe.** The `src/api-me.js` comment now says
+pod leads read dietary and allergy notes for members of pods they lead, and `me.js` says
+"Camp admins and your pod lead see these… Your pod lead has them in the pod handbook."
+Nothing about who can see what changed. Found while doing it: pod leads also see these
+notes on a member's Person page (`/api/person`, the pod lead `private` block), not only in
+the handbook. `/health-data/#who-sees` says the pod lead "has them in the pod's private
+playa handbook", which is true but not the only place, and `/privacy/#who-sees` says the
+same purpose. Decide whether to add "and on your profile in the portal" to both, or to
+take the notes off the Person page (`src/api-me.js` `POD_LEAD_PROFILE_FIELDS`).
+
 Three places disagree. `src/api-me.js` (comment above `person()`) says dietary and
 allergies "stay admin-only even for a pod lead". `src/api-handbook.js` `podHandbook` gives
 pod leads both for their whole pod. `src/public/screens/me.js` tells campers the "Contact &
@@ -353,8 +384,8 @@ When a mailing-list provider is chosen, turn off open and click tracking, or add
 - **Refund requests to "care@ / info@".** Settled policy (YEARLY.md) sends refunds to
   info@, so only info@ is used. care@ stays for consent, harm and safety, and is offered
   for health data requests.
-- **A clickwrap checkbox and stored versions.** Not claimed in the text, because the portal
-  doesn't do it yet; specified in 5.1 and 5.2.
+- **A clickwrap checkbox and stored versions.** Built in 5.1 and 5.2 (2026-12-05); the
+  terms and the health notice now describe them.
 - **Nevada governing law and venue.** Bracketed for counsel, as asked, not asserted.
 - **Tax wording.** Kept to `/legal/` until the 501(c)(6) question is settled (2.1).
 - **CalOPPA and Nevada 603A applicability** is uncertain in the brief. The policies meet

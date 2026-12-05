@@ -23,7 +23,7 @@
     { "type": "h2", "text": "About these terms", "id": "about" },
     { "type": "p", "text": "These terms are an agreement between you and Camp Soft Landing (\"camp\", \"we\"), the organization described on [Legal information](/legal/). They apply to everyone who applies to camp, camps with us, or uses the [member portal](members)." },
     { "type": "p", "text": "They go together with our [privacy policy](/privacy/), our [refund policy](/refunds/), the [consumer health data notice](/health-data/), and the camp agreements in the [Guide](/guide/), especially [Consent and community care](/guide/community-care/). Where these terms and the Guide differ, these terms apply." },
-    { "type": "p", "text": "[How the member portal asks you to agree to these terms: a box to tick when you apply and when you pay dues, naming the version]" },
+    { "type": "p", "text": "When you create your account, when you apply, and again when you pay dues, the member portal asks you to tick a box agreeing to these terms and the privacy policy. It records when you agreed and which version you agreed to." },
     { "type": "h3", "text": "What these terms are not" },
     {
       "type": "list",

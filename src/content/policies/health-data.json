@@ -39,7 +39,7 @@
 
     { "type": "h2", "text": "It's your choice", "id": "optional" },
     { "type": "p", "text": "Every one of these fields is optional, and you can leave any of them blank. We ask after camp has approved your application, and we don't use health information to decide on applications. If you leave a field blank, camp may not know to plan for a need, so tell us whatever would help us look after you." },
-    { "type": "p", "text": "When you fill in one of these fields, you're agreeing to us collecting and using what you write for the purposes below. You can change your mind at any time: see [Withdrawing consent](#withdraw)." },
+    { "type": "p", "text": "Before you add any health information, the portal asks you to tick a box agreeing to this notice. Leaving it unticked leaves the fields empty. You can change your mind at any time: see [Withdrawing consent](#withdraw)." },
 
     { "type": "h2", "text": "Why we ask", "id": "why" },
     {
