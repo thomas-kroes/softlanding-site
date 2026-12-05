@@ -34,10 +34,11 @@
       ]
     },
     { "type": "p", "text": "You may also tell camp leadership, your pod lead or the Community Care Team about your health directly, by email or in person. We treat that the same way." },
+    { "type": "p", "text": "All of it comes from you: from what you type into the portal, or tell someone in camp. We don't get health information about you from anyone else." },
     { "type": "p", "text": "We don't ask for anything else about your health, and we don't try to work out more than you tell us." },
 
     { "type": "h2", "text": "It's your choice", "id": "optional" },
-    { "type": "p", "text": "Every one of these fields is optional, and you can leave any of them blank. We ask after camp has approved your application, and we don't use health information to decide who can camp. If you leave a field blank, camp may not know to plan for a need, so tell us whatever would help us look after you." },
+    { "type": "p", "text": "Every one of these fields is optional, and you can leave any of them blank. We ask after camp has approved your application, and we don't use health information to decide on applications. If you leave a field blank, camp may not know to plan for a need, so tell us whatever would help us look after you." },
     { "type": "p", "text": "When you fill in one of these fields, you're agreeing to us collecting and using what you write for the purposes below. You can change your mind at any time: see [Withdrawing consent](#withdraw)." },
 
     { "type": "h2", "text": "Why we ask", "id": "why" },
@@ -111,7 +112,7 @@
     { "type": "p", "text": "Write to {email.care} or {email.info}. We'll check the request comes from you, usually by replying to the email on your account, and answer within 45 days. If we need longer, we'll tell you why within that time, and take no more than 45 days more. Asking is free." },
 
     { "type": "h2", "text": "If we say no, or you want to complain", "id": "complain" },
-    { "type": "p", "text": "If we turn down a request, we'll explain why. You can ask us to think again by replying within [N days]. Someone in camp leadership who wasn't part of the first decision will look at it, and we'll tell you the answer within [N days]." },
+    { "type": "p", "text": "If we turn down a request, we'll explain why. You can ask us to think again by replying to our answer. Someone in camp leadership who wasn't part of the first decision will look at it, and we'll tell you the decision, and why, within 45 days." },
     { "type": "p", "text": "If you're still unhappy, you can complain to the [Washington State Attorney General](https://www.atg.wa.gov/) or the [Nevada Attorney General](https://ag.nv.gov/), or to the attorney general where you live." },
 
     { "type": "h2", "text": "Changes to this notice", "id": "changes" },

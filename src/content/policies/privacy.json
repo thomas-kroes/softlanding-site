@@ -35,7 +35,7 @@
       "items": [
         "**The newsletter.** If you sign up for Dusty dispatches, your email address goes to [the mailing-list provider], which sends the newsletter for us. We use it only for the newsletter and camp news. Every email has a link to unsubscribe. Until online sign-up is switched on, the form offers to send us an email instead, and we add you by hand.",
         "**Applying to speak.** The Palenque Norte speaker application is a form run by [the speaker form provider]. We use what you send to choose and schedule speakers. If you're chosen, your name, talk, bio and photo appear in the program, as you agree with us.",
-        "**Donations.** Gifts are made on Stripe's own secure page (see [Payments](#payments)). If you ask to be thanked by name, we list your name on the [Donate](/donate/) page.",
+        "**Donations.** Gifts are made on Stripe's own secure page (see [Payments](#payments)). If you ask to be thanked by name, we may list your name on the [Donate](/donate/) page.",
         "**Email.** When you write to {email.info} or {email.care}, we keep your message so we can answer it and follow up. The camp's mailboxes are hosted by [the camp's email provider]."
       ]
     },
@@ -126,7 +126,7 @@
 
     { "type": "h2", "text": "Payments", "id": "payments" },
     { "type": "p", "text": "Dues and donations are paid on Stripe's hosted checkout, a page on Stripe's own site. You give your card or bank details to Stripe there, not to us. We never see or store your full card or bank account number." },
-    { "type": "p", "text": "Stripe shows us what we need to keep our accounts, such as your name and email, the amount and date, the kind of card or bank account and its last four digits, and Stripe's reference for the payment. Stripe emails you a receipt." },
+    { "type": "p", "text": "Stripe shows us what we need to keep our accounts, such as your name and email, the amount and date, the kind of card or bank account and its last four digits, and Stripe's reference for the payment. Stripe can email you a receipt." },
     { "type": "p", "text": "Stripe uses your payment information under its own [privacy policy](https://stripe.com/privacy), including to prevent fraud." },
 
     { "type": "h2", "text": "Cookies and local storage", "id": "cookies" },
@@ -195,7 +195,7 @@
     { "type": "p", "text": "This website isn't aimed at children. If we learn that someone under 13 has given us personal information, we'll delete it." },
 
     { "type": "h2", "text": "Keeping it safe", "id": "security" },
-    { "type": "p", "text": "We take reasonable care of your information. Online, the portal uses encrypted connections. Passwords are stored only in scrambled form. Repeated sign-in attempts are slowed down. Each person sees only what their part in camp needs, and sensitive notes are cleared after each season, as described above. You can see where you're signed in, and sign out everywhere, from the portal." },
+    { "type": "p", "text": "We take reasonable care of your information. Online, the portal uses encrypted connections. Passwords are stored only in scrambled form. Repeated sign-in attempts are slowed down. Each person sees only what their part in camp needs, and the health answers in each year's application are cleared after the season, as described above. You can see where you're signed in, and sign out everywhere, from the portal." },
     { "type": "p", "text": "During the burn, camp's copy of the portal on the playa is reached over camp's own Wi-Fi. [How that copy is protected]" },
     { "type": "p", "text": "No system is perfectly secure. If a breach exposes your personal information, we'll tell you as quickly as we reasonably can, as the law requires, and say what happened and what you can do." },
 
