@@ -58,7 +58,7 @@
       ]
     },
     { "type": "p", "text": "To slow down anyone trying to guess passwords, the portal counts sign-in attempts for a few minutes at a time, using a scrambled form of your IP address. It doesn't store the address itself." },
-    { "type": "p", "text": "The portal sends email only for your account: to check your email address and to reset your password. Camp may also write to you about your membership and the coming burn." },
+    { "type": "p", "text": "The portal sends email only about your own account and season: to check your email address, to reset your password, and to tell you when something changes on your application, your shifts or your payments, such as a decision on your application or a failed bank payment. These messages come with membership, so they can't be turned off. They say what happened and link back to the portal, and never include health or payment details. If you review applications or look after camp's money, it also sends you at most one summary a day of what is waiting for you. Camp may also write to you about your membership and the coming burn." },
 
     { "type": "h2", "text": "How we use it", "id": "use" },
     { "type": "p", "text": "We use your information to:" },
