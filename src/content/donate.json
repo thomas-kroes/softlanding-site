@@ -56,7 +56,33 @@
     "categories": [["Tea", "[x%]"], ["Water", "[x%]"], ["Fuel", "[x%]"], ["Gear storage", "[x%]"], ["Website", "[x%]"], ["Payment fees", "[x%]"]]
   },
   "thanks": "[Names of supporters who opted in, separated by dots.]",
-  "feePercent": "[3%]",
-  "checkout": "Secure checkout with [provider]: card, PayPal or [wallets]. We never see your card.",
-  "tax": "[Say plainly whether gifts are tax-deductible, and how receipts arrive.]"
+  "limitsNote": "Smallest and largest gift the form and /api/donate accept, in whole dollars.",
+  "limits": { "min": 1, "max": 10000 },
+  "feeNote": "Stripe's card fee: basisPoints 290 is 2.9%, plus fixedCents. 'Cover the fee' adds enough that the camp receives the whole gift.",
+  "fee": { "basisPoints": 290, "fixedCents": 30, "label": "2.9% + 30¢" },
+  "coverFee": "Add the card fee ({fee}) so all of my gift reaches camp",
+  "thankName": "Name to thank (optional; leave blank for the name on your card)",
+  "checkout": "You’ll pay on Stripe’s secure page, by card, Apple Pay, Google Pay or Link. We never see your card details.",
+  "disclosure": {
+    "purpose": "[One sentence on what the camp is for]"
+  },
+  "thanksPage": {
+    "title": "Thank you",
+    "heading": "Thank you. The kettle’s on.",
+    "lede": "Your gift has gone through. It goes to work on the playa, cup by cup.",
+    "receipt": "A receipt is on its way to your email from Stripe, who handled the payment for us. Keep it: it is your record of the gift.",
+    "monthlyTitle": "If you give monthly",
+    "monthly": "Stripe charges the same card each month and sends a receipt each time. To change the amount or the card, or to stop, use [the page Stripe keeps for your gift]({portal}), or write to {email.info} and we’ll do it for you."
+  },
+  "unavailablePage": {
+    "title": "Your gift didn’t go through",
+    "heading": "That didn’t go through.",
+    "lede": "We couldn’t start your gift, and nothing was charged.",
+    "reasons": [
+      "Online giving may not be switched on yet.",
+      "The amount needs to be in numbers, from {min} to {max}.",
+      "Or something went wrong on our side, or at Stripe."
+    ],
+    "next": "You can try again, or write to {email.info} and we’ll send you another way to give."
+  }
 }

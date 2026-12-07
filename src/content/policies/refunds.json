@@ -1,0 +1,79 @@
+{
+  "order": 3,
+  "slug": "refunds",
+  "path": "/refunds/",
+  "short": "Refunds",
+  "title": "Refund policy",
+  "description": "When Camp Soft Landing refunds dues (in full, on request, until the deadline), what happens if an application isn't approved or membership ends, bank payments, how to ask, and donations.",
+  "lede": "When you can have your dues back, how to ask, how the money comes back, and what happens with donations. If anything here isn't clear, write to {email.info} and ask.",
+  "version": "1",
+  "effective": "[DATE]",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["Dues", "A full refund, just by asking, until {dues.deadline}"],
+        ["After {dues.deadline}", "Only in exceptional circumstances"],
+        ["Not approved?", "You only pay once you're approved, so there's nothing to refund"],
+        ["How to ask", "Write to [{email.info}](mail:info)"],
+        ["Donations", "Not refundable, except for mistakes"],
+        ["Monthly gifts", "Stop any time"]
+      ]
+    },
+
+    { "type": "h2", "text": "Dues", "id": "dues" },
+    { "type": "p", "text": "**Until {dues.deadline}, you can have a full refund of your dues, just by asking.** You don't need to give a reason." },
+    { "type": "p", "text": "After {dues.deadline}, we only give refunds in exceptional circumstances. Camp leadership decides each case. By then camp has spent much of the money on getting ready for the burn, and has planned shifts around you." },
+    { "type": "p", "text": "[What camp does about the payment processing fee when it refunds dues: Stripe doesn't return its fee to camp]" },
+    { "type": "p", "text": "[Whether add-ons such as water service are refunded on the same terms as dues]" },
+    { "type": "h3", "text": "If your shifts change after you've paid" },
+    { "type": "p", "text": "Dues depend on how many shifts you take, so changing your shifts can change what you owe. [What happens to your dues if you add or drop a shift after paying] If the member portal shows that camp owes you money, you can ask for it back there, with **Request refund**, or by writing to {email.info}." },
+    { "type": "p", "text": "What staying for strike earns back is set each year: see [Strike and your dues](/guide/dues/#strike)." },
+
+    { "type": "h2", "text": "If your application isn't approved", "id": "not-approved" },
+    { "type": "p", "text": "You don't pay dues until camp has approved your application, so there is nothing to refund. If you ever paid camp before a decision and aren't approved, you get everything you paid back." },
+
+    { "type": "h2", "text": "If your plans or membership change", "id": "ending" },
+    {
+      "type": "list",
+      "items": [
+        "**You can't come.** Ask for a refund. Until {dues.deadline} it's in full; after that, tell us what has happened, and camp leadership will consider it as an exceptional circumstance.",
+        "**Camp ends your membership.** [Whether camp refunds dues when it removes someone from camp, and how much]",
+        "**The burn, or camp's place in it, is cancelled.** [What happens to dues if Burning Man or camp's participation is cancelled]"
+      ]
+    },
+
+    { "type": "h2", "text": "Paying by bank account", "id": "bank" },
+    { "type": "p", "text": "US members can usually pay dues straight from a bank account (ACH bank debit). A bank payment takes up to 4 business days to go through, and it isn't final until it does." },
+    { "type": "p", "text": "If your bank returns the payment, for example because there wasn't enough money in the account or the details were wrong, the payment didn't happen and your dues are still unpaid. We'll let you know, so you can pay another way." },
+    { "type": "p", "text": "A bank payment can only be refunded once it has gone through. The refund arrives in your account as a separate deposit." },
+
+    { "type": "h2", "text": "How to ask, and how the money comes back", "id": "how-to-ask" },
+    {
+      "type": "steps",
+      "items": [
+        "Write to [{email.info}](mail:info) with your name, your playa name if you have one, and what you'd like refunded. If the member portal shows camp owes you money, you can use **Request refund** there instead.",
+        "Camp leadership checks the request against this policy and replies to you.",
+        "We send the refund back to the card or bank account you paid with, through Stripe. If that isn't possible, for example because the card has been closed, we'll work out another way with you."
+      ]
+    },
+    { "type": "p", "text": "[When refunds are paid: as each request is approved, or together after a set date]. Once we've sent a refund, your bank or card company usually takes a few more business days to show it." },
+    { "type": "p", "text": "If money is the reason you can't come, ask about reduced dues at {email.info} before you give up your place." },
+
+    { "type": "h2", "text": "Donations", "id": "donations" },
+    { "type": "p", "text": "Donations, including an optional donation added to your dues, are gifts to camp, and generally aren't refundable." },
+    { "type": "p", "text": "If something went wrong, such as the wrong amount or a gift made twice, write to {email.info} within [N days] of the gift, and we'll refund the mistake." },
+    { "type": "p", "text": "**Monthly gifts can be stopped at any time.** [How to stop a monthly gift: a link in Stripe's emails, or writing to camp] Stopping it ends future gifts; gifts already made aren't refunded." },
+    { "type": "p", "text": "Gifts and dues to camp aren't deductible as charitable contributions: see [Legal information](/legal/#money)." },
+
+    { "type": "h2", "text": "Disputes and chargebacks", "id": "disputes" },
+    { "type": "p", "text": "If a payment to camp looks wrong, **please write to us first** at {email.info}. It's almost always the quickest way to put it right, and a chargeback costs camp a fee." },
+    { "type": "p", "text": "You always keep your rights with your bank or card company. If you do dispute a payment, we'll share with Stripe and your bank the records that show what it was for, and while a dues payment is disputed it counts as unpaid." },
+
+    { "type": "h2", "text": "Changes to this policy", "id": "changes" },
+    { "type": "p", "text": "Camp may update this policy. The version and the date it takes effect are at the top of this page. A change never affects a refund you've already asked for. If we make an important change, we'll tell members before it takes effect." },
+
+    { "type": "h2", "text": "Contact us", "id": "contact" },
+    { "type": "p", "text": "Refunds, dues and donations: {email.info}. Our mailing address is on [Legal information](/legal/)." }
+  ]
+}

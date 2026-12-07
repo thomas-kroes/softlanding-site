@@ -1,0 +1,124 @@
+{
+  "order": 4,
+  "slug": "health-data",
+  "path": "/health-data/",
+  "short": "Health data",
+  "title": "Consumer health data notice",
+  "description": "The allergy, dietary, medical and access information Camp Soft Landing asks campers for, why, who sees it, that it is optional and never sold, and how to withdraw consent or have it deleted.",
+  "lede": "Some campers tell us about allergies, diet, medical needs or access needs so camp can look after them. Giving it is up to you. Here is what we ask, why, who sees it, and how to take it back.",
+  "version": "1",
+  "effective": "[DATE]",
+  "blocks": [
+    {
+      "type": "facts",
+      "rows": [
+        ["What", "Allergies, dietary needs, medical and access needs, and accessibility requests"],
+        ["Optional?", "Yes, every field. You can camp without giving any of it"],
+        ["Why", "To keep you safe, help in an emergency, and plan for what you need"],
+        ["Who sees it", "Camp leadership; your pod lead sees the dietary and allergy notes in your profile"],
+        ["Sold or shared?", "Never sold. Not shared outside camp, except to get you help in an emergency or when the law requires it"],
+        ["Take it back", "Clear the fields in the member portal at any time, or write to {email.care}"]
+      ]
+    },
+    { "type": "p", "text": "This notice is part of our [privacy policy](/privacy/), and is written for the health privacy laws of Nevada and Washington. It applies to every camper, wherever you live." },
+
+    { "type": "h2", "text": "What we ask for", "id": "what-we-ask" },
+    { "type": "p", "text": "Health information here means anything about your physical or mental health, including what can be worked out from what you tell us. In the [member portal](members) we ask for:" },
+    {
+      "type": "table",
+      "head": ["Where", "What"],
+      "rows": [
+        ["Each year's application, after you're approved", "Allergies, and other medical requirements or accessibility needs, such as medication that needs refrigerating, power for medical equipment, or access arrangements"],
+        ["Your profile, and the build crew sign-up", "Dietary requirements and allergies"],
+        ["Special requests", "Accessibility requests, such as a spot that is easier to reach or quieter"]
+      ]
+    },
+    { "type": "p", "text": "You may also tell camp leadership, your pod lead or the Community Care Team about your health directly, by email or in person. We treat that the same way." },
+    { "type": "p", "text": "All of it comes from you: from what you type into the portal, or tell someone in camp. We don't get health information about you from anyone else." },
+    { "type": "p", "text": "We don't ask for anything else about your health, and we don't try to work out more than you tell us." },
+
+    { "type": "h2", "text": "It's your choice", "id": "optional" },
+    { "type": "p", "text": "Every one of these fields is optional, and you can leave any of them blank. We ask after camp has approved your application, and we don't use health information to decide on applications. If you leave a field blank, camp may not know to plan for a need, so tell us whatever would help us look after you." },
+    { "type": "p", "text": "Before you add any health information, the portal asks you to tick a box agreeing to this notice. Leaving it unticked leaves the fields empty. You can change your mind at any time: see [Withdrawing consent](#withdraw)." },
+
+    { "type": "h2", "text": "Why we ask", "id": "why" },
+    {
+      "type": "list",
+      "items": [
+        "To help you, or get you help, quickly in an emergency",
+        "To plan food, and keep allergens away from people who react to them",
+        "To make room for medical and access needs: power, refrigeration, placement and access",
+        "To answer accessibility requests"
+      ]
+    },
+    { "type": "p", "text": "We use it for nothing else. It is never used for advertising." },
+
+    { "type": "h2", "text": "Who sees it", "id": "who-sees" },
+    {
+      "type": "table",
+      "head": ["What", "Who in camp can see it"],
+      "rows": [
+        ["Health and access answers in your application", "Camp leadership only. Pod leads and build crew leads don't see them, and they're left out of camp's spreadsheet exports"],
+        ["Accessibility requests", "Camp leadership, who answer special requests"],
+        ["Dietary and allergy notes in your profile", "Camp leadership and the people they appoint to run the portal, and your pod lead, who has them in the pod's private playa handbook so they can help you on the playa"],
+        ["What you tell someone directly", "That person, and others in camp leadership or the Community Care Team only as far as they need it to help you"]
+      ]
+    },
+    { "type": "p", "text": "Cloudflare, which hosts the member portal, stores this information for us, along with the rest of the portal's data. It may use it only to provide that service. [What pod leads do with printed playa handbooks after the burn]" },
+
+    { "type": "h2", "text": "Not sold, and not shared", "id": "sharing" },
+    { "type": "p", "text": "**We never sell your health information.** We don't share it with anyone outside camp, except:" },
+    {
+      "type": "list",
+      "items": [
+        "with medical, emergency or safety responders, when it is needed to help you or protect someone's life or health;",
+        "when the law requires it, such as a court order;",
+        "with the companies that host and store the portal for us, only to do that."
+      ]
+    },
+    { "type": "p", "text": "We will never share it for any other reason without first asking for your separate permission." },
+
+    { "type": "h2", "text": "Withdrawing consent", "id": "withdraw" },
+    { "type": "p", "text": "You can take your consent back at any time:" },
+    {
+      "type": "list",
+      "items": [
+        "**Yourself:** clear the fields in the [member portal](members). Each year's application answers and your profile notes can both be cleared there.",
+        "**By email:** write to {email.care} or {email.info} and ask us to stop using and delete your health information."
+      ]
+    },
+    { "type": "p", "text": "Once you withdraw, we stop using it. We can't take back what was already shared to help you in an emergency." },
+
+    { "type": "h2", "text": "How long we keep it", "id": "retention" },
+    {
+      "type": "list",
+      "items": [
+        "**Answers in each year's application, and accessibility requests:** cleared automatically a while after that year's season closes, currently about 90 days. Camp leadership can change this period.",
+        "**Dietary and allergy notes in your profile:** kept from year to year so you don't have to retype them, until you change or clear them, or ask us to delete them. Please check them each year."
+      ]
+    },
+
+    { "type": "h2", "text": "Your rights", "id": "your-rights" },
+    { "type": "p", "text": "You can ask us:" },
+    {
+      "type": "list",
+      "items": [
+        "whether we hold health information about you, and to see it",
+        "for a list of everyone outside camp we have shared it with or sold it to (we sell it to no one), and how to contact them",
+        "to delete it, including from our service providers' systems",
+        "to stop using it, by withdrawing your consent"
+      ]
+    },
+    { "type": "p", "text": "Write to {email.care} or {email.info}. We'll check the request comes from you, usually by replying to the email on your account, and answer within 45 days. If we need longer, we'll tell you why within that time, and take no more than 45 days more. Asking is free." },
+
+    { "type": "h2", "text": "If we say no, or you want to complain", "id": "complain" },
+    { "type": "p", "text": "If we turn down a request, we'll explain why. You can ask us to think again by replying to our answer. Someone in camp leadership who wasn't part of the first decision will look at it, and we'll tell you the decision, and why, within 45 days." },
+    { "type": "p", "text": "If you're still unhappy, you can complain to the [Washington State Attorney General](https://www.atg.wa.gov/) or the [Nevada Attorney General](https://ag.nv.gov/), or to the attorney general where you live." },
+
+    { "type": "h2", "text": "Changes to this notice", "id": "changes" },
+    { "type": "p", "text": "If we change what health information we ask for, why, or who sees it, we'll update this notice and tell members before the change takes effect. We'll ask for your consent again before using health information you've already given us in a new way." },
+
+    { "type": "h2", "text": "Contact us", "id": "contact" },
+    { "type": "p", "text": "About your health information: {email.care} or {email.info}. Our mailing address is on [Legal information](/legal/)." }
+  ]
+}

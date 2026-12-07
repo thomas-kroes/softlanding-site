@@ -239,6 +239,12 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .ftr-social a { text-decoration: underline; }
 .ftr-base a { color: var(--foot-mut); }
 .ftr-base { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--foot-line); font-size: 14px; color: var(--foot-mut); }
+/* The 501(c)(6) statement: its own line under the copyright, on every page. */
+/* The policies, as one row of links above the copyright line. */
+.ftr-policies { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; }
+.ftr-base .ftr-policies a { color: var(--foot-fg); text-underline-offset: 3px; padding-block: 4px; }
+.ftr-legal { flex: 1 1 100%; max-width: 62em; text-wrap: pretty; }
+.ftr-legal a { color: var(--foot-fg); text-underline-offset: 3px; white-space: nowrap; }
 
 /* ---------------------------------------------------------------- forms */
 .email-form { display: flex; flex-direction: column; gap: 10px; }
@@ -1062,6 +1068,24 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
 .give-fine a { text-underline-offset: 4px; text-decoration-color: var(--acc); }
 .give-lock { display: flex; gap: 10px; }
 .give-lock .ic { margin-top: 2px; }
+/* The not-deductible disclosure: its own paragraph, at body size on every
+   screen (never fine print), right under the button. */
+.give-disclosure { font-size: 17px; line-height: 1.55; color: var(--fg2); }
+.give-disclosure a { color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--acc); overflow-wrap: anywhere; }
+/* The name to thank shows once "Thank me by name" is ticked; browsers
+   without :has() always show it. */
+.thank-name { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 6px 34px; }
+.thank-name label { font-size: 14px; color: var(--fg3); }
+.checks .thank-name input { width: 100%; height: auto; min-height: 48px; border-radius: 14px; }
+.give:has(input[name='thank_by_name']:not(:checked)) .thank-name { display: none; }
+/* The pages /api/donate sends people back to. */
+.give-return .wrap > * + * { margin-top: 16px; }
+.give-return .wrap > .lede { margin-top: 20px; }
+.give-return .wrap > h2 { margin-top: 36px; }
+.give-return .wrap > .row { margin-top: 32px; }
+ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
+.give-reasons li + li { margin-top: 6px; }
+.give-reasons li::marker { color: var(--acc); }
 
 /* This year's focus: one amber panel, as on the home page. */
 .give-focus { padding-bottom: clamp(64px, 9vw, 112px); }
@@ -1563,6 +1587,8 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
   .ftr-social { gap: 10px; padding-top: 12px; }
   .ftr-social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--foot-line); border-radius: 999px; text-decoration: none; }
   .ftr-base { font-size: 13px; padding-top: 18px; }
+  .ftr-policies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; font-size: 15px; }
+  .ftr-base .ftr-policies a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
 }
 @media (max-width: 374px) {
   .hdr .btn-signin { display: none; }
@@ -1670,6 +1696,21 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-important { border-color: var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .g-yearly { background: transparent; border: 1.5px dashed var(--line); }
 .g-note-label { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-t); }
+/* /legal/: the Guide's text styles on a plain page. */
+.legal-body { margin-top: clamp(40px, 6vw, 64px); }
+.legal-lede { margin-top: 20px; }
+.legal-notice { font-size: 18px; }
+.legal-notice strong { color: var(--fg); }
+.g-body > .legal-updated { margin-top: 3em; padding-top: 16px; border-top: 1px solid var(--line2); }
+.g-body > .legal-policies { margin-top: 1.2em; }
+
+/* The policies (/privacy/, /terms/, /refunds/, /health-data/): a Guide page
+   without the Guide's menu. "On this page" sits beside the text on wide
+   screens, above it on narrower ones, and in a bar under the title on phones. */
+.pol-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-areas: 'body toc' 'after toc'; gap: 0 clamp(40px, 6vw, 96px); align-items: start; padding-block: clamp(36px, 5vw, 64px) clamp(64px, 8vw, 104px); }
+.pol-grid .g-body { max-width: 720px; }
+.pol-after { grid-area: after; max-width: 720px; display: flex; flex-direction: column; gap: 32px; margin-top: 56px; }
+.pol-body .g-table { font-size: 15px; }
 .g-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-block: 6px; }
 .g-action .small { flex: 1 1 220px; }
 .g-faq summary { font-size: 18px; min-height: 56px; }
@@ -1781,6 +1822,7 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
   .g-grid { grid-template-columns: 200px minmax(0, 1fr); grid-template-areas: 'side toc' 'side body' 'side after'; }
   .g-toc { position: static; margin-bottom: 36px; padding: 18px 22px; border-radius: 20px; background: var(--bg2); max-width: 720px; }
   .g-toc { max-height: none; overflow: visible; }
+  .pol-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'toc' 'body' 'after'; }
   .g-toc ol { border-left: 0; columns: 2; column-gap: 24px; }
   .g-toc li { break-inside: avoid; }
   .g-toc a { padding-left: 0; margin-left: 0; border-left: 0; }
@@ -1799,6 +1841,7 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
   .crumbs li { display: flex; align-items: center; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   .g-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'body' 'after' 'side'; padding-top: 28px; }
+  .pol-grid { padding-top: 28px; }
   .js .g-h2 { scroll-margin-top: 64px; }
   .g-side { position: static; max-height: none; overflow: visible; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
   .g-side-home, .g-side-sec { display: flex; align-items: center; min-height: 48px; padding-block: 8px; }
