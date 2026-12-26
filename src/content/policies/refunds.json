@@ -52,7 +52,7 @@
     {
       "type": "steps",
       "items": [
-        "Write to [{email.info}](mail:info) with your name, your playa name if you have one, and what you'd like refunded. If the member portal shows camp owes you money, you can use **Request refund** there instead.",
+        "Write to [{email.info}](mail:info) with your name, your playa name if you have one, and what you'd like refunded. You can also ask in the member portal: in My Burn, use **Request refund** if it shows camp owes you money, or **I can’t come any more** if you’ve paid and can no longer come.",
         "Camp leadership checks the request against this policy and replies to you.",
         "We send the refund back to the card or bank account you paid with, through Stripe. If that isn't possible, for example because the card has been closed, we'll work out another way with you."
       ]

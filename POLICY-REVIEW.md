@@ -360,6 +360,14 @@ handle Stripe's `charge.dispute.created` in the payment adapter.
   "thank me by name" are stored anywhere beyond Stripe, add that to `/privacy/#website`.
   If monthly gifts use a Stripe customer portal, fill the "how to stop" placeholder.
 
+### 5.9b Asking in the portal when you can't come (supports `/refunds/#how-to-ask`)
+- Built 2026-12-26: a paid member can ask from My Burn with **I can’t come any more**.
+  Leadership decides each request and may refund in full or in part; the request does
+  not release the member's shifts or place. The dialog gently says refunds cost camp
+  money. **For the attorney and leadership:** the policy promises a full refund just by
+  asking until the deadline, so before the deadline these requests must be paid in full,
+  whatever the dialog's tone.
+
 ### 5.10 Age (supports `/privacy/#age`, `/terms/#age`)
 There is no age check. Add "I am 18 or over" to 5.2. Consider collecting birthday as month
 and day only (`me.js` `birthday` is a full date), to avoid "actual knowledge" of a minor's
