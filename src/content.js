@@ -46,5 +46,11 @@ if (!currentProgram) throw new Error(`site.json programYear ${site.programYear} 
 // for offline. Past programs are an archive.
 export const isUpcoming = (program) => is.burnNear && program.year === site.programYear;
 
+// The camp's address is "TBD" in site.json until placement. These word it for
+// a chip and for the end of a sentence.
+const placed = site.address !== 'TBD';
+export const addressLabel = placed ? site.address : 'Address TBD';
+export const atAddress = placed ? ` at ${site.address}` : '. Address TBD';
+
 export const membersUrl = site.membersUrl;
 export const mail = (key) => `mailto:${site.email[key]}`;

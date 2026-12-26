@@ -2,6 +2,10 @@ import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site, is, membersUrl, mail } from '../content.js';
+
+const comeBy = site.address === 'TBD'
+  ? ', any hour, for a cup of tea and a chat. Address TBD.'
+  : ` at ${site.address}, any hour, for a cup of tea and a chat.`;
 import { chips } from '../parts.js';
 
 const FIT = [
@@ -18,7 +22,7 @@ const NOT_YET = [
 
 // [when, what, detail, on playa, a note phones show under it]
 const SEASON = [
-  ['Mar', 'Apply', 'Account, sponsor, pod', false, 'Applications and Intent to Camp'],
+  ['Feb', 'Apply', 'Account, sponsor, pod', false, 'Applications open'],
   ['Apr', 'Gear sort', 'Help sort camp gear, some years'],
   ['Jun', 'Placement', 'We learn our address', false, 'Pod leads send layouts'],
   ['Jul', 'Shifts', 'Pick shifts, pay dues', false, 'Shifts first, then dues'],
@@ -101,8 +105,8 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <section class="sec" aria-labelledby="season-h">
 <div class="wrap">
 <div class="head-row">
-<div class="sec-head"><p class="eyebrow ph-only">A season with us</p><h2 class="disp" id="season-h"><span class="ph-hide">A season with us</span><span class="ph-only">From March to strike.</span></h2></div>
-<p class="body">From applying in spring to packing out in September. [Exact dates for ${campYear}.]</p>
+<div class="sec-head"><p class="eyebrow ph-only">A season with us</p><h2 class="disp" id="season-h"><span class="ph-hide">A season with us</span><span class="ph-only">From February to strike.</span></h2></div>
+<p class="body">From applying in February to packing out in September. [Exact dates for ${campYear}.]</p>
 </div>
 <ol class="season">${SEASON.map(([when, what, detail, playa, note]) => html`<li${playa ? html` class="on-playa"` : ''}><span class="when">${when}</span><strong>${what}</strong><span class="detail">${detail}</span>${note && html`<span class="note ph-only">${note}</span>`}</li>`)}</ol>
 </div>
@@ -147,7 +151,7 @@ ${chips(PODS, '', { plain: true })}
 <h3 class="h3"><span class="ph-hide">Not yet</span><span class="ph-only">No sponsor yet?</span></h3>
 <p class="body">Hang around camp this year, make friends and stay in touch, so you have a sponsor next year.</p>
 <ul class="how-list">
-<li><strong>Come by the Teahouse</strong> at ${site.address}, any hour, for a cup of tea and a chat.</li>
+<li><strong>Come by the Teahouse</strong>${comeBy}</li>
 <li><strong>Catch a talk at Palenque Norte</strong> and stay for the tea.</li>
 <li>[An off-season tea in the Bay Area or Colorado, if we host one this year.]</li>
 </ul>
@@ -188,7 +192,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/camp-with-us/',
     title: 'Camp with us',
-    description: 'Join Camp Soft Landing at Burning Man: a service camp of about 150 people who run a 24-hour teahouse and the Palenque Norte talks. How joining works, what we ask, and what it costs.',
+    description: 'Join Camp Soft Landing: about 150 people at Burning Man running a 24-hour teahouse and the Palenque Norte talks. How joining works, what we ask, and costs.',
     current: 'join',
     image: 'tent-silks',
     assets,

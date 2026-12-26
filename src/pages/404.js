@@ -9,6 +9,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/404.html',
     title: 'Page not found',
+    noindex: true,
     description: 'This page has blown away in the dust.',
     assets,
     body: html`<section class="sec"><div class="wrap lost">

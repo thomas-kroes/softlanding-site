@@ -31,7 +31,11 @@ for (const dir of ['src', 'public']) {
 // The Pages Functions under functions/, run here the way Cloudflare runs them.
 // For a real checkout against a Stripe sandbox:
 //   STRIPE_SECRET_KEY=sk_test_… npm run dev
-const FUNCTIONS = { '/api/donate': join(root, 'functions/api/donate.js') };
+const FUNCTIONS = {
+  '/api/donate': join(root, 'functions/api/donate.js'),
+  '/api/newsletter': join(root, 'functions/api/newsletter.js')
+};
+const ENV = ['STRIPE_SECRET_KEY', 'MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID'];
 
 async function runFunction(file, req, res) {
   const mod = await import(pathToFileURL(file).href);
@@ -46,7 +50,7 @@ async function runFunction(file, req, res) {
   for (const [k, v] of Object.entries(req.headers)) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
   const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers, body });
-  const response = await handler({ request, env: { STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY } });
+  const response = await handler({ request, env: Object.fromEntries(ENV.map((k) => [k, process.env[k]])) });
   res.writeHead(response.status, Object.fromEntries(response.headers));
   res.end(Buffer.from(await response.arrayBuffer()));
 }

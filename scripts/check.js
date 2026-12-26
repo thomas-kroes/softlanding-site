@@ -133,7 +133,23 @@ function checkSite(season) {
       if (hash && target.endsWith('.html') && !idsOf(target).has(hash)) fail(name, `link to missing anchor ${url}`);
     }
 
+    // Pages that shouldn't turn up in search say so, and name no canonical.
+    if (['/404.html', '/donate/thanks/index.html', '/donate/unavailable/index.html'].includes(`/${relative(out, file)}`)) {
+      if (!/<meta name="robots" content="noindex">/.test(text)) fail(name, 'wants <meta name="robots" content="noindex">');
+      if (/<link rel="canonical"/.test(text)) fail(name, 'is noindex, so wants no canonical');
+    }
+    if (!/<meta name="twitter:card" content="summary_large_image">/.test(text)) fail(name, 'missing twitter:card');
+    const desc = /<meta name="description" content="([^"]*)">/.exec(text)?.[1].replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, '_') || '';
+    if (desc.length > 160) fail(name, `meta description is ${desc.length} characters; keep it to 160`);
+
     if (season === 'off-season') {
+      // Placeholders in data that site.js writes into the page count too.
+      for (const m of text.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)) {
+        JSON.parse(m[1], (key, v) => {
+          if (typeof v === 'string') for (const p of v.match(/\[[^\]<>]{1,200}\]/g) || []) placeholders.push(`/${relative(out, file)}  ${p}`);
+          return v;
+        });
+      }
       const visible = text.replace(/<script[\s\S]*?<\/script>/g, '');
       for (const m of visible.matchAll(/<span class="tbd">(\[[^\]]+\])<\/span>/g)) placeholders.push(`/${relative(out, file)}  ${m[1]}`);
     }

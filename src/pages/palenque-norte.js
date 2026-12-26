@@ -1,7 +1,7 @@
 import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, is, programs, currentProgram, isUpcoming, mail } from '../content.js';
+import { site, is, programs, currentProgram, isUpcoming, mail, addressLabel } from '../content.js';
 import { ICONS } from '../parts.js';
 import { programGrid, talkDialog, voices, printButton, GLYPH } from '../pn.js';
 import { talkCount, ics, items, talkIcs, featured, dayRange } from '../program.js';
@@ -79,7 +79,7 @@ function mainBody() {
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
 <h1 class="disp">A thoughtful speaker series, born on playa in 2003.</h1>
 <p class="lede">Talks and performances on altered states, psychedelic medicine and the mystical experience, in the big tent at Soft Landing.<span class="pn-more"> Bring your questions. Mornings start with ceremony and movement; nights end on the dance floor.</span></p>
-<ul class="chips pn-hero-chips"><li class="chip"><span class="dot" aria-hidden="true"></span>${dayRange(currentProgram)} of burn week</li><li class="chip"><span class="dot dot-olive" aria-hidden="true"></span>${site.address}</li><li class="chip"><span class="dot" aria-hidden="true"></span>Free and open to everyone</li></ul>
+<ul class="chips pn-hero-chips"><li class="chip"><span class="dot" aria-hidden="true"></span>${dayRange(currentProgram)} of burn week</li><li class="chip"><span class="dot dot-olive" aria-hidden="true"></span>${addressLabel}</li><li class="chip"><span class="dot" aria-hidden="true"></span>Free and open to everyone</li></ul>
 <div class="row pn-hero-cta"><a class="btn btn-acc" href="#program">${burn ? "See this year's program" : 'What happens in the big tent'}</a><a class="btn btn-ghost" href="#listen">Listen to past talks</a></div>
 </div>
 <div class="pn-media">
@@ -179,7 +179,7 @@ export const pages = [
     render: (assets) => page({
       path: '/palenque-norte/',
       title: 'Palenque Norte',
-      description: `Palenque Norte, the visionary lecture series at Camp Soft Landing since 2003: talks on altered states, psychedelic medicine and the mystical experience, ${dayRange(currentProgram)} of burn week. Free and open to everyone.`,
+      description: `Palenque Norte, Camp Soft Landing’s lecture series since 2003: altered states, psychedelic medicine and mystical experience. Free and open to everyone.`,
       current: 'pn',
       image: 'sign-pn',
       assets,

@@ -37,3 +37,12 @@ YEARLY.md, and Guide pages must agree with it.
    square faces as `<name>-200.jpg` and `<name>-400.jpg`) and are placed with `picture()`
    from `src/lib/img.js`, which sets width, height and srcset.
 10. Use they/them for people unless their pronouns are known.
+
+## How to work here
+
+Give easy, well-specified fixes (copy, CSS, a single-file change, a test to add) to a
+lower-cost model as a subagent, with a brief that names the files, the guardrails above
+and what done looks like; run independent ones in parallel. Keep for yourself whatever
+needs judgement: policy wording, payments, security, anything that changes what the camp
+has decided. Check a subagent's work (run `npm run check`, look at the page) before
+committing it.

@@ -13,7 +13,7 @@
         ["New campers", "Need a sponsor who's camping with us this year"],
         ["Where you apply", "The [member app](members)"],
         ["Who approves", "Camp leadership or your pod lead"],
-        ["When", "In 2026, applications were open from late February into August. [When {campYear} applications open and close]"],
+        ["When", "In 2026, applications were open from late February into August. {campYear} applications open in February. [When {campYear} applications close]"],
         ["Returning campers", "Tell us you're coming (Intent to Camp) by [DATE]. In 2026 it was March 15"],
         ["What we ask", "Shifts, dues, orientation with your pod, and help taking camp down on the final Sunday"]
       ]

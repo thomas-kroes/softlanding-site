@@ -40,7 +40,6 @@ Placeholders render highlighted on the site, and `npm run placeholders` lists th
 | Page → section | Placeholder | What fills it |
 |---|---|---|
 | All four → top | `[DATE]` (effective date) | The date each policy takes effect, after counsel review and after the portal changes in section 5 are live |
-| Privacy → This website | `[the mailing-list provider]` (also in the providers table) | The newsletter service, once chosen. **Turn off open and click tracking** in it, or the "no tracking" statements become untrue (see 4.3) |
 | Privacy → This website | `[the speaker form provider]` | The service behind `site.json` → `forms.speak` (for example a form builder) |
 | Privacy → This website, providers table | `[the camp's email provider]` | Who hosts the info@ and care@ mailboxes |
 | Privacy → What the portal collects | `[What camp uses birthday, postal address and the Burning Man account email for]` | The real purpose of each field. If there isn't one, remove the field from the portal (`src/public/screens/me.js`, the "private" group) and from this table |
@@ -92,7 +91,7 @@ accountant wants added about dues.
    requests and appeals. That is from my reading of RCW 19.373 and NRS 603A.5xx, not from
    the research brief. Confirm both statutes' periods and the appeal requirement.
 5. **Washington and Nevada AG complaint links** go to the AGs' home pages
-   (`https://www.atg.wa.gov/`, `https://ag.nv.gov/`), not to deep complaint forms, so they
+   (`https://www.atg.wa.gov/`, `https://www.ag.nv.gov/`), not to deep complaint forms, so they
    stay valid. Confirm that's enough.
 6. **Limitation of liability** (`/terms/#liability`) is modest: no indirect losses, and a
    cap at the current year's dues, with a carve-out for whatever the law doesn't allow.
@@ -166,7 +165,8 @@ accountant wants added about dues.
 |---|---|
 | No analytics, advertising or tracking; nothing loaded from another domain | `scripts/check.js` (fails on external scripts and stylesheets); `src/layout.js` (self-hosted fonts); no analytics code anywhere in `public/assets/js/` |
 | Only one item stored on your device: `theme` in local storage, never sent | `public/assets/js/theme.js` (reads it), `public/assets/js/site.js` line ~45 (writes it); no `document.cookie` or `sessionStorage` anywhere |
-| The newsletter form sends nothing until it is connected, and offers an email instead | `src/parts.js` `emailForm` (no `name` attribute without an action); `site.js` "forms that aren't connected yet" |
+| The newsletter sign-up sends Mailchimp the email address and nothing else, as "pending" until the person confirms (double opt-in) | `src/lib/newsletter-signup.js`; `scripts/test-newsletter.js` |
+| **Not verifiable in code:** double opt-in on, open and click tracking off | **Confirm** in Mailchimp (`GO-LIVE.md`, "Newsletter (Mailchimp)") |
 | The speaker application is an outside form | `src/pages/palenque-norte.js` (`site.forms.speak` link) |
 | Hosted on Cloudflare Pages | `README.md` → Deploy |
 | **Not verifiable in code:** Cloudflare Web Analytics is off | **Confirm** in the Cloudflare dashboard, for this Pages project *and* the portal's. Turning it on makes "we haven't turned on any visitor analytics" untrue |
@@ -371,7 +371,14 @@ the placeholder, and confirm whether account sign-in (`requireAccountHttps`) wor
 at all.
 
 ### 5.12 Newsletter (supports "no tracking")
-When a mailing-list provider is chosen, turn off open and click tracking, or add it to
+**For the attorney:** `/privacy/#website` and the providers table now name Mailchimp and
+describe double opt-in (this replaced the provider placeholder and the "we add you by hand"
+sentence). Please also confirm two things the policy doesn't say: Mailchimp's confirmation
+and unsubscribe pages are its own and may set its cookies (`#cookies` says Stripe's page is
+the only place another company's cookies appear), and Mailchimp itself records details such
+as the time and IP address of a confirmation.
+
+In Mailchimp, turn off open and click tracking, or add it to
 `/privacy/#website` and `#cookies` as tracking in emails.
 
 ## 6. Research brief advice not followed, and why

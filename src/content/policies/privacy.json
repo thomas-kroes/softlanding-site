@@ -4,7 +4,7 @@
   "path": "/privacy/",
   "short": "Privacy",
   "title": "Privacy policy",
-  "description": "What Camp Soft Landing collects on its website and in the member portal, why, who sees it, how long it is kept, the cookies we use, and how to see, correct or delete your information.",
+  "description": "What Camp Soft Landing collects on its website and member portal, why, who sees it, how long it is kept, cookies, and how to see, correct or delete it.",
   "lede": "What we collect on this website and in the member portal, why, who sees it, how long we keep it, and how to ask us to show, correct or delete it. We keep as little as we can, and we never sell it.",
   "version": "1",
   "effective": "[DATE]",
@@ -33,7 +33,7 @@
     {
       "type": "list",
       "items": [
-        "**The newsletter.** If you sign up for Dusty dispatches, your email address goes to [the mailing-list provider], which sends the newsletter for us. We use it only for the newsletter and camp news. Every email has a link to unsubscribe. Until online sign-up is switched on, the form offers to send us an email instead, and we add you by hand.",
+        "**The newsletter.** If you sign up for Dusty dispatches on this website, we send your email address, and nothing else you typed, to Mailchimp, a mailing-list service in the United States that sends the newsletter for us. Mailchimp emails you a confirmation link, and you're added only if you click it. We use the address only for the newsletter and camp news. You can unsubscribe from the link in any issue, or ask us at {email.info}.",
         "**Applying to speak.** The Palenque Norte speaker application is a form run by [the speaker form provider]. We use what you send to choose and schedule speakers. If you're chosen, your name, talk, bio and photo appear in the program, as you agree with us.",
         "**Donations.** Gifts are made on Stripe's own secure page (see [Payments](#payments)). If you ask to be thanked by name, we may list your name on the [Donate](/donate/) page.",
         "**Email.** When you write to {email.info} or {email.care}, we keep your message so we can answer it and follow up. The camp's mailboxes are hosted by [the camp's email provider]."
@@ -104,7 +104,7 @@
         ["Cloudflare", "Hosts this website and the member portal, and stores the portal's database"],
         ["Stripe", "Processes dues and donations, and sends payment receipts"],
         ["Resend", "Sends the portal's account emails"],
-        ["[The mailing-list provider]", "Sends the newsletter"],
+        ["Mailchimp", "Sends the newsletter and its sign-up confirmation"],
         ["[The camp's email provider]", "Hosts the {email.info} and {email.care} mailboxes"]
       ]
     },

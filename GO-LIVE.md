@@ -24,6 +24,36 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 - [ ] **Nevada filing:** check that the charitable solicitation registration or
       exemption statement was filed with the latest annual list of officers.
 
+## 1b. Found in the pre-launch review (2026-12-26)
+
+- [ ] **Copy still to write: 188 placeholders.** `npm run placeholders` prints every one
+      with its page; the check prints the count. Where they are: the Guide 120 (Contacts
+      15, Build and strike 9, Joining 8; mostly "which", "whether" and "who" questions
+      only leadership can answer, and the role addresses on Contacts), the donate page 17
+      (what each amount pays for, the shower fund's goal and progress, supporters), the
+      policies and legal page 37 (`POLICY-REVIEW.md`), Palenque Norte 5, the teahouse 3,
+      Camp with us 3, home 2 (the fund's amount and goal).
+- [ ] **The donate page is not finished.** Beyond its placeholders, leadership should
+      read it top to bottom once the fund's real numbers exist.
+- [ ] **The camp address** reads "Address TBD" everywhere. Fill in `address` in
+      `src/content/site.json` after placement (`YEARLY.md` has the row).
+- [ ] **The domain switch.** The old site answers on `www.campsoftlanding.co` and the
+      bare domain redirects to it; this site uses the bare domain. On launch day: add
+      both names as custom domains on the Pages project, add a redirect rule from `www`
+      to the bare domain (a `_redirects` file cannot redirect by host name), and check
+      the mail records (MX, SPF, DKIM, DMARC) are untouched, or info@ and care@ stop
+      working. `_redirects` already covers all 50 paths of the old site's sitemap.
+- [ ] **The member portal needs a camp address.** About 280 links here, including
+      "Camper sign-in", point at `softlanding-camp.pages.dev`. Decide the name (for
+      example `members.campsoftlanding.co`), set it up, and change the portal address
+      in `src/content/site.json`. A sign-in page on an unbranded domain looks like
+      phishing, and the portal's email links need the same name.
+- [ ] **Photo rights and credits.** Confirm the camp may publish every photo in
+      `public/assets/img`, and that people who are recognisable agreed.
+- [ ] **Not yet checked:** the other two seasons (`applications-open`, `burn-is-near`)
+      in a browser, a real screen reader, and the production deploy's own headers and
+      404 page.
+
 ## 2. Needs the camp's Stripe login
 
 - [ ] The Stripe account steps in the portal's `GO-LIVE.md` §1 are done.
@@ -62,12 +92,67 @@ None of these has been done in a browser yet.
 - [ ] **Does Stripe email a receipt for a one-time gift?** If not, the fix is one
       parameter (`customer_creation=always`); README, "Donations (Stripe)".
 
+## Newsletter (Mailchimp)
+
+The sign-up form is built: it posts to `/api/newsletter`, which adds the address to the
+Mailchimp audience as **pending**, so Mailchimp emails a confirmation link first. Until the
+two secrets below are set, signing up leads to the "didn't go through" page. These steps are
+for the mail admin, who holds the Mailchimp login.
+
+- [ ] **Create an API key:** profile icon → **Profile** → **Extras** → **API keys** →
+      **Create A Key**. Name it `campsoftlanding.co sign-up` and copy it straight away; it
+      is shown only once. It ends in the data centre (such as `-us21`); keep that part.
+      The key can do whatever the user who made it can. **A new key expires after a year**,
+      and sign-up stops working when it does: note the date in `YEARLY.md`.
+- [ ] **Find the audience ID:** **Audience** (pick the right one if there are several) →
+      **More options** → **Audience settings** → **Audience ID**.
+- [ ] **Set the API key** on the Pages project. Paste it at the prompt, never into a file:
+
+```sh
+npx wrangler pages secret put MAILCHIMP_API_KEY --project-name softlanding-site
+```
+
+- [ ] **Set the audience ID:**
+
+```sh
+npx wrangler pages secret put MAILCHIMP_LIST_ID --project-name softlanding-site
+```
+
+      These set Production. To try it on the preview address first, run both again with
+      `--env preview` added. Then redeploy; a secret takes effect from the next deployment.
+- [ ] **Turn double opt-in on:** **Audience** → **Audience settings** → **Form settings** →
+      **Edit** beside the email opt-in settings → double opt-in → save. (The website asks
+      for "pending" either way; this covers Mailchimp's own forms.)
+- [ ] **Set the audience's mailing address** (Audience settings), which the email footer uses.
+- [ ] **Newsletter template:** in Mailchimp, **Content** → **Email templates** → create →
+      **Paste in code**, and paste `docs/email/mailchimp.html` from the member portal
+      repository (`CSL-sign-up`). Replace `[Newsletter name]` with "Dusty dispatches".
+- [ ] **Confirmation email:** edit it in the audience's signup **Form builder**, matching
+      the template's look and wording. Check whether it accepts the pasted HTML; Mailchimp's
+      help only promises changes to its text and design.
+- [ ] **Authenticate the domain:** account menu → **Domains** → verify
+      `campsoftlanding.co`, then **Start authentication**. Add the **CNAME** records
+      Mailchimp shows in Cloudflare DNS, set to **DNS only**. Today the DNS has no Mailchimp
+      DKIM records, so mail sent as `@campsoftlanding.co` fails the domain's DMARC check.
+      The domain already has a DMARC record: don't add a second `_dmarc` one.
+- [ ] **Switch off open and click tracking:** in each email, **Settings & Tracking** →
+      **Edit** → clear **Track opens**, **Track clicks** and **Track plain-text clicks**.
+      Do the same for any automated or welcome email. The privacy policy says we don't
+      track. Mailchimp may still pass links through its own servers on some accounts.
+- [ ] **Test:** sign up on the website with a real address. You should land on "Check your
+      email", receive the confirmation, and after clicking its link see the address as
+      **Subscribed** in the audience. Sign up again with it: same page, no new email.
+      Send a test issue to it and check it reaches the inbox and the unsubscribe link works.
+
+Optional: a Cloudflare rate-limiting rule on `/api/newsletter`, so nobody can use the form to
+send confirmation emails in bulk. The built-in protection is light (a hidden field, a
+same-site check and a size limit).
+
 ## 5. Switching to live
 
 Only after sections 1 to 4.
 
-- [ ] Newsletter provider chosen, with open and click tracking switched **off**; named
-      in the privacy policy.
+- [ ] "Newsletter (Mailchimp)" below is done and tested.
 - [ ] The live restricted key in the **Production** secret; redeploy.
 - [ ] Merge the pull request.
 - [ ] One real gift by a member of leadership; check the receipt wording says nothing

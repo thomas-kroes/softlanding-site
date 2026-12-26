@@ -1,7 +1,7 @@
 import { html, raw } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, is, currentProgram, isUpcoming, donate, membersUrl } from '../content.js';
+import { site, is, currentProgram, isUpcoming, donate, membersUrl, addressLabel, atAddress } from '../content.js';
 import { chips, ICONS } from '../parts.js';
 import { programGrid, sampleTalks } from '../pn.js';
 import { dayRange } from '../program.js';
@@ -35,7 +35,7 @@ function chapters() {
       title: 'The kettle never sleeps.',
       text: 'A comfortable refuge for tea, connection and visionary conversation amid the mayhem of the playa. Come at noon, or come at 4am.',
       cta: ['Visit the Teahouse', '/teahouse/'],
-      aside: html`<span class="hero-note">Open 24/7, Sunday to Sunday, at ${site.address}</span>`
+      aside: html`<span class="hero-note">Open 24/7, Sunday to Sunday${atAddress}</span>`
     },
     {
       label: 'Palenque Norte',
@@ -74,7 +74,7 @@ function hero() {
 <div class="hero-slides">
 ${SLIDES.map(([name, alt], n) => n === 0
     ? picture(name, alt, { eager: true, sizes: '100vw', cls: `hero-img hs-${n} is-on` })
-    : html`<div class="hero-later" hidden data-hero-later>${picture(name, alt, { sizes: '100vw', cls: `hero-img hs-${n}` })}</div>`)}
+    : html`<div class="hero-later" data-hero-later><template>${picture(name, alt, { sizes: '100vw', cls: `hero-img hs-${n}` })}</template></div>`)}
 </div>
 <div class="wrap hero-in">
 <div class="hero-chapters" aria-live="polite" data-hero-live>
@@ -138,7 +138,7 @@ function pnBlock() {
   if (is.burnNear) {
     return html`<div class="pn-home-head">
 <div class="sec-head"><p class="eyebrow">Palenque Norte · visionary lecture series</p><h2 class="disp pn-home-title">The week in the big tent</h2>
-<p class="body">${dayRange(currentProgram)} at ${site.address}. Times are playa time.</p></div>
+<p class="body">${dayRange(currentProgram)}${atAddress}. Times are playa time.</p></div>
 <div class="pn-home-act">
 ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${ICONS.calendar}Add the week to your calendar</a>`}
 <a class="btn btn-acc" href="/palenque-norte/#program">Full program and speakers</a>
@@ -172,7 +172,7 @@ ${lights()}
 <div class="gifts-top">
 <div><p class="eyebrow" id="gifts-h">Two gifts, around the clock</p>
 <p class="serif gifts-intro">Soft Landing is a collaborative, community-based art project and Burning Man camp. In Black Rock City we host a thoughtful speaker series and a 24-hour refuge in the dust.</p></div>
-${chips(['Open 24/7, Sunday to Sunday', 'Always free', site.address, 'Bay Area · Colorado · everywhere'], 'chips-mix')}
+${chips(['Open 24/7, Sunday to Sunday', 'Always free', addressLabel, 'Bay Area · Colorado · everywhere'], 'chips-mix')}
 </div>
 <div class="gift-grid">
 <article class="gift">

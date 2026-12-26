@@ -5,14 +5,14 @@
   "season": "off-season",
   "campYear": 2027,
   "programYear": 2026,
-  "address": "6:30 & F",
+  "address": "TBD",
   "campLeads": "Roo, Dr. Bunkin and Junction",
   "dues": {
     "tiers": [["1 shift", "$450"], ["2 shifts", "$250"], ["3 or more shifts", "$150"]],
     "deadline": "August 10"
   },
   "applications": {
-    "opens": "[MONTH]",
+    "opens": "February",
     "closes": "[DATE]"
   },
   "pnProgramOut": "[MONTH]",
@@ -32,7 +32,7 @@
     "podcast": "https://psychedelicsalon.com/"
   },
   "forms": {
-    "newsletter": "",
+    "newsletter": "/api/newsletter",
     "speak": "",
     "donate": "/api/donate"
   },

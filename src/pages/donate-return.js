@@ -49,6 +49,7 @@ export const pages = [
     render: (assets) => page({
       path: '/donate/thanks/',
       title: donate.thanksPage.title,
+      noindex: true,
       description: 'Thank you for your gift to Camp Soft Landing. Your receipt comes by email from Stripe.',
       current: 'donate',
       image: 'tea-tray',
@@ -61,6 +62,7 @@ export const pages = [
     render: (assets) => page({
       path: '/donate/unavailable/',
       title: donate.unavailablePage.title,
+      noindex: true,
       description: 'Your gift to Camp Soft Landing couldn’t start, and nothing was charged. Try again, or write to us.',
       current: 'donate',
       image: 'tea-tray',

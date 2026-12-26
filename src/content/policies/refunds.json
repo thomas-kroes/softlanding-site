@@ -4,7 +4,7 @@
   "path": "/refunds/",
   "short": "Refunds",
   "title": "Refund policy",
-  "description": "When Camp Soft Landing refunds dues (in full, on request, until the deadline), what happens if an application isn't approved or membership ends, bank payments, how to ask, and donations.",
+  "description": "When Camp Soft Landing refunds dues, what happens if an application isn’t approved or membership ends, bank payments, how to ask, and donations.",
   "lede": "When you can have your dues back, how to ask, how the money comes back, and what happens with donations. If anything here isn't clear, write to {email.info} and ask.",
   "version": "1",
   "effective": "[DATE]",

@@ -8,8 +8,9 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 
 - **Zero dependencies.** Node 20 or newer, nothing to install.
 - **Static.** Every page is plain HTML, built once and served from Cloudflare Pages. The
-  one piece of server code is `POST /api/donate`, which hands donors to Stripe (see
-  [Donations](#donations-stripe)).
+  server code is two functions: `POST /api/donate`, which hands donors to Stripe (see
+  [Donations](#donations-stripe)), and `POST /api/newsletter`, which signs people up with
+  Mailchimp (see [The newsletter form](#the-newsletter-form)).
 - **Works without JavaScript.** Scripts only add the theme switch, program filters,
   talk details and the donation form's live summary.
 - **Self-contained.** Fonts and photos are served from this site; nothing loads from
@@ -20,8 +21,8 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 ```sh
 npm run dev      # http://localhost:8788, rebuilds when you save
 npm run build    # writes the site to dist/
-npm run check    # tests /api/donate, builds every season and checks every page (run before you commit)
-npm test         # only the /api/donate tests
+npm run check    # tests both functions, builds every season and checks every page (run before you commit)
+npm test         # only the function tests
 npm run placeholders   # the same, and lists every bit of copy still to write
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
@@ -53,7 +54,8 @@ src/lib/html.js     the html`` template tag (escapes everything by default)
 src/lib/img.js      responsive <img> with real width and height
 src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
 src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
-functions/          Cloudflare Pages Functions: only api/donate.js
+src/lib/newsletter-signup.js what POST /api/newsletter does (Mailchimp)
+functions/          Cloudflare Pages Functions: api/donate.js and api/newsletter.js
 public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
 scripts/            build, dev server, checks
 ```
@@ -184,24 +186,33 @@ yes. The 2026 program's bios and photos come from the official Palenque Norte si
 the speakers published them. The history comes from the camp's own written history, with
 its sources listed at the end of the page.
 
+## The newsletter form
+
+"Dusty dispatches", in the footer, is the only email sign-up. Everything that used to be a
+separate "tell me when" form (the program, the speaker call, applications, meet-ups) links to
+it instead. It is a plain form that posts the address to `site.json` → `forms.newsletter`
+(`/api/newsletter`), so it works without JavaScript.
+
+`functions/api/newsletter.js` (logic in `src/lib/newsletter-signup.js`) adds the address to
+the Mailchimp audience as `pending`: Mailchimp sends a confirmation email, and nobody is
+subscribed until they click it. It sends the address and nothing else, and needs two secrets,
+`MAILCHIMP_API_KEY` and `MAILCHIMP_LIST_ID` ([`GO-LIVE.md`](GO-LIVE.md), "Newsletter
+(Mailchimp)"). Visitors land on `/newsletter/check-your-email/` (also when already on the
+list, so the form can't be used to find that out), `/newsletter/check-address/` (not an email
+address) or `/newsletter/unavailable/` (secrets not set, or Mailchimp failed). Logs hold
+neither the address nor the key. `npm run dev` runs it too, with the two variables set in
+your shell; without them you get the "unavailable" page.
+
 ## Not connected yet
 
-These render and explain themselves politely, but go nowhere until an endpoint is set in
-`site.json` → `forms`:
-
-| Form | Key |
-|---|---|
-| The newsletter ("Dusty dispatches", in the footer) | `newsletter` |
-| "Apply to speak" | `speak` |
+"Apply to speak" goes nowhere until `site.json` → `forms.speak` is set; until then the page
+explains itself politely.
 
 `forms.donate` is set to `/api/donate`, this site's own function (next section). Emptying it
 puts the donate form back to opening an email with the gift filled in.
 
-The newsletter is the only email sign-up. Everything that used to be a separate "tell me
-when" form (the program, the speaker call, applications, meet-ups) links to it instead.
-
-Setting one also allows its host in the security policy automatically (`_headers` is
-generated from `site.json`).
+Setting a form to another site's address also allows its host in the security policy
+automatically (`_headers` is generated from `site.json`).
 
 ## Donations (Stripe)
 
@@ -338,5 +349,6 @@ also comes from.
 
 - No tracking, analytics or cookies. (The theme choice is kept in the visitor's browser.)
 - No CMS. Content is JSON in this repository; editing it on GitHub is enough.
-- No accounts, payments or personal data. Those live in the member portal and with Stripe:
-  `/api/donate` passes a gift to Stripe and keeps nothing.
+- No accounts, payments or stored personal data. Those live in the member portal, with Stripe
+  and with Mailchimp: `/api/donate` passes a gift to Stripe, `/api/newsletter` passes an email
+  address to Mailchimp, and neither keeps anything.

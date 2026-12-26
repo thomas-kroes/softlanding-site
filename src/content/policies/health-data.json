@@ -4,7 +4,7 @@
   "path": "/health-data/",
   "short": "Health data",
   "title": "Consumer health data notice",
-  "description": "The allergy, dietary, medical and access information Camp Soft Landing asks campers for, why, who sees it, that it is optional and never sold, and how to withdraw consent or have it deleted.",
+  "description": "What health, allergy, dietary and access information Camp Soft Landing asks for, why, who sees it, and how to withdraw consent or have it deleted.",
   "lede": "Some campers tell us about allergies, diet, medical needs or access needs so camp can look after them. Giving it is up to you. Here is what we ask, why, who sees it, and how to take it back.",
   "version": "1",
   "effective": "[DATE]",
@@ -113,7 +113,7 @@
 
     { "type": "h2", "text": "If we say no, or you want to complain", "id": "complain" },
     { "type": "p", "text": "If we turn down a request, we'll explain why. You can ask us to think again by replying to our answer. Someone in camp leadership who wasn't part of the first decision will look at it, and we'll tell you the decision, and why, within 45 days." },
-    { "type": "p", "text": "If you're still unhappy, you can complain to the [Washington State Attorney General](https://www.atg.wa.gov/) or the [Nevada Attorney General](https://ag.nv.gov/), or to the attorney general where you live." },
+    { "type": "p", "text": "If you're still unhappy, you can complain to the [Washington State Attorney General](https://www.atg.wa.gov/) or the [Nevada Attorney General](https://www.ag.nv.gov/), or to the attorney general where you live." },
 
     { "type": "h2", "text": "Changes to this notice", "id": "changes" },
     { "type": "p", "text": "If we change what health information we ask for, why, or who sees it, we'll update this notice and tell members before the change takes effect. We'll ask for your consent again before using health information you've already given us in a new way." },

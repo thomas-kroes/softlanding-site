@@ -1,7 +1,7 @@
 import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, donate } from '../content.js';
+import { site, donate, addressLabel, atAddress } from '../content.js';
 import { chips, ICONS } from '../parts.js';
 
 const WHAT = [
@@ -45,7 +45,7 @@ ${picture('tea-pour', 'Hands pouring tea into blue and white cups beside jars of
 <p class="eyebrow">Full Circle Teahouse</p>
 <h1 class="disp" id="th-title">A 24-hour refuge in the dust.</h1>
 <p class="lede">Open day and night, for eight days and nights. Come in out of the mayhem for a cup, a listening ear, or a quiet hour on the rugs.</p>
-${chips([site.address, 'Sunday to Sunday', 'Always free'], '', { dots: [null, 'dot-olive'] })}
+${chips([addressLabel, 'Sunday to Sunday', 'Always free'], '', { dots: [null, 'dot-olive'] })}
 </div>
 </section>
 
@@ -83,7 +83,7 @@ ${picture('sign-enso', 'The Full Circle Teahouse sign with its brushed ensō cir
 <div class="wrap">
 <div class="head-row">
 <div class="sec-head"><p class="eyebrow">Before you come in</p><h2 class="disp h2-48" id="good-h">Good to know</h2></div>
-<p class="body">Open day and night, for eight days and nights, at ${site.address}. Always free.</p>
+<p class="body">Open day and night, for eight days and nights${atAddress}. Always free.</p>
 </div>
 <ul class="good">${GOOD.map(([h, t]) => html`<li><h3 class="h4">${h}</h3><p class="body">${t}</p></li>`)}</ul>
 </div>
@@ -126,7 +126,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/teahouse/',
     title: 'Full Circle Teahouse',
-    description: 'The Full Circle Teahouse at Camp Soft Landing: a 24-hour refuge in the dust at Burning Man. Tea served gong fu style, a listening ear and somewhere soft to land. Always free.',
+    description: 'The Full Circle Teahouse at Camp Soft Landing: a 24-hour refuge at Burning Man. Gong fu tea, a listening ear and somewhere soft to land. Always free.',
     current: 'teahouse',
     image: 'tea-pour',
     assets,

@@ -39,6 +39,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Teahouse days | Open 24/7, Sunday to Sunday | Dec 2026 | Home page; `/teahouse/`; Guide: What Soft Landing is, Serving tea, The camp year |
 | Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up | Dec 2026 | Guide: Water; member app: Season settings → services |
 | Deadlines | Published in **February** for the whole year | Dec 2026 | Guide: The camp year; this file |
+| Applications open | **February**, every year | Dec 2026 | `site.json` → `applications.opens`; season bar; `/camp-with-us/`; Guide: Joining, The camp year |
 
 ## Role addresses
 
@@ -88,10 +89,10 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Feb | First newsletter | Guide: Staying in touch | Feb 23 |
 | Feb | Stewards Sale ticket requests through camp | Guide: Tickets | Requests by Feb 26 |
 | Spring | Burning Man's main ticket sale | Guide: Tickets | Not in any 2026 source. **TO FIX** |
-| Mar | New-camper applications open and close | `site.json` → `applications`; member app | Opened in March; no close date was ever given. **TO FIX** |
+| Feb | New-camper applications open (February every year) and close | `site.json` → `applications`; member app | Opens in February, the same every year. No close date was ever given. **TO FIX** |
 | Mar | Intent to Camp due (returning campers) | Guide: Joining, The camp year; member app | Mar 15 |
 | Spring | Gear sort: date and place | Guide: Build and strike | Apr 18. Place not published. **TO FIX**: will 2027 have one? |
-| Jun | Placement: camp's address in Black Rock City | `site.json` → `address`; member app: Emergency & info | 6:30 & F |
+| Jun | Placement: camp's address in Black Rock City. Fill it in then, after placement; until then `address` is `TBD` and the site says "Address TBD" | `site.json` → `address`; member app: Emergency & info | 6:30 & F |
 | Jun | Shift sign-up and dues open | Guide: Shifts, Dues; member app | Jun 14 |
 | Jun–Jul | Space requests: RVs, trailers, extra space, shade | Guide: Your space; member app: setup steps 6–8 | Jul 17 (moved from Jul 3) |
 | Jun–Jul | Pod layouts from pod leads, draft and final | Guide: Pods | Jul 3 and Jul 17 (moved from Jun 15 and Jul 15) |
@@ -143,6 +144,12 @@ February, and whenever Stripe writes about a change.
 | The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | **TO FIX:** placeholder. Nevada (NRS 82A.200) asks for it wherever we ask for money |
 | Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
 | This year's focus and the wishlist | `donate.json` → `focus`, `wishlist` | A new camp shower |
+
+## Newsletter sign-up (Mailchimp)
+
+| What | Where | Now |
+|---|---|---|
+| Mailchimp API key, which expires a year after it is made | Cloudflare → `softlanding-site` secret `MAILCHIMP_API_KEY` (GO-LIVE.md, "Newsletter (Mailchimp)") | **TO FIX:** not set. When it is, write its expiry date here |
 
 ## Pods
 

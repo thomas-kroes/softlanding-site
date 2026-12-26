@@ -12,6 +12,23 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   };
 
+  // Text written into the page, with [placeholders] highlighted the way the
+  // build highlights them. Text nodes only, so nothing is read as markup.
+  var fillText = function (el, text) {
+    el.textContent = '';
+    String(text).split(/(\[[^\]<>]{1,200}\])/).forEach(function (part, i) {
+      if (!part) return;
+      var node = document.createTextNode(part);
+      if (i % 2) {
+        var span = document.createElement('span');
+        span.className = 'tbd';
+        span.appendChild(node);
+        node = span;
+      }
+      el.appendChild(node);
+    });
+  };
+
   // ---------------------------------------------------------- theme toggle
   var root = document.documentElement;
   var toggles = $$('[data-theme-toggle]');
@@ -115,7 +132,16 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var chapters = $$('[data-ch]', hero);
     var later = $$('[data-hero-later]', hero);
-    var imgs = $$('.hero-img', hero);
+    // The later photos wait in <template>s, so nothing fetches them until now.
+    var reveal = function (n) {
+      var box = later[n - 1];
+      var tpl = box && box.querySelector('template');
+      if (!tpl) return;
+      box.replaceChild(tpl.content, tpl);
+      // Styles settle before the fade starts.
+      void box.offsetWidth;
+    };
+    var soon;
     var goes = $$('[data-go]', hero);
     var play = $('[data-hero-play]', hero);
     var live = $('[data-hero-live]', hero);
@@ -127,12 +153,13 @@
 
     var show = function (n, animate) {
       step = n;
+      reveal(n);
       hero.setAttribute('data-step', String(n));
       chapters.forEach(function (c, k) {
         c.hidden = k !== n;
         c.classList.toggle('ch-in', !!animate && k === n);
       });
-      imgs.forEach(function (img, k) { img.classList.toggle('is-on', k === n); });
+      $$('.hero-img', hero).forEach(function (img) { img.classList.toggle('is-on', img.classList.contains('hs-' + n)); });
       goes.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === n)); });
     };
     // The brush moves only while the show plays and someone can see it.
@@ -158,6 +185,9 @@
         show(step >= LAST ? 0 : step + 1, true);
         draw();
       };
+      // Fetch the next photo a little before its turn.
+      clearTimeout(soon);
+      soon = setTimeout(function () { if (playing) reveal((step + 1) % chapters.length); }, EACH / 2);
       sync();
     };
     var setPlaying = function (on) {
@@ -171,7 +201,6 @@
       lift();
       fresh = true;
       if (!wide.matches || still || !arc.animate) { setPlaying(false); show(0, false); return; }
-      later.forEach(function (el) { el.hidden = false; });
       show(0, false);
       // Start drawing once the page has painted.
       requestAnimationFrame(function () { requestAnimationFrame(function () { setPlaying(true); }); });
@@ -200,28 +229,6 @@
     if (wide.addEventListener) wide.addEventListener('change', start);
     start();
   }
-
-  // ---------------------------------------------------------- forms that aren't connected yet
-  $$('form[data-not-connected]:not([data-give])').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = $('[data-form-status]', form);
-      if (!status) return;
-      // Nothing was sent, so say so plainly, and offer an email with the
-      // visitor's address already in it so their typing isn't lost.
-      var input = $('input[type="email"]', form);
-      var label = $('label', form);
-      var what = label ? label.textContent.trim() : 'your list';
-      var addr = input ? input.value.trim() : '';
-      var link = document.createElement('a');
-      link.href = 'mailto:info@campsoftlanding.co?subject=' + encodeURIComponent('Please add me: ' + what) +
-        '&body=' + encodeURIComponent('Please add ' + (addr || 'me') + ' to “' + what + '”. Thank you!');
-      link.textContent = 'Send it to us by email';
-      status.textContent = 'Sign-ups aren’t switched on yet, so nothing was sent. ';
-      status.appendChild(link);
-      status.appendChild(document.createTextNode(' and we’ll add you by hand.'));
-    });
-  });
 
   // ---------------------------------------------------------- program filters
   // Each day's count follows the filter ("3 things on").
@@ -346,7 +353,7 @@
     var paras = function (box, text) {
       text.split(/\n\s*\n/).forEach(function (t) {
         var p = document.createElement('p');
-        p.textContent = t.trim();
+        fillText(p, t.trim());
         box.appendChild(p);
       });
     };
@@ -693,7 +700,7 @@
         else other.removeAttribute('aria-describedby');
       }
       if (otherMsg) otherMsg.hidden = !bad;
-      if (impact) impact.textContent = g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '';
+      if (impact) fillText(impact, g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '');
       if (submit) {
         submit.textContent = g.button;
         submit.disabled = !g.amount;
