@@ -92,8 +92,9 @@ export function validate(form, donate) {
 // Parameters checked against https://docs.stripe.com/api/checkout/sessions/create
 // for 2026-11-18.endive: payment_method_types no longer exists, so the
 // methods are narrowed with allowed_payment_method_types. Card covers Apple
-// Pay and Google Pay; Link is its own type; bank debit (us_bank_account) and
-// everything else is left out.
+// Pay and Google Pay. Link has to be hidden outright: Stripe shows it on a
+// card-only page too, and it brings a bank option, Klarna credit and a ticked
+// "save my details" box that wants a phone number before anyone can pay.
 export function sessionParams(gift, { origin, donate, legal, email }) {
   const p = new URLSearchParams();
   const monthly = gift.frequency === 'monthly';
@@ -102,7 +103,7 @@ export function sessionParams(gift, { origin, donate, legal, email }) {
   p.set('success_url', origin + PATHS.thanks);
   p.set('cancel_url', origin + PATHS.cancel);
   p.append('allowed_payment_method_types[]', 'card');
-  p.append('allowed_payment_method_types[]', 'link');
+  p.set('wallet_options[link][display]', 'never');
   p.set('billing_address_collection', 'auto');
   p.set('locale', 'auto');
   if (!monthly) p.set('submit_type', 'donate');

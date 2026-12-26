@@ -62,7 +62,7 @@
   "fee": { "basisPoints": 290, "fixedCents": 30, "label": "2.9% + 30¢" },
   "coverFee": "Add the card fee ({fee}) so all of my gift reaches camp",
   "thankName": "Name to thank (optional; leave blank for the name on your card)",
-  "checkout": "You’ll pay on Stripe’s secure page, by card, Apple Pay, Google Pay or Link. We never see your card details.",
+  "checkout": "You’ll pay on Stripe’s secure page, by card, Apple Pay or Google Pay. We never see your card details.",
   "disclosure": {
     "purpose": "[One sentence on what the camp is for]"
   },

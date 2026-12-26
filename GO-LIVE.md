@@ -67,8 +67,8 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 
 ## 3. Needs the camp's Cloudflare login
 
-- [ ] `STRIPE_SECRET_KEY` set as a **Secret** on the Pages project: the sandbox key for
-      Preview. Redeploy; a secret takes effect from the next deployment.
+- [ ] `STRIPE_SECRET_KEY` set as a **Secret** on the Pages project itself (the account's
+      Secrets Store cannot be read by Pages): the sandbox key for Preview. Redeploy; a secret takes effect from the next deployment.
 - [ ] The first deployment with `functions/` in it succeeds, and `/api/donate` answers
       (a plain visit redirects to `/donate/`).
 - [ ] Cloudflare Web Analytics is off on the project; the privacy policy says there is
@@ -76,17 +76,19 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 
 ## 4. Test with the sandbox, on the preview address
 
-None of these has been done in a browser yet.
+**Run 2026-12-26 on a local copy against the camp's sandbox.** The browser went from the
+form to Stripe's page; test cards were then submitted through Stripe's API. A ticked box
+passed that run. Still to do on the preview: type a card in on Stripe's page once.
 
-- [ ] One-time gift with card `4242 4242 4242 4242`: Stripe's page shows the amount, the
+- [x] One-time gift with card `4242 4242 4242 4242`: Stripe's page shows the amount, the
       "not deductible" sentence above the pay button, and no bank option; paying lands on
       `/donate/thanks/`.
-- [ ] The same with "cover the fee" ticked: the total matches what the donate page showed.
-- [ ] A monthly gift: a subscription appears in the Stripe dashboard with the fund in
+- [x] The same with "cover the fee" ticked: the total matches what the donate page showed.
+- [x] A monthly gift: a subscription appears in the Stripe dashboard with the fund in
       its metadata.
 - [ ] Apple Pay or Google Pay on a real phone.
-- [ ] Leaving Stripe's page without paying returns to `/donate/`.
-- [ ] With JavaScript switched off, the form still reaches Stripe.
+- [x] Leaving Stripe's page without paying returns to `/donate/`.
+- [x] With JavaScript switched off, the form still reaches Stripe.
 - [ ] The donor portal link on the thank-you page opens, and a monthly gift can be
       cancelled there.
 - [ ] **Does Stripe email a receipt for a one-time gift?** If not, the fix is one

@@ -68,7 +68,8 @@ test('one-time gift from the ladder goes to Stripe Checkout', async () => {
   assert.equal(p.get('line_items[0][quantity]'), '1');
   assert.equal(p.get('line_items[0][price_data][recurring][interval]'), null);
   assert.equal(p.get('line_items[1][price_data][unit_amount]'), null, 'no fee line');
-  assert.deepEqual(p.getAll('allowed_payment_method_types[]'), ['card', 'link']);
+  assert.deepEqual(p.getAll('allowed_payment_method_types[]'), ['card']);
+  assert.equal(p.get('wallet_options[link][display]'), 'never');
   assert.ok(![...p.keys()].some((k) => k.startsWith('payment_method_types')), 'payment_method_types was removed in 2026-09-30.endive');
   assert.ok(!init.body.includes('us_bank_account'));
   assert.equal(p.get('phone_number_collection[enabled]'), null);

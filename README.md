@@ -233,8 +233,9 @@ making two checkouts.
   need setting up in Stripe.
 - **Covering the fee** adds a second line, worked out so the camp receives the whole gift at
   2.9% + 30¢ (`donate.json` → `fee`; `$50` becomes `$51.81`).
-- **Payment methods:** card (which includes Apple Pay and Google Pay) and Link only, through
-  `allowed_payment_method_types`. Bank debit (ACH) is off for donations.
+- **Payment methods:** card only (which includes Apple Pay and Google Pay), through
+  `allowed_payment_method_types`. Link is hidden with `wallet_options`: it brought Klarna, a
+  bank option and a required phone number with it. Bank debit (ACH) is off for donations.
 - **What Stripe asks the donor for:** email and card. No phone; an address only if Stripe
   needs one for a card (`billing_address_collection=auto`).
 - **Metadata** on the session and on the payment or subscription: `fund`, `gift_cents`,
@@ -285,8 +286,8 @@ Nothing in Stripe carries over between accounts or from a sandbox to live, and n
 needs to: prices are made per gift. In the camp's live account:
 
 1. Make the restricted key (above) and put it in the **Production** secret; redeploy.
-2. **Settings → Payment methods:** card, Apple Pay, Google Pay and Link on. The form only
-   ever asks for card and Link, so other methods can stay as they are for the member portal.
+2. **Settings → Payment methods:** card, Apple Pay and Google Pay on (Google Pay was off
+   by default in the sandbox). The form only ever asks for card, so other methods can stay as they are for the member portal.
 3. **Settings → Business → Business details → Public details:** the legal name,
    `info@campsoftlanding.co` as support email, a support address, and the privacy policy
    address. Stripe requires these on receipts.
