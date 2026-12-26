@@ -67,7 +67,7 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 
 ## 3. Needs the camp's Cloudflare login
 
-- [ ] `STRIPE_SECRET_KEY` set as a **Secret** on the Pages project itself (the account's
+- [x] `STRIPE_SECRET_KEY` set as a **Secret** on the Pages project itself (the account's
       Secrets Store cannot be read by Pages): the sandbox key for Preview. Redeploy; a secret takes effect from the next deployment.
 - [x] The first deployment with `functions/` in it succeeds, and `/api/donate` answers
       (a plain visit redirects to `/donate/`).
@@ -78,7 +78,8 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 
 **Run 2026-12-26 on a local copy against the camp's sandbox.** The browser went from the
 form to Stripe's page; test cards were then submitted through Stripe's API. A ticked box
-passed that run. Still to do on the preview: type a card in on Stripe's page once.
+passed that run. A one-time gift was then paid the same way on
+the preview itself. Still to do there: type a card in on Stripe's page once.
 
 - [x] One-time gift with card `4242 4242 4242 4242`: Stripe's page shows the amount, the
       "not deductible" sentence above the pay button, and no bank option; paying lands on
