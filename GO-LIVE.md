@@ -69,7 +69,7 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 
 - [ ] `STRIPE_SECRET_KEY` set as a **Secret** on the Pages project itself (the account's
       Secrets Store cannot be read by Pages): the sandbox key for Preview. Redeploy; a secret takes effect from the next deployment.
-- [ ] The first deployment with `functions/` in it succeeds, and `/api/donate` answers
+- [x] The first deployment with `functions/` in it succeeds, and `/api/donate` answers
       (a plain visit redirects to `/donate/`).
 - [ ] Cloudflare Web Analytics is off on the project; the privacy policy says there is
       no analytics.

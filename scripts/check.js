@@ -23,6 +23,19 @@ for (const f of readdirSync(join(root, 'public/assets/js'))) {
   if (r.status !== 0) fail(`public/assets/js/${f}`, r.stderr.trim().split('\n').slice(0, 4).join(' '));
 }
 
+// Cloudflare bundles functions/ and what it imports with a tool that can't read
+// `import … with { type: 'json' }`; one of those fails the whole deployment.
+const bundled = new Set();
+const follow = (file) => {
+  if (bundled.has(file)) return;
+  bundled.add(file);
+  const text = readFileSync(file, 'utf8');
+  if (/^(?:import|export)\b[^;]*?\bfrom\s*['"][^'"]+['"]\s*(?:with|assert)\s*\{/m.test(text) || /from\s*['"][^'"]+\.json['"]/.test(text))
+    fail(relative(root, file), 'imports JSON directly, which Cloudflare cannot bundle: use src/generated/function-content.js');
+  for (const m of text.matchAll(/from\s*['"](\.[^'"]+\.js)['"]/g)) follow(join(dirname(file), m[1]));
+};
+walk(join(root, 'functions')).filter((f) => f.endsWith('.js')).forEach(follow);
+
 const seasons = ['off-season', 'applications-open', 'burn-is-near'];
 for (const season of seasons) {
   process.env.SEASON = season;

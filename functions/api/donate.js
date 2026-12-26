@@ -4,9 +4,8 @@
 // beside (not inside) the dist/ build output. public/_routes.json keeps every
 // other address static.
 
-import donate from '../../src/content/donate.json' with { type: 'json' };
-import legal from '../../src/content/legal.json' with { type: 'json' };
-import site from '../../src/content/site.json' with { type: 'json' };
+// The content comes from a file the build writes (scripts/function-content.js).
+import { donate, legal, site } from '../../src/generated/function-content.js';
 import { handleDonation } from '../../src/lib/donate-checkout.js';
 
 export function onRequestPost({ request, env }) {
