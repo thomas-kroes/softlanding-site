@@ -58,7 +58,6 @@ function policyPage(p) {
   const t = toc(p, where);
   const others = policyLinks.filter(([path]) => path !== p.path);
   return html`<header class="g-head pol-head"><div class="wrap">
-<p class="eyebrow">Policies</p>
 <h1 class="disp g-title">${p.title}</h1>
 <p class="lede">${md(p.lede, where)}</p>
 <p class="g-meta" data-search-skip><strong>Version ${p.version}</strong> · Effective ${p.effective}</p>

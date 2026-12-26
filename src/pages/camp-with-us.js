@@ -1,12 +1,15 @@
 import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, is, membersUrl, mail } from '../content.js';
+import { site, is, camp, membersUrl, mail } from '../content.js';
+import { facts } from '../parts.js';
+import { unfilled } from '../lib/tbd.js';
+
+const HERE = '/camp-with-us/index.html';
 
 const comeBy = site.address === 'TBD'
   ? ', any hour, for a cup of tea and a chat. Address TBD.'
   : ` at ${site.address}, any hour, for a cup of tea and a chat.`;
-import { chips } from '../parts.js';
 
 const FIT = [
   'like to serve, and find joy in a well-made cup',
@@ -77,10 +80,9 @@ function body() {
 <section class="phero">
 <div class="wrap phero-grid join-grid">
 <div class="phero-copy join-copy">
-<p class="eyebrow">Camp with us</p>
 <h1 class="disp">Come for the tea. Stay for the crew.</h1>
 <p class="lede">Soft Landing is a <strong>service camp</strong>. We run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. There are about 150 of us, from the Bay Area, Colorado and beyond, and we value cooperation, transparency, creativity and radical self-reliance.</p>
-<p class="status-pill"><span class="dot" aria-hidden="true"></span>${status}</p>
+<p class="join-status"><span class="dot" aria-hidden="true"></span>${status}</p>
 <div class="row join-ctas"><a class="btn btn-acc cta-lg join-apply" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg join-meet" href="#meet">No sponsor yet? Meet us</a></div>
 <p class="small join-signin">Already a camper? <a href="${membersUrl}">Sign in</a> to choose your shifts.</p>
 <nav class="join-jump" aria-labelledby="join-jump-h"><span class="g-label" id="join-jump-h">On this page</span><a href="#ask">What we ask</a><a href="#cost">What it costs</a><a href="#how">How joining works</a><a href="#faq">Questions</a></nav>
@@ -105,7 +107,7 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <section class="sec" aria-labelledby="season-h">
 <div class="wrap">
 <div class="head-row">
-<div class="sec-head"><p class="eyebrow ph-only">A season with us</p><h2 class="disp" id="season-h"><span class="ph-hide">A season with us</span><span class="ph-only">From February to strike.</span></h2></div>
+<div class="sec-head"><h2 class="disp" id="season-h">A season with us</h2></div>
 <p class="body">From applying in February to packing out in September. [Exact dates for ${campYear}.]</p>
 </div>
 <ol class="season">${SEASON.map(([when, what, detail, playa, note]) => html`<li${playa ? html` class="on-playa"` : ''}><span class="when">${when}</span><strong>${what}</strong><span class="detail">${detail}</span>${note && html`<span class="note ph-only">${note}</span>`}</li>`)}</ol>
@@ -115,11 +117,11 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <section class="sec sec-cont ask-sec" id="ask" aria-labelledby="ask-h">
 <div class="wrap ask-grid">
 <div>
-<div class="sec-head"><p class="eyebrow ph-only">What we ask</p><h2 class="disp h2-48" id="ask-h"><span class="ph-hide">What we ask</span><span class="ph-only">Five things, all of them kind.</span></h2></div>
+<div class="sec-head"><h2 class="disp" id="ask-h">What we ask</h2></div>
 <div class="faq">${ASK.map(([q, a], i) => html`<details${i === 0 ? html` open` : ''}><summary>${q}</summary><p>${a}</p></details>`)}</div>
 </div>
 <div class="cost">
-<div class="cost-head" id="cost"><h2 class="h3" id="dues-h">What it costs</h2><span class="chip">${campYear}</span></div>
+<div class="cost-head" id="cost"><h2 class="h3" id="dues-h">What it costs</h2><span class="cost-year">${campYear}</span></div>
 <p class="price-key" id="dues-key"><span>Shifts you take</span><span>Season dues</span></p>
 <dl class="price" aria-labelledby="dues-key">${site.dues.tiers.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 <p class="body">Dues pay for storing and moving camp's gear, feeding the build crew, the Teahouse's tea and water, power for the Teahouse and Palenque Norte, and propane for the Love Kitchen. They never put money in anyone's pocket. Sign up and pay by ${site.dues.deadline}. Until then, you can ask for a full refund.</p>
@@ -129,8 +131,8 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 
 <section class="sec sec-cont provide-sec" aria-labelledby="provide-h">
 <div class="wrap provide-grid">
-<div class="card"><h2 class="h3" id="provide-h">Camp provides</h2>${chips(PROVIDES, '', { plain: true })}</div>
-<div class="card"><h2 class="h3">You bring</h2>${chips(BRING, '', { plain: true })}<p class="small"><a href="/guide/what-to-bring/#packing-list">The full packing list</a></p></div>
+<div class="card"><h2 class="h3" id="provide-h">Camp provides</h2><ul class="plain">${PROVIDES.map((x) => html`<li>${x}</li>`)}</ul></div>
+<div class="card"><h2 class="h3">You bring</h2><ul class="plain">${BRING.map((x) => html`<li>${x}</li>`)}</ul><p class="small"><a href="/guide/what-to-bring/#packing-list">The full packing list</a></p></div>
 </div>
 </section>
 
@@ -139,23 +141,23 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <div class="sec-head how-head"><p class="eyebrow">How joining works</p><h2 class="disp" id="how-h">Every newcomer has someone looking out for them.</h2>
 <p class="body">A sponsor is someone camping with us this year who knows you and will help you find your feet. No sponsor yet? <a href="#meet">Meet us first.</a></p>
 <p class="body how-pods">Every camper belongs to a pod, a small group that camps together. Pod leads place their campers and look out for them. Last year's pods:</p>
-${chips(PODS, '', { plain: true })}
+${facts(PODS)}
 </div>
 <div class="how-grid">
 <div class="card how-card how-sponsor" id="apply">
 <h3 class="h3">I have a sponsor</h3>
 <ol class="steps">${STEPS.map(([lead, rest]) => html`<li><span><strong>${lead}</strong> ${rest}</span></li>`)}</ol>
-<div class="row"><a class="btn btn-acc" href="${applyHref}">${applyCta}</a></div>
+${is.appsOpen && html`<div class="row"><a class="btn btn-acc" href="${applyHref}">${applyCta}</a></div>`}
 </div>
 <div class="card how-card" id="meet">
-<h3 class="h3"><span class="ph-hide">Not yet</span><span class="ph-only">No sponsor yet?</span></h3>
+<h3 class="h3">Not yet</h3>
 <p class="body">Hang around camp this year, make friends and stay in touch, so you have a sponsor next year.</p>
 <ul class="how-list">
 <li><strong>Come by the Teahouse</strong>${comeBy}</li>
 <li><strong>Catch a talk at Palenque Norte</strong> and stay for the tea.</li>
-<li>[An off-season tea in the Bay Area or Colorado, if we host one this year.]</li>
+${!unfilled(HERE, camp.offSeasonTea) && html`<li>${camp.offSeasonTea}</li>`}
 </ul>
-<p class="body">The newsletter is how we keep in touch. <a href="#ftr-news">Get the newsletter</a></p>
+<p class="body">The newsletter is how we keep in touch.</p>
 </div>
 </div>
 <p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip camp approval and go straight to your pod. Every step, for new and returning campers, is in the Guide: <a href="/guide/joining/">Joining Soft Landing</a>.</p>
@@ -165,8 +167,8 @@ ${chips(PODS, '', { plain: true })}
 <section class="sec" id="faq" aria-labelledby="faq-h">
 <div class="wrap split">
 <div class="stack">
-<div class="sec-head"><h2 class="disp h2-48" id="faq-h">Questions people ask</h2><p class="body">Something else? <a href="/guide/">The camper Guide</a> covers everything from dues to strike, or write to <a href="${mail('info')}">${site.email.info}</a>.</p></div>
-<figure class="quote on-color"><blockquote><p>"[A consented quote from a first-time camper about their first year with us.]"</p></blockquote><figcaption>First-time camper, 2026</figcaption></figure>
+<div class="sec-head"><h2 class="disp" id="faq-h">Questions people ask</h2><p class="body">Something else? <a href="/guide/">The camper Guide</a> covers everything from dues to strike, or write to <a href="${mail('info')}">${site.email.info}</a>.</p></div>
+${!unfilled(HERE, camp.quote.text) && html`<figure class="quote on-color"><blockquote><p>“${camp.quote.text}”</p></blockquote><figcaption>${camp.quote.by}</figcaption></figure>`}
 </div>
 <div class="faq">
 ${FAQ.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>`)}
@@ -179,7 +181,7 @@ ${FAQ.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>
 <div class="wrap">
 <div class="ready-banner on-color">
 <div class="ready-top">
-<div class="ready-copy"><h2 class="disp h2-52" id="ready-h">Ready when you are.</h2><p>${readyNote}</p></div>
+<div class="ready-copy"><h2 class="disp h2-panel" id="ready-h">Ready when you are.</h2><p>${readyNote}</p></div>
 <div class="row ready-ctas"><a class="btn btn-ink cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ink-line cta-lg" href="#meet">Meet us</a>${is.appsOpen && html`<a class="lnk" href="${updatesHref}">Just get the newsletter</a>`}</div>
 </div>
 </div>

@@ -60,7 +60,6 @@ function body() {
 <section class="phero story-hero">
 <div class="wrap story-hero-grid">
 <div class="phero-copy">
-<p class="eyebrow">Our story</p>
 <h1 class="disp">A place to rest, talk and think, in the middle of Black Rock City.</h1>
 <p class="lede">Soft Landing is a collaborative, community-based art project and Burning Man camp, with members in the Bay Area, Colorado and well beyond. We value cooperation, transparency, creativity and radical self-reliance.</p>
 <nav class="jump" aria-label="On this page"><a href="#today">Camp today</a><a href="#history">Our history</a></nav>
@@ -71,23 +70,25 @@ function body() {
 
 <section class="sec story-today" id="today" aria-labelledby="today-h">
 <div class="wrap">
-<div class="today-grid">
-<div class="card today-card">
+<div class="today-head">
+<div class="sec-head">
 <p class="eyebrow">Camp today</p>
 <h2 class="disp" id="today-h">A do-ocracy, with a lot of care.</h2>
+</div>
+<div class="today-text">
 <p class="body">Every one of us lives in a pod: a small crew that camps, cooks and looks out for each other. A leadership team keeps the whole thing moving, and a Community Care Team is there when something goes wrong.</p>
 <p class="body today-care">Need the Community Care Team? Write to <a class="lnk" href="${mail('care')}">${site.email.care}</a></p>
 </div>
-<dl class="today-stats" aria-label="Soft Landing in numbers">${story.stats.map(([n, label]) => html`<div><dt>${label}</dt><dd>${n}</dd></div>`)}</dl>
 </div>
+<dl class="today-stats" aria-label="Soft Landing in numbers">${story.stats.map(([n, label]) => html`<div><dt>${label}</dt><dd>${n}</dd></div>`)}</dl>
 <h3 class="eyebrow promises-h">What we're here for: three promises</h3>
-<ol class="promises">${story.promises.map((p, i) => html`<li><span>0${i + 1}</span><strong>${p}</strong></li>`)}</ol>
+<ul class="promises">${story.promises.map((p) => html`<li><strong>${p}</strong></li>`)}</ul>
 </div>
 </section>
 
 <section class="sec sec-alt story-history" id="history" aria-labelledby="history-h">
 <div class="wrap history">
-<div class="history-title"><p class="eyebrow">History</p><h2 class="disp" id="history-h">${H.title}</h2></div>
+<div class="history-title"><h2 class="disp" id="history-h">${H.title}</h2></div>
 <div class="history-intro"><p class="body">${H.intro}</p>
 <ul class="threads" aria-label="Three roots">${H.threads.map(([key, name]) => html`<li class="thr-${key}">${name}</li>`)}</ul>
 <nav class="jump" aria-label="Jump to a chapter">${H.chapters.map((c) => html`<a href="#${c.id}">${c.nav}</a>`)}</nav>
@@ -106,7 +107,7 @@ function body() {
 <div class="next-card">
 <div class="next-copy">
 <p class="eyebrow">The next chapter</p>
-<h2 class="disp" id="next-h">Pour tea at 4am. You'll get it.</h2>
+<h2 class="disp h2-panel" id="next-h">Pour tea at 4am. You'll get it.</h2>
 <p>Camp with us, or help from home and keep the lanterns lit for next year.</p>
 </div>
 <div class="row"><a class="btn btn-ink" href="/camp-with-us/">Camp with us</a><a class="btn btn-ink-line" href="/donate/">Donate</a></div>

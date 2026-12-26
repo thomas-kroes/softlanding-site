@@ -4,13 +4,9 @@ import { page } from '../layout.js';
 import { site, donate, legal, mail } from '../content.js';
 import { md } from './guide.js';
 import { disclosure, dollars } from '../lib/giving.js';
+import { isTbd, filled, unfilled } from '../lib/tbd.js';
 
-const WAYS = [
-  ['Monthly', 'A small amount every month smooths the camp’s budget more than one big gift.'],
-  ['Gear', 'Rugs, lanterns, teaware and shade. Check the wishlist before the truck leaves.'],
-  ['Storage and transport', 'A dry corner for winter, or space on a truck to Black Rock City.'],
-  ['Skills', 'Welding, sewing, sound, solar, photography. Tell us what you’re good at.']
-];
+const HERE = '/donate/index.html';
 
 const WISH_COLS = [['need', 'Need'], ['nice', 'Nice to have'], ['dream', 'Dream']];
 
@@ -27,6 +23,7 @@ function giveForm() {
   // JavaScript the button opens an email with the gift filled in (site.js
   // swaps the two sentences); without it, the address is right there.
   const notice = !action && html`<p class="give-notice"><span class="give-notice-nojs">Online giving isn’t switched on yet. To give now, write to <a href="${mail('info')}">${site.email.info}</a> and we’ll send you the details.</span><span class="give-notice-js">Online giving isn’t switched on yet. Pressing Donate opens an email to <a href="${mail('info')}">${site.email.info}</a> with your choices filled in.</span></p>`;
+  const firstImpact = d.impact.once[String(d.defaults.once)];
   const ladder = (freq) => html`<div class="pills amounts ladder-${freq}">${d.ladders[freq].map((n) => html`<label><input type="radio" name="amount_${freq}" value="${n}"${n === d.defaults[freq] ? raw(' class="dflt" checked') : ''}><span>$${n}</span></label>`)}</div>`;
   const json = JSON.stringify({ impact: d.impact, funds: d.funds, fee: d.fee, limits: d.limits, email: site.email.info }).replace(/</g, '\\u003c');
   return html`<form class="give" id="give" data-give${target} aria-labelledby="give-h">
@@ -41,17 +38,20 @@ function giveForm() {
 <fieldset>
 <legend class="sr-only">Amount</legend>
 ${ladder('once')}${ladder('monthly')}
-<p class="impact" data-impact>${d.impact.once[String(d.defaults.once)]}</p>
+<p class="impact" data-impact>${isTbd(firstImpact) ? '' : firstImpact}</p>
 </fieldset>
 <div class="other">
 <label for="give-other">Or another amount</label>
 <input id="give-other" name="other" type="text" inputmode="decimal" autocomplete="off" placeholder="$">
 <p class="other-msg" id="give-other-msg" data-other-msg hidden>Enter an amount in numbers, ${range}.</p>
 </div>
+<details class="give-fund" data-give-fund>
+<summary>Give to something specific</summary>
 <fieldset>
-<legend>Where should it go?</legend>
+<legend class="sr-only">Where should it go?</legend>
 <div class="pills funds">${d.funds.map(([id, label], i) => html`<label><input type="radio" name="fund" value="${id}"${i === 0 ? raw(' checked') : ''}><span>${label}</span></label>`)}</div>
 </fieldset>
+</details>
 <div class="checks">
 <label><input type="checkbox" name="cover_fees"><span>${d.coverFee.replace('{fee}', d.fee.label)}</span></label>
 <label><input type="checkbox" name="thank_by_name"><span>Thank me by name on this page</span></label>
@@ -85,13 +85,11 @@ function disclosurePara() {
   return html`<p class="give-disclosure">${md(x.notice, 'src/content/legal.json → money.notice')} ${x.name} is a ${x.kind} organization registered in ${x.place}. ${x.purpose} Questions: <a href="${mail('info')}">${site.email.info}</a>. <a href="/legal/">Who we are, on paper</a>.</p>`;
 }
 
-// One bar split by category. The shares come from donate.json; until they are
-// real numbers every category gets an equal slice, so the bar claims nothing.
-// SVG attributes carry the widths, since the security policy blocks inline styles.
+// One bar split by category, shown only once every share in donate.json is a
+// real number. SVG attributes carry the widths, since the security policy
+// blocks inline styles.
 function spendBar(categories, year) {
-  const nums = categories.map(([, v]) => parseFloat(String(v).replace(/[^0-9.]/g, '')));
-  const known = nums.every((n) => n > 0);
-  const weights = known ? nums : categories.map(() => 1);
+  const weights = categories.map(([, v]) => parseFloat(String(v).replace(/[^0-9.]/g, '')));
   const total = weights.reduce((a, b) => a + b, 0);
   const gap = 0.5;
   let x = 0;
@@ -102,64 +100,109 @@ function spendBar(categories, year) {
     x += width;
     return rect;
   });
-  const label = known
-    ? `Spending by category, ${year}: ${categories.map(([k, v]) => `${k} ${v}`).join(', ')}.`
-    : `Spending by category, ${year}. Figures to come.`;
+  const label = `Spending by category, ${year}: ${categories.map(([k, v]) => `${k} ${v}`).join(', ')}.`;
   return html`<div class="spend-bar" role="img" aria-label="${label}"><svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">${raw(rects.join(''))}</svg></div>`;
 }
 
-function body() {
-  const d = donate;
-  const f = d.focus;
-  const year = d.spending.year;
-  const giveLink = (id, label, cls = 'btn btn-ghost', extra = '') => html`<a class="${cls}" href="?fund=${id}#give" data-pick-fund="${id}"${extra}>${label}</a>`;
-  return html`
-<section class="phero give-hero">
-<div class="wrap give-split">
-<div class="give-intro">
-<p class="eyebrow">Donate</p>
-<h1 class="disp">Keep the kettle on.</h1>
-<p class="lede">Everything we give in Black Rock City, every cup and every talk, is paid for by campers and friends like you. If you'd like to help us bring it back to the playa, we'd be eternally grateful.</p>
-</div>
-${giveForm()}
-<div class="give-extras">
-<div class="season-row">${picture('tea-tray', 'A bamboo gong fu tea tray with glass pitchers and celadon cups', { cls: 'thumb-round', sizes: '120px' })}<p class="body">A whole season of tea costs about ${d.seasonOfTea}. Every gift counts toward it.</p></div>
-<div class="proof-row">
-<dl class="proof">${d.proof.map(([n, label]) => html`<div><dt>${label}</dt><dd>${n}</dd></div>`)}</dl>
-<a class="lnk" href="#where">See where the money goes</a>
-</div>
-</div>
-</div>
-</section>
+const giveLink = (id, label, cls = 'btn btn-ghost', extra = '') => html`<a class="${cls}" href="?fund=${id}#give" data-pick-fund="${id}"${extra}>${label}</a>`;
 
-<section class="give-focus" aria-labelledby="focus-h">
+// Three things that are true whatever the year's figures turn out to be. The
+// figures join them once donate.json → proof has real numbers.
+function extras() {
+  const d = donate;
+  const proof = d.proof.filter(([n]) => !unfilled(HERE, n));
+  return html`<div class="give-extras">
+${picture('tea-pour', 'Hands pouring tea into blue and white cups beside jars of loose-leaf tea', { cls: 'give-photo', eager: true, sizes: '(min-width: 901px) 620px, 100vw' })}
+<ul class="give-facts">
+<li>Always free to whoever walks in.</li>
+<li>Everyone in camp takes shifts to run it.</li>
+<li>A whole season of tea costs about ${d.seasonOfTea}.</li>
+</ul>
+${proof.length > 0 && html`<div class="proof-row">
+<dl class="proof">${proof.map(([n, label]) => html`<div><dt>${label}</dt><dd>${n}</dd></div>`)}</dl>
+<a class="lnk" href="#where">See where the money goes</a>
+</div>`}
+</div>`;
+}
+
+// Where the money goes: the categories, and the bar once their shares are in.
+function where() {
+  const { year, categories, total } = donate.spending;
+  const known = !unfilled(HERE, ...categories.map(([, v]) => v));
+  const hasTotal = !unfilled(HERE, total);
+  return html`<section class="sec sec-alt" id="where" aria-labelledby="where-h">
+<div class="wrap where-grid">
+<div class="where-head">
+<h2 class="disp" id="where-h">Where the money goes</h2>
+${hasTotal && html`<p class="body">${year} · ${total}</p>`}
+<a class="lnk" href="${mail('info')}">Ask for the full ${year} budget</a>
+</div>
+<div class="where-body">
+${known && spendBar(categories, year)}
+<ul class="spend-list">${categories.map(([k, v], i) => html`<li>${known ? html`<span class="swatch s${i + 1}" aria-hidden="true"></span><span>${k}</span><span class="spend-share">${v}</span>` : html`<span>${k}</span>`}</li>`)}</ul>
+</div>
+</div>
+</section>`;
+}
+
+// This year's focus. Until there are figures to show, it is the words alone.
+function focus() {
+  const f = donate.focus;
+  const figures = !unfilled(HERE, f.raised, f.goal);
+  const text = unfilled(HERE, f.text) ? filled(f.text) : f.text;
+  const supporters = !unfilled(HERE, f.supporters);
+  const updated = !unfilled(HERE, f.updated);
+  return html`<section class="sec give-focus" aria-labelledby="focus-h">
 <div class="wrap">
-<div class="focus-panel">
+<div class="focus-panel on-color${figures ? '' : ' is-copy'}">
 <div class="focus-copy">
 <p class="eyebrow">This year's focus</p>
-<h2 class="disp" id="focus-h">${f.title}</h2>
-<p>${f.text}</p>
-<div class="row">${giveLink(f.fund, f.button, 'btn btn-ink')}</div>
+<h2 class="disp h2-panel" id="focus-h">${f.title}</h2>
+<p>${text}</p>
 </div>
-<div class="focus-figure">
+<div class="focus-act">${giveLink(f.fund, f.button, 'btn btn-ink')}</div>
+${figures && html`<div class="focus-figure">
 <p class="big">${f.raised}</p>
-<p>raised of ${f.goal} · ${f.supporters} supporters</p>
+<p>raised of ${f.goal}${supporters && ` · ${f.supporters} supporters`}</p>
 <div class="progress" role="img" aria-label="${f.raised} raised of ${f.goal}"><span class="w-${Math.round(f.percent / 10) * 10}"></span></div>
-<p class="focus-updated">Updated by hand, ${f.updated}</p>
+${updated && html`<p class="focus-updated">Updated by hand, ${f.updated}</p>`}
+</div>`}
 </div>
 </div>
-</div>
-</section>
+</section>`;
+}
 
-<section class="sec give-ways" aria-labelledby="ways-h">
-<div class="wrap">
-<div class="sec-head"><h2 class="disp" id="ways-h">Other ways to give</h2></div>
-<ul class="ways">${WAYS.map(([h, t]) => html`<li class="card"><h3 class="h3">${h}</h3><p class="body">${t}</p></li>`)}</ul>
+// The wishlist shows the groups that have a real need, once at least three do.
+function wishlist() {
+  const real = (w) => !unfilled(HERE, ...w.need);
+  const groups = donate.wishlist.filter(real);
+  for (const w of donate.wishlist) unfilled(HERE, ...w.nice, ...w.dream);
+  return groups.length >= 3 ? groups : [];
+}
+
+// One cell's words, without whatever isn't filled in yet.
+const wish = (cell) => cell.filter((x) => !isTbd(x));
+
+function ways(hasWishlist) {
+  const list = [
+    [html`<a class="lnk" href="#freq-monthly" data-pick-monthly>Monthly</a>`, 'A small amount every month smooths the camp’s budget more than one big gift.'],
+    ['Gear', hasWishlist ? 'Rugs, lanterns, teaware and shade. Check the wishlist before the truck leaves.' : 'Rugs, lanterns, teaware and shade.'],
+    ['Storage and transport', 'A dry corner for winter, or space on a truck to Black Rock City.'],
+    ['Skills', 'Welding, sewing, sound, solar, photography. Tell us what you’re good at.']
+  ];
+  return html`<section class="sec give-ways" aria-labelledby="ways-h">
+<div class="wrap ways-grid">
+<div>
+<h2 class="disp" id="ways-h">Other ways to give</h2>
 <p class="body mt">Gear, storage or skills to offer? Write to <a href="${mail('info')}">${site.email.info}</a>.</p>
 </div>
-</section>
+<ul class="ways">${list.map(([h, t]) => html`<li><h3 class="h4">${h}</h3><p class="body">${t}</p></li>`)}</ul>
+</div>
+</section>`;
+}
 
-<section class="sec sec-alt" aria-labelledby="wish-h">
+function wishSection(groups) {
+  return html`<section class="sec sec-alt" aria-labelledby="wish-h">
 <div class="wrap">
 <div class="wish-head">
 <div class="wish-title"><p class="eyebrow">Needs by working group</p><h2 class="disp" id="wish-h">Need, nice, dream.</h2></div>
@@ -170,31 +213,51 @@ ${giveForm()}
 <caption class="sr-only">Wishlist by working group</caption>
 <thead><tr><th scope="col">Group</th>${WISH_COLS.map(([k, label]) => html`<th scope="col" class="col-${k}">${label}</th>`)}<th scope="col"><span class="sr-only">Give</span></th></tr></thead>
 <tbody>
-${d.wishlist.map((w) => html`<tr><th scope="row">${w.group}</th>${WISH_COLS.map(([k]) => html`<td>${w[k][0]}<span class="cost">${w[k][1]}</span></td>`)}<td class="give-cell">${giveLink(w.fund, 'Give', 'btn btn-ghost', html` aria-label="Give to ${w.group}"`)}</td></tr>`)}
+${groups.map((w) => html`<tr><th scope="row">${w.group}</th>${WISH_COLS.map(([k]) => html`<td>${wish(w[k]).map((x, i) => (i ? html`<span class="wish-cost">${x}</span>` : x))}</td>`)}<td class="give-cell">${giveLink(w.fund, 'Give', 'btn btn-ghost', html` aria-label="Give to ${w.group}"`)}</td></tr>`)}
 </tbody>
 </table>
 </div>
 <div class="faq wish-acc">
-${d.wishlist.map((w, i) => html`<details${i === 0 ? raw(' open') : ''}><summary>${w.group}</summary><p>${WISH_COLS.map(([k, label], j) => html`${j ? raw('<br>') : ''}<strong>${label}:</strong> ${w[k][0]}, ${w[k][1]}`)}</p>${giveLink(w.fund, `Give to ${w.group}`)}</details>`)}
+${groups.map((w, i) => html`<details${i === 0 ? raw(' open') : ''}><summary>${w.group}</summary><p>${WISH_COLS.filter(([k]) => wish(w[k]).length).map(([k, label], j) => html`${j ? raw('<br>') : ''}<strong>${label}:</strong> ${wish(w[k]).join(', ')}`)}</p>${giveLink(w.fund, `Give to ${w.group}`)}</details>`)}
 </div>
 </div>
-</section>
+</section>`;
+}
 
-<section class="sec" id="where" aria-labelledby="where-h">
-<div class="wrap where-grid">
-<div class="card spend-card">
-<div class="spend-head"><h2 class="h3" id="where-h">Where the money goes</h2><p class="body">${year} · [to fill in]</p></div>
-${spendBar(d.spending.categories, year)}
-<ul class="spend-key">${d.spending.categories.map(([k, v], i) => html`<li><span class="swatch s${i + 1}" aria-hidden="true"></span><span>${k} · ${v}</span></li>`)}</ul>
-<a class="lnk" href="${mail('info')}">Ask for the full ${year} budget</a>
-</div>
+// Names of supporters, once there are any.
+function thanks() {
+  const d = donate;
+  if (unfilled(HERE, d.thanks)) return '';
+  return html`<section class="sec-tight" aria-labelledby="thanks-h">
+<div class="wrap">
 <div class="card thanks-card">
-<h2 class="h3">Thank you</h2>
-<p class="body">To everyone who kept the kettle on in ${year}, and especially those happy to be named:</p>
+<h2 class="disp h2-panel" id="thanks-h">Thank you</h2>
+<p class="body">To everyone who kept the kettle on in ${d.spending.year}, and especially those happy to be named:</p>
 <p class="serif thanks-names">${d.thanks}</p>
 </div>
 </div>
+</section>`;
+}
+
+function body() {
+  const d = donate;
+  const groups = wishlist();
+  return html`
+<section class="phero give-hero">
+<div class="wrap give-split">
+<div class="give-intro">
+<h1 class="disp">Keep the kettle on.</h1>
+<p class="lede">Everything we give in Black Rock City, every cup and every talk, is paid for by campers and friends like you. If you'd like to help us bring it back to the playa, we'd be eternally grateful.</p>
+</div>
+${giveForm()}
+${extras()}
+</div>
 </section>
+${where()}
+${focus()}
+${ways(groups.length > 0)}
+${groups.length > 0 && wishSection(groups)}
+${thanks()}
 
 <aside class="give-bar" aria-label="Your gift" data-give-bar hidden>
 <p data-give-bar-summary>$${d.defaults.once} once, to ${d.funds[0][2]}.</p>

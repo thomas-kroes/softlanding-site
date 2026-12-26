@@ -700,7 +700,11 @@
         else other.removeAttribute('aria-describedby');
       }
       if (otherMsg) otherMsg.hidden = !bad;
-      if (impact) fillText(impact, g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '');
+      // A line that is still being written stays out (src/lib/tbd.js).
+      if (impact) {
+        var line = g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '';
+        impact.textContent = /\[[^\]<>]{1,200}\]/.test(line) ? '' : line;
+      }
       if (submit) {
         submit.textContent = g.button;
         submit.disabled = !g.amount;
@@ -716,6 +720,22 @@
     var wanted = new URLSearchParams(location.search).get('fund');
     var wantedInput = wanted && $('input[name="fund"][value="' + wanted.replace(/[^a-z]/g, '') + '"]', give);
     if (wantedInput) wantedInput.checked = true;
+    var chooser = $('[data-give-fund]', give);
+    if (wanted && chooser) chooser.open = true;
+    var toForm = function (input) {
+      give.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      input.focus({ preventScroll: true });
+    };
+    // "Monthly" under Other ways to give picks it, not just points at it.
+    $$('[data-pick-monthly]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var input = $('#freq-monthly', give);
+        e.preventDefault();
+        input.checked = true;
+        update();
+        toForm(input);
+      });
+    });
 
     give.addEventListener('change', function (e) {
       if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) {
@@ -755,9 +775,9 @@
         if (!input) return;
         e.preventDefault();
         input.checked = true;
+        if (chooser) chooser.open = true;
         update();
-        give.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        input.focus({ preventScroll: true });
+        toForm(input);
       });
     });
 

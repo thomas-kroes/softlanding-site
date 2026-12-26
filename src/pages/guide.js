@@ -247,7 +247,6 @@ function hub() {
   return html`<section class="phero g-hub-hero">
 <div class="wrap g-hub-grid">
 <div class="phero-copy g-hub-copy">
-<p class="eyebrow">${guide.title}</p>
 <h1 class="disp">${guide.heading}</h1>
 <p class="lede">${md(guide.lede, w)}</p>
 <form class="g-search" role="search" data-guide-search="/search.json">
@@ -255,10 +254,6 @@ function hub() {
 <input id="g-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Water, strike, dues, RV…">
 <p class="small" role="status" data-guide-status></p>
 </form>
-<nav class="g-browse g-off-search" aria-labelledby="g-browse-h">
-<p class="g-label" id="g-browse-h">Browse by section</p>
-<ul>${guide.sections.map((s) => html`<li><a class="chip" href="#${s.key}">${s.title}</a></li>`)}</ul>
-</nav>
 </div>
 <section class="g-now on-color g-off-search" aria-labelledby="g-now-h">
 <h2 class="eyebrow" id="g-now-h">Right now</h2>
@@ -283,7 +278,7 @@ function hub() {
 
 <section class="sec-tight g-paths-sec g-off-search" aria-labelledby="g-paths-h">
 <div class="wrap">
-<div class="sec-head"><h2 class="disp h2-48" id="g-paths-h">Start where you are</h2></div>
+<div class="sec-head"><h2 class="disp" id="g-paths-h">Start where you are</h2></div>
 <ul class="g-paths">${guide.paths.map((path) => html`<li class="card"><h3 class="h4">${path.title}</h3><p class="small">${path.text}</p>
 <ol>${path.pages.map((slug) => html`<li>${link(slug)}</li>`)}</ol></li>`)}</ul>
 </div>
@@ -291,7 +286,7 @@ function hub() {
 
 <section class="sec g-index-sec g-off-search" aria-labelledby="g-all-h">
 <div class="wrap">
-<div class="sec-head"><h2 class="disp h2-48" id="g-all-h">Everything in the Guide</h2></div>
+<div class="sec-head"><h2 class="disp" id="g-all-h">Everything in the Guide</h2></div>
 <div class="g-secs">
 ${guide.sections.map((s) => html`<section class="g-sec" id="${s.key}" aria-labelledby="${s.key}-h">
 <h3 class="h3" id="${s.key}-h">${s.title}</h3>

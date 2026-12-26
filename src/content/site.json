@@ -18,7 +18,9 @@
   "pnProgramOut": "[MONTH]",
   "speakerCall": {
     "opens": "[MONTH]",
-    "closes": "[DATE]"
+    "closes": "[DATE]",
+    "minutes": "[45]",
+    "guide": "[Link to the speaker guide]"
   },
   "email": {
     "info": "info@campsoftlanding.co",

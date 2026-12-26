@@ -3,6 +3,8 @@ import { page } from '../layout.js';
 import { site, donate } from '../content.js';
 import { md } from './guide.js';
 import { dollars } from '../lib/giving.js';
+import { unfilled } from '../lib/tbd.js';
+import { emailForm } from '../parts.js';
 
 // Where /api/donate sends people back to: the thank-you page after Stripe,
 // and the page for a gift that couldn't start (giving not switched on, an
@@ -14,19 +16,19 @@ const W = 'src/content/donate.json';
 
 function thanks() {
   const t = donate.thanksPage;
-  // Until the Stripe customer portal link is in site.json, show its placeholder.
+  // Until the Stripe customer portal link is in site.json, the words that
+  // don't need it.
   const portal = site.donorPortal;
-  const monthly = /^https:\/\//.test(portal)
-    ? t.monthly.replace('{portal}', portal)
-    : t.monthly.replace(/\[([^\]]+)\]\(\{portal\}\)/, `$1 ${portal}`);
+  unfilled('/donate/thanks/index.html', portal);
+  const monthly = /^https:\/\//.test(portal) ? t.monthly.replace('{portal}', portal) : t.monthlyNoPortal;
   return html`<section class="sec give-return" data-search-skip><div class="wrap wrap-narrow prose-page">
-<p class="eyebrow">Donate</p>
 <h1 class="disp">${t.heading}</h1>
 <p class="lede">${t.lede}</p>
 <p class="body">${md(t.receipt, `${W} → thanksPage.receipt`)}</p>
 <h2 class="h3">${t.monthlyTitle}</h2>
 <p class="body">${md(monthly, `${W} → thanksPage.monthly`)}</p>
-<div class="row"><a class="btn btn-acc" href="/">Back to the teahouse</a><a class="btn btn-ghost" href="/donate/#where">Where the money goes</a></div>
+${emailForm({ id: 'news-thanks', label: 'Stay in touch: Dusty dispatches, the camp newsletter', button: 'Subscribe', action: site.forms.newsletter })}
+<div class="row"><a class="btn btn-ghost" href="/">Back to the teahouse</a><a class="btn btn-ghost" href="/donate/#where">Where the money goes</a></div>
 </div></section>`;
 }
 
@@ -34,7 +36,6 @@ function unavailable() {
   const u = donate.unavailablePage;
   const fill = (s) => s.replace('{min}', dollars(donate.limits.min * 100)).replace('{max}', dollars(donate.limits.max * 100));
   return html`<section class="sec give-return" data-search-skip><div class="wrap wrap-narrow prose-page">
-<p class="eyebrow">Donate</p>
 <h1 class="disp">${u.heading}</h1>
 <p class="lede">${u.lede}</p>
 <ul class="give-reasons">${u.reasons.map((r, i) => html`<li>${md(fill(r), `${W} → unavailablePage.reasons[${i}]`)}</li>`)}</ul>

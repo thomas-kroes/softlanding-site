@@ -12,6 +12,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = mkdtempSync(join(tmpdir(), 'csl-site-'));
 process.env.OUT_DIR = out;
 const { build } = await import('./build.js');
+// What pages left out because it isn't written yet (src/lib/tbd.js).
+const { leftOut } = await import('../src/lib/tbd.js');
 
 const problems = [];
 const placeholders = [];
@@ -41,6 +43,7 @@ for (const season of seasons) {
   process.env.SEASON = season;
   await build({ quiet: true });
   checkSite(season);
+  if (season === 'off-season') placeholders.push(...leftOut());
 }
 rmSync(out, { recursive: true, force: true });
 

@@ -143,7 +143,7 @@ February, and whenever Stripe writes about a change.
 | "Donation disclosure" on Stripe receipts | Stripe → Settings → Business → Customer emails | Must be off (it claims 501(c)(3) deductibility). **TO FIX:** check once the live account exists |
 | The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | **TO FIX:** placeholder. Nevada (NRS 82A.200) asks for it wherever we ask for money |
 | Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
-| This year's focus and the wishlist | `donate.json` → `focus`, `wishlist` | A new camp shower |
+| This year's focus and the wishlist | `donate.json` → `focus`, `wishlist` | A new camp shower. No amounts yet, so there is no progress bar; the wishlist appears once three groups have a real need |
 
 ## Newsletter sign-up (Mailchimp)
 

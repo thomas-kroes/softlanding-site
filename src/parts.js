@@ -19,11 +19,9 @@ ${more && html`<p class="form-more">${more}</p>`}
 </form>`;
 }
 
-// chips(list, cls, { dots, plain }): `dots` gives a dot a colour class by
-// position (e.g. [null, 'dot-olive']); `plain` leaves the dots out.
-export function chips(list, cls = '', { dots = [], plain = false } = {}) {
-  const dot = (i) => (plain ? '' : html`<span class="${dots[i] ? `dot ${dots[i]}` : 'dot'}" aria-hidden="true"></span>`);
-  return html`<ul class="chips ${cls}">${list.map((c, i) => html`<li class="chip">${dot(i)}${c}</li>`)}</ul>`;
+// A line of facts, as text: pills are only for things you can press.
+export function facts(list, cls = '') {
+  return html`<ul class="facts ${cls}">${list.map((x) => html`<li>${x}</li>`)}</ul>`;
 }
 
 export function sectionHead({ eyebrow, title, intro, id, level = 2 }) {

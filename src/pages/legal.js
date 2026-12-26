@@ -18,7 +18,6 @@ const paras = (list, where) => list.map((p, i) => html`<p>${t(p, `${where}[${i}]
 function body() {
   const { who, money, policies } = legal;
   return html`<section class="sec"><div class="wrap wrap-narrow">
-<p class="eyebrow">${legal.eyebrow}</p>
 <h1 class="disp">${legal.heading}</h1>
 <p class="lede legal-lede">${legal.lede}</p>
 

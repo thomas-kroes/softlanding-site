@@ -14,6 +14,9 @@ export const site = load('site');
 export const donate = load('donate');
 export const story = load('story');
 export const legal = load('legal');
+// Copy a page leaves out until the camp has written it (src/lib/tbd.js).
+export const teahouse = load('teahouse');
+export const camp = load('camp');
 // The privacy policy, membership terms, refunds and the health data notice:
 // one file per policy, shown in the order of each file's `order`.
 export const policies = loadAll('policies').sort((a, b) => a.order - b.order);

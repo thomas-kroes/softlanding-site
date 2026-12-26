@@ -36,6 +36,8 @@ src/content/        everything you'd edit for a new year, as JSON
   site.json         season, dates, addresses, links, form endpoints
   program-2026.json the Palenque Norte program, one row per talk
   donate.json       amounts, funds, wishlist, this year's focus
+  teahouse.json     the Teahouse page's copy that is still to write
+  camp.json         the Camp with us page's copy that is still to write
   story.json        numbers, promises, and the history: six chapters of dated highlights,
                     each with its full story behind a disclosure, and the sources
   guide.json        the Guide's hub: its sections and their pages, "start where you are",
@@ -47,10 +49,11 @@ src/content/        everything you'd edit for a new year, as JSON
   dispatches/       past newsletters, one file per issue, for the archive
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
-src/parts.js        small shared pieces: email forms, chips, icons
+src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
 src/lib/html.js     the html`` template tag (escapes everything by default)
+src/lib/tbd.js      leaves a part of a page out while its copy is a placeholder
 src/lib/img.js      responsive <img> with real width and height
 src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
 src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
@@ -180,6 +183,13 @@ placeholder. It renders highlighted so nobody mistakes it for finished copy, and
 the coming year, role addresses that don't exist yet, and details leadership hasn't settled
 (YEARLY.md lists those questions). The rest are dates, figures, and history that needs the
 people who were there.
+
+A placeholder inside a sentence shows on the page. A heading, card, figure or section that
+would be nothing but placeholders is left out, or shown in a words-only form, and comes back
+by itself on the next build once the JSON is filled in (`src/lib/tbd.js`). That covers the
+donate page's amounts, totals, shares, progress, wishlist and thank-you names, the home
+page's focus card, the Teahouse's "Good to know" and fourth tea, the speaker call's dates,
+length and guide, and the Camp with us quote. `npm run placeholders` still lists them.
 
 Facts about real people (bios, quotes, photos) stay placeholders until the person has said
 yes. The 2026 program's bios and photos come from the official Palenque Norte site, where
