@@ -14,7 +14,7 @@ const comeBy = site.address === 'TBD'
 const FIT = [
   'like to serve, and find joy in a well-made cup',
   'love a 4am conversation with a stranger',
-  'can stay for the Sunday strike and help pack camp away',
+  'can stay for Sunday strike, when we take camp down',
   'want a home base that looks after its people'
 ];
 const NOT_YET = [
@@ -28,7 +28,7 @@ const SEASON = [
   ['Feb', 'Apply', 'Account, sponsor, pod', false, 'Applications open'],
   ['Apr', 'Gear sort', 'Help sort camp gear, some years'],
   ['Jun', 'Placement', 'We learn our address', false, 'Pod leads send layouts'],
-  ['Jul', 'Shifts', 'Pick shifts, pay dues', false, 'Shifts first, then dues'],
+  ['Jun', 'Shifts', 'Pick shifts, pay dues', false, 'Shifts first, then dues'],
   ['Aug', 'Orientation', 'One hour with your pod', false, 'Required for everyone'],
   ['Build', 'Raise camp', 'The build crew puts camp up', true, 'Join them to arrive early'],
   ['Burn', 'Pour and listen', 'Your shifts, then play', true],
@@ -36,11 +36,11 @@ const SEASON = [
 ];
 
 const ASK = [
-  ['Shifts', 'Most shifts are six hours: serving tea or running in the Teahouse, emceeing, sound and recording at Palenque Norte, or keeping the Love Kitchen going. A Camp Mayor shift runs twelve hours. Some shifts earn a premium and count for more. The more shifts you take, the lower your dues.'],
+  ['Shifts', 'Most shifts are six hours. You might pour or run for the Teahouse, emcee or handle sound and recording at Palenque Norte, or keep the Love Kitchen (our shared camp kitchen) going. A Camp Mayor shift runs twelve hours. Some shifts earn a premium and count for more. The more shifts you take, the lower your dues.'],
   ['Strike', "On the Sunday at the end of the burn, everyone helps take camp down. After that, a strike crew finishes the job, and we're hugely grateful to everyone who signs up for a strike shift."],
-  ['An hour of orientation', 'Required for every camper, new and returning. An evening video call with your pod in August, covering shifts, camp culture, arriving, consent and the ten principles.'],
+  ['An hour of orientation', 'Required for every camper, new and returning. An evening video call with your pod in August, covering shifts, camp culture, arriving, consent and Burning Man’s ten principles.'],
   ['Consent and care', 'Ask first, be real, be a friend. If something goes wrong, the Community Care Team is there for you.'],
-  ['Leave no trace', 'What we bring in, we take home. Before you leave, sweep your own space for MOOP, and every car takes home at least one bag of camp trash or recycling.']
+  ['Leave no trace', 'What we bring in, we take home. Before you leave, sweep your own space for MOOP (matter out of place: anything that wasn’t there before you), and every car takes home at least one bag of camp trash or recycling.']
 ];
 
 const PROVIDES = ['Shade', 'Kitchen', 'Shower', 'Fire pit', 'Charging', 'Water and grey-water service, some years'];
@@ -108,7 +108,7 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <div class="wrap">
 <div class="head-row">
 <div class="sec-head"><h2 class="disp" id="season-h">A season with us</h2></div>
-<p class="body">From applying in February to packing out in September. [Exact dates for ${campYear}.]</p>
+<p class="body">From applying in February to packing out in September. Burning Man ${campYear} runs ${site.burn}.</p>
 </div>
 <ol class="season">${SEASON.map(([when, what, detail, playa, note]) => html`<li${playa ? html` class="on-playa"` : ''}><span class="when">${when}</span><strong>${what}</strong><span class="detail">${detail}</span>${note && html`<span class="note ph-only">${note}</span>`}</li>`)}</ol>
 </div>
@@ -124,7 +124,7 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 <div class="cost-head" id="cost"><h2 class="h3" id="dues-h">What it costs</h2><span class="cost-year">${campYear}</span></div>
 <p class="price-key" id="dues-key"><span>Shifts you take</span><span>Season dues</span></p>
 <dl class="price" aria-labelledby="dues-key">${site.dues.tiers.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-<p class="body">Dues pay for storing and moving camp's gear, feeding the build crew, the Teahouse's tea and water, power for the Teahouse and Palenque Norte, and propane for the Love Kitchen. They never put money in anyone's pocket. Sign up and pay by ${site.dues.deadline}. Until then, you can ask for a full refund.</p>
+<p class="body">Sign up for shifts and pay your dues by ${site.dues.deadline}. Until then, you can ask for a full refund. Dues pay for storing and moving camp's gear, feeding the build crew, the Teahouse's tea and water, power for the Teahouse and Palenque Norte, and propane for the Love Kitchen. Nobody pockets any of it.</p>
 </div>
 </div>
 </section>

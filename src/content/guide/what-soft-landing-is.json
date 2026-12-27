@@ -3,7 +3,7 @@
   "title": "What Soft Landing is",
   "nav": "About Soft Landing",
   "summary": "Who we are: a Burning Man service camp of about 150 people who run the 24-hour Full Circle Teahouse and the Palenque Norte talks.",
-  "lede": "Soft Landing is a Burning Man theme camp and a collaborative, community-based art project. Every year we bring two gifts to Black Rock City: the Full Circle Teahouse, open day and night, and the Palenque Norte talks.",
+  "lede": "Soft Landing is a Burning Man theme camp and a community art project. Every year we bring two gifts to Black Rock City: the Full Circle Teahouse, open day and night, and the Palenque Norte talks.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
@@ -23,21 +23,21 @@
     },
     {
       "type": "p",
-      "text": "Soft Landing is a **service camp**. Everyone who camps with us helps make our gifts happen, on the playa and in the months before. That's why people camp here: they want to be part of making them."
+      "text": "Soft Landing is a **service camp**. Everyone who camps with us helps make our gifts happen, on the playa and in the months before."
     },
     {
       "type": "p",
-      "text": "Our vision is to provide a comfortable setting for visionary discussion, tea service and a connecting community camp experience amid the mayhem of Black Rock City."
+      "text": "Our vision is a comfortable place for visionary discussion, tea and community amid the mayhem of Black Rock City."
     },
     {
       "type": "p",
-      "text": "Dues and shifts go into those gifts, not into comforts for campers. Dues never put money in anyone's pocket."
+      "text": "Dues and shifts go into those gifts, so camp keeps campers' comforts simple. Nobody pockets any dues money."
     },
     { "type": "h2", "text": "What we give", "id": "what-we-give" },
     { "type": "h3", "text": "The Full Circle Teahouse" },
     {
       "type": "p",
-      "text": "A 24-hour refuge in the dust, with tea, a listening ear and space for thoughtful conversation. It's open around the clock, Sunday to Sunday of burn week, and it's always free. Every cup is poured by a camper on shift. [Visit the Teahouse page](/teahouse/)."
+      "text": "A refuge in the dust with tea, a listening ear and space for thoughtful conversation. It's always free, and open day and night from Sunday to Sunday of burn week. Campers on shift pour every cup. [Visit the Teahouse page](/teahouse/)."
     },
     { "type": "h3", "text": "Palenque Norte" },
     {
@@ -52,11 +52,11 @@
     { "type": "h2", "text": "What we value", "id": "values" },
     {
       "type": "p",
-      "text": "As a community, we value cooperation, transparency, creativity and radical self-reliance."
+      "text": "We value cooperation, transparency, creativity and radical self-reliance (looking after your own needs)."
     },
     {
       "type": "p",
-      "text": "Self-reliance shows up every day. Camp runs on a radically small budget, offers very modest shared resources and spends its money on its gifts. You bring your own food, water and shelter. [How camp runs](/guide/how-camp-runs/)."
+      "text": "You bring your own food, water and shelter. Camp runs on a radically small budget, offers very modest shared resources and spends its money on its gifts. [How camp runs](/guide/how-camp-runs/)."
     },
     {
       "type": "p",
@@ -64,12 +64,12 @@
     },
     {
       "type": "p",
-      "text": "We also work to keep camp's environmental footprint small, in thoughtful, balanced ways."
+      "text": "We also work to keep camp's environmental footprint small."
     },
     { "type": "h2", "text": "Who camps here", "id": "who" },
     {
       "type": "p",
-      "text": "We're aged 5 to over 75, from all over the world, with hubs in the Bay Area and Colorado. New campers and returning friends join us every year."
+      "text": "We're aged 5 to over 75, from all over the world, with hubs in the Bay Area and Colorado."
     },
     {
       "type": "p",
@@ -89,7 +89,7 @@
       "head": ["When", "What happens"],
       "rows": [
         ["Around the clock", "The Teahouse pours tea, with campers on six-hour shifts starting at midnight, 6am, noon and 6pm."],
-        ["Day and night", "A Camp Mayor is on duty in 12-hour shifts, solving problems and welcoming campers as they arrive."],
+        ["Day and night", "A Camp Mayor, the camper in charge, is on duty in 12-hour shifts, solving problems and welcoming campers as they arrive."],
         ["10am to 10pm, Tuesday to Friday", "Palenque Norte's talks, with campers crewing the tent in two shifts: 10am to 4pm and 4pm to 10pm."],
         ["3pm to 9pm", "A camper on Love Kitchen shift keeps the kitchen tidy, the coolers in order and the phones charging."],
         ["Dinner", "Supper Clubs of 8 to 14 campers share dinner. Each member cooks one meal for the group and eats everyone else's the rest of the week."],

@@ -53,11 +53,11 @@ ${known && html`<p class="eyebrow">Next program · burn week ${site.campYear}</p
 }
 
 function explainer() {
-  return html`<div class="sec-head pn-explain-head"><h2 class="disp" id="program-h">${daysWord(currentProgram)} days, three moods, one big tent.</h2>
-<p class="lede">From ${dayRange(currentProgram)} of burn week, the big tent at Soft Landing fills up from morning until the small hours. It's all free and open to everyone, Burner or first-timer. Just wander in.</p></div>
+  return html`<div class="sec-head pn-explain-head"><h2 class="disp" id="program-h">${daysWord(currentProgram)} days in one big tent.</h2>
+<p class="lede">From ${dayRange(currentProgram)} of burn week, the big tent at Soft Landing fills up from morning until the small hours. It's all free and open to everyone, first-timers included. Wander in.</p></div>
 <ol class="pn-moods">${MOODS.map(([day, icon, when, title, text]) => html`<li class="pn-mood on-color" data-day="${day}"><div class="pn-mood-top"><p class="eyebrow">${when}</p>${GLYPH(icon, 30)}</div><h3 class="h3">${title}</h3><p>${text}</p></li>`)}</ol>
 <div class="pn-about">
-<div class="card pn-topics"><h3 class="eyebrow">What the talks are about</h3><p class="body">Altered states, psychedelic medicine and the mystical experience, and everything they touch. Last year's program had ${talkCount(currentProgram)} talks, ranging from brain science to feeding Black Rock City.</p>${facts(TOPICS)}</div>
+<div class="card pn-topics"><h3 class="eyebrow">What the talks are about</h3><p class="body">Altered states, psychedelic medicine and the mystical experience, and the subjects around them. Last year's program had ${talkCount(currentProgram)} talks, ranging from brain science to feeding Black Rock City.</p>${facts(TOPICS)}</div>
 </div>
 ${notify()}`;
 }
@@ -86,7 +86,7 @@ function mainBody() {
 <div class="wrap phero-grid">
 <div class="phero-copy">
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
-<h1 class="disp">A thoughtful speaker series, born on playa in 2003.</h1>
+<h1 class="disp">A speaker series born on the playa in 2003.</h1>
 <p class="lede">Talks and performances on altered states, psychedelic medicine and the mystical experience, in the big tent at Soft Landing.<span class="pn-more"> Bring your questions. Mornings start with ceremony and movement; nights end on the dance floor.</span></p>
 ${facts([`${dayRange(currentProgram)} of burn week`, addressLabel, 'Free and open to everyone'], 'pn-hero-facts')}
 <div class="row pn-hero-cta">${burn ? html`<a class="btn btn-acc" href="#program">See this year's program</a>` : html`<a class="btn btn-acc" href="/palenque-norte/${currentProgram.year}/">See the ${currentProgram.year} program</a>`}<a class="btn btn-ghost" href="#listen">Listen to past talks</a></div>
@@ -135,7 +135,7 @@ ${facts(PAST)}
 <div class="pn-speak on-color">
 <div class="pn-speak-copy">
 <p class="eyebrow">Speak at Palenque Norte</p>
-<h2 class="disp h2-panel" id="speak-h">Got something worth staying up for?</h2>
+<h2 class="disp h2-panel" id="speak-h">Propose a talk worth staying up for.</h2>
 <p>We're choosing fewer, stronger talks for ${site.campYear}, with room for speakers from our own camp. ${speakState}</p>
 ${is.appsOpen ? speakOpen() : html`<p>The newsletter tells you when the call opens.</p><div class="row"><a class="btn btn-ink" href="${NEWSLETTER}">Get the newsletter</a></div>`}
 ${!unfilled(HERE, call.guide) && html`<p class="pn-guide"><a href="${call.guide}">Read the speaker guide</a></p>`}
@@ -153,7 +153,7 @@ ${dates && html`<div><dt>Dates</dt><dd>Applications ${dates}</dd></div>`}
 <section class="pn-follow" aria-label="Recording, and helping out">
 <div class="wrap grid-2">
 <div class="card stack"><h2 class="h3">Recording and consent</h2><p class="body">Talks are recorded, and the venue says so at the door. We never film the audience, and some talks on sensitive subjects aren't recorded at all. [Link to how we handle photos and recordings.]</p></div>
-<div class="card stack"><h2 class="h3">Help run it</h2><p class="body">Sound and A/V, recording and emcee shifts are real camp jobs. Campers pick them when they choose their shifts.</p><a class="lnk" href="/camp-with-us/">Camp with us</a></div>
+<div class="card stack"><h2 class="h3">Help run it</h2><p class="body">Sound and A/V, recording and emceeing are camp jobs. Campers sign up for them along with their other shifts.</p><a class="lnk" href="/camp-with-us/">Camp with us</a></div>
 </div>
 </section>
 ${talkDialog(currentProgram, { upcoming: burn && isUpcoming(currentProgram), only: burn ? null : featured(currentProgram).map((x) => x.id) })}`;

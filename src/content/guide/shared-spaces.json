@@ -20,7 +20,7 @@
       ]
     },
     { "type": "h2", "text": "What camp shares", "id": "what-camp-shares" },
-    { "type": "p", "text": "Soft Landing is here to serve everyone at Burning Man, and it runs on its campers being self-reliant. Just for campers, we share:" },
+    { "type": "p", "text": "Soft Landing serves everyone at Burning Man, and its campers look after themselves. A few things are shared just among campers:" },
     {
       "type": "list",
       "items": [
@@ -53,7 +53,7 @@
     },
     { "type": "p", "text": "Whoever's on kitchen shift checks that the shower is clean and empties its catch bucket into jugs. [Shower hours, if it has any]" },
     { "type": "h2", "text": "Toilets", "id": "toilets" },
-    { "type": "p", "text": "Camp has no toilets of its own. Burning Man's porta-potties are always close enough, so it's never a problem. Bring your own toilet paper, hand sanitizer and a light for night trips." },
+    { "type": "p", "text": "Camp has no toilets of its own. Burning Man's porta-potties are always close enough. Bring your own toilet paper, hand sanitizer and a light for night trips." },
     { "type": "p", "text": "When a storm is coming, go before it hits. Camp has emergency toilets, but think of it as radical self pre-release!" },
     { "type": "h2", "text": "Sleeping", "id": "sleeping" },
     { "type": "p", "text": "You sleep in your own shelter, or under community shade if you have a spot there. The Teahouse is for sleeping only in a pinch:" },
@@ -74,9 +74,9 @@
     { "type": "p", "text": "Personal generators aren't allowed in camp: their fumes and exhaust get trapped in tents. See [Power](/guide/power/)." },
     { "type": "p", "text": "Camp WiFi is limited. Think of it as a nudge toward participation and immediacy, two of Burning Man's principles. [How to connect to camp WiFi, and who may use it]" },
     { "type": "p", "text": "In 2026, phone signal was weak during build and close to useless once the event started. Camp's satellite internet was slowed on purpose, so messages got through but streaming didn't." },
-    { "type": "p", "text": "During the event, the online member app is read-only. To change a shift, join camp WiFi and go to camp.local." },
+    { "type": "p", "text": "To change a shift during the event, join camp WiFi and go to camp.local. The online member app is read-only then." },
     { "type": "h2", "text": "Keeping shared spaces clean", "id": "clean" },
-    { "type": "p", "text": "Everyone looks after the shared spaces: if you see something, do something. The Camp Mayor (the camper in charge of camp at the time) and whoever's on kitchen shift keep the kitchen and shower clean and organized, but they're there to help you clean up after yourself, not to do it for you." },
+    { "type": "p", "text": "Everyone looks after the shared spaces: if you see something, do something. The Camp Mayor (the camper in charge of camp at the time) and whoever's on kitchen shift keep the kitchen and shower clean and organized. They help you clean up after yourself; they don't do it for you." },
     {
       "type": "list",
       "items": [

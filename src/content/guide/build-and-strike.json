@@ -66,7 +66,7 @@
     },
     {
       "type": "p",
-      "text": "Have the time but not the transportation? Tell us: we may be able to help. Questions about build go to [Build crew address]."
+      "text": "If you have the time to build but no way to get there, tell us: we may be able to help. Questions about build go to [Build crew address]."
     },
     { "type": "h3", "text": "What build week looks like" },
     {
@@ -92,7 +92,7 @@
     { "type": "h3", "text": "Buying things for build" },
     {
       "type": "p",
-      "text": "Anything you buy for build or gear sort needs the build lead's OK first. Then camp pays you back: use the camp debit card if you can, or you'll be repaid by Zelle. Keep your receipts."
+      "text": "Get the build lead's OK before you buy anything for build or gear sort. Use the camp debit card if you can. If you can't, camp pays you back by Zelle. Keep your receipts."
     },
     { "type": "h2", "text": "Strike", "id": "strike" },
     {

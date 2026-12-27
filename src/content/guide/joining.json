@@ -3,7 +3,7 @@
   "title": "Joining Soft Landing",
   "nav": "Joining",
   "summary": "How to join Soft Landing as a new camper with a sponsor, how returning campers tell us they're coming, and what happens once you're in.",
-  "lede": "Every new camper comes in with a sponsor: someone already in camp who has agreed to sponsor them. Here's how to go from curious to camping with us, whether you're new or coming back.",
+  "lede": "Every new camper comes in with a sponsor: someone already in camp who has agreed to sponsor them. Here's how to join, new or returning.",
   "for": "new",
   "checked": "December 2026",
   "blocks": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "p",
-      "text": "We welcome new campers and returning friends every year. We're a service camp of about 150 people: everyone takes shifts, pouring tea, running the talks or keeping camp going, and everyone helps take camp down on the final Sunday. Still deciding if we're for you? Start with [What Soft Landing is](/guide/what-soft-landing-is/)."
+      "text": "We're a service camp of about 150 people. Everyone takes shifts (pouring tea, running the talks or keeping camp going) and helps take camp down on the final Sunday. Still deciding if we're for you? Start with [What Soft Landing is](/guide/what-soft-landing-is/)."
     },
     {
       "type": "h2",
@@ -29,11 +29,11 @@
     },
     {
       "type": "p",
-      "text": "You'll need a sponsor: someone camping with Soft Landing this year who's happy to sponsor you. Sponsors help keep camp's culture strong, and they make sure every new camper has someone to turn to."
+      "text": "You'll need a sponsor who's camping with Soft Landing this year. Sponsors make sure every new camper has someone to turn to, and they help keep camp's culture strong."
     },
     {
       "type": "p",
-      "text": "Most new campers find us through a friend, or by stumbling onto the Teahouse one night. Either way, here's how to join."
+      "text": "Most new campers find us through a friend, or by stumbling onto the Teahouse one night."
     },
     {
       "type": "steps",
@@ -75,7 +75,7 @@
     },
     {
       "type": "p",
-      "text": "Without a sponsor, we may not be able to take you this year. The best thing to do is hang out with us, make friends and stay in touch, so you'll have a sponsor next year."
+      "text": "Without a sponsor, we may not be able to take you this year. Hang out with us, make friends and stay in touch, so you'll have a sponsor next year."
     },
     {
       "type": "list",
@@ -92,11 +92,11 @@
     },
     {
       "type": "p",
-      "text": "Welcome back! Each year we ask returning campers to tell us early that they're coming. We call this Intent to Camp. In 2026 it was due March 15, and the {campYear} date is [DATE]. You tell us in the member app."
+      "text": "Welcome back! Tell us early that you're coming, in the member app. We call this Intent to Camp. In 2026 it was due March 15, and the {campYear} date is [DATE]."
     },
     {
       "type": "p",
-      "text": "Why so early? Before camp can ask Burning Man for its spot in Black Rock City, we need to know roughly who's coming and what we'll need. A rough idea is plenty at that stage, and you can update your answers later."
+      "text": "We ask this early because before camp can ask Burning Man for its spot in Black Rock City, we need to know roughly who's coming and what we'll need. A rough idea is plenty at that stage, and you can update your answers later."
     },
     {
       "type": "steps",

@@ -101,7 +101,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Aug | Pod orientation and consent meetings | Guide: Orientation | Weeks of Aug 10 and Aug 17, Tue or Thu, 6–8pm Pacific |
 | Aug | Arrival instructions | Guide: Arriving and leaving | Aug 22 |
 | Aug | Build week | Guide: Build and strike; member app | Aug 24–29 |
-| Aug–Sep | The burn: gates open Sunday, ends Labor Day Monday | Guide: The camp year | Aug 30–Sep 7 |
+| Aug–Sep | The burn: gates open Sunday, ends Labor Day Monday | `site.json` → `burn` (shown on `/camp-with-us/`); Guide: The camp year | Aug 30–Sep 7. **2027: August 29 to September 6**, from burningman.org/event, read Dec 27, 2026 |
 | Burn week | Pod lead meeting, all-camp meeting, trainings, talent show, dance party | Guide: Orientation; member app: on-playa calendar | Mon Aug 31: pod leads 11:30, all-camp noon, trainings 1–2pm |
 | Sep | Strike: days, hours, what it earns | Guide: Build and strike; member app | Sep 6–8; $100 back for staying through Tuesday. Whether all-camp strike ended Sunday or ran into Monday was unclear |
 | After | Debrief survey, refund payouts | Guide: Dues | Survey existed; no date |
@@ -121,7 +121,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |
 | Services | Season settings → services | **TO FIX:** the 2027 draft has water and grey water at $5/gal, up to 60, and e-bike charging. Set them to what camp will actually offer |
-| Season dates and arrival window | Seasons | 2027 draft: Aug 29–Sep 5, build from Aug 23 (2026 moved forward a year; not confirmed) |
+| Season dates and arrival window | Seasons | **TO FIX:** the 2027 draft says Aug 29–Sep 5, build from Aug 23. Burning Man 2027 ends Monday September 6 |
 | On-playa calendar | Seeded events; there is no editor | 2026 events. **TO FIX** for 2027 |
 | Emergency & info | Hard-coded in the app | 2026: 6:30 & F, help points, Arctica ice. **TO FIX:** update after placement; 2026 sources gave ice hours as both 10–5 and 9–6 |
 | Teahouse training videos | Hard-coded list in the app | **TO FIX:** titles were matched to videos by position and never checked |
@@ -168,8 +168,8 @@ decided, update the Guide page named and move the answer into Settled policy abo
 every year.
 
 - **TO FIX: Paying dues.** The Guide (Dues, Shifts) says to pay in the member app. The 2027 app
-  doesn't take payments yet; 2026 dues went through the old site's shop. Connect payments, or change
-  Guide: Dues, before shift sign-up opens.
+  now takes card and bank payments, tested against Stripe's sandbox; the live Stripe key is not in
+  yet (the member app's `GO-LIVE.md`). Connect it before shift sign-up opens.
 - **TO FIX: Community shade.** Guide: Your space says to ask for shade as a special request; the app has
   no shade option, only "Something else".
 - **Which shifts count.** In 2026 it depended on camp size (build and Love Kitchen counted only
@@ -213,6 +213,56 @@ every year.
   debrief survey every year? (2026: yes, anonymous, Sep 20 to Oct 2.)
 - **Refunds:** how the money comes back, and how long it takes (Guide: Dues). In 2026 the strike
   refund was paid in cash.
+
+## Found in the copy pass (December 27, 2026)
+
+Nothing below was changed on the site: each needs somebody who knows.
+
+Safety, to check with a medic or against Burning Man's Survival Guide:
+- **Heat stroke.** Guide: Health and access says "dry skin and confusion" and "No sweating". Heat
+  stroke from exertion often comes with heavy sweating, so a reader could wrongly rule it out.
+- **Cooling somebody down.** The same page calls a cloth soaked in cooler water the fastest way.
+- **Water per person.** "1 gallon per person per day" (Health and access, Shared spaces, Water,
+  What to bring). Burning Man's Survival Guide is believed to say 1.5. Its water page could not be
+  opened from here.
+
+Burning Man's own rules, to check against burningman.org each February (Guide: Tickets, Arriving):
+- "you need a Burner Profile to buy in any sale"; "In 2024 and 2025, the main sale was in April"
+- vehicle passes: how many per ticket, and that they are bought with tickets
+- "Nobody gets in before the gates open without a SAP" (Burner Express riders?)
+- "ticket (or its confirmation number)" at Gate
+- the composting camp at 7:00 & A, the recycling camp in Center Camp, BMIR 94.5
+
+Pages that disagree with each other:
+- **Pods.** Our story says "9 pods in 2026" and lists Love Kitchen; Camp with us and Guide: Pods list ten.
+- **Our story, 2011.** "Annie Oak and Chris Pezza were camp managers from the very start, which
+  Annie dates to 2011" and "In 2011 it was co-coordinated by Annie Oak and DarkStar".
+- **Our story, the Zendo.** "The Teahouse was part of it from the start" and "The Zendo and the
+  Teahouse are separate projects, and always have been".
+- **Love Kitchen shifts.** "one or two people on kitchen shift", "One a day" and Camp jobs' "one sous chef".
+- **Love Kitchen.** "a Teahouse manager can top it up": Camp jobs has no such role.
+- **Love Kitchen bins.** "Never pour anything into the grey water bins" and washing "over the big
+  bin that catches the water": say which bin wash water goes in.
+- **Trainings on Monday.** Kitchen training at 1 and 2pm overlaps Teahouse and Palenque Norte
+  training (1pm) and Camp Mayor training (2pm).
+- **Gear sort.** Build and strike: "Every year we sort and store"; The camp year: "one gear sort every two years".
+- **Opening the Teahouse.** Camp jobs: "mostly on the first Sunday and Monday"; Build and strike: a Saturday soft-open.
+- **Roles.** How camp runs lists Acculturation as a 2026 role, then as one of four that communications split into.
+- **Community shade.** Shared spaces and Your space: "by special need" now; Health and access: "From 2023 to 2025".
+- **Car damage.** Arriving: "plan on staying for a day of strike crew"; strike is voluntary after Sunday.
+- **Batteries.** Power says they are on camp's packing list; What to bring lists none.
+- **Water.** "Camp provides no drinking water", and a paid water service: is that water drinkable?
+- **Not in any source:** "aged 5 to over 75", "about 150 of us", Zendo and haven "neither was on the playa in 2026".
+
+What a reader still cannot find out:
+- how somebody with no friends in camp meets a sponsor before the burn, and how camp confirms a sponsor
+- when returning campers can first apply, and whether Intent to Camp is the same step
+- where on the playa each training meets, how early to arrive for a shift and who to report to
+- what time Sunday strike starts
+- what happens if the build lead has not confirmed you by August 10
+- Stewards Sale requests: the price, whether a request guarantees a ticket, when camp answers
+- how and when campers pay for water service
+- who to ask before the burn if your pod lead cannot be reached
 
 ## Known fixes
 

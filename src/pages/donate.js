@@ -247,7 +247,7 @@ function body() {
 <div class="wrap give-split">
 <div class="give-intro">
 <h1 class="disp">Keep the kettle on.</h1>
-<p class="lede">Everything we give in Black Rock City, every cup and every talk, is paid for by campers and friends like you. If you'd like to help us bring it back to the playa, we'd be eternally grateful.</p>
+<p class="lede">Campers and friends like you pay for every cup and every talk we give in Black Rock City. If you'd like to help us bring them back to the playa, we'd be eternally grateful.</p>
 </div>
 ${giveForm()}
 ${extras()}

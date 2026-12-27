@@ -31,7 +31,7 @@
   ],
   "focus": {
     "title": "A new camp shower.",
-    "text": "Rinsing off the dust after a 4am shift changes everything. [One or two lines from leadership on what the new shower adds and what it replaces.]",
+    "text": "After a 4am shift, a shower gets the dust off. [One or two lines from leadership on what the new shower adds and what it replaces.]",
     "fund": "shower",
     "button": "Give to the shower",
     "raised": "[AMOUNT]",
@@ -70,7 +70,7 @@
   "thanksPage": {
     "title": "Thank you",
     "heading": "Thank you. The kettle’s on.",
-    "lede": "Your gift has gone through. It goes to work on the playa, cup by cup.",
+    "lede": "Your gift has gone through. It will go to work on the playa, cup by cup.",
     "receipt": "A receipt is on its way to your email from Stripe, who handled the payment for us. Keep it: it is your record of the gift.",
     "monthlyTitle": "If you give monthly",
     "monthly": "Stripe charges the same card each month and sends a receipt each time. To change the amount or the card, or to stop, use [the page Stripe keeps for your gift]({portal}), or write to {email.info} and we’ll do it for you.",

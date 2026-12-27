@@ -76,7 +76,7 @@ function body() {
 <h2 class="disp" id="today-h">A do-ocracy, with a lot of care.</h2>
 </div>
 <div class="today-text">
-<p class="body">Every one of us lives in a pod: a small crew that camps, cooks and looks out for each other. A leadership team keeps the whole thing moving, and a Community Care Team is there when something goes wrong.</p>
+<p class="body">In a do-ocracy, the people who do the work shape how it’s done. Every one of us lives in a pod: a small crew that camps, cooks and looks out for each other. A leadership team keeps camp running, and a Community Care Team is there when something goes wrong.</p>
 <p class="body today-care">Need the Community Care Team? Write to <a class="lnk" href="${mail('care')}">${site.email.care}</a></p>
 </div>
 </div>

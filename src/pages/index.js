@@ -34,7 +34,7 @@ function chapters() {
       label: 'Teahouse',
       eyebrow: 'Full Circle Teahouse',
       title: 'The kettle never sleeps.',
-      text: 'A comfortable refuge for tea, connection and visionary conversation amid the mayhem of the playa. Come at noon, or come at 4am.',
+      text: 'A comfortable refuge for tea and conversation amid the mayhem of the playa. Come at noon, or come at 4am.',
       cta: ['Visit the Teahouse', '/teahouse/'],
       aside: html`<span class="hero-note">Open 24/7, Sunday to Sunday${atAddress}</span>`
     },
@@ -42,7 +42,7 @@ function chapters() {
       label: 'Palenque Norte',
       eyebrow: 'Palenque Norte',
       title: 'Ideas worth staying up for.',
-      text: 'Our thoughtful speaker series, born on playa in 2003. Altered states, psychedelic medicine and the mystical experience by day; ceremonies, comedy and dance floors by night.',
+      text: 'Our speaker series, born on playa in 2003. Altered states, psychedelic medicine and the mystical experience by day; ceremonies, comedy and dance floors by night.',
       cta: is.burnNear ? ['See the program', '/palenque-norte/#program'] : ['About the series', '/palenque-norte/'],
       aside: html`<a class="lnk" href="/palenque-norte/#speak">Propose a talk</a>`
     },
@@ -83,7 +83,7 @@ ${n === 0
     ? html`<p class="eyebrow"><span class="d-only">${c.eyebrow}</span><span class="m-only">Open 24/7, Sunday to Sunday</span></p>
 <h2 class="disp hero-title">${c.title}</h2>
 <p class="hero-lede d-only">${c.text}</p>
-<p class="hero-lede m-only">A 24-hour refuge in the dust, and a thoughtful speaker series next door. Come at noon, or come at 4am.</p>
+<p class="hero-lede m-only">A 24-hour refuge in the dust, and a speaker series next door. Come at noon, or come at 4am.</p>
 <div class="hero-act d-only"><a class="btn btn-acc btn-lg" href="${c.cta[1]}">${c.cta[0]}</a>${c.aside}</div>
 <div class="hero-act-m m-only"><a class="btn btn-acc" href="/teahouse/">The Teahouse</a><a class="btn btn-ghost" href="/palenque-norte/">Palenque Norte</a><a class="btn btn-ghost hero-join" href="/camp-with-us/">Camp with us</a></div>`
     : html`<p class="eyebrow">${c.eyebrow}</p>
@@ -187,13 +187,13 @@ ${lights()}
 <div class="wrap">
 <div class="gifts-top">
 <div><p class="eyebrow" id="gifts-h">Two gifts, around the clock</p>
-<p class="serif gifts-intro">Soft Landing is a collaborative, community-based art project and Burning Man camp. In Black Rock City we host a thoughtful speaker series and a 24-hour refuge in the dust.</p>
+<p class="serif gifts-intro">Soft Landing is a collaborative, community-based art project and Burning Man camp. In Black Rock City, the temporary city of Burning Man, we host a speaker series and a 24-hour refuge in the dust.</p>
 ${facts(['Always free', 'Members from the Bay Area, Colorado and beyond'])}</div>
 </div>
 <div class="gift-grid">
 <article class="gift">
 <div class="gift-media">${picture('tea-tray', 'A bamboo gong fu tea tray with glass pitchers and celadon cups', { sizes: '(min-width: 1100px) 640px, (min-width: 900px) 50vw, 100vw' })}</div>
-<div class="gift-text"><h2 class="serif gift-title">Full Circle Teahouse</h2><p class="body">Tea, a listening ear, and space for thoughtful conversation and connection. Gong fu style, on rugs and cushions, at every hour.</p><a class="lnk" href="/teahouse/">What to expect</a></div>
+<div class="gift-text"><h2 class="serif gift-title">Full Circle Teahouse</h2><p class="body">Tea served gong fu style, in small cups, on rugs and cushions at every hour. Talk, or just sit.</p><a class="lnk" href="/teahouse/">What to expect</a></div>
 </article>
 <article class="gift">
 <div class="gift-media gift-pn">${picture('sign-pn', 'The blue Palenque Norte sign: visionary lecture series', { sizes: '(min-width: 1100px) 640px, (min-width: 900px) 50vw, 100vw' })}</div>
@@ -222,7 +222,7 @@ ${picture('build', 'A camper raises shade poles during build', { sizes: '(min-wi
 ${is.appsOpen
     ? html`<h2 class="disp h2-panel">Camp with us in ${site.campYear}.</h2><p>Applications close ${site.applications.closes}. Every new camper comes with a sponsor already in camp; returning campers skip straight to their pod.</p>`
     : html`<h2 class="disp h2-panel">Pour tea at 4am. You'll get it.</h2><p>Soft Landing is a service camp: we run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
-${facts(['Six-hour shifts', 'All hands for Sunday strike', 'More shifts, lower dues'])}
+${facts(['Six-hour shifts', 'Everyone helps pack up on Sunday', 'More shifts, lower dues'])}
 <div class="join-act">
 ${is.appsOpen ? html`<a class="btn btn-ink" href="${membersUrl}">Apply for ${site.campYear}</a>` : html`<a class="btn btn-ink" href="/camp-with-us/">How joining works</a>`}
 <a class="lnk" href="/camp-with-us/#meet">No sponsor yet? Meet us</a>

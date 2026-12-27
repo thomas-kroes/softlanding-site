@@ -28,12 +28,12 @@
     },
     {
       "type": "p",
-      "text": "We ask every camper to care about their campmates and the smooth running of camp, and to step up, or step back, when they can."
+      "text": "Look out for your campmates and help camp run smoothly. Step up, or step back, when you can."
     },
     { "type": "h2", "text": "The leadership team", "id": "leadership" },
     {
       "type": "p",
-      "text": "Soft Landing runs on an interlocking team of leaders that any camper can grow into, step back from, return to and innovate on. **Camp Leads** give camp structure and accountability. They're long-time campers who built much of Soft Landing, they're there for anyone learning how camp works, and some are pod leads too."
+      "text": "A team of campers leads Soft Landing. Any camper can grow into a role, step back from it, return to it and try new things in it. **Camp Leads** give camp structure and accountability. They're long-time campers who built much of Soft Landing. They're there for anyone learning how camp works, and some are pod leads too."
     },
     {
       "type": "p",
@@ -67,15 +67,11 @@
     { "type": "h2", "text": "Stepping up", "id": "step-up" },
     {
       "type": "p",
-      "text": "Many roles don't need you on the playa at all, and that help goes a long way. In 2026, camp started recruiting for the next year's roles in August, and especially hoped new campers would join in. Roles are shared, so you learn alongside people who've done them before."
+      "text": "To take on a role or suggest an idea, write to [{email.info}](mail:info). Many roles don't need you on the playa at all, and that help goes a long way. In 2026, camp started recruiting for the next year's roles in August, and especially hoped new campers would join in. Roles are shared, so you learn alongside people who've done them before."
     },
     {
       "type": "p",
-      "text": "There are smaller ways to help, too. In 2026 they included build apprentices, a Welcoming Committee for new campers, a Technology Team, writing down camp's best practices, and ratchet-strap experts (we could all practice a little ratcheting!). Got an idea of your own? We'd love to hear it. [Camp jobs and leadership roles](/guide/roles/)."
-    },
-    {
-      "type": "p",
-      "text": "To take on a role or suggest an idea, write to [{email.info}](mail:info)."
+      "text": "There are smaller ways to help, too. In 2026 they included build apprentices, a Welcoming Committee for new campers, a Technology Team, writing down camp's best practices, and ratchet-strap experts (we could all practice a little ratcheting!). If you have an idea of your own, we'd love to hear it. [Camp jobs and leadership roles](/guide/roles/)."
     },
     { "type": "h2", "text": "On the playa", "id": "on-playa" },
     {
@@ -124,7 +120,7 @@
     { "type": "h2", "text": "Self-reliance", "id": "self-reliance" },
     {
       "type": "p",
-      "text": "Radical self-reliance matters a lot here. Camp doesn't provide meals or drinking water, so you bring your own food, water and shelter, and you deal with your own trash and grey water. In 2026, camp also offered a small, paid water and grey-water service. [What to bring](/guide/what-to-bring/) and [Water](/guide/water/) have more."
+      "text": "Bring your own food, water and shelter, and deal with your own trash and grey water. Camp doesn't provide meals or drinking water. In 2026, camp also offered a small, paid water and grey-water service. [What to bring](/guide/what-to-bring/) and [Water](/guide/water/) have more."
     },
     { "type": "h2", "text": "How decisions get made", "id": "decisions" },
     {
