@@ -26,6 +26,9 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 
 ## 1b. Found in the pre-launch review (2026-12-26)
 
+- [ ] **Facts to confirm from the copy pass (2026-12-27).** `YEARLY.md`, "Found in the copy
+      pass": three safety statements for a medic, Burning Man's own rules, and the pages that
+      disagree with each other.
 - [ ] **Copy still to write: 188 placeholders.** `npm run placeholders` prints every one
       with its page; the check prints the count. Where they are: the Guide 120 (Contacts
       15, Build and strike 9, Joining 8; mostly "which", "whether" and "who" questions

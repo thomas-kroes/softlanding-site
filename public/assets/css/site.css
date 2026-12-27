@@ -458,7 +458,7 @@ h2.hero-title { line-height: 0.98; }
 .talk-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .talk-btn .talk-chev { display: none; }
 .talk-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.talk-meta { display: block; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 11px; line-height: 1.45; letter-spacing: 0.06em; text-transform: uppercase; }
+.talk-meta { display: block; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 12px; line-height: 1.45; letter-spacing: 0.06em; text-transform: uppercase; }
 .talk-title { display: block; font-weight: 700; font-size: 15px; line-height: 1.3; }
 .talk-who { display: block; font-size: 13px; line-height: 1.35; color: color-mix(in srgb, var(--ink) 82%, transparent); }
 /* Without JS, a talk's description and bios open in place. With JS they move
@@ -468,7 +468,7 @@ h2.hero-title { line-height: 0.98; }
 .talk-more summary + * { margin-top: 10px; }
 .talk-more p + p { margin-top: 8px; }
 .talk-more p + .eyebrow { margin-top: 14px; }
-.talk-more .eyebrow { font-size: 11px; color: inherit; }
+.talk-more .eyebrow { font-size: 12px; color: inherit; }
 .talk-more .small { font-size: 12px; opacity: 0.8; }
 .program-note { margin-top: 20px; font-size: 15px; color: var(--fg4); }
 
@@ -521,7 +521,7 @@ h2.hero-title { line-height: 0.98; }
 .dlg-about { display: flex; flex-direction: column; gap: 4px; }
 .dlg-about[hidden] { display: none; }
 .dlg-people + .dlg-about { border-top: 1px solid var(--line); padding-top: 12px; }
-.dlg-about .eyebrow { font-size: 11px; }
+.dlg-about .eyebrow { font-size: 12px; }
 .dlg-about p { font-size: 15px; line-height: 1.6; color: var(--fg3); }
 .dlg-about p + p { margin-top: 6px; }
 .dlg-about strong { color: var(--fg); }
@@ -674,10 +674,10 @@ h2.hero-title { line-height: 0.98; }
   .voice .arch { height: 240px; font-size: 58px; }
   .voice-who { font-size: 16px; }
   .voice-title { font-size: 14px; }
-  .voice .talk-meta { font-size: 11px; }
+  .voice .talk-meta { font-size: 12px; }
   .pn-mood { padding: 20px; border-radius: 22px; gap: 6px; }
   .pn-mood-top svg { display: none; }
-  .pn-mood .eyebrow { font-size: 11px; }
+  .pn-mood .eyebrow { font-size: 12px; }
   .pn-mood .h3 { font-size: 24px; margin-top: 0; }
   .pn-mood p:last-child { font-size: 15px; }
   .pn-notify { background: var(--bg2); border-color: var(--line2); }
@@ -962,7 +962,7 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
   .ask-sec { background: var(--bg2); }
   .cost { gap: 12px; margin-top: 8px; padding: 22px; border-radius: 24px; background: var(--bg); border-color: var(--line); }
   .cost-head .h3 { font-size: 24px; }
-  .price-key { padding: 0 16px; margin-bottom: -4px; font-size: 11px; }
+  .price-key { padding: 0 16px; margin-bottom: -4px; font-size: 12px; }
   .price { gap: 8px; }
   .price div { padding: 12px 16px; border-radius: 16px; background: var(--bg2); }
   .price dt { font-size: 15px; }
@@ -1322,7 +1322,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .sources summary:hover { color: var(--acc-t); }
 .sources ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin: 0; padding: 12px 0 0; list-style: none; }
 .sources li { display: flex; flex-direction: column; gap: 2px; }
-.sources li .lnk, .sources li > span:first-child { align-self: flex-start; padding: 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.sources li .lnk, .sources li > span:first-child { align-self: flex-start; padding: 11px 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
 .sources li > span:last-child { font-size: 14px; line-height: 1.45; color: var(--fg4); }
 
 @media (max-width: 900px) {
@@ -1377,7 +1377,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .chap-side > .body { font-size: 15px; }
   .chap-facts { gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
   .chap-facts div { gap: 2px; padding-top: 0; border-top: 0; }
-  .chap-facts dt { font-size: 11px; }
+  .chap-facts dt { font-size: 12px; }
   .chap-facts dd { font-size: 14px; line-height: 1.5; }
   .next-card { gap: 18px; border-radius: 28px; padding: 26px 22px; }
   .next-card .row { flex-direction: column; align-items: stretch; }
@@ -1536,7 +1536,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .pn-taste li { background: none; color: var(--fg); border-radius: 0; box-shadow: none; padding: 12px 0; gap: 2px; border-top: 1px solid var(--line); }
   .pn-taste li:nth-child(3) { border-bottom: 1px solid var(--line); }
   .pn-taste .taste-3 { display: none; }
-  .pn-taste .eyebrow { color: var(--acc-t); font-size: 11px; }
+  .pn-taste .eyebrow { color: var(--acc-t); font-size: 12px; }
   .pn-taste .serif { font-family: 'Arimo', Arial, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.35; }
   .pn-taste li > span:last-child { color: var(--fg3); font-size: 14px; }
   .pn-home-cta-m { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 6px; }
