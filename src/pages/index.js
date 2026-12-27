@@ -153,10 +153,10 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
 <h2 class="disp pn-home-title">Back in the big tent next burn</h2>
 <p class="body">We post the full program about a month before the burn. Until then, here's a taste of ${year}.</p>
-<div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="#ftr-news">Get the newsletter</a></div>
+<div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="/palenque-norte/">About the talks</a></div>
 </div>
 <ul class="pn-taste">${talks.map((x, i) => html`<li class="taste-${i}"><span class="eyebrow">${x.day} · ${x.time}</span><span class="serif">${x.title}</span><span>${x.person ? x.who : 'Dance floor'}</span></li>`)}</ul>
-<div class="pn-home-cta-m m-only"><a class="btn btn-acc" href="#ftr-news">Get the newsletter</a><a class="btn btn-ghost" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a></div>
+<div class="pn-home-cta-m m-only"><a class="btn btn-acc" href="/palenque-norte/">About the talks</a><a class="btn btn-ghost" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a></div>
 </div>`;
 }
 

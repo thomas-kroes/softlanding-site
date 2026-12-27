@@ -1820,6 +1820,9 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
   .pol-grid { padding-top: 28px; }
   .js .g-h2 { scroll-margin-top: 64px; }
   .g-side { position: static; max-height: none; overflow: visible; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
+  /* On a phone the page already ends with what to read next, so the menu
+     shrinks to the way back to the hub and the ways to get help. */
+  .g-side > ul:not(.g-side-more) { display: none; }
   .g-side-home, .g-side-sec { display: flex; align-items: center; min-height: 48px; padding-block: 8px; }
   .g-side-more a { display: flex; align-items: center; min-height: 44px; }
   .g-side ul ul a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; }
