@@ -1770,6 +1770,7 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-paths ol li { counter-increment: g-path; border-bottom: 1px solid var(--line2); }
 .g-paths ol a { display: flex; gap: 12px; padding: 10px 0; text-decoration: none; }
 .g-paths ol a::before { content: counter(g-path); color: var(--acc-t); font-weight: 700; min-width: 1ch; }
+.g-index .g-hint { display: none; }
 .g-index-sec { padding-top: clamp(40px, 5vw, 64px); }
 .g-secs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(32px, 3.5vw, 56px); }
 .g-sec { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 24px; }
@@ -1836,8 +1837,12 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
   .g-paths::-webkit-scrollbar { display: none; }
   .g-paths > li { flex: 0 0 82%; scroll-snap-align: start; }
   .g-paths ol a { min-height: 44px; align-items: center; }
-  .g-index span, .g-cards span { display: none; }
-  .g-index a { min-height: 52px; justify-content: center; padding: 10px 0; }
+  .g-index .g-sum, .g-cards span { display: none; }
+  /* On a phone each page gets one short line and an arrow, so a row reads as
+     a link and says what it answers. */
+  .g-index .g-hint { display: block; font-size: 14px; line-height: 1.4; }
+  .g-index a { position: relative; min-height: 52px; justify-content: center; gap: 2px; padding: 12px 28px 12px 0; }
+  .g-index a::after { content: '›'; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 24px; line-height: 1; color: var(--acc-t); }
   .g-cards a { min-height: 56px; justify-content: center; padding: 12px 18px; border-radius: 16px; }
   .g-secs { gap: 40px; }
   .g-res-title { font-size: 23px; }

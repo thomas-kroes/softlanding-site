@@ -77,17 +77,17 @@
       "pages": ["contacts", "staying-in-touch"],
       "also": [
         {
-          "title": "Raise a concern",
+          "title": "Raise a concern", "hint": "Who to tell, and what happens next",
           "summary": "Who to tell if someone made you uncomfortable or something else is wrong, and what happens next.",
           "to": "/guide/community-care/#raise"
         },
         {
-          "title": "In an emergency",
+          "title": "In an emergency", "hint": "When someone needs help right now",
           "summary": "What to do on the playa when someone needs help right now.",
           "to": "/guide/health-and-access/#emergency"
         },
         {
-          "title": "Past newsletters",
+          "title": "Past newsletters", "hint": "Every issue of Dusty dispatches",
           "summary": "Past issues of Dusty dispatches, the camp newsletter.",
           "to": "/guide/dispatches/"
         }

@@ -96,7 +96,7 @@ they searched and found nothing, add their word there. To keep something out of 
 as a list of other pages or a note repeated on every page, mark its element `data-search-skip`
 (on `<main>`, the whole page).
 
-A section in `guide.json` can also list `also`: links (`title`, `summary`, `to`) to a part of
+A section in `guide.json` can also list `also`: links (`title`, `hint`, `summary`, `to`) to a part of
 a page that belongs under that section too. "Help and contact" uses it for "Raise a concern"
 and "In an emergency"; those links also sit at the foot of the Guide menu on every page.
 
@@ -108,6 +108,7 @@ Each page is `src/content/guide/<slug>.json`:
 ```json
 {
   "slug": "dues", "title": "Dues, and what they pay for", "nav": "Dues",
+  "hint": "A few words for the hub's list on a phone.",
   "summary": "One sentence for the hub, search and the meta description.",
   "lede": "The opening sentence or two.",
   "for": "everyone | new | camper | lead",

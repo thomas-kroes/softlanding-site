@@ -293,8 +293,8 @@ ${guide.sections.map((s) => html`<section class="g-sec" id="${s.key}" aria-label
 <p class="small">${s.intro}</p>
 <ul class="g-index">${s.pages.map((slug) => {
     const p = bySlug.get(slug);
-    return html`<li data-guide-page="${url(slug)}" data-guide-group="${s.title}"><a href="${url(slug)}"><strong>${p.title}</strong><span>${md(p.summary, w, false)}</span></a></li>`;
-  })}${(s.also || []).map((x) => html`<li data-guide-page="${x.to}" data-guide-group="${s.title}"><a href="${x.to}"><strong>${x.title}</strong><span>${x.summary}</span></a></li>`)}</ul>
+    return html`<li data-guide-page="${url(slug)}" data-guide-group="${s.title}"><a href="${url(slug)}"><strong>${p.title}</strong><span class="g-hint">${p.hint}</span><span class="g-sum">${md(p.summary, w, false)}</span></a></li>`;
+  })}${(s.also || []).map((x) => html`<li data-guide-page="${x.to}" data-guide-group="${s.title}"><a href="${x.to}"><strong>${x.title}</strong><span class="g-hint">${x.hint}</span><span class="g-sum">${x.summary}</span></a></li>`)}</ul>
 </section>`)}
 </div>
 <p class="body g-ask">Can't find it? Write to <a href="${mail('info')}">${site.email.info}</a>, and we'll answer and add it here.</p>
