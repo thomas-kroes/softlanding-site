@@ -94,7 +94,7 @@ Thomas approved these answers on December 28, 2026, and they are now in the poli
 | Decision | Wording |
 |---|---|
 | Refunds: add-ons | "Add-ons are refunded on the same terms as dues, until camp has ordered what you asked for." |
-| Refunds: the burn or camp's place in it is cancelled | "Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent." |
+| Refunds: the burn or camp's place in it is cancelled | "Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent." Thomas added the same day: this also applies before the August 10 deadline, in place of the full refund. |
 | Refunds: when refunds are paid | "We send each refund once it's approved, usually within two weeks." The portal's refund batch date has to be cleared to match (`YEARLY.md`). |
 | Refunds: donation mistakes | 60 days |
 | Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." |
