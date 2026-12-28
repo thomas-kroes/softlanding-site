@@ -24,7 +24,7 @@
     { "type": "p", "text": "Bring water bottles and resealable jugs, and keep the empties: you'll carry your grey water home in them. Single-use \"suitcase\" containers, and gallon jugs with a pop top instead of a screw cap, don't reseal well." },
     { "type": "h2", "text": "The water and grey-water service", "id": "service" },
     { "type": "p", "text": "In some years camp offers two small paid services: water you pick up in the Teahouse, in your own containers, and grey-water disposal. Both are limited, so you sign up in advance." },
-    { "type": "yearly", "text": "Whether the services run, and their prices, limits and deadlines, change from year to year. The [member portal](members) shows them when you sign up." },
+    { "type": "yearly", "text": "Whether the services run, and their prices, limits and deadlines, change from year to year. The [member portal](members) shows them when you sign up. In {campYear} you can change or cancel an order until {dues.deadline}." },
     { "type": "h3", "text": "Water service" },
     {
       "type": "list",

@@ -152,7 +152,7 @@ ${dates && html`<div><dt>Dates</dt><dd>Applications ${dates}</dd></div>`}
 
 <section class="pn-follow" aria-label="Recording, and helping out">
 <div class="wrap grid-2">
-<div class="card stack"><h2 class="h3">Recording and consent</h2><p class="body">Talks are recorded, and the venue says so at the door. We never film the audience, and some talks on sensitive subjects aren't recorded at all. [Link to how we handle photos and recordings.]</p></div>
+<div class="card stack"><h2 class="h3">Recording and consent</h2><p class="body">Talks are recorded, and the venue says so at the door. Speakers agree when they sign up to speak, we ask before we record anyone else, and some talks on sensitive subjects aren't recorded at all. [Link to how we handle photos and recordings.]</p></div>
 <div class="card stack"><h2 class="h3">Help run it</h2><p class="body">Sound and A/V, recording and emceeing are camp jobs. Campers sign up for them along with their other shifts.</p><a class="lnk" href="/camp-with-us/">Camp with us</a></div>
 </div>
 </section>

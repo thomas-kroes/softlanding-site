@@ -142,7 +142,7 @@
     { "type": "h2", "text": "If you can't make a shift", "id": "cant-make-it" },
     {
       "type": "p",
-      "text": "If you can't make it, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat."
+      "text": "If you can't make it, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat. In {campYear} you can cancel or swap a shift until August 22, the day before build starts."
     },
     {
       "type": "p",
