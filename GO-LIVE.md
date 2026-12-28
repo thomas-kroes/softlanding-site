@@ -38,9 +38,10 @@ sites use the same Stripe account, so do the Stripe account steps there first.
       Camp with us 3.
 - [ ] **The donate page is not finished.** Beyond its placeholders, leadership should
       read it top to bottom.
-- [ ] **Switch card payments on.** `forms.donate` in `src/content/site.json` is empty, so
-      Donate opens an email. Once the live Stripe key is set, change it to `/api/donate`,
-      deploy, and make one real gift.
+- [ ] **Take real card payments.** The live address runs on Stripe's sandbox key while the
+      site is being tested, and the donate page says so. Before the domain is connected:
+      put the live key in Production (section 5), remove `forms.donateIsTest` from
+      `src/content/site.json`, deploy, and make one real gift.
 - [ ] **The camp address** reads "Address TBD" everywhere. Fill in `address` in
       `src/content/site.json` after placement (`YEARLY.md` has the row).
 - [ ] **The domain switch.** The old site answers on `www.campsoftlanding.co` and the

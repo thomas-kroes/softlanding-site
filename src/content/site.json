@@ -38,7 +38,8 @@
   "forms": {
     "newsletter": "/api/newsletter",
     "speak": "",
-    "donate": ""
+    "donate": "/api/donate",
+    "donateIsTest": true
   },
   "donorPortal": "[Stripe customer portal link]"
 }

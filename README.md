@@ -285,9 +285,10 @@ The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only
 3. Redeploy (Deployments → the latest → Retry deployment, or push a commit). A secret takes
    effect from the next deployment.
 
-Until the live key is set, `forms.donate` in `site.json` stays empty and Donate opens an email
-instead. To take cards, or to test on the preview or your own computer, set it to
-`/api/donate`. With that set but no key, Donate leads to the "didn't go through" page.
+While Production has the sandbox key, keep `forms.donateIsTest` in `site.json`: the donate page
+then says that no card is charged. Remove it when the live key goes in. To have Donate open an
+email instead, empty `forms.donate`. With that set to `/api/donate` but no key, Donate leads to
+the "didn't go through" page.
 
 ### The donation total
 
