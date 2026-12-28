@@ -25,6 +25,7 @@ npm run build    # writes the site to dist/
 npm run check    # tests both functions, builds every season and checks every page (run before you commit)
 npm test         # only the function tests
 npm run placeholders   # the same, and lists every bit of copy still to write
+npm run cards    # redraws the pictures shared links show (see "Shared links")
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
 
@@ -48,6 +49,7 @@ src/content/        everything you'd edit for a new year, as JSON
   policies/         the privacy policy, membership terms, refunds and health data notice,
                     one file per policy (see "Policies" below)
   dispatches/       past newsletters, one file per issue, for the archive
+  share.json        the picture a shared link shows, one entry per card
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
 src/parts.js        small shared pieces: email forms, fact lists, icons
@@ -56,6 +58,7 @@ src/program.js      program data → items and the .ics calendar
 src/lib/html.js     the html`` template tag (escapes everything by default)
 src/lib/tbd.js      leaves a part of a page out while its copy is a placeholder
 src/lib/img.js      responsive <img> with real width and height
+src/lib/share.js    the tags that link previews read
 src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
 src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
 src/lib/raised.js   what GET /api/raised does (the donation total)
@@ -282,9 +285,10 @@ The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only
 3. Redeploy (Deployments → the latest → Retry deployment, or push a commit). A secret takes
    effect from the next deployment.
 
-Until the live key is set, `forms.donate` in `site.json` stays empty and Donate opens an email
-instead. To take cards, or to test on the preview or your own computer, set it to
-`/api/donate`. With that set but no key, Donate leads to the "didn't go through" page.
+While Production has the sandbox key, keep `forms.donateIsTest` in `site.json`: the donate page
+then says that no card is charged. Remove it when the live key goes in. To have Donate open an
+email instead, empty `forms.donate`. With that set to `/api/donate` but no key, Donate leads to
+the "didn't go through" page.
 
 ### The donation total
 
@@ -386,6 +390,28 @@ fine to publish and whether it needs a credit.
 Speakers' faces (`pn-*-200.jpg` and `pn-*-400.jpg`) are square crops of the photos on the
 official Palenque Norte program site, palenquenorte.vercel.app, where the 2026 program
 also comes from.
+
+## Shared links
+
+When someone shares a page on Signal, WhatsApp, X, iMessage or anywhere else, the app reads the
+page's `og:` tags (`src/lib/share.js`) and shows a picture, a title and a line of text. The
+donate page has the camp drawing; the Teahouse, Palenque Norte, Our story, Camp with us and the
+Guide each have their own card; every other page shows the `camp` card.
+
+- **The words on a card, its photo and its description** are in `src/content/share.json`. After
+  changing them, a photo they use or the camp drawing, run `npm run cards` (it needs Chrome or
+  Chromium), look at the pictures in `public/assets/share/`, and commit them.
+- **A page picks its card** with `card: 'teahouse'` in its `page({ … })`. `share: { title,
+  description, path }` changes what the preview says, where that should differ from the page.
+- **The address** the tags use is `site.json` → `shareOrigin`: where this site answers today. It
+  is separate from `origin`, the address the site will have, because apps fetch the picture
+  straight away. Change it when the domain moves. Preview deployments use their own address, so
+  a card can be tried out before it is merged.
+
+`npm run check` fails if a page's picture is missing, the wrong size or too big for WhatsApp.
+Apps keep previews for days or weeks. A changed picture gets a new address by itself, but a link
+somebody already sent keeps the old preview. To make Facebook look again, use its
+[Sharing Debugger](https://developers.facebook.com/tools/debug/).
 
 ## What it deliberately doesn't do
 

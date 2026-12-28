@@ -14,6 +14,8 @@ export const site = load('site');
 export const donate = load('donate');
 export const story = load('story');
 export const legal = load('legal');
+// The pictures shown when a link to the site is shared (src/lib/share.js).
+export const share = load('share');
 // Copy a page leaves out until the camp has written it (src/lib/tbd.js).
 export const teahouse = load('teahouse');
 export const camp = load('camp');

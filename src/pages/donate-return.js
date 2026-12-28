@@ -5,6 +5,7 @@ import { md } from './guide.js';
 import { dollars } from '../lib/giving.js';
 import { unfilled } from '../lib/tbd.js';
 import { emailForm } from '../parts.js';
+import { DONATE_SHARE } from './donate.js';
 
 // Where /api/donate sends people back to: the thank-you page after Stripe,
 // and the page for a gift that couldn't start (giving not switched on, an
@@ -53,7 +54,8 @@ export const pages = [
       noindex: true,
       description: 'Thank you for your gift to Camp Soft Landing. Your receipt comes by email from Stripe.',
       current: 'donate',
-      image: 'tea-tray',
+      card: 'donate',
+      share: DONATE_SHARE,
       assets,
       body: thanks()
     })
@@ -66,7 +68,8 @@ export const pages = [
       noindex: true,
       description: 'Your gift to Camp Soft Landing couldn’t start, and nothing was charged. Try again, or write to us.',
       current: 'donate',
-      image: 'tea-tray',
+      card: 'donate',
+      share: DONATE_SHARE,
       assets,
       body: unavailable()
     })

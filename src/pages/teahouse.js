@@ -131,7 +131,7 @@ export const pages = [{
     title: 'Full Circle Teahouse',
     description: 'The Full Circle Teahouse at Camp Soft Landing: a 24-hour refuge at Burning Man. Gong fu tea, a listening ear and somewhere soft to land. Always free.',
     current: 'teahouse',
-    image: 'tea-pour',
+    card: 'teahouse',
     assets,
     body: body()
   })

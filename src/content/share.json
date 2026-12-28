@@ -1,0 +1,46 @@
+{
+  "camp": {
+    "photo": "playa-dusk-1600.jpg",
+    "layout": "center",
+    "position": "50% 25%",
+    "line": "A 24-hour teahouse and talks at Burning Man",
+    "alt": "Pink and gold clouds over the dark playa at dusk, with the Soft Landing wordmark."
+  },
+  "teahouse": {
+    "photo": "tea-pour-1600.jpg",
+    "position": "50% 42%",
+    "line": "A 24-hour refuge in the dust.",
+    "alt": "Hands pour tea into small blue and white cups on a patterned rug."
+  },
+  "palenque-norte": {
+    "photo": "sign-pn-800.jpg",
+    "layout": "split",
+    "position": "40% 45%",
+    "line": "Talks on the playa since 2003.",
+    "alt": "The blue Palenque Norte sign, hung between timber posts on the playa."
+  },
+  "our-story": {
+    "photo": "dusk-camp-1600.jpg",
+    "position": "50% 62%",
+    "line": "A place to rest, talk and think.",
+    "alt": "Camp after sunset: tents and trailers under a band of orange light over the hills."
+  },
+  "camp-with-us": {
+    "photo": "tent-silks-1600.jpg",
+    "position": "50% 0%",
+    "zoom": 1.3,
+    "line": "Come for the tea. Stay for the crew.",
+    "alt": "Red, yellow, pink and olive silks strung from the center pole of the big tent."
+  },
+  "guide": {
+    "photo": "build-1600.jpg",
+    "position": "50% 58%",
+    "line": "How camp works, from hello to strike.",
+    "alt": "A camper carries tent poles across the playa while camp goes up behind."
+  },
+  "donate": {
+    "layout": "scene",
+    "line": "Keep the kettle on.",
+    "alt": "Drawing of camp at dusk under a string of glowing lanterns: tea in the Teahouse, a timber shower and solar panels."
+  }
+}

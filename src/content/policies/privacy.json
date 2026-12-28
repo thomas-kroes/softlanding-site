@@ -49,7 +49,7 @@
         ["Your account", "Your name, username and email address; your password, stored only in scrambled (hashed) form that nobody can read back; when you verified your email; and your sign-ins (when, and whether from a phone or a computer)", "So you can sign in, and so your account stays yours"],
         ["Your application", "The pod you choose, your sponsor's name, your agreement to camp's principles and when you gave it, and camp's decisions on your application. Optional: how you heard about us and what drew you to camp", "To decide on applications and welcome new campers"],
         ["Contact details", "First and last name, email, phone, and an emergency contact's name and phone (their email and how they know you are optional). Optional: playa name, country, state and city", "To reach you, and someone close to you in an emergency"],
-        ["Optional profile details", "A photo of yourself, birthday, postal address, the email on your Burning Man account, and how you'd like to be contacted", "[What camp uses birthday, postal address and the Burning Man account email for]"],
+        ["Optional profile details", "A photo of yourself, birthday, pronouns, skills camp could use, the email on your Burning Man account, and how you'd like to be contacted", "To know who can help with what at camp, and to call you what you like to be called. [What camp uses birthday and the Burning Man account email for]"],
         ["Health and access notes", "Only if you choose to give them: allergies, dietary needs, medical or access needs, and accessibility requests. The [health data notice](/health-data/) covers these in full", "To keep you safe and plan for what you need"],
         ["Your season", "Your shifts and camp roles; build and strike plans; your shelter and who shares it; how and when you're arriving and leaving, parking and rides; special requests; add-ons such as water", "To plan and run camp"],
         ["Money", "Dues owed and paid, refunds and how they were paid, credits, donations made through the portal, and Stripe's reference for each payment. If you buy something for camp: what it was, who agreed to it, and a photo of the receipt. Never card or bank account numbers, so cover those if your receipt shows them", "To keep camp's accounts and answer questions about payments"],
@@ -86,9 +86,9 @@
       "head": ["Who", "What they can see"],
       "rows": [
         ["Other approved campers", "Your camp name (usually your first name and last initial), playa name, pod, photo if you add one, the camp roles you hold, and the shifts you've signed up for"],
-        ["Your pod lead", "Your full name, email and phone, your emergency contact, the dietary and allergy notes in your profile, and your shifts, dues status and strike days, for running the pod and its private playa handbook"],
+        ["Your pod lead", "Your full name, email and phone, your emergency contact, your pronouns and skills, your diet and allergies, and your shifts, dues status and strike days, for running the pod and its private playa handbook"],
         ["Leads of other parts of camp", "What they need for their part, such as who is on their shifts or crew and how to reach them"],
-        ["Camp leadership, and the people they appoint to run the portal", "Everything in the portal, including your application, profile, money and special requests. Health and access answers in your application, and leadership's private notes, are seen by camp leadership only. If a pod declines an application, that pod's leads also see the reason they gave"],
+        ["Camp leadership, and the people they appoint to run the portal", "Everything in the portal, including your application, profile, money and special requests. Medical and access needs you give for the year, and leadership's private notes, are seen by camp leadership only. If a pod declines an application, that pod's leads also see the reason they gave"],
         ["The Community Care Team", "What you or others tell them when raising a concern. [How the Community Care Team keeps its records, and who can see them]"]
       ]
     },
@@ -156,7 +156,7 @@
       "type": "table",
       "head": ["What", "How long"],
       "rows": [
-        ["Health and access answers in your application, details of special requests, and the emergency-contact step of each year's application", "Cleared automatically a while after each season closes, currently about 90 days. Camp leadership can change this"],
+        ["Medical and access needs you give for the year, details of special requests, and the emergency-contact step of each year's application", "Cleared automatically a while after each season closes, currently about 90 days. Camp leadership can change this"],
         ["Unfinished answers you never saved", "Cleared after about 30 days"],
         ["Sign-ins", "End after 30 days; one-time email links are deleted once used or expired"],
         ["Camp Wi-Fi connection records", "Deleted about 30 days after each connection ends. The total data you used stays with that year's record"],

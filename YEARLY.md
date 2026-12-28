@@ -26,10 +26,10 @@ Leadership decides these. They don't change unless leadership changes them.
 |---|---|---|---|
 | Dues tiers | 1 shift $450, 2 shifts $250, 3 or more shifts $150 | Dec 2026, "for now" | `src/content/site.json` → `dues.tiers`; Guide: Dues; member app: Season settings → fee tiers |
 | Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member app: Season settings → deadlines |
-| Refunds | Full refund on request until **August 10**, the same day as the deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
+| Refunds | Full refund on request until **August 10**, the same day as the deadline. After it, only with a good reason, at camp leadership's discretion: all, part or nothing. Money camp owes a camper has no deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
 | Refund details | Add-ons: the same terms as dues, until camp has ordered the item. Burn, or camp's place in it, cancelled: camp shares what it hasn't spent fairly between everyone who paid, also before August 10. Paid once approved, usually within two weeks. Donation mistakes: reported within 60 days | Dec 28, 2026 | `/refunds/`; member app: refund batch date |
 | Money camp owes a camper | Camp suggests keeping it for next year's dues; the camper can ask for it back at any time. A full refund of dues goes back through Stripe; anything else by bank transfer, or cash at camp. No Zelle | Dec 28, 2026 | `/refunds/#balance`, `#how-to-ask`; member app: My Burn |
-| Things bought for camp | The area lead says yes before buying; one person in leadership approves the receipt afterwards, never their own | Dec 28, 2026 | `/refunds/#balance`; Guide: How camp runs, Build and strike |
+| Things bought for camp | Somebody with a camp role (area lead, pod lead, leadership) approves it before buying, and the camper names them; one person in leadership approves the receipt afterwards, never their own. Receipts can be added all year | Dec 28, 2026 | `/refunds/#balance`; Guide: How camp runs, Build and strike |
 | Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
 | Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below) | Dec 2026 | Guide: Build and strike, Dues, The camp year; `/camp-with-us/`; home page; member app |
 | Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. **TO FIX:** how new campers without a sponsor can join is still being worked out | Dec 2026 | Guide: Joining, Pods; `/camp-with-us/`; member app: application |
@@ -42,7 +42,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Toilets | Camp has none of its own; Burning Man's porta-potties are always close. Emergency toilets for storms | Dec 2026 | Guide: Shared spaces → Toilets, Health and access → Severe weather |
 | Strike days | The Palenque Norte tent comes down on the Saturday, the Teahouse on the Sunday | Dec 2026 | Guide: Build and strike, Arriving and leaving, Serving tea, Palenque Norte crew |
 | Teahouse days | Open 24/7, Sunday to Sunday | Dec 2026 | Home page; `/teahouse/`; Guide: What Soft Landing is, Serving tea, The camp year |
-| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up | Dec 2026 | Guide: Water; member app: Season settings → services |
+| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up. Water is picked up in the Teahouse, not brought to your spot (Dec 28, 2026) | Dec 2026 | Guide: Water; member app: Season settings → services |
 | Deadlines | Published in **February** for the whole year | Dec 2026 | Guide: The camp year; this file |
 | Applications open | **February**, every year | Dec 2026 | `site.json` → `applications.opens`; season bar; `/camp-with-us/`; Guide: Joining, The camp year |
 
@@ -100,7 +100,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Jun | Shift sign-up and dues open | Guide: Shifts, Dues; member app | Jun 14 |
 | Jun–Jul | Space requests: RVs, trailers, extra space, shade | Guide: Your space; member app: setup steps 6–8 | Jul 17 (moved from Jul 3) |
 | Jun–Jul | Pod layouts from pod leads, draft and final | Guide: Pods | Jul 3 and Jul 17 (moved from Jun 15 and Jul 15) |
-| Aug | Water and grey-water service: offered? price, limit, deadlines | Member app: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21) |
+| Aug | Water and grey-water service: offered? price, limit, deadlines | Member app: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21; the last payment email said Aug 23). Same prices, limits and first dates in 2025. Camp rented one 250-gallon grey-water tank each year, ordered by mid-July |
 | Aug 10 | Shifts and dues deadline; refunds close | `site.json` → `dues.deadline` | Aug 11 (deadline), Aug 10 (refunds) |
 | Aug | Pod orientation and consent meetings | Guide: Orientation | Weeks of Aug 10 and Aug 17, Tue or Thu, 6–8pm Pacific |
 | Aug | Arrival instructions | Guide: Arriving and leaving | Aug 22 |
@@ -120,11 +120,11 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 |---|---|---|
 | Fee tiers | Season settings | 2027 draft matches the policy: $450 / $250 / $150 |
 | Shift deadlines | Season settings → deadlines | **TO FIX:** the 2027 draft says add by Aug 12 and change or cancel by Aug 20. Policy: Aug 10 |
-| Refund requests | Season settings → refund batch date | **TO FIX:** the 2027 draft pays refunds on Sep 30 but has no Aug 10 cut-off. Policy: refunds are paid once approved, usually within two weeks, so clear the batch date and set the cut-off |
+| Refund requests | Season settings → refund batch date | Refund deadline Aug 10, no batch date (refunds are paid once approved, usually within two weeks). Set on the test version Dec 28, 2026; check it in production at go-live |
 | Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
 | Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |
-| Services | Season settings → services | **TO FIX:** the 2027 draft has water and grey water at $5/gal, up to 60, and e-bike charging. Set them to what camp will actually offer |
+| Services | Season settings → services | Decided Dec 28, 2026 for 2027: grey water up to 30 gallons a camper at $5/gal, 500 for the whole camp; water up to 30 gallons a camper at $2.50/gal. **TO FIX:** the 2027 draft still says 60 gallons each, both at $5; 500 gallons of grey water needs two 250-gallon tanks, or one emptied mid-week. Camp-wide totals stay adjustable: camp can order more emptyings and refills if it knows early enough, and the supplier's prepaid deadline has been early to mid July. Campers order by August 1 (decided Dec 28, 2026), so camp has to estimate its supplier order before then; decide on e-bike charging |
 | Season dates and arrival window | Seasons | **TO FIX:** the 2027 draft says Aug 29–Sep 5, build from Aug 23. Burning Man 2027 ends Monday September 6 |
 | On-playa calendar | Seeded events; there is no editor | 2026 events. **TO FIX** for 2027 |
 | Emergency & info | Hard-coded in the app | 2026: 6:30 & F, help points, Arctica ice. **TO FIX:** update after placement; 2026 sources gave ice hours as both 10–5 and 9–6 |
@@ -142,14 +142,14 @@ February, and whenever Stripe writes about a change.
 | Card fee that "cover the fee" adds | `src/content/donate.json` → `fee` | 2.9% + 30¢ (Stripe's US card rate, Dec 2026). Check stripe.com/pricing |
 | Smallest and largest gift | `donate.json` → `limits` | $1 to $10,000 |
 | Stripe API version | `STRIPE_VERSION` in `src/lib/donate-checkout.js` | `2026-11-18.endive`. Read Stripe's changelog before raising it, then run `npm test` and a sandbox gift |
-| Which Stripe account the key belongs to | Cloudflare → `softlanding-site` → Variables and Secrets → `STRIPE_SECRET_KEY` | **TO FIX:** not set. Preview: a sandbox key; Production: the camp's live account |
+| Which Stripe account the key belongs to | Cloudflare → `softlanding-site` → Variables and Secrets → `STRIPE_SECRET_KEY` | The camp's sandbox, for both Preview and Production, while testing. **TO FIX** at launch: the camp's live account for Production |
 | Link where monthly donors change or stop a gift | `site.json` → `donorPortal` | **TO FIX:** Stripe customer portal not set up yet |
 | "Donation disclosure" on Stripe receipts | Stripe → Settings → Business → Customer emails | Must be off (it claims 501(c)(3) deductibility). **TO FIX:** check once the live account exists |
 | The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | "We are a Burning Man camp." (Dec 28, 2026). Nevada (NRS 82A.200) asks for it wherever we ask for money |
 | Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
 | What this round is for | `donate.json` → `goals`; the same three goals are named in `src/pages/donate.js` (opening, description) and on the home page's donate card | Our own Teahouse gear $4,000 to $5,000, a better shower $3,000 to $5,000, solar and gear upgrades $3,000 to $4,000 (Dec 28, 2026). One fund; camp decides what to buy first. The total adds itself up |
 | Which gifts count toward this round | `donate.json` → `goals.since` (site gifts from that day), `site.json` → `campYear` (the portal's season), `goals.raised` and `updated` (money in neither place, typed by hand) | Site gifts since Dec 28, 2026, plus the portal's 2027 season. **TO FIX:** `raised` is still a placeholder; what had come in before that isn't known here. Set `since` again for a new round |
-| Whether the form takes cards | `site.json` → `forms.donate` | Empty: Donate opens an email, because the live Stripe key isn't set. **TO FIX:** set it back to `/api/donate` once the key is in and a real gift has been tested |
+| Whether the form takes cards | `site.json` → `forms.donate` (empty: Donate opens an email) and `forms.donateIsTest` | On, with Stripe's **sandbox** key in Production while the site is being tested (Thomas, Dec 28, 2026); the page says no card is charged. **TO FIX** before the domain is connected: put the live key in Production, remove `donateIsTest`, make one real gift |
 
 ## Newsletter sign-up (Mailchimp)
 

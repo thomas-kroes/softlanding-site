@@ -188,7 +188,7 @@ export const pages = [
       title: 'Palenque Norte',
       description: `Palenque Norte, Camp Soft Landing’s lecture series since 2003: altered states, psychedelic medicine and mystical experience. Free and open to everyone.`,
       current: 'pn',
-      image: 'sign-pn',
+      card: 'palenque-norte',
       assets,
       body: mainBody()
     })
@@ -201,7 +201,7 @@ export const pages = [
         title: `Palenque Norte ${program.year}`,
         description: `The full ${program.year} Palenque Norte program at Camp Soft Landing, Burning Man: every talk, ceremony, workshop and set, ${dayRange(program)}.`,
         current: 'pn',
-        image: 'sign-pn',
+        card: 'palenque-norte',
         assets,
         body: archiveBody(program)
       })

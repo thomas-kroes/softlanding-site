@@ -1,6 +1,7 @@
 {
   "name": "Soft Landing",
   "origin": "https://campsoftlanding.co",
+  "shareOrigin": "https://softlanding-site.pages.dev",
   "membersUrl": "https://softlanding-camp.pages.dev/",
   "season": "off-season",
   "campYear": 2027,
@@ -37,7 +38,8 @@
   "forms": {
     "newsletter": "/api/newsletter",
     "speak": "",
-    "donate": ""
+    "donate": "/api/donate",
+    "donateIsTest": true
   },
   "donorPortal": "[Stripe customer portal link]"
 }
