@@ -218,7 +218,7 @@ ${is.appsOpen
 ${facts(['Six-hour shifts', 'Everyone helps pack up on Sunday', 'More shifts, lower dues'])}
 <div class="join-act">
 ${is.appsOpen ? html`<a class="btn btn-ink" href="${membersUrl}">Apply for ${site.campYear}</a>` : html`<a class="btn btn-ink" href="/camp-with-us/">How joining works</a>`}
-<a class="lnk" href="/camp-with-us/#meet">No sponsor yet? Meet us</a>
+<a class="lnk" href="/camp-with-us/#meet">Don't have a sponsor?</a>
 <a class="lnk m-only" href="${membersUrl}">Camper? Sign in</a>
 </div>
 </div>
