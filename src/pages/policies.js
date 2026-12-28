@@ -12,7 +12,7 @@ import { md, block, plain } from './guide.js';
 // The member portal links to sections of these pages, so every h2 carries a
 // fixed id in the JSON: rename a heading freely, but never change its id.
 
-const RESERVED = new Set(['main', 'ftr-news', 'ftr-news-hint', 'pol-toc-h', 'pol-more-h']);
+const RESERVED = new Set(['main', 'pol-toc-h', 'pol-more-h']);
 const REQUIRED = ['order', 'slug', 'path', 'short', 'title', 'description', 'lede', 'version', 'effective', 'blocks'];
 
 for (const p of policies) {

@@ -102,16 +102,11 @@ function body() {
 </div>
 </section>
 
-<section class="sec story-next" aria-labelledby="next-h">
+<section class="sec closer" aria-labelledby="next-h">
 <div class="wrap">
-<div class="next-card">
-<div class="next-copy">
-<p class="eyebrow">The next chapter</p>
-<h2 class="disp h2-panel" id="next-h">Pour tea at 4am. You'll get it.</h2>
+<h2 class="disp" id="next-h">Pour tea at 4am. You'll get it.</h2>
 <p>Camp with us, or help from home and keep the lanterns lit for next year.</p>
-</div>
-<div class="row"><a class="btn btn-ink" href="/camp-with-us/">Camp with us</a><a class="btn btn-ink-line" href="/donate/">Donate</a></div>
-</div>
+<div class="row"><a class="btn btn-acc" href="/camp-with-us/">Camp with us</a><a class="btn btn-ghost" href="/donate/">Donate</a></div>
 </div>
 </section>`;
 }

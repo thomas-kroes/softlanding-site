@@ -52,6 +52,7 @@ src/content/        everything you'd edit for a new year, as JSON
   share.json        the picture a shared link shows, one entry per card
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
+src/lib/skyline.js  the drawing of camp on top of the footer
 src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
@@ -170,11 +171,14 @@ roles, and personal emails and phones come out.
 
 `/privacy/`, `/terms/`, `/refunds/` and `/health-data/` are JSON in `src/content/policies/`,
 one file per policy, written in the Guide's block and text format, and rendered by
-`src/pages/policies.js`. Each has `order` (its place in the footer), `slug`, `path`, `short`
-(its footer label), `title`, `description`, `lede`, `version`, `effective` and `blocks`.
+`src/pages/policies.js`. Each has `order` (its place in the lists of policies), `slug`,
+`path`, `short` (its label in the footer), `title`, `description`, `lede`, `version`,
+`effective` and `blocks`.
 Every `h2` needs a fixed `id`: the member portal links to sections such as `/terms/#directory`
-and `/refunds/#how-to-ask`, so rename headings freely but never change an id. The footer
-and the sitemap pick up a new policy file by themselves.
+and `/refunds/#how-to-ask`, so rename headings freely but never change an id. The sitemap
+picks up a new policy file by itself; add it to `legal.json` → `policies` too, which is where
+people find them all. The footer shows only Privacy, Health data and Legal, to stay small: the
+first two have to be linked from every page ([`POLICY-REVIEW.md`](POLICY-REVIEW.md)).
 
 When a policy changes, raise its `version`, set `effective`, and tell members (each policy
 says how). [`POLICY-REVIEW.md`](POLICY-REVIEW.md) lists every placeholder in them, the
@@ -203,8 +207,10 @@ its sources listed at the end of the page.
 
 ## The newsletter form
 
-"Dusty dispatches", in the footer, is the only email sign-up. Everything that used to be a
-separate "tell me when" form (the program, the speaker call, applications, meet-ups) links to
+The Soft Landing Newsletter is the only email list. Its sign-up form is in the footer of every
+page and on `/newsletter/` (`src/pages/newsletter.js`), beside the latest three issues; pages with
+a form of their own pass `news: false` to `page()` and the footer leaves its form out. The season
+bar links to `/newsletter/`. Everything that used to be a separate "tell me when" form (the program, the speaker call, applications, meet-ups) links to
 it instead. It is a plain form that posts the address to `site.json` → `forms.newsletter`
 (`/api/newsletter`), so it works without JavaScript.
 

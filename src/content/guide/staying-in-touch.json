@@ -3,15 +3,15 @@
   "title": "Newsletters and staying in touch",
   "nav": "Staying in touch",
   "hint": "The newsletter, and how to reach us",
-  "summary": "How camp keeps in touch: the Dusty dispatches newsletter, the quiet weeks while leadership is on the playa, and how to reach us.",
-  "lede": "Most of what camp needs to tell you arrives in our newsletter, Dusty dispatches. Get your questions in early: once leadership heads out to build camp, email goes quiet.",
+  "summary": "How camp keeps in touch: the Soft Landing Newsletter, the quiet weeks while leadership is on the playa, and how to reach us.",
+  "lede": "Most of what camp needs to tell you arrives in the Soft Landing Newsletter. Get your questions in early: once leadership heads out to build camp, email goes quiet.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["The newsletter", "Dusty dispatches, by email"],
+        ["The newsletter", "The [Soft Landing Newsletter](/newsletter/), by email"],
         ["How to sign up", "The form at the bottom of any page on this site"],
         ["Past issues", "The [newsletter archive](/guide/dispatches/)"],
         ["General questions", "[{email.info}](mail:info)"],
@@ -26,7 +26,7 @@
     },
     {
       "type": "p",
-      "text": "Dusty dispatches is how camp tells you about dates, deadlines and changes. It comes by email, and every issue goes into the [archive](/guide/dispatches/), so you can catch up on anything you missed."
+      "text": "The Soft Landing Newsletter is how camp tells you about dates, deadlines and changes. It comes by email, and every issue goes into the [archive](/guide/dispatches/), so you can catch up on anything you missed."
     },
     {
       "type": "p",
@@ -34,7 +34,7 @@
     },
     {
       "type": "action",
-      "text": "Read past dispatches",
+      "text": "Read past newsletters",
       "href": "/guide/dispatches/"
     },
     {

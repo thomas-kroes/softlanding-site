@@ -28,7 +28,7 @@ function thanks() {
 <p class="body">${md(t.receipt, `${W} → thanksPage.receipt`)}</p>
 <h2 class="h3">${t.monthlyTitle}</h2>
 <p class="body">${md(monthly, `${W} → thanksPage.monthly`)}</p>
-${emailForm({ id: 'news-thanks', label: 'Stay in touch: Dusty dispatches, the camp newsletter', button: 'Subscribe', action: site.forms.newsletter })}
+${emailForm({ id: 'news-thanks', label: 'Stay in touch: get the Soft Landing Newsletter', button: 'Subscribe', action: site.forms.newsletter })}
 <div class="row"><a class="btn btn-ghost" href="/">Back to the teahouse</a><a class="btn btn-ghost" href="/donate/#goals">What we’re raising money for</a></div>
 </div></section>`;
 }
@@ -52,6 +52,7 @@ export const pages = [
       path: '/donate/thanks/',
       title: donate.thanksPage.title,
       noindex: true,
+    news: false,
       description: 'Thank you for your gift to Camp Soft Landing. Your receipt comes by email from Stripe.',
       current: 'donate',
       card: 'donate',
@@ -66,6 +67,7 @@ export const pages = [
       path: '/donate/unavailable/',
       title: donate.unavailablePage.title,
       noindex: true,
+    news: false,
       description: 'Your gift to Camp Soft Landing couldn’t start, and nothing was charged. Try again, or write to us.',
       current: 'donate',
       card: 'donate',

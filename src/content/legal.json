@@ -5,7 +5,6 @@
   "lede": "Behind the teahouse and the talks is a registered organization. Here is who it is, what that means for money you give us, and how to reach us.",
   "updated": "[DATE]",
   "footer": "Camp Soft Landing is a Nevada 501(c)(6) organization. Contributions are not deductible as charitable contributions for U.S. federal income tax purposes.",
-  "footerLink": "Legal information",
   "who": {
     "title": "Who we are",
     "facts": [
@@ -21,7 +20,8 @@
     ],
     "text": [
       "Questions about the camp as an organization, including anything on this page, go to {email.info}.",
-      "Concerns about consent, harm or safety go to the Community Care Team at {email.care}."
+      "Concerns about consent, harm or safety go to the Community Care Team at {email.care}.",
+      "Burning Man is a trademark of Burning Man Project."
     ]
   },
   "money": {

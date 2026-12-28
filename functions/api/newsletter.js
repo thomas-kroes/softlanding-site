@@ -10,5 +10,5 @@ export function onRequestPost({ request, env }) {
 
 // Someone opening the address directly gets the sign-up form.
 export function onRequestGet({ request }) {
-  return Response.redirect(new URL('/#ftr-news', request.url).href, 303);
+  return Response.redirect(new URL('/newsletter/', request.url).href, 303);
 }

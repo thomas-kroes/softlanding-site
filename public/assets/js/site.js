@@ -98,21 +98,6 @@
     });
   }
 
-  // ---------------------------------------------------------- the newsletter
-  // Every "Get the newsletter" link goes to the one sign-up form, in the
-  // footer, and puts the cursor in its email field.
-  var news = document.getElementById('ftr-news');
-  if (news) {
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest ? e.target.closest('a[href$="#ftr-news"]') : null;
-      if (!link || link.pathname !== location.pathname) return;
-      e.preventDefault();
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      news.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
-      news.focus({ preventScroll: true });
-    });
-  }
-
   // ---------------------------------------------------------- the home hero
   // Four chapters that play round and round on wide screens. The brushed
   // ensō is the timer: each chapter draws its quarter of the circle while it

@@ -11,8 +11,8 @@ import { talkCount, ics, items, talkIcs, featured, dayRange } from '../program.j
 const NUMBER = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
 const daysWord = (program) => NUMBER[program.days.length] || String(program.days.length);
 const shortRange = (program) => `${program.days[0].day} to ${program.days[program.days.length - 1].day}`;
-// Every email sign-up on the site is the newsletter, in the footer.
-const NEWSLETTER = '#ftr-news';
+// Every email sign-up on the site is the newsletter, at /newsletter/.
+const NEWSLETTER = '/newsletter/';
 
 const PAST = ['Sasha and Ann Shulgin', 'Rick Doblin', 'Paul Stamets', 'Roland Griffiths', 'Alex and Allyson Grey', 'George Greer', 'Bruce Damer', 'Daniel Pinchbeck', 'Cory Doctorow', 'John Gilmore'];
 const TOPICS = ['Psychedelic research', 'Harm reduction', 'Consciousness and the brain', 'Healing and bodywork', 'Spiritual practice', 'Building on the playa', 'Energy and off-grid tech', 'Community and care'];

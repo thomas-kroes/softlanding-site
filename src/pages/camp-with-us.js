@@ -64,16 +64,10 @@ const FAQ = [
 function body() {
   const { campYear, applications } = site;
   const applyCta = is.appsOpen ? `Apply for ${campYear}` : 'Get the newsletter';
-  // Every email sign-up on the site is the newsletter, the footer's
-  // "Dusty dispatches" form (id ftr-news). Out of season it is how people
-  // hear that applications are open; while they are open, "Just get
-  // the newsletter" links there too.
-  const updatesHref = '#ftr-news';
-  const applyHref = is.appsOpen ? membersUrl : updatesHref;
+  // Out of season the newsletter is how people hear that applications are
+  // open. The footer asks for their address, so the page needs no closing call.
+  const applyHref = is.appsOpen ? membersUrl : '/newsletter/';
   const status = is.appsOpen ? `Applications for ${campYear} close ${applications.closes}` : `Applications for ${campYear} open in ${applications.opens}`;
-  const readyNote = is.appsOpen
-    ? `${status}.`
-    : `${status}. The newsletter tells you the day they do.`;
   return html`
 <section class="phero">
 <div class="wrap phero-grid join-grid">
@@ -173,17 +167,13 @@ ${FAQ.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>
 </div>
 </div>
 </section>
-
-<section class="sec sec-cont" id="updates" aria-labelledby="ready-h">
+${is.appsOpen && html`
+<section class="sec sec-cont closer" id="updates" aria-labelledby="ready-h">
 <div class="wrap">
-<div class="ready-banner on-color">
-<div class="ready-top">
-<div class="ready-copy"><h2 class="disp h2-panel" id="ready-h">Ready when you are.</h2><p>${readyNote}</p></div>
-<div class="row ready-ctas"><a class="btn btn-ink cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ink-line cta-lg" href="#meet">Meet us</a>${is.appsOpen && html`<a class="lnk" href="${updatesHref}">Just get the newsletter</a>`}</div>
+<h2 class="disp" id="ready-h">Ready when you are.</h2><p>${status}.</p>
+<div class="row"><a class="btn btn-acc cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg" href="#meet">Meet us</a></div>
 </div>
-</div>
-</div>
-</section>`;
+</section>`}`;
 }
 
 export const pages = [{
