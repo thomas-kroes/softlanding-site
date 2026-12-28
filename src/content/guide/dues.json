@@ -75,7 +75,7 @@
     { "type": "h2", "text": "Refunds", "id": "refunds" },
     {
       "type": "p",
-      "text": "Until {dues.deadline}, you can have a full refund, just by asking. After that, we only give refunds in exceptional circumstances."
+      "text": "Until {dues.deadline}, you can have a full refund, just by asking. After that, it takes a good reason, such as illness or a family emergency, and camp leadership decides."
     },
     {
       "type": "p",
