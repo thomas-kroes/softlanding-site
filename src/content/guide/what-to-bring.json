@@ -8,6 +8,7 @@
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
+    { "type": "drawing", "name": "bike" },
     {
       "type": "facts",
       "rows": [

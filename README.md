@@ -53,6 +53,8 @@ src/content/        everything you'd edit for a new year, as JSON
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
 src/lib/skyline.js  the drawing of camp on top of the footer
+src/lib/camp-scene.js     the drawing of camp on the donate page
+src/lib/guide-drawings.js the drawings on Guide pages, in the same world as the camp scene
 src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
@@ -128,7 +130,8 @@ Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`,
 (`rows` of label and value), `table` (`head`, `rows`), `note` (`tone`: `info` or
 `important`), `yearly` (a "Set each year" note), `action` (a button: `text`, `href`, `note`),
 `faq` (`items` of question and answer), `dues` (the tiers from `site.json`), and `links`
-(cards for a few outside resources: `items` of `title`, `to` and `text`). Point to lists other
+(cards for a few outside resources: `items` of `title`, `to` and `text`), and `drawing`
+(`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`; one per page). Point to lists other
 people keep, such as packing lists, rather than copying them here.
 
 Text is escaped, and may use:
