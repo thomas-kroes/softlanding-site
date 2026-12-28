@@ -42,7 +42,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Toilets | Camp has none of its own; Burning Man's porta-potties are always close. Emergency toilets for storms | Dec 2026 | Guide: Shared spaces → Toilets, Health and access → Severe weather |
 | Strike days | The Palenque Norte tent comes down on the Saturday, the Teahouse on the Sunday | Dec 2026 | Guide: Build and strike, Arriving and leaving, Serving tea, Palenque Norte crew |
 | Teahouse days | Open 24/7, Sunday to Sunday | Dec 2026 | Home page; `/teahouse/`; Guide: What Soft Landing is, Serving tea, The camp year |
-| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up | Dec 2026 | Guide: Water; member app: Season settings → services |
+| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up. Water is picked up in the Teahouse, not brought to your spot (Dec 28, 2026) | Dec 2026 | Guide: Water; member app: Season settings → services |
 | Deadlines | Published in **February** for the whole year | Dec 2026 | Guide: The camp year; this file |
 | Applications open | **February**, every year | Dec 2026 | `site.json` → `applications.opens`; season bar; `/camp-with-us/`; Guide: Joining, The camp year |
 
@@ -100,7 +100,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Jun | Shift sign-up and dues open | Guide: Shifts, Dues; member app | Jun 14 |
 | Jun–Jul | Space requests: RVs, trailers, extra space, shade | Guide: Your space; member app: setup steps 6–8 | Jul 17 (moved from Jul 3) |
 | Jun–Jul | Pod layouts from pod leads, draft and final | Guide: Pods | Jul 3 and Jul 17 (moved from Jun 15 and Jul 15) |
-| Aug | Water and grey-water service: offered? price, limit, deadlines | Member app: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21) |
+| Aug | Water and grey-water service: offered? price, limit, deadlines | Member app: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21; the last payment email said Aug 23). Same prices, limits and first dates in 2025. Camp rented one 250-gallon grey-water tank each year, ordered by mid-July |
 | Aug 10 | Shifts and dues deadline; refunds close | `site.json` → `dues.deadline` | Aug 11 (deadline), Aug 10 (refunds) |
 | Aug | Pod orientation and consent meetings | Guide: Orientation | Weeks of Aug 10 and Aug 17, Tue or Thu, 6–8pm Pacific |
 | Aug | Arrival instructions | Guide: Arriving and leaving | Aug 22 |
@@ -124,7 +124,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
 | Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |
-| Services | Season settings → services | **TO FIX:** the 2027 draft has water and grey water at $5/gal, up to 60, and e-bike charging. Set them to what camp will actually offer |
+| Services | Season settings → services | **TO FIX:** the 2027 draft has water and grey water at $5/gal, up to 60 gallons each, with camp totals of 2,400 and 1,200 gallons. That is far over the 2025 and 2026 limits (water 10, grey water 5) and the 250-gallon tank. It also has e-bike charging. Set them to what camp will actually offer |
 | Season dates and arrival window | Seasons | **TO FIX:** the 2027 draft says Aug 29–Sep 5, build from Aug 23. Burning Man 2027 ends Monday September 6 |
 | On-playa calendar | Seeded events; there is no editor | 2026 events. **TO FIX** for 2027 |
 | Emergency & info | Hard-coded in the app | 2026: 6:30 & F, help points, Arctica ice. **TO FIX:** update after placement; 2026 sources gave ice hours as both 10–5 and 9–6 |
