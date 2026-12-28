@@ -55,7 +55,75 @@ function hills(cls, seed, base, height, step) {
   return `<path class="${cls}" d="M-1300 ${base}L${pts.map(([x, h]) => `${n1(x)} ${n1(base - h)}`).join('L')}L2300 ${base}z"/><path class="${cls}-s" d="${gullies}"/>`;
 }
 
-function backdrop() {
+// Clouds after sunset: banks of thin wisps, lit from under the horizon.
+function clouds(seed) {
+  const rnd = seeded(seed);
+  const out = ['', '', ''];
+  for (let i = 0; i < 17; i++) {
+    const y = -170 + (i / 17) * 350;
+    const x = -1000 + rnd() * 2700;
+    const size = 150 + rnd() * 210;
+    for (let k = 0; k < 9; k++) {
+      const w = size * (0.35 + rnd() * 0.75);
+      const cx = x + (rnd() - 0.5) * size * 1.5;
+      const cy = y + (rnd() - 0.5) * 26 - (cx - x) * 0.05;
+      const h = 1.5 + rnd() * 4.5;
+      out[y > 80 ? 2 : y > -30 ? 1 : 0] += `M${n1(cx - w / 2)} ${n1(cy + 2)}Q${n1(cx - w * 0.1)} ${n1(cy - h * 1.6)} ${n1(cx + w / 2)} ${n1(cy - 3)}Q${n1(cx + w * 0.1)} ${n1(cy + h)} ${n1(cx - w / 2)} ${n1(cy + 2)}z`;
+    }
+  }
+  return out.map((d, i) => `<path class="cl${i}" d="${d}"/>`).join('');
+}
+
+// The dried lakebed: a net of cracked plates running back to the horizon.
+function cracks(seed) {
+  const rnd = seeded(seed);
+  const rows = Array.from({ length: 13 }, (_, j) => {
+    const depth = 1 + (12 - j) * 0.34;
+    return Array.from({ length: Math.round(17 * depth) }, (_, i) => {
+      const wide = 100 / depth;
+      return [400 + (i - (17 * depth) / 2 + (rnd() - 0.5) * 0.55) * wide, HORIZON + 200 / depth + (rnd() - 0.5) * 17 / depth];
+    });
+  });
+  const parts = ['', ''];
+  rows.forEach((row, j) => {
+    const below = rows[j + 1];
+    if (!below) return;
+    let d = '';
+    row.forEach(([x, y], i) => { if (i && rnd() > 0.2) d += `M${n1(row[i - 1][0])} ${n1(row[i - 1][1])}L${n1(x)} ${n1(y)}`; });
+    row.forEach(([x, y], i) => {
+      if (rnd() < 0.3) return;
+      const near = below.reduce((a, b) => (Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a));
+      if (Math.abs(near[0] - x) < 70) d += `M${n1(x)} ${n1(y)}L${n1(near[0])} ${n1(near[1])}`;
+    });
+    parts[j < 6 ? 0 : 1] += d;
+  });
+  return `<path class="crack crack-far" d="${parts[0]}"/><path class="crack-l" transform="translate(0 1.4)" d="${parts[1]}"/><path class="crack" d="${parts[1]}"/>`;
+}
+
+// Far out on the playa: tall timber spires lit from within, an art car
+// strung with lights, and people riding home on glowing wheels.
+function farOut() {
+  const y = HORIZON + 8;
+  const spire = (x, k) => {
+    // Half the width of the spire at height t, from 0 at the ground to 1.
+    const half = (t) => 31 * Math.pow(1 - t, 2.1) + 0.8;
+    const side = (sgn) => Array.from({ length: 13 }, (_, i) => `${n1(sgn * half(i / 12))} ${n1(-88 * (i / 12))}`);
+    let lattice = '';
+    for (let t = 0; t < 0.72; t += 0.09) {
+      const [a, b, ya, yb] = [half(t), half(t + 0.18), -88 * t, -88 * (t + 0.18)];
+      lattice += `M${n1(-a)} ${n1(ya)}L${n1(b)} ${n1(yb)}M${n1(a)} ${n1(ya)}L${n1(-b)} ${n1(yb)}`;
+    }
+    const shape = `M${side(-1).join('L')}L${side(1).reverse().join('L')}`;
+    return `<g transform="translate(${x} 0) scale(${k})"><path class="tm-in" d="${shape}z"/><path class="tm-bar" d="${lattice}${shape}"/><path class="tm-door" d="M-6 0v-9q0-6 6-10 6 4 6 10v9z"/></g>`;
+  };
+  const temple = spire(-37, 0.5) + spire(37, 0.5) + spire(0, 1);
+  const rider = (x, yy, k, c) => `<g transform="translate(${x} ${yy}) scale(${k})"><circle class="wheel ${c}" cx="-13" cy="-10" r="9"/><circle class="wheel ${c}" cx="14" cy="-10" r="9"/><path class="bike" d="M-13-10L-5-24H9L14-10M-5-24L0-10H-13M0-10L9-24M9-24l-1-6h5"/><path class="rider" d="M-7-27c-2-8 4-17 10-18l4 3-3 8 6 5-1 2-9-4-1 5 4 8-3 9h-3l1-9-6-6z"/><circle class="rider" cx="7" cy="-49" r="4.5"/></g>`;
+  return `<g transform="translate(676 ${y})"><ellipse cy="-24" rx="92" ry="66" fill="url(#cs-glow)"/>${temple}<path class="tm-lamps" d="M-60-1h0M-70 0h0M60-1h0M70 0h0"/></g>
+<g transform="translate(590 ${y + 5})"><ellipse cy="-6" rx="34" ry="20" fill="url(#cs-glow)"/><path class="tm" d="M-19-4q-5-9 3-11H-4l3-8h11l2 8q9 1 9 11z"/><path class="car-l" d="M-17-13q8 5 16 0t19 0M0-21q5 3 9 0"/><circle class="tm" cx="-11" cy="-3" r="3.5"/><circle class="tm" cx="12" cy="-3" r="3.5"/></g>
+${rider(762, 262, 0.42, 'w-b')}${rider(788, 265, 0.46, 'w-p')}`;
+}
+
+function backdrop(far = true) {
   const rnd = seeded(77);
   const stars = Array.from({ length: 150 }, () => [rnd() * 3300 - 1200, 120 - rnd() * rnd() * 640, 0.6 + rnd() * rnd() * 1.5]);
   // The rest of the city along the horizon, as far-off lights and rooftops.
@@ -68,13 +136,15 @@ function backdrop() {
   return `<rect x="-1300" y="-2600" width="3500" height="${2600 + HORIZON + 4}" fill="url(#cs-sky)"/>
 <ellipse cx="640" cy="${HORIZON}" rx="620" ry="190" fill="url(#cs-after)"/>
 ${stars.map(([x, y, r]) => `<circle class="star" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>`).join('')}
+${clouds(41)}
 ${hills('h1', 11, HORIZON + 2, 70, 120)}
 ${hills('h2', 29, HORIZON + 2, 36, 90)}
 <rect x="-1300" y="${HORIZON - 34}" width="3500" height="38" fill="url(#cs-haze)"/>
 <rect x="-1300" y="${HORIZON + 2}" width="3500" height="1700" fill="url(#cs-ground)"/>
 <path class="roofs" d="${roofs}"/><path class="city" d="${city}"/>
 ${grain('gr-l', 5, 900, [-200, HORIZON + 8, 1300, 400], (u, v) => 0.7 - v * 0.6)}
-${grain('gr-d', 6, 900, [-200, HORIZON + 20, 1300, 420], (u, v) => 0.2 + v * 0.6)}`;
+${grain('gr-d', 6, 900, [-200, HORIZON + 20, 1300, 420], (u, v) => 0.2 + v * 0.6)}
+${cracks(19)}${far ? farOut() : ''}`;
 }
 
 // A shape with light catching one edge: drawn bright, then dark a step away.
@@ -106,6 +176,10 @@ function teahouse() {
     for (let k = 0; k < 3; k++) d += `q${n1(w / 2)} 9 ${n1(w)} ${n1((y(b) - y(a)) / 3)}`;
     valance += `<path class="cv${i % 2 ? 'd' : 'c'}" d="${d}V${n1(y(b))}z"/>`;
   }
+  // Small bulbs along the eaves.
+  let bulbs = '<path class="bulbs" d="';
+  for (let x = 22; x <= 300; x += 13.9) bulbs += `M${n1(x)} ${n1(y(x) + 3)}h0`;
+  bulbs += '"/>';
   // The silks: long swags from the centre pole to the walls.
   const silks = ['s-red', 's-gold', 's-pink', 's-olive', 's-red', 's-gold'];
   const swags = [-1, 1].map((side) => silks.map((c, i) => {
@@ -141,12 +215,14 @@ ${cushion(240, 346, 25, 's-pink')}${put(240, 342, 1.02, true, lit(SIT + HAT + '<
 ${roof}<path fill="url(#cs-roof)" d="M${cx} ${top}${seam(16)}L304 ${n1(y(304))}${back(304)}z"/>
 <path class="guy" d="M${cx} ${top}${seam(94)}M${cx} ${top}${seam(226)}"/>
 ${valance}
+${bulbs}
 <path class="mast" d="M158.5 ${top + 2}V40h3v${top - 38}z"/><path class="flag-a" d="M161 42c14-6 20 6 34 0 6-2 10-2 14-1-7 4-9 7-16 10-13 5-19-4-32 1z"/>`;
 }
 
 // The Teahouse's sign, with the ensō.
-const sign = () => `<path class="wd" d="M326 262h7v96h-7zM386 262h7v96h-7z"/><path class="wd-s" d="M331 262h2v96h-2zM391 262h2v96h-2z"/>
-<path class="board" d="M322 272h75v50h-75z"/><path class="enso-b" d="M372 283a14 14 0 1 0 6 6"/><path class="board-t" d="M330 288h14M330 296h18M330 304h11"/>`;
+const sign = () => `<path class="wd" d="M320 254h7v104h-7zM395 254h7v104h-7z"/><path class="wd-s" d="M325 254h2v104h-2zM400 254h2v104h-2z"/>
+<path class="board" d="M313 264h96v56h-96z"/><path class="board-e" d="M316 267h90v50h-90z"/><text class="board-t" x="320" y="289">Full Circle</text><text class="board-t" x="320" y="302">Teahouse</text><path class="enso-b" d="M391 281a11 11 0 1 0 7 5"/>
+<path class="cord" d="M361 264v-9"/><circle cx="361" cy="258" r="22" fill="url(#cs-glow)"/><circle class="lamp" cx="361" cy="258" r="3.5"/>`;
 
 function shower() {
   let slats = '';
@@ -182,7 +258,7 @@ function solar() {
 <path fill="url(#cs-sheen)" d="${quad(0, 0, 1, 1)}"/><path class="glint" d="M${pt(0.12, 1)}L${pt(0.42, 1)}L${pt(0.2, 0)}L${pt(0, 0)}L${pt(0, 0.44)}z"/><path class="edge" d="M${pt(-0.02, 1.02)}L${pt(1.02, 1.02)}"/>`;
   };
   const STAND = '<path d="M-10-48c-1 16-2 30-3 41l-2 7h14l-1-6c2-10 3-20 4-28 2 9 4 18 5 28l-1 6h14l-6-6c0-14 0-28-2-42z"/><path d="M-11-76c4-5 17-6 21 0 3 9 3 21 4 32-8 3-20 3-27 0 0-11-1-23 2-32z"/><path class="limb" d="M7-72L15-56 30-64M-7-72l-5 15 3 15"/><path d="M-4-78v-8h8v8z"/><path d="M-6-89c0-12 13-12 14-1l1.5 3-2 .5c0 4-2 5-6 5-4 0-6.5-2-7.5-7.5z"/><path d="M-16-92c5-1 8-2 9-3 0-7 2-10 8-10s7 4 8 10c2 1 5 1 9 4-10 4-23 3-34-1z"/>';
-  return `<path class="cable" d="M700 372C600 398 440 372 330 376S250 366 250 358"/>
+  return `<path class="cable" d="M700 372C600 398 440 372 330 376S250 366 250 358"/><path class="power" d="M700 372C600 398 440 372 330 376S250 366 250 358"/>
 ${panel(770, 334, 0.86)}${panel(706, 338, 0.9)}${panel(640, 342, 0.94)}
 ${put(618, 358, 1, false, `<path class="p-sh" d="M-14 2l-40 14 44 0 28-14z"/>${lit(STAND, -1.2, 0.6, 'p2')}<path class="scarf" d="M-6-84q7 4 13-1l3 6q-8 6-17 1z"/>`)}
 <g transform="translate(104 10)"><path class="box-sh" d="M596 372l50 4 20-6-14-6z"/><path class="box" d="M598 340h42v30h-42z"/><path class="box-t" d="M598 340l8-7h42l-8 7z"/><path class="box-r" d="M640 340l8-7v29l-8 8z"/>
@@ -230,7 +306,7 @@ function string(from, count, [x0, x1], top, sag, progress, r) {
   return out;
 }
 
-const ALT = 'Drawing: camp in the last light of the day. Three people drink tea in the glowing Teahouse, someone washes off the dust in a sturdy timber shower, and a camper in a wide hat sets up solar panels.';
+const ALT = 'Drawing: camp in the last light of the day. Three people drink tea in the glowing Teahouse, someone washes off the dust in a sturdy timber shower, and a camper in a wide hat sets up solar panels. Far off, timber spires glow and two people ride by on lit-up bikes.';
 
 /** Camp, with the lanterns strung over it. `progress`: { count, lit, marks }. */
 export function campScene(progress) {
@@ -247,5 +323,5 @@ export function lanternRows(progress) {
 
 /** The Teahouse on its own, for the home page's donate card. */
 export function teahouseScene() {
-  return html`<svg class="scene" viewBox="-20 20 360 330" role="img" aria-label="Drawing: three people drink tea in the glowing Teahouse at dusk, under bright silks.">${raw(DEFS + backdrop() + teahouse())}</svg>`;
+  return html`<svg class="scene" viewBox="-20 20 360 330" role="img" aria-label="Drawing: three people drink tea in the glowing Teahouse at dusk, under bright silks.">${raw(DEFS + backdrop(false) + teahouse())}</svg>`;
 }

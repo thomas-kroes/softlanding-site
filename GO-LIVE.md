@@ -15,7 +15,7 @@ sites use the same Stripe account, so do the Stripe account steps there first.
       the accountant wants said about dues.
 - [ ] **Fill the policy placeholders.** `POLICY-REVIEW.md` §1 lists each one and what
       fills it; `npm run placeholders` lists what is left.
-- [ ] **One sentence on what the camp is for** (`src/content/donate.json` →
+- [x] **One sentence on what the camp is for** (`src/content/donate.json` →
       `disclosure.purpose`). Nevada requires a statement of purpose wherever we ask for
       money.
 - [ ] **Attorney review** of the privacy policy, health data notice, membership terms

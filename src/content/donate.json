@@ -65,7 +65,7 @@
   "thankName": "Name to thank (optional; leave blank for the name on your card)",
   "checkout": "You’ll pay on Stripe’s secure page, by card, Apple Pay or Google Pay. We never see your card details.",
   "disclosure": {
-    "purpose": "[One sentence on what the camp is for]"
+    "purpose": "We are a Burning Man camp."
   },
   "thanksPage": {
     "title": "Thank you",
