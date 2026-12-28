@@ -34,7 +34,7 @@
     { "type": "h2", "text": "When camp owes you money", "id": "balance" },
     { "type": "p", "text": "Camp can owe you money, for example after you've paid and then added a shift, or when you bought something camp agreed to pay for. My Burn, in the member portal, shows how much." },
     { "type": "p", "text": "**We'd love you to keep it with camp**, and we take it off your dues when you camp with us next year. It's your choice, and it's still your money: you can ask for it back at any time, also after {dues.deadline} and also if you don't come back. Use **Ask for it back** in My Burn, or write to {email.info}." },
-    { "type": "p", "text": "**If you buy something for camp**, ask the lead of that area before you buy, and keep the receipt. In My Burn, use **I bought something for camp** to say what it was and add a photo of the receipt. Camp leadership looks at each one. What they approve comes off your dues, or camp owes it to you." },
+    { "type": "p", "text": "**If you buy something for camp**, ask the lead of that area before you buy, and keep the receipt. In My Burn, use **I bought something for camp** to say what it was and add a photo of the receipt. Camp leadership looks at each one. What they approve comes off your dues, or camp owes it to you. After the burn, you can still add receipts under **Bought for camp** in the portal's account menu." },
 
     { "type": "h2", "text": "If your application isn't approved", "id": "not-approved" },
     { "type": "p", "text": "You don't pay dues until camp has approved your application, so there is nothing to refund. If you ever paid camp before a decision and aren't approved, you get everything you paid back." },
