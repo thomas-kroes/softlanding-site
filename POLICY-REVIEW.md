@@ -105,6 +105,10 @@ dues goes back through Stripe, and anything else is paid by bank transfer or in 
 and how to claim something bought for camp (`/refunds/#balance`, `#how-to-ask`,
 `/privacy/` "Money").
 
+Reworded on 28 December 2026 at Thomas's request: after August 10 a refund takes a good reason
+and is at camp leadership's discretion (all, part or nothing), in place of "exceptional
+circumstances". The examples (illness, injury, family emergency) are a suggestion.
+
 Still open: how long backups are kept. Fill it once the Cloudflare plan is chosen (30 days on
 a paid plan).
 
