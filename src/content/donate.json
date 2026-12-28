@@ -20,29 +20,25 @@
     }
   },
   "monthlyNote": "Monthly gifts help us plan the whole year. Change or stop yours any time.",
-  "goalsNote": "What this round is for. low and high are whole dollars; the page adds up the total. scene: the drawing, from src/lib/camp-scene.js. raised: fill in once gifts arrive, such as $3,200, and a lantern lights up for every full $1,000. There is one fund: donors don't pick a goal.",
+  "goalsNote": "What this round is for. low and high are whole dollars; the page adds up the total. Keep their order: it matches the drawing in src/lib/camp-scene.js. raised: fill in once gifts arrive, such as $3,200, and a lantern lights up for every full $1,000. There is one fund: donors don't pick a goal.",
   "goals": {
     "title": "What we’re raising money for",
-    "intro": "Three things that will make camp better for years.",
-    "lanterns": "Every $1,000 lights a lantern.",
+    "lanterns": "The lanterns show how far we’ve come: one lights up for every $1,000.",
     "items": [
       {
         "name": "Our own Teahouse gear",
-        "scene": "teahouse",
         "low": 4000,
         "high": 5000,
         "text": "The Teahouse is open day and night for eight days, and everything in it has to travel to the desert and back. We’re putting together a full set that belongs to camp. We can choose it for the dust and the long nights, look after it between burns, and bring it back every year."
       },
       {
         "name": "A better shower",
-        "scene": "shower",
         "low": 3000,
         "high": 5000,
         "text": "It’s time for a new camp shower. We want one with a solid frame that stays put when the wind picks up, and that’s comfortable to use when you come off a 4am shift covered in dust."
       },
       {
         "name": "Solar and gear upgrades",
-        "scene": "solar",
         "low": 3000,
         "high": 4000,
         "text": "In 2026 we were given some really good solar panels. Now we need the equipment that turns them into power for camp, so the sun can supply part of our electricity and the generators the rest. This also covers gear upgrades around camp."
@@ -50,8 +46,7 @@
     ],
     "decide": {
       "title": "One fund for all three.",
-      "text": "These amounts are estimates, and we may not raise all of it. Once we see what comes in, we’ll decide what to buy first, and we’ll post here what your gifts paid for.",
-      "button": "Donate to camp"
+      "text": "These amounts are estimates, and we may not raise all of it. Once we see what comes in, we’ll decide what to buy first, and we’ll post here what your gifts paid for."
     },
     "raised": "[AMOUNT]",
     "updated": "[DATE]"
@@ -60,11 +55,7 @@
     ["[N]", "people gave in 2026"],
     ["[x%]", "of every dollar goes to camp, not fees"]
   ],
-  "spending": {
-    "year": 2026,
-    "categories": [["Tea", "[x%]"], ["Water", "[x%]"], ["Fuel", "[x%]"], ["Gear storage", "[x%]"], ["Website", "[x%]"], ["Payment fees", "[x%]"]],
-    "total": "[to fill in]"
-  },
+  "thanksYear": 2026,
   "thanks": "[Names of supporters who opted in, separated by dots.]",
   "limitsNote": "Smallest and largest gift the form and /api/donate accept, in whole dollars.",
   "limits": { "min": 1, "max": 10000 },

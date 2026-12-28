@@ -1,109 +1,251 @@
-// The drawings on the donate page: one stretch of camp from night to morning,
-// cut into three pictures that join up side by side on wide screens, and the
-// string of lanterns that counts what has come in. Everything is inline SVG,
-// coloured by classes in site.css ("camp scene"), so there is nothing to load.
+// The drawing on the donate page: camp at blue hour, with the Teahouse, the
+// shower and the solar panels under one string of lanterns. The lanterns are
+// the progress bar, one for every $1,000. It is modelled on photos of camp in
+// public/assets/img: the peaked canvas tents (build), the silks (tent-silks),
+// the signs on timber posts (signage) and the light over the hills (dusk-camp).
+//
+// Everything is inline SVG, coloured by classes in site.css ("camp scene").
+// The sky and ground are drawn far past the edges of the picture, so they fill
+// the whole panel it stands in. Textures use a seeded random, so every build
+// gives the same drawing.
 
 import { html, raw } from './html.js';
 
-const TILE = 480;
-const HEIGHT = 500;
+const HORIZON = 236;
+const n1 = (v) => String(Math.round(v * 10) / 10);
 
-// Sky, stars, hills and ground run across all three pictures.
-const STARS = [[40, 60, 2], [96, 28, 1.5], [150, 88, 1.5], [330, 40, 2], [392, 96, 1.5], [440, 34, 1.5], [70, 150, 1.5], [520, 70, 2], [588, 38, 1.5], [664, 92, 1.5], [748, 44, 2], [842, 84, 1.5], [906, 36, 1.5]];
-const backdrop = (id) => `<defs><linearGradient id="${id}-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="260"><stop offset="0" class="sk-1"/><stop offset=".36" class="sk-2"/><stop offset=".66" class="sk-3"/><stop offset="1" class="sk-4"/></linearGradient><linearGradient id="${id}-dust" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0" class="du-1"/><stop offset=".5" class="du-2"/><stop offset="1" class="du-3"/></linearGradient><radialGradient id="${id}-glow"><stop offset="0" class="glow-in"/><stop offset="1" class="glow-out"/></radialGradient></defs>
-<rect width="1440" height="${HEIGHT}" fill="url(#${id}-sky)"/>
-${STARS.map(([x, y, r]) => `<circle class="c-cream" cx="${x}" cy="${y}" r="${r}"/>`).join('')}
-<circle class="c-sun" cx="1262" cy="212" r="74"/><path class="l-sun" d="M1262 112V84M1333 141l20-20M1191 141l-20-20M1362 212h28M1162 212h-28"/>
-<path class="hill-far" d="M0 352V312l70-24 60 14 90-40 84 34 74-20 96 32 80-38 98 26 92-36 110 40 84-22 96 30 92-42 100 34 84-26 130 38v38z"/>
-<path class="hill-near" d="M0 366v-26l120-16 130 18 150-24 170 22 160-18 170 20 190-24 160 22 190-14v40z"/>
-<rect y="358" width="1440" height="142" fill="url(#${id}-dust)"/>
-<path class="crack" d="M30 452l60-10 34 16 70-8M250 476l46-14 60 10M520 462l52-12 40 14 64-6M830 474l50-14 48 10M1010 460l66-12 38 16M1230 474l54-14 70 12"/>`;
-
-// The lights hang from the tent to the shower to the pole by the solar panels.
-const BULBS = [[462, 224], [502, 243], [544, 248], [586, 240], [626, 218], [842, 205], [884, 226], [926, 232], [966, 222]];
-const lights = (id) => `<path class="wire" d="M424 196Q540 290 652 184M798 176Q900 262 996 196"/>${BULBS.map(([x, y], i) => `<g${i % 3 === 0 ? ` class="f${(i / 3) + 1}"` : ''}><circle cx="${x}" cy="${y}" r="20" fill="url(#${id}-glow)"/><circle class="c-gold" cx="${x}" cy="${y}" r="6"/></g>`).join('')}`;
-
-const paper = (x, y, r, c, id) => `<path class="wire" d="M${x} ${y - r - 22}v22"/><circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="url(#${id}-glow)"/><ellipse class="${c}" cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.86}"/><path class="rib" d="M${x - r * 0.9} ${y - r * 0.32}h${r * 1.8}M${x - r * 0.9} ${y + r * 0.32}h${r * 1.8}"/>`;
-
-const TEAHOUSE = (id) => {
-  const eave = [40, 88, 136, 184, 232, 280, 328, 376, 424];
-  const silk = ['c-red', 'c-gold', 'c-pink', 'c-olive', 'c-red', 'c-gold', 'c-pink', 'c-olive'];
-  const cup = (x, y) => `<path class="c-cream" d="M${x - 8} ${y}h16l-2 8a4 4 0 0 1-4 3h-4a4 4 0 0 1-4-3z"/>`;
-  return `<path class="rope" d="M40 196L6 398M424 196l32 202"/>
-<path class="c-inside" d="M58 196h348v212H58z"/><ellipse cx="232" cy="330" rx="190" ry="120" fill="url(#${id}-glow)"/>
-<path class="c-wood" d="M228 90h8v300h-8zM54 196h8v212h-8zM402 196h8v212h-8z"/>
-${silk.map((c, i) => `<path class="${c}" d="M232 66L${eave[i]} 196q24 20 48 0z"/>`).join('')}
-<path class="flag" d="M232 66V34l34 10-34 11"/>
-${paper(118, 262, 17, 'c-gold', id)}${paper(346, 262, 17, 'c-gold', id)}${paper(290, 246, 12, 'c-pink', id)}${paper(174, 246, 12, 'c-red', id)}
-<ellipse class="c-red" cx="232" cy="410" rx="186" ry="30"/><ellipse class="rug-line" cx="232" cy="410" rx="164" ry="22"/><ellipse class="rug-line rug-2" cx="232" cy="410" rx="138" ry="15"/>
-<g class="c-olive"><circle cx="116" cy="322" r="17"/><path d="M80 404c0-42 12-62 36-62s38 22 40 46l22 4-2 10-34 2z"/></g>
-<g class="c-pink"><circle cx="350" cy="322" r="17"/><path d="M386 404c0-42-12-62-36-62s-38 22-40 46l-22 4 2 10 34 2z"/></g>
-<path class="c-wood" d="M168 382h130v10H168zM180 392h8v18h-8zM278 392h8v18h-8z"/>
-<path class="c-cream" d="M216 382c-10-6-12-26 2-32h28c14 6 12 26 2 32zM224 348a8 6 0 0 1 16 0zM250 362l16-10 3 4-16 16z"/><path class="handle" d="M214 356c-14-2-14 20 0 20"/>
-${cup(188, 371)}${cup(284, 371)}
-<path class="steam" d="M270 340c-8-10 8-16 0-28M282 338c-6-8 6-14 0-22"/>`;
-};
-
-const SHOWER = () => {
-  const slats = (x, w, from, to) => { let s = ''; for (let y = from; y < to; y += 17) s += `M${x} ${y}h${w}v14h-${w}z`; return s; };
-  return `<path class="gust" d="M500 300h72a16 16 0 1 0-16-16M486 322h112a14 14 0 1 1-14 14M520 344h46"/>
-<path class="rope" d="M650 186L584 402M800 186l66 216"/>
-<path class="c-inside" d="M656 190h138v212H656z"/>
-<path class="c-wood" d="M646 178h12v232h-12zM792 178h12v232h-12z"/><path class="brace" d="M652 236l30-46M798 236l-30-46"/>
-<path class="c-olive" d="M630 184l190-20v18l-190 20z"/>
-<path class="pipe" d="M778 200v14h-24"/><path class="c-cream" d="M736 212h26l5 10h-36z"/>
-<path class="drops" d="M738 230v8M748 234v9M758 230v8M734 246v8M744 251v8M754 247v8"/>
-<circle class="c-skin" cx="712" cy="262" r="19"/><path class="c-ink" d="M693 262c-3-26 40-30 39-4-10-4-20-9-26-12-3 7-8 12-13 16z"/><circle class="c-ink" cx="708" cy="234" r="8"/><path class="smile" d="M707 268q6 5 11 0"/>
-<path class="c-skin" d="M690 300c2-14 12-18 22-18s22 4 24 18z"/>
-<path class="c-wood2" d="${slats(662, 126, 292, 390)}"/><path class="c-wood" d="M640 402h170v12H640z"/>
-<path class="c-pink" d="M744 286h30v62h-30z"/><path class="stripe" d="M744 326h30M744 336h30"/>
-<path class="c-gold" d="M836 380h15v22h16c8 0 9 11 7 14h-38zM868 384h15v20h16c8 0 9 9 7 12h-38z"/>
-<path class="c-cream" d="M596 372h34a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4v-36a4 4 0 0 1 4-4zM602 362h12v10h-12z"/><path class="water" d="M592 390h42v22a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4z"/>`;
-};
-
-const SOLAR = () => {
-  const panel = (x) => `<path class="stand" d="M${x + 40} 372l-14 44M${x + 104} 330l18 86"/><path class="c-panel" d="M${x} 388l44-92h100l-44 92z"/><path class="cells" d="M${x + 25} 388l44-92M${x + 50} 388l44-92M${x + 75} 388l44-92M${x + 15} 357h100M${x + 30} 326h100"/><path class="shine" d="M${x + 58} 304h22l-36 76H${x + 22}z"/>`;
-  return `<path class="c-wood" d="M991 186h10v230h-10z"/>
-${panel(1046)}${panel(1166)}${panel(1286)}
-<path class="cable" d="M1070 392c-6 34-20 34-34 26"/>
-<rect class="c-ink" x="968" y="372" width="66" height="48" rx="8"/><path class="c-gold" d="M1005 378l-15 20h10l-4 16 16-21h-11z"/><path class="cable" d="M996 372v-60"/>`;
-};
-
-const SCENES = {
-  teahouse: [0, TEAHOUSE, 'Drawing: two people sit on a rug in the Teahouse at night, tea steaming between them under coloured silks and paper lanterns.'],
-  shower: [1, SHOWER, 'Drawing: someone smiles under a warm-lit wooden shower that stands firm while the wind blows, with boots outside and a jug of water beside it.'],
-  solar: [2, SOLAR, 'Drawing: the sun rises over solar panels that feed the string of lights running through camp.']
-};
-
-// A smaller `height` gives a flatter picture, cropped mostly at the top.
-export function campScene(name, height = HEIGHT) {
-  const [n, draw, alt] = SCENES[name];
-  const id = `cs-${name}`;
-  const top = Math.max(0, HEIGHT - height - 50);
-  return html`<svg class="scene" viewBox="${n * TILE} ${top} ${TILE} ${height}" role="img" aria-label="${alt}">${raw(backdrop(id) + lights(id) + draw(id))}</svg>`;
+function seeded(seed) {
+  let s = seed;
+  return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 }
 
-// One lantern for every $1,000, seven to a string. `lit` are glowing, the next
-// one flickers, and `marks` puts an amount under a lantern.
-const SEVEN = 7;
-const COLOURS = ['c-gold', 'c-red', 'c-olive', 'c-pink'];
-export function lanternStrings({ count, lit, marks }) {
-  const strings = [];
-  for (let from = 0; from < count; from += SEVEN) {
-    const n = Math.min(SEVEN, count - from);
-    const width = n * 88;
-    const at = (i) => {
-      const t = (i + 0.5) / n;
-      return [Math.round(width * t), Math.round(12 + 4 * 34 * t * (1 - t))];
-    };
-    const one = (i) => {
-      const [x, y] = at(i);
-      const k = from + i;
-      const state = k < lit ? 'is-lit' : k === lit ? 'is-next' : 'is-out';
-      const mark = marks[k + 1];
-      return `<g class="ln ${state} ${COLOURS[k % COLOURS.length]}"><path class="wire" d="M${x} ${y}v14"/><circle class="halo" cx="${x}" cy="${y + 40}" r="44" fill="url(#ln-glow-${from})"/><path class="cap" d="M${x - 9} ${y + 14}h18v5h-18zM${x - 9} ${y + 62}h18v5h-18z"/><ellipse class="body" cx="${x}" cy="${y + 40}" rx="28" ry="23"/><path class="rib" d="M${x - 26} ${y + 32}h52M${x - 28} ${y + 40}h56M${x - 26} ${y + 48}h52"/>${mark ? `<text class="mark" x="${x}" y="${y + 92}" text-anchor="middle">${mark}</text>` : ''}</g>`;
-    };
-    strings.push(`<svg viewBox="0 0 ${width} 150" aria-hidden="true" focusable="false"><defs><radialGradient id="ln-glow-${from}"><stop offset="0" class="glow-in"/><stop offset="1" class="glow-out"/></radialGradient></defs><path class="wire" d="M0 12Q${width / 2} 80 ${width} 12"/>${Array.from({ length: n }, (_, i) => one(i)).join('')}</svg>`);
+// Print grain: dots scattered over a box, kept where `keep` (0 to 1) allows.
+function grain(cls, seed, count, [x0, y0, x1, y1], keep) {
+  const rnd = seeded(seed);
+  let d = '';
+  for (let i = 0; i < count; i++) {
+    const x = x0 + rnd() * (x1 - x0);
+    const y = y0 + rnd() * (y1 - y0);
+    if (rnd() < keep((x - x0) / (x1 - x0), (y - y0) / (y1 - y0))) d += `M${n1(x)} ${n1(y)}h0`;
   }
-  return raw(strings.join(''));
+  return `<path class="${cls}" d="${d}"/>`;
+}
+
+// A range of hills: a skyline broken into smaller and smaller steps, with
+// gullies running down the side away from the light.
+function hills(cls, seed, base, height, step) {
+  const rnd = seeded(seed);
+  let pts = [];
+  for (let x = -1300, up = true; x <= 2300; x += step * (0.6 + rnd() * 0.9), up = !up) pts.push([x, height * (up ? 0.6 + rnd() * 0.4 : 0.22 + rnd() * 0.3)]);
+  for (let rough = height * 0.2; rough > 1; rough *= 0.5) {
+    pts = pts.flatMap(([x, h], i) => {
+      const next = pts[i + 1];
+      return next ? [[x, h], [(x + next[0]) / 2 + (rnd() - 0.5) * 6, (h + next[1]) / 2 + (rnd() - 0.35) * rough]] : [[x, h]];
+    });
+  }
+  let gullies = '';
+  pts.forEach(([x, h], i) => {
+    const before = pts[i - 1];
+    const next = pts[i + 1];
+    if (!before || !next || h < before[1] || h < next[1] || h < height * 0.3) return;
+    const drop = h * (0.55 + rnd() * 0.4);
+    const w = 7 + rnd() * h * 0.3;
+    gullies += `M${n1(x)} ${n1(base - h)}l${n1(w * 0.5)} ${n1(drop * 0.3)} ${n1(-w * 0.2)} ${n1(drop * 0.2)} ${n1(w * 0.6)} ${n1(drop * 0.5)} ${n1(w * 0.8)} ${n1(-drop * 0.12)}L${n1(next[0])} ${n1(base - next[1])}z`;
+  });
+  return `<path class="${cls}" d="M-1300 ${base}L${pts.map(([x, h]) => `${n1(x)} ${n1(base - h)}`).join('L')}L2300 ${base}z"/><path class="${cls}-s" d="${gullies}"/>`;
+}
+
+function backdrop() {
+  const rnd = seeded(77);
+  const stars = Array.from({ length: 150 }, () => [rnd() * 3300 - 1200, 120 - rnd() * rnd() * 640, 0.6 + rnd() * rnd() * 1.5]);
+  // The rest of the city along the horizon, as far-off lights and rooftops.
+  let city = '';
+  let roofs = '';
+  for (let x = -1200; x < 2100; x += 9 + rnd() * 26) {
+    city += `M${n1(x)} ${n1(HORIZON + 1 + rnd() * 4)}h0`;
+    if (rnd() < 0.4) { const w = 6 + rnd() * 14; const h = 3 + rnd() * 6; roofs += `M${n1(x)} ${HORIZON + 5}v${n1(-h)}l${n1(w / 2)} ${n1(-h * 0.6)}l${n1(w / 2)} ${n1(h * 0.6)}v${n1(h)}z`; }
+  }
+  return `<rect x="-1300" y="-2600" width="3500" height="${2600 + HORIZON + 4}" fill="url(#cs-sky)"/>
+<ellipse cx="640" cy="${HORIZON}" rx="620" ry="190" fill="url(#cs-after)"/>
+${stars.map(([x, y, r]) => `<circle class="star" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>`).join('')}
+${hills('h1', 11, HORIZON + 2, 70, 120)}
+${hills('h2', 29, HORIZON + 2, 36, 90)}
+<rect x="-1300" y="${HORIZON - 34}" width="3500" height="38" fill="url(#cs-haze)"/>
+<rect x="-1300" y="${HORIZON + 2}" width="3500" height="1700" fill="url(#cs-ground)"/>
+<path class="roofs" d="${roofs}"/><path class="city" d="${city}"/>
+${grain('gr-l', 5, 900, [-200, HORIZON + 8, 1300, 400], (u, v) => 0.7 - v * 0.6)}
+${grain('gr-d', 6, 900, [-200, HORIZON + 20, 1300, 420], (u, v) => 0.2 + v * 0.6)}`;
+}
+
+// A shape with light catching one edge: drawn bright, then dark a step away.
+const lit = (shape, dx, dy, tone) => `<g class="rim">${shape}</g><g class="${tone}" transform="translate(${dx} ${dy})">${shape}</g>`;
+const put = (x, y, scale, flip, inner) => `<g transform="translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})">${inner}</g>`;
+
+// People, in profile, facing right, with 0,0 on the ground.
+const HEAD = 'M-5.5-47c-3-6 0-12.5 6-12.5 4.5 0 6.8 3 6.8 6.5l1.7 3.2-1.9.7.2 2.6c0 1.7-1.3 2.2-3.8 1.9l.3 4.6h-8z';
+const SIT = `<path d="M-19 0c-6-1-6-9 1-12 2-1 3-2 3-4-3-11-1-21 7-25l8-2c6 1 10 6 11 13l1 13c8-2 17 3 20 11 1 4-1 6-5 6z"/><path d="${HEAD}"/>`;
+const ARM_CUP = '<path class="limb" d="M-1-36L7-22 20-27"/><path d="M18-33h8l-1 6q-3 3-6 0z"/>';
+const BUN = '<path d="M-6-52c-2-8 4-11 9-10 4 1 5 3 5 5-5-1-7 1-8 6z"/><circle cx="-5.5" cy="-61" r="4"/>';
+const HAT = '<path d="M-13-54c6-2 9-1 10-2 0-6 1-10 6-10s6 4 6 10c2 1 4 0 8 3-10 3-20 2-30-1z"/>';
+const CAP = '<path d="M-6.5-52c-1-7 3-10.5 7.5-10.5S8-60 8-55l7 1.5v1.5z"/>';
+
+function teahouse() {
+  const [cx, top, eave, base] = [160, 74, 190, 352];
+  // The roof hangs from its pole in curves, with a seam between panels.
+  const edge = [16, 52, 94, 138, 182, 226, 268, 304];
+  const y = (x) => eave - 6 * (1 - Math.abs(x - cx) / 144);
+  const seam = (x) => `Q${n1(cx + (x - cx) * 0.3)} ${n1(top + 74)} ${x} ${n1(y(x))}`;
+  const back = (x) => `Q${n1(cx + (x - cx) * 0.3)} ${n1(top + 74)} ${cx} ${top}`;
+  let roof = '';
+  let valance = '';
+  for (let i = 0; i < edge.length - 1; i++) {
+    const [a, b] = [edge[i], edge[i + 1]];
+    roof += `<path class="cv${i % 2 ? 'b' : 'a'}" d="M${cx} ${top}${seam(a)}L${b} ${n1(y(b))}${back(b)}z"/>`;
+    const w = (b - a) / 3;
+    let d = `M${a} ${n1(y(a))}v11`;
+    for (let k = 0; k < 3; k++) d += `q${n1(w / 2)} 9 ${n1(w)} ${n1((y(b) - y(a)) / 3)}`;
+    valance += `<path class="cv${i % 2 ? 'd' : 'c'}" d="${d}V${n1(y(b))}z"/>`;
+  }
+  // The silks: long swags from the centre pole to the walls.
+  const silks = ['s-red', 's-gold', 's-pink', 's-olive', 's-red', 's-gold'];
+  const swags = [-1, 1].map((side) => silks.map((c, i) => {
+    const x = cx + side * (128 - i * 6);
+    const [y0, y1] = [188 + i * 7, 190 + i * 13];
+    return `<path class="${c}" d="M${cx} ${y0 - 14}Q${n1(cx + side * 60)} ${y1 + 22} ${x} ${y1 - 8}v15Q${n1(cx + side * 62)} ${y1 + 40} ${cx} ${y0}z"/><path class="fold" d="M${cx} ${y0 - 6}Q${n1(cx + side * 60)} ${y1 + 30} ${x} ${y1}"/>`;
+  }).reverse().join('')).join('');
+  const hanging = (x, h, w, c) => `<path class="${c}" d="M${x} 232h${w}v${h}h-${w}z"/>`;
+  const lamp = (x, yy, r) => `<path class="cord" d="M${x} 200V${yy - r}"/><circle cx="${x}" cy="${yy}" r="${r * 3.4}" fill="url(#cs-glow)"/><circle class="lamp" cx="${x}" cy="${yy}" r="${r}"/>`;
+  const cushion = (x, yy, w, c) => `<path class="${c}" d="M${x - w} ${yy}q-4-10 6-11h${w * 2 - 12}q10 1 6 11-${w} 5-${w * 2} 0z"/>`;
+  return `<path class="spill" fill="url(#cs-spill)" d="M44 ${base}H276L352 452H-44z"/>
+<path class="guy" d="M18 188L-22 356M302 188L342 356"/><path class="stake" d="M-24 350l3 10M344 350l-3 10"/>
+<path class="in" d="M30 184H290V${base}H30z"/>
+${hanging(64, 66, 46, 't1')}${hanging(136, 66, 48, 't2')}${hanging(210, 66, 46, 't3')}
+<circle class="t-line" cx="160" cy="264" r="17"/><path class="t-line" d="M160 278v-14m0 0l-9-8m9 8l9-8m-9 8v-14M72 282q7-10 15 0t15 0M72 289q7-10 15 0t15 0M233 282v-12m-9 12l-6-9m24 9l6-9m-28 13h27"/><circle class="t-sun" cx="87" cy="258" r="9"/>
+<rect x="30" y="184" width="260" height="${base - 184}" fill="url(#cs-inner)"/>
+<path class="floor" d="M30 316H290V${base + 4}H30z"/>
+<path class="rug" d="M62 322H258L286 ${base + 6}H34z"/><path class="rug-b" d="M69 326H251L273 ${base + 1}H47z"/><path class="rug-c" d="M80 338l8-6 8 6-8 6zM224 338l8-6 8 6-8 6zM104 338l6-4 6 4-6 4zM204 338l6-4 6 4-6 4z"/>
+${swags}
+<path class="pole" d="M157.5 ${top}h5v246h-5z"/>
+${lamp(96, 236, 5.5)}${lamp(224, 240, 5.5)}${lamp(130, 226, 4)}${lamp(194, 224, 4)}
+<circle cx="160" cy="312" r="74" fill="url(#cs-glow)"/>
+${put(130, 322, 0.86, false, lit('<path d="M-22 0c-6-2-5-9 2-12l7-3c-3-11-2-19 4-22l6-2.5h6l6 2.5c6 3 7 11 4 22l7 3c7 3 8 10 2 12z"/><path d="M-3-37h6v-8h-6z"/><ellipse cy="-50" rx="6" ry="7.5"/><path d="M-7-49c-1-13 15-13 14 0 2 6 4 9 3 14-3 1-5 0-6-2l1-13c-3-1-6-2-7-4-1 2-2 3-3 4l1 13c-1 2-3 3-6 2-1-5 1-8 3-14z"/>', 0, 1.2, 'p1'))}
+${cushion(84, 346, 25, 's-olive')}${put(84, 342, 1, false, lit(SIT + BUN + ARM_CUP, -1.4, 0.4, 'p2'))}
+${cushion(240, 346, 25, 's-pink')}${put(240, 342, 1.02, true, lit(SIT + HAT + '<path class="limb" d="M-1-36L8-25 22-33"/>', -1.4, 0.4, 'p3'))}
+<path class="table" d="M124 328h74l5 6h-84zM128 334h5v13h-5zM189 334h5v13h-5z"/>
+<path class="pot" d="M147 328c-7-4-7-15 2-18h14c9 3 9 14 2 18zM152 309q4-5 8 0zM167 322l9-9 3 2-10 13z"/><path class="pot-h" d="M146 313c-8-1-8 11 0 11"/><circle class="pot" cx="156" cy="305.5" r="1.8"/>
+<path class="cup" d="M129 322h9l-1.5 5q-3 2-6 0zM184 322h9l-1.5 5q-3 2-6 0z"/>
+<path class="steam" d="M178 308c-6-8 6-12 0-22M184 304c-4-6 4-9 0-16"/>
+<path class="wall-a" d="M18 188H58Q54 250 38 296T34 ${base + 2}H14z"/><path class="wall-b" d="M302 188H262Q266 250 282 296T286 ${base + 2}H306z"/>
+<path class="fold-d" d="M28 194Q30 260 23 350M42 194Q42 246 30 300M292 194Q290 260 297 350M278 194Q278 246 290 300"/>
+<path class="tie" d="M33 296l9 3M287 296l-9 3"/>
+${roof}<path fill="url(#cs-roof)" d="M${cx} ${top}${seam(16)}L304 ${n1(y(304))}${back(304)}z"/>
+<path class="guy" d="M${cx} ${top}${seam(94)}M${cx} ${top}${seam(226)}"/>
+${valance}
+<path class="mast" d="M158.5 ${top + 2}V40h3v${top - 38}z"/><path class="flag-a" d="M161 42c14-6 20 6 34 0 6-2 10-2 14-1-7 4-9 7-16 10-13 5-19-4-32 1z"/>`;
+}
+
+// The Teahouse's sign, with the ensō.
+const sign = () => `<path class="wd" d="M326 262h7v96h-7zM386 262h7v96h-7z"/><path class="wd-s" d="M331 262h2v96h-2zM391 262h2v96h-2z"/>
+<path class="board" d="M322 272h75v50h-75z"/><path class="enso-b" d="M372 283a14 14 0 1 0 6 6"/><path class="board-t" d="M330 288h14M330 296h18M330 304h11"/>`;
+
+function shower() {
+  let slats = '';
+  for (let y = 276; y < 346; y += 8.6) slats += `<path class="sl${Math.round(y / 8.6) % 3}" d="M446 ${n1(y)}h90v7.2h-90z"/>`;
+  return `<path class="spill" fill="url(#cs-spill2)" d="M436 356H546L590 430H392z"/>
+<path class="wd-d" d="M456 204h6v146h-6zM520 204h6v146h-6z"/>
+<path class="glass" d="M446 206h90v72h-90z"/><rect x="446" y="200" width="90" height="80" fill="url(#cs-shower)"/>
+<path class="pipe" d="M526 278v-64q0-6-6-6h-14v6"/><path class="pipe-f" d="M497 215h18l3 5h-24z"/>
+<path class="drops" d="M499 224v6M506 226v7M513 224v6M497 236v6M504 239v6M511 236v7M516 240v5M499 250v5M508 251v6"/>
+${put(492, 292, 1, false, lit('<path d="M-20 0c0-16 6-22 15-24h9c10 2 16 8 16 24z"/><path d="M-4.5-22l-1-7c-5-5-4-15 3-17 8-2 13 4 12 11-1 5-3 7-5 8l.5 5z"/><path class="limb" d="M-14-17L-22-33-6-41M14-17L22-32 8-42"/>', -0.9, 1, 'p1'))}
+${slats}<path class="sl-sh" d="M446 276h12v70h-12z"/>
+<path class="wd" d="M438 192h9v164h-9zM535 192h9v164h-9z"/><path class="wd-s" d="M444.5 192h2.5v164h-2.5zM541.5 192h2.5v164h-2.5z"/>
+<path class="wd" d="M428 190h126v9H428z"/><path class="wd-s" d="M428 196.5h126v2.5H428z"/>
+<path class="wd" d="M447 222l24-23h8l-32 31zM535 222l-24-23h-8l32 31z"/>
+<path class="wd" d="M424 350h134v7H424z"/><path class="wd-s" d="M424 357h134v5H424z"/><path class="slot" d="M440 350v7M456 350v7M472 350v7M488 350v7M504 350v7M520 350v7M536 350v7"/>
+<path class="bolt" d="M442 203h0M539 203h0M442 346h0M539 346h0"/>
+<path class="s-pink" d="M508 273h20v44q-10 4-20 0z"/><path class="towel" d="M508 305q10 4 20 0M508 311q10 4 20 0M515 274v40"/>
+<path class="boot" d="M562 346h9v13q9 0 10 7h-19zM575 342h9v14q9 0 10 8h-19z"/><path class="boot-t" d="M562 346h9v3h-9zM575 342h9v3h-9z"/>`;
+}
+
+function solar() {
+  // One panel, leaning back and turned a little, with the sky caught in it.
+  const panel = (x, y, s) => {
+    const at = (u, v) => [x + (u * 62 + v * 15) * s, y - (v * 66 + u * 5) * s];
+    const pt = (u, v) => at(u, v).map(n1).join(' ');
+    const quad = (a, b, c, d) => `M${pt(a, b)}L${pt(c, b)}L${pt(c, d)}L${pt(a, d)}z`;
+    let cells = '';
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) cells += quad(0.05 + i * 0.228, 0.035 + j * 0.157, 0.05 + i * 0.228 + 0.212, 0.035 + j * 0.157 + 0.143);
+    const [bx, by] = at(0.5, 0.62);
+    return `<path class="pshadow" d="M${n1(x - 6 * s)} ${y + 17 * s}l${70 * s} ${-5 * s} ${34 * s} ${4 * s} ${-72 * s} ${7 * s}z"/>
+<path class="leg-b" d="M${n1(bx + 8 * s)} ${n1(by)}L${n1(bx + 34 * s)} ${n1(y + 14 * s)}"/><path class="leg" d="M${pt(0.12, 0)}V${n1(y + 17 * s)}M${pt(0.88, 0)}V${n1(y + 13 * s)}"/>
+<path class="frame" d="${quad(-0.02, -0.02, 1.02, 1.02)}"/><path class="cell" d="${cells}"/>
+<path fill="url(#cs-sheen)" d="${quad(0, 0, 1, 1)}"/><path class="glint" d="M${pt(0.12, 1)}L${pt(0.42, 1)}L${pt(0.2, 0)}L${pt(0, 0)}L${pt(0, 0.44)}z"/><path class="edge" d="M${pt(-0.02, 1.02)}L${pt(1.02, 1.02)}"/>`;
+  };
+  const STAND = '<path d="M-10-48c-1 16-2 30-3 41l-2 7h14l-1-6c2-10 3-20 4-28 2 9 4 18 5 28l-1 6h14l-6-6c0-14 0-28-2-42z"/><path d="M-11-76c4-5 17-6 21 0 3 9 3 21 4 32-8 3-20 3-27 0 0-11-1-23 2-32z"/><path class="limb" d="M7-72L15-56 30-64M-7-72l-5 15 3 15"/><path d="M-4-78v-8h8v8z"/><path d="M-6-89c0-12 13-12 14-1l1.5 3-2 .5c0 4-2 5-6 5-4 0-6.5-2-7.5-7.5z"/><path d="M-16-92c5-1 8-2 9-3 0-7 2-10 8-10s7 4 8 10c2 1 5 1 9 4-10 4-23 3-34-1z"/>';
+  return `<path class="cable" d="M700 372C600 398 440 372 330 376S250 366 250 358"/>
+${panel(770, 334, 0.86)}${panel(706, 338, 0.9)}${panel(640, 342, 0.94)}
+${put(618, 358, 1, false, `<path class="p-sh" d="M-14 2l-40 14 44 0 28-14z"/>${lit(STAND, -1.2, 0.6, 'p2')}<path class="scarf" d="M-6-84q7 4 13-1l3 6q-8 6-17 1z"/>`)}
+<g transform="translate(104 10)"><path class="box-sh" d="M596 372l50 4 20-6-14-6z"/><path class="box" d="M598 340h42v30h-42z"/><path class="box-t" d="M598 340l8-7h42l-8 7z"/><path class="box-r" d="M640 340l8-7v29l-8 8z"/>
+<path class="bolt-i" d="M620 344l-8 12h6l-2 10 9-13h-6z"/><circle class="led" cx="633" cy="346" r="1.7"/><path class="cable" d="M640 362q16 6 22-6"/></g>`;
+}
+
+const DEFS = `<defs>
+<linearGradient id="cs-sky" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="${HORIZON}"><stop offset="0" class="g-sky1"/><stop offset=".42" class="g-sky2"/><stop offset=".72" class="g-sky3"/><stop offset=".9" class="g-sky4"/><stop offset="1" class="g-sky5"/></linearGradient>
+<linearGradient id="cs-ground" gradientUnits="userSpaceOnUse" x1="0" y1="${HORIZON}" x2="0" y2="470"><stop offset="0" class="g-gr1"/><stop offset=".45" class="g-gr2"/><stop offset="1" class="g-gr3"/></linearGradient>
+<linearGradient id="cs-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g-hz0"/><stop offset="1" class="g-hz1"/></linearGradient>
+<radialGradient id="cs-after"><stop offset="0" class="g-af1"/><stop offset="1" class="g-af0"/></radialGradient>
+<radialGradient id="cs-glow"><stop offset="0" class="g-gl1"/><stop offset="1" class="g-gl0"/></radialGradient>
+<radialGradient id="cs-inner" gradientUnits="userSpaceOnUse" cx="160" cy="306" r="150"><stop offset="0" class="g-in1"/><stop offset="1" class="g-in0"/></radialGradient>
+<radialGradient id="cs-roof" gradientUnits="userSpaceOnUse" cx="160" cy="214" r="136"><stop offset="0" class="g-rf1"/><stop offset="1" class="g-rf0"/></radialGradient>
+<linearGradient id="cs-shower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g-sh1"/><stop offset="1" class="g-sh2"/></linearGradient>
+<linearGradient id="cs-spill" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="446"><stop offset="0" class="g-sp1"/><stop offset="1" class="g-gl0"/></linearGradient>
+<linearGradient id="cs-spill2" gradientUnits="userSpaceOnUse" x1="0" y1="356" x2="0" y2="424"><stop offset="0" class="g-sp2"/><stop offset="1" class="g-gl0"/></linearGradient>
+<linearGradient id="cs-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="g-ss1"/><stop offset=".55" class="g-ss2"/><stop offset="1" class="g-ss3"/></linearGradient>
+</defs>`;
+
+// The string of lanterns. `lit` are glowing, the next one waits with a faint
+// light, and `marks` puts an amount under a lantern.
+const PAPER = ['gold', 'red', 'olive', 'pink'];
+function lantern(k, x, y, { count, lit: on, marks }, r = 19) {
+  const last = k === count - 1;
+  const state = k < on ? 'is-lit' : k === on ? 'is-next' : 'is-out';
+  const ribs = [-0.62, -0.24, 0.14, 0.52].map((t) => { const w = r * Math.sqrt(1 - t * t); return `M${n1(x - w)} ${n1(y + r * 0.86 * t)}q${n1(w)} ${n1(r * 0.2)} ${n1(w * 2)} 0`; }).join('');
+  const mark = marks[k + 1];
+  return `<g class="ln ${state} ln-${PAPER[k % PAPER.length]} ln-d${k}"><circle class="halo" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.5)}" fill="url(#cs-glow)"/><path class="string" d="M${n1(x)} ${n1(y - r - 10)}v10"/><ellipse class="paper" cx="${n1(x)}" cy="${n1(y)}" rx="${r}" ry="${n1(r * 0.88)}"/><ellipse class="heart" cx="${n1(x)}" cy="${n1(y + 2)}" rx="${n1(r * 0.6)}" ry="${n1(r * 0.52)}"/><path class="rib" d="${ribs}"/><path class="cap" d="M${n1(x - 6)} ${n1(y - r * 0.88 - 2)}h12v4h-12zM${n1(x - 6)} ${n1(y + r * 0.88 - 2)}h12v4h-12z"/>${mark ? `<path class="tag-l" d="M${n1(x)} ${n1(y + r + 1)}v9"/><text class="mark" x="${n1(last ? x + r : x)}" y="${n1(y + r + 25)}" text-anchor="${last ? 'end' : 'middle'}">${mark}</text>` : ''}</g>`;
+}
+
+function string(from, count, [x0, x1], top, sag, progress, r) {
+  const mid = (x0 + x1) / 2;
+  let out = `<path class="string" d="M${x0} ${top}Q${mid} ${top + sag * 2} ${x1} ${top}"/>`;
+  // The string itself glows as far as the last lit lantern.
+  const on = Math.min(progress.lit - from, count);
+  if (on > 0) {
+    const pts = Array.from({ length: 25 }, (_, i) => (on === count ? 1 : (on - 0.5) / count) * (i / 24)).map((t) => `${n1(x0 + (x1 - x0) * t)} ${n1(top + sag * 4 * t * (1 - t))}`);
+    out += `<path class="string-lit" d="M${pts.join('L')}"/>`;
+  }
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count;
+    out += lantern(from + i, x0 + (x1 - x0) * t, top + sag * 4 * t * (1 - t) + (r || 19) + 10, progress, r);
+  }
+  return out;
+}
+
+const ALT = 'Drawing: camp in the last light of the day. Three people drink tea in the glowing Teahouse, someone washes off the dust in a sturdy timber shower, and a camper in a wide hat sets up solar panels.';
+
+/** Camp, with the lanterns strung over it. `progress`: { count, lit, marks }. */
+export function campScene(progress) {
+  const half = Math.ceil(progress.count / 2);
+  const posts = [6, 420, 834].map((x) => `<path class="wd" d="M${x - 3} -58h6v414h-6z"/><path class="wd-s" d="M${x + 1} -58h2v414h-2z"/>`).join('');
+  return html`<svg class="scene" viewBox="0 -70 840 476" role="img" aria-label="${ALT}">${raw(`${DEFS}${backdrop()}<g class="wide">${posts}</g>${teahouse()}${sign()}${shower()}${solar()}<g class="wide">${string(0, half, [6, 420], -54, 17, progress)}${string(half, progress.count - half, [420, 834], -54, 17, progress)}</g>`)}</svg>`;
+}
+
+/** The same lanterns in two rows, for phones, where the drawing is small. */
+export function lanternRows(progress) {
+  const half = Math.ceil(progress.count / 2);
+  return html`<svg class="ln-rows" viewBox="0 0 390 190" aria-hidden="true" focusable="false">${raw(string(0, half, [0, 390], 2, 9, progress, 20) + string(half, progress.count - half, [0, 390], 88, 9, progress, 20))}</svg>`;
+}
+
+/** The Teahouse on its own, for the home page's donate card. */
+export function teahouseScene() {
+  return html`<svg class="scene" viewBox="-20 20 360 330" role="img" aria-label="Drawing: three people drink tea in the glowing Teahouse at dusk, under bright silks.">${raw(DEFS + backdrop() + teahouse())}</svg>`;
 }

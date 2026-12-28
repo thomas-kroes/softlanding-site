@@ -718,17 +718,6 @@
       give.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
       input.focus({ preventScroll: true });
     };
-    // "Monthly" under Other ways to give picks it, not just points at it.
-    $$('[data-pick-monthly]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        var input = $('#freq-monthly', give);
-        e.preventDefault();
-        input.checked = true;
-        update();
-        toForm(input);
-      });
-    });
-
     give.addEventListener('change', function (e) {
       if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) {
         other.value = '';

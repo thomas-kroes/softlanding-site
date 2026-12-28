@@ -243,7 +243,8 @@ making two checkouts.
   need setting up in Stripe.
 - **One fund.** Donors don't pick a goal. The page shows what each goal in `donate.json` →
   `goals` needs, and camp sets the priorities. Fill in `goals.raised` and a lantern
-  lights up for every full $1,000 of the total. The drawings are in `src/lib/camp-scene.js`.
+  lights up for every full $1,000 of the total. The camp drawing and its
+  lanterns are in `src/lib/camp-scene.js`.
 - **Covering the fee** adds a second line, worked out so the camp receives the whole gift at
   2.9% + 30¢ (`donate.json` → `fee`; `$50` becomes `$51.81`).
 - **Payment methods:** card only (which includes Apple Pay and Google Pay), through
