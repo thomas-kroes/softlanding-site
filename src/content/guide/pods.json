@@ -2,6 +2,7 @@
   "slug": "pods",
   "title": "Pods: the small crews camp is made of",
   "nav": "Pods",
+  "hint": "Your small crew within camp",
   "summary": "How pods work at Soft Landing, how you join one and what pod leads do through the year.",
   "lede": "Soft Landing is made of pods: small groups of campers who camp together and look out for each other. Every camper is in one.",
   "for": "everyone",
@@ -19,7 +20,7 @@
     { "type": "h2", "text": "What a pod is", "id": "what" },
     {
       "type": "p",
-      "text": "A pod is a group of campers who camp together. Pods come big and small, and every camper is in one. Pods and sponsors are how we make sure every camper stays connected and supported through the burn."
+      "text": "A pod is a group of campers who camp together. Pods come big and small. Your pod and your sponsor are how we make sure you stay connected and supported through the burn."
     },
     {
       "type": "p",
@@ -88,7 +89,7 @@
     { "type": "h2", "text": "Leading or starting a pod", "id": "lead" },
     {
       "type": "p",
-      "text": "Want to lead a pod, or start a new one? Write to [{email.info}](mail:info). Camp will set you up with the right amount of space and what you need for a smooth burn."
+      "text": "To lead a pod or start a new one, write to [{email.info}](mail:info). Camp will set you up with the right amount of space and what you need for a smooth burn."
     },
     {
       "type": "p",

@@ -2,6 +2,7 @@
   "slug": "shifts",
   "title": "Shifts",
   "nav": "Shifts",
+  "hint": "How many, which kinds, how to sign up",
   "summary": "What a shift is, how many to take, the kinds of shift, how to sign up in the member app, and what to do if your plans change.",
   "lede": "Soft Landing runs on its campers. Everyone takes at least one shift, and the more you take, the less you pay in dues.",
   "for": "camper",
@@ -72,7 +73,7 @@
     },
     {
       "type": "p",
-      "text": "Most seats are at the Teahouse. A busy Teahouse shift needs 7 or 8 people, a quiet one 3 to 5."
+      "text": "Most shifts are at the Teahouse. A busy Teahouse shift needs 7 or 8 people, a quiet one 3 to 5."
     },
     {
       "type": "p",
@@ -89,10 +90,6 @@
     },
     { "type": "h2", "text": "How to sign up", "id": "sign-up" },
     {
-      "type": "p",
-      "text": "Shift sign-up usually opens in June, and the newsletter tells you when. Camp publishes the whole year's deadlines in February, in [The camp year](/guide/the-camp-year/)."
-    },
-    {
       "type": "steps",
       "items": [
         "Read up first, even if you've camped with us before: something changes every year. Start with [Camp jobs](/guide/roles/) and [the rules](#rules) below.",
@@ -107,13 +104,17 @@
       "href": "members:schedule",
       "note": "Shifts and dues are due by {dues.deadline}."
     },
+    {
+      "type": "p",
+      "text": "Shift sign-up usually opens in June, and the newsletter tells you when. Camp publishes the whole year's deadlines in February, in [The camp year](/guide/the-camp-year/)."
+    },
     { "type": "h2", "text": "The rules", "id": "rules" },
     {
       "type": "list",
       "items": [
         "**Give yourself a day.** Don't take a shift that starts within 24 hours of when you plan to arrive. Travel delays happen, and a late arrival leaves your shift-mates short.",
         "**Split up your car.** Don't put everyone you're traveling with on the same shift, in case you're all held up together.",
-        "**One seat per shift.** You're there for the whole shift, so check that your shifts don't overlap.",
+        "**One seat per shift.** A seat is one person's place on a shift. You're there for the whole shift, so check that your shifts don't overlap.",
         "**Come sober.** Every shift, every time.",
         "**Cancel early.** If your plans change, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat.",
         "**Sign up and pay by {dues.deadline}.** We check who has paid against the schedule, and anyone who hasn't paid may be taken off it.",
@@ -123,7 +124,7 @@
     { "type": "h2", "text": "Training", "id": "training" },
     {
       "type": "p",
-      "text": "Get trained before your first shift. Some of it you do at home, and the rest happens on the playa early in the week."
+      "text": "Get trained before your first shift. Some of it you do at home, and the rest happens early in the week on the playa (the dry lakebed where Burning Man happens)."
     },
     {
       "type": "list",
@@ -141,11 +142,11 @@
     { "type": "h2", "text": "If you can't make a shift", "id": "cant-make-it" },
     {
       "type": "p",
-      "text": "Your shift-mates are counting on you. Set a reminder, and make sure you're trained."
+      "text": "If you can't make it, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat."
     },
     {
       "type": "p",
-      "text": "If you can't make it after all, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat."
+      "text": "Your shift-mates are counting on you, so set a reminder and make sure you're trained."
     },
     {
       "type": "p",
@@ -160,7 +161,7 @@
         ["Can I change my shifts once I'm at camp?", "During the burn, sign-ups move to a copy of the member app that runs at camp, on camp's WiFi. You can still read the online one, but you can't change anything there. [How to reach the member app at camp]"],
         ["Does gear sort count as a shift?", "No. Gear sort doesn't count as a shift or lower your dues. See [Build and strike](/guide/build-and-strike/#gear-sort)."],
         ["Do harm-reduction shifts count?", "[Whether harm-reduction shifts count toward your Soft Landing shifts] Harm-reduction volunteers join camp a different way: see [Joining](/guide/joining/#harm-reduction)."],
-        ["Who do I ask about shifts?", "Your pod lead first: pod leads help their pod with shifts and dues. Or write to [{email.info}](mail:info) with SHIFTS in the subject line."]
+        ["Who do I ask about shifts?", "Your pod lead first. Your pod is the small group you camp with, and pod leads help with shifts and dues. Or write to [{email.info}](mail:info) with SHIFTS in the subject line."]
       ]
     }
   ],

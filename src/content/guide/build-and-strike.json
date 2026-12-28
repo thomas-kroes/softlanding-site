@@ -2,6 +2,7 @@
   "slug": "build-and-strike",
   "title": "Build, strike and gear sort",
   "nav": "Build and strike",
+  "hint": "Putting camp up and taking it down",
   "summary": "How we put camp up at build, take it down at strike and sort the gear in between, and how you can help with each.",
   "lede": "Every year we build camp from nothing, take it all down again at the end, and sort and store the gear until next time. There's a place for you at every stage.",
   "for": "camper",
@@ -66,7 +67,7 @@
     },
     {
       "type": "p",
-      "text": "Have the time but not the transportation? Tell us: we may be able to help. Questions about build go to [Build crew address]."
+      "text": "If you have the time to build but no way to get there, tell us: we may be able to help. Questions about build go to [Build crew address]."
     },
     { "type": "h3", "text": "What build week looks like" },
     {
@@ -92,7 +93,7 @@
     { "type": "h3", "text": "Buying things for build" },
     {
       "type": "p",
-      "text": "Anything you buy for build or gear sort needs the build lead's OK first. Then camp pays you back: use the camp debit card if you can, or you'll be repaid by Zelle. Keep your receipts."
+      "text": "Get the build lead's OK before you buy anything for build or gear sort. Use the camp debit card if you can. If you can't, camp pays you back by Zelle. Keep your receipts."
     },
     { "type": "h2", "text": "Strike", "id": "strike" },
     {

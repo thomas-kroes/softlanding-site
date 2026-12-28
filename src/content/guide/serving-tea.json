@@ -2,6 +2,7 @@
   "slug": "serving-tea",
   "title": "Serving in the Teahouse",
   "nav": "Serving tea",
+  "hint": "What a Teahouse shift is like",
   "summary": "What a Teahouse shift is like, how we serve tea, and the training to do before your first shift.",
   "lede": "The Full Circle Teahouse is the backbone of Soft Landing, and every cup in it is poured by a camper on shift. Most of camp's shifts are here, so chances are you'll pour a few.",
   "for": "camper",
@@ -36,7 +37,7 @@
     { "type": "p", "text": "Backup seats open only once every other seat is full. Whatever your role, know what it involves before your shift starts." },
     { "type": "p", "text": "The Camp Mayor on shift is in charge of camp and the Teahouse, and trains new servers. Find them if you need help. In 2026 the on-playa Teahouse lead shift became part of the Camp Mayor's job." },
     { "type": "h2", "text": "How we serve tea", "id": "how-we-serve" },
-    { "type": "p", "text": "The training doc is the full guide to how we make tea, and two diagrams show the serving station (front of house) and the tea kitchen (back of house). Here are its five steps of service, in short:" },
+    { "type": "p", "text": "The training doc is the full guide to how we make tea, and two diagrams show the serving station (front of house) and the tea kitchen (back of house). Here are its five steps of service in short:" },
     {
       "type": "steps",
       "items": [
@@ -70,12 +71,12 @@
         "Sign up in the [member app](members:schedule) by {dues.deadline}, the same day your dues are due.",
         "Don't take a shift that starts within 24 hours of your arrival, or the same shift as the people in your car. Travel delays are common, and you'd leave your shift-mates stranded.",
         "One seat per person per shift.",
-        "Can't make a shift? Cancel it in [your shifts](members:me) the moment you know.",
-        "Before your shift: get trained and set a reminder. Come sober, and don't miss it!"
+        "If you can't make a shift, cancel it in [your shifts](members:me) the moment you know.",
+        "Before your shift, get trained and set a reminder. Come sober."
       ]
     },
     { "type": "yearly", "text": "Some shifts earn a premium and count for more. The member app shows which when you sign up." },
-    { "type": "p", "text": "Questions about shifts? Ask your pod lead, or write to {email.info} with SHIFTS in the subject line. More on how shifts work is on [Shifts](/guide/shifts/)." },
+    { "type": "p", "text": "For questions about shifts, ask your pod lead (your pod is the small group you camp with) or write to {email.info} with SHIFTS in the subject line. More on how shifts work is on [Shifts](/guide/shifts/)." },
     { "type": "h2", "text": "Looking after guests", "id": "guests" },
     { "type": "p", "text": "The Teahouse offers tea, a listening ear and space for conversation. As a server, you share tea and empathy with guests." },
     {

@@ -2,7 +2,7 @@
 
 import { html, raw } from './lib/html.js';
 import { dimensions, largestImage } from './lib/img.js';
-import { site, is, membersUrl, mail } from './content.js';
+import { site, is, membersUrl, mail, legal, policies } from './content.js';
 import { emailForm } from './parts.js';
 
 const NAV = [
@@ -70,7 +70,7 @@ ${themeToggle()}
 <details class="mnav">
 <summary aria-label="Menu"><svg class="ic ic-menu" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ic ic-close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
 <div class="mnav-panel">
-<nav aria-label="Main">
+<nav aria-label="Menu">
 ${navLinks(current)}
 <a href="${membersUrl}">${signIn}</a>
 </nav>
@@ -88,7 +88,7 @@ function footer() {
 <div class="wrap ftr-in">
 <div class="ftr-top">
 <a class="ftr-logo" href="/" aria-label="Soft Landing, home">${logo('ftr-logo-img')}</a>
-${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hint: 'News from camp by email, including when applications open and when the Palenque Norte program is out.', button: 'Subscribe', action: site.forms.newsletter, cls: 'ftr-form', more: html`<a href="/guide/dispatches/">Read past issues</a>` })}
+${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', button: 'Subscribe', action: site.forms.newsletter, cls: 'ftr-form', more: html`<a href="/guide/dispatches/">Read past issues</a>` })}
 </div>
 <div class="ftr-cols">
 <nav aria-label="Visit"><p class="eyebrow">Visit</p><a href="/teahouse/">Teahouse</a><a href="/palenque-norte/">Palenque Norte</a><a class="ftr-more" href="/palenque-norte/${site.programYear}/">The ${site.programYear} program</a></nav>
@@ -98,15 +98,17 @@ ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', hi
 <span class="ftr-social"><a href="${site.social.facebook}">Facebook</a><a href="${site.social.youtube}">YouTube</a></span></div>
 </div>
 <div class="ftr-base">
-<span>© ${year} Camp Soft Landing · <a href="/privacy/">Privacy and photos</a></span>
+<nav class="ftr-policies" aria-label="Policies">${policies.map((p) => html`<a href="${p.path}">${p.short}</a>`)}<a href="/legal/">Legal</a></nav>
+<span>© ${year} Camp Soft Landing</span>
 <span>We value cooperation, transparency, creativity and radical self-reliance. Burning Man is a trademark of Burning Man Project.</span>
+<p class="ftr-legal">${legal.footer} <a href="/legal/">${legal.footerLink}</a></p>
 </div>
 </div>
 </footer>`;
 }
 
-export function page({ path, title, description, current = '', over = false, image = 'tea-pour', body, assets }) {
-  const fullTitle = path === '/' ? `${site.name} · A 24-hour teahouse and speaker series at Burning Man` : `${title} · ${site.name}`;
+export function page({ path, title, description, current = '', over = false, image = 'tea-pour', noindex = false, body, assets }) {
+  const fullTitle = path === '/' ? `${site.name} · 24-hour teahouse and talks at Burning Man` : `${title} · ${site.name}`;
   const url = site.origin + path;
   const og = `${site.origin}/assets/img/${largestImage(image)}`;
   return html`<!doctype html>
@@ -116,16 +118,19 @@ export function page({ path, title, description, current = '', over = false, ima
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fullTitle}</title>
 <meta name="description" content="${description}">
-<link rel="canonical" href="${url}">
+${noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#1C1A14">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/arimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">

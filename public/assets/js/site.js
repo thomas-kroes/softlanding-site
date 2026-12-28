@@ -12,6 +12,23 @@
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
   };
 
+  // Text written into the page, with [placeholders] highlighted the way the
+  // build highlights them. Text nodes only, so nothing is read as markup.
+  var fillText = function (el, text) {
+    el.textContent = '';
+    String(text).split(/(\[[^\]<>]{1,200}\])/).forEach(function (part, i) {
+      if (!part) return;
+      var node = document.createTextNode(part);
+      if (i % 2) {
+        var span = document.createElement('span');
+        span.className = 'tbd';
+        span.appendChild(node);
+        node = span;
+      }
+      el.appendChild(node);
+    });
+  };
+
   // ---------------------------------------------------------- theme toggle
   var root = document.documentElement;
   var toggles = $$('[data-theme-toggle]');
@@ -115,7 +132,16 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var chapters = $$('[data-ch]', hero);
     var later = $$('[data-hero-later]', hero);
-    var imgs = $$('.hero-img', hero);
+    // The later photos wait in <template>s, so nothing fetches them until now.
+    var reveal = function (n) {
+      var box = later[n - 1];
+      var tpl = box && box.querySelector('template');
+      if (!tpl) return;
+      box.replaceChild(tpl.content, tpl);
+      // Styles settle before the fade starts.
+      void box.offsetWidth;
+    };
+    var soon;
     var goes = $$('[data-go]', hero);
     var play = $('[data-hero-play]', hero);
     var live = $('[data-hero-live]', hero);
@@ -127,12 +153,13 @@
 
     var show = function (n, animate) {
       step = n;
+      reveal(n);
       hero.setAttribute('data-step', String(n));
       chapters.forEach(function (c, k) {
         c.hidden = k !== n;
         c.classList.toggle('ch-in', !!animate && k === n);
       });
-      imgs.forEach(function (img, k) { img.classList.toggle('is-on', k === n); });
+      $$('.hero-img', hero).forEach(function (img) { img.classList.toggle('is-on', img.classList.contains('hs-' + n)); });
       goes.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === n)); });
     };
     // The brush moves only while the show plays and someone can see it.
@@ -158,6 +185,9 @@
         show(step >= LAST ? 0 : step + 1, true);
         draw();
       };
+      // Fetch the next photo a little before its turn.
+      clearTimeout(soon);
+      soon = setTimeout(function () { if (playing) reveal((step + 1) % chapters.length); }, EACH / 2);
       sync();
     };
     var setPlaying = function (on) {
@@ -171,7 +201,6 @@
       lift();
       fresh = true;
       if (!wide.matches || still || !arc.animate) { setPlaying(false); show(0, false); return; }
-      later.forEach(function (el) { el.hidden = false; });
       show(0, false);
       // Start drawing once the page has painted.
       requestAnimationFrame(function () { requestAnimationFrame(function () { setPlaying(true); }); });
@@ -200,28 +229,6 @@
     if (wide.addEventListener) wide.addEventListener('change', start);
     start();
   }
-
-  // ---------------------------------------------------------- forms that aren't connected yet
-  $$('form[data-not-connected]:not([data-give])').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = $('[data-form-status]', form);
-      if (!status) return;
-      // Nothing was sent, so say so plainly, and offer an email with the
-      // visitor's address already in it so their typing isn't lost.
-      var input = $('input[type="email"]', form);
-      var label = $('label', form);
-      var what = label ? label.textContent.trim() : 'your list';
-      var addr = input ? input.value.trim() : '';
-      var link = document.createElement('a');
-      link.href = 'mailto:info@campsoftlanding.co?subject=' + encodeURIComponent('Please add me: ' + what) +
-        '&body=' + encodeURIComponent('Please add ' + (addr || 'me') + ' to “' + what + '”. Thank you!');
-      link.textContent = 'Send it to us by email';
-      status.textContent = 'Sign-ups aren’t switched on yet, so nothing was sent. ';
-      status.appendChild(link);
-      status.appendChild(document.createTextNode(' and we’ll add you by hand.'));
-    });
-  });
 
   // ---------------------------------------------------------- program filters
   // Each day's count follows the filter ("3 things on").
@@ -346,7 +353,7 @@
     var paras = function (box, text) {
       text.split(/\n\s*\n/).forEach(function (t) {
         var p = document.createElement('p');
-        p.textContent = t.trim();
+        fillText(p, t.trim());
         box.appendChild(p);
       });
     };
@@ -621,8 +628,14 @@
     var otherMsg = $('[data-other-msg]', give);
     var feeBox = $('input[name="cover_fees"]', give);
     var nameBox = $('input[name="thank_by_name"]', give);
-    var feeMatch = /^\s*(\d+(?:\.\d+)?)\s*%\s*$/.exec(giveData.feePercent || '');
-    var feeRate = feeMatch ? Number(feeMatch[1]) / 100 : null;
+    var nonceInput = $('[data-give-nonce]', give);
+    var fee = giveData.fee || null;
+    var limits = giveData.limits || { min: 1, max: 10000 };
+    // The same sum as grossUp() in src/lib/giving.js, which the server uses:
+    // enough that the camp receives the whole gift after Stripe's fee.
+    var grossUp = function (cents) {
+      return Math.ceil((cents + fee.fixedCents) * 10000 / (10000 - fee.basisPoints));
+    };
     var value = function (name) {
       var el = $('input[name="' + name + '"]:checked', give);
       return el ? el.value : '';
@@ -638,7 +651,7 @@
       if (!text) return { empty: true };
       var clean = text.replace(/[$,\s]/g, '');
       var n = /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(clean) ? Number(clean) : NaN;
-      return { empty: false, ok: n >= 1, n: n };
+      return { empty: false, ok: n >= limits.min && n <= limits.max, n: n };
     };
 
     // Typing an amount lifts the pressed amount buttons; clearing the box puts
@@ -663,14 +676,14 @@
       var fundId = value('fund') || 'any';
       var fund = (giveData.funds.filter(function (f) { return f[0] === fundId; })[0] || giveData.funds[0])[2];
       var fees = !!(feeBox && feeBox.checked);
-      // With a real percentage the fee is added in; while it is still a
-      // [placeholder], the line says so instead of inventing a number.
-      var total = fees && feeRate !== null ? Math.round(amount * (1 + feeRate) * 100) / 100 : amount;
+      // Covering the fee adds it in, and the line says exactly how much.
+      var cents = Math.round(amount * 100);
+      var total = fees && fee && amount ? grossUp(cents) / 100 : amount;
       var when = freq === 'once' ? ' once' : ' every month';
-      var feeNote = !fees ? '' : feeRate !== null
-        ? ' (' + money(amount) + ' plus ' + money(total - amount) + ' for fees)'
-        : ', plus ' + giveData.feePercent + ' for fees';
-      var shown = fees && feeRate === null ? money(amount) + ' + fees' : money(total);
+      var feeNote = fees && total > amount
+        ? ' (' + money(amount) + ' plus ' + money(Math.round((total - amount) * 100) / 100) + ' for the card fee)'
+        : '';
+      var shown = money(total);
       return {
         freq: freq, t: t, amount: amount, fees: fees,
         line: amount ? money(total) + when + feeNote + ', to ' + fund : '',
@@ -687,14 +700,18 @@
         else other.removeAttribute('aria-describedby');
       }
       if (otherMsg) otherMsg.hidden = !bad;
-      if (impact) impact.textContent = g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '';
+      // A line that is still being written stays out (src/lib/tbd.js).
+      if (impact) {
+        var line = g.t.empty ? (giveData.impact[g.freq] || {})[String(g.amount)] || '' : '';
+        impact.textContent = /\[[^\]<>]{1,200}\]/.test(line) ? '' : line;
+      }
       if (submit) {
         submit.textContent = g.button;
         submit.disabled = !g.amount;
       }
       if (summary) {
         summary.textContent = g.amount ? g.line + '.'
-          : bad ? 'Enter an amount in numbers, $1 or more, to continue.'
+          : bad ? 'Enter an amount in numbers, ' + money(limits.min) + ' to ' + money(limits.max) + ', to continue.'
             : 'Pick an amount to continue.';
       }
     };
@@ -703,6 +720,22 @@
     var wanted = new URLSearchParams(location.search).get('fund');
     var wantedInput = wanted && $('input[name="fund"][value="' + wanted.replace(/[^a-z]/g, '') + '"]', give);
     if (wantedInput) wantedInput.checked = true;
+    var chooser = $('[data-give-fund]', give);
+    if (wanted && chooser) chooser.open = true;
+    var toForm = function (input) {
+      give.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      input.focus({ preventScroll: true });
+    };
+    // "Monthly" under Other ways to give picks it, not just points at it.
+    $$('[data-pick-monthly]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var input = $('#freq-monthly', give);
+        e.preventDefault();
+        input.checked = true;
+        update();
+        toForm(input);
+      });
+    });
 
     give.addEventListener('change', function (e) {
       if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) {
@@ -717,7 +750,23 @@
         update();
       });
     }
-    update();
+
+    // A fresh random nonce each time the page is shown, including coming back
+    // from Stripe with the Back button, so /api/donate can tell a second press
+    // of Donate (same checkout) from a second gift (a new one).
+    var freshGift = function () {
+      if (nonceInput && window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        nonceInput.value = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      }
+      give.removeAttribute('data-sent');
+      update();
+    };
+    freshGift();
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) freshGift();
+    });
 
     // "Give" buttons elsewhere on the page pick a fund and bring the form into view.
     $$('[data-pick-fund]').forEach(function (btn) {
@@ -726,9 +775,9 @@
         if (!input) return;
         e.preventDefault();
         input.checked = true;
+        if (chooser) chooser.open = true;
         update();
-        give.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        input.focus({ preventScroll: true });
+        toForm(input);
       });
     });
 
@@ -739,7 +788,18 @@
         if (other && !g.t.empty) other.focus();
         return;
       }
-      if (!give.hasAttribute('data-not-connected')) return;
+      if (!give.hasAttribute('data-not-connected')) {
+        // One press, one checkout: the button waits while Stripe's page loads.
+        // (The nonce also lets /api/donate answer a second press with the
+        // same checkout.)
+        if (give.getAttribute('data-sent')) {
+          e.preventDefault();
+          return;
+        }
+        give.setAttribute('data-sent', '1');
+        if (submit) submit.textContent = 'Opening Stripe…';
+        return;
+      }
       e.preventDefault();
       var subject = 'Gift: ' + g.line;
       var text = [

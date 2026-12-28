@@ -1,8 +1,9 @@
 import { html, raw } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
-import { site, is, currentProgram, isUpcoming, donate, membersUrl } from '../content.js';
-import { chips, ICONS } from '../parts.js';
+import { site, is, currentProgram, isUpcoming, donate, membersUrl, atAddress } from '../content.js';
+import { facts, ICONS } from '../parts.js';
+import { unfilled } from '../lib/tbd.js';
 import { programGrid, sampleTalks } from '../pn.js';
 import { dayRange } from '../program.js';
 
@@ -31,23 +32,23 @@ function chapters() {
   return [
     {
       label: 'Teahouse',
-      eyebrow: '01 · Full Circle Teahouse',
+      eyebrow: 'Full Circle Teahouse',
       title: 'The kettle never sleeps.',
-      text: 'A comfortable refuge for tea, connection and visionary conversation amid the mayhem of the playa. Come at noon, or come at 4am.',
+      text: 'A comfortable refuge for tea and conversation amid the mayhem of the playa. Come at noon, or come at 4am.',
       cta: ['Visit the Teahouse', '/teahouse/'],
-      aside: html`<span class="hero-note">Open 24/7, Sunday to Sunday, at ${site.address}</span>`
+      aside: html`<span class="hero-note">Open 24/7, Sunday to Sunday${atAddress}</span>`
     },
     {
       label: 'Palenque Norte',
-      eyebrow: '02 · Palenque Norte',
+      eyebrow: 'Palenque Norte',
       title: 'Ideas worth staying up for.',
-      text: 'Our thoughtful speaker series, born on playa in 2003. Altered states, psychedelic medicine and the mystical experience by day; ceremonies, comedy and dance floors by night.',
+      text: 'Our speaker series, born on playa in 2003. Altered states, psychedelic medicine and the mystical experience by day; ceremonies, comedy and dance floors by night.',
       cta: is.burnNear ? ['See the program', '/palenque-norte/#program'] : ['About the series', '/palenque-norte/'],
       aside: html`<a class="lnk" href="/palenque-norte/#speak">Propose a talk</a>`
     },
     {
       label: 'Camp with us',
-      eyebrow: '03 · Camp with us',
+      eyebrow: 'Camp with us',
       title: 'Find your night shift.',
       text: 'We build it, pour it and take it down together, with members from the Bay Area, Colorado and beyond.',
       cta: is.appsOpen ? [`Apply for ${year}`, membersUrl] : ['How joining works', '/camp-with-us/'],
@@ -55,7 +56,7 @@ function chapters() {
     },
     {
       label: 'Donate',
-      eyebrow: '04 · Donate',
+      eyebrow: 'Donate',
       title: 'Keep the lanterns lit.',
       text: "Everything here is a gift. If you'd like to help us bring it back to the playa, we'd be eternally grateful.",
       cta: ['Donate to the camp', '/donate/'],
@@ -69,12 +70,11 @@ const PLAY = raw('<svg class="ic-play" width="20" height="20" viewBox="0 0 18 18
 
 function hero() {
   const ch = chapters();
-  const pad = (n) => String(n + 1).padStart(2, '0');
   return html`<section class="hero hero-home on-photo" aria-roledescription="carousel" aria-label="Soft Landing chapters" data-hero>
 <div class="hero-slides">
 ${SLIDES.map(([name, alt], n) => n === 0
     ? picture(name, alt, { eager: true, sizes: '100vw', cls: `hero-img hs-${n} is-on` })
-    : html`<div class="hero-later" hidden data-hero-later>${picture(name, alt, { sizes: '100vw', cls: `hero-img hs-${n}` })}</div>`)}
+    : html`<div class="hero-later" data-hero-later><template>${picture(name, alt, { sizes: '100vw', cls: `hero-img hs-${n}` })}</template></div>`)}
 </div>
 <div class="wrap hero-in">
 <div class="hero-chapters" aria-live="polite" data-hero-live>
@@ -83,7 +83,7 @@ ${n === 0
     ? html`<p class="eyebrow"><span class="d-only">${c.eyebrow}</span><span class="m-only">Open 24/7, Sunday to Sunday</span></p>
 <h2 class="disp hero-title">${c.title}</h2>
 <p class="hero-lede d-only">${c.text}</p>
-<p class="hero-lede m-only">A 24-hour refuge in the dust, and a thoughtful speaker series next door. Come at noon, or come at 4am.</p>
+<p class="hero-lede m-only">A 24-hour refuge in the dust, and a speaker series next door. Come at noon, or come at 4am.</p>
 <div class="hero-act d-only"><a class="btn btn-acc btn-lg" href="${c.cta[1]}">${c.cta[0]}</a>${c.aside}</div>
 <div class="hero-act-m m-only"><a class="btn btn-acc" href="/teahouse/">The Teahouse</a><a class="btn btn-ghost" href="/palenque-norte/">Palenque Norte</a><a class="btn btn-ghost hero-join" href="/camp-with-us/">Camp with us</a></div>`
     : html`<p class="eyebrow">${c.eyebrow}</p>
@@ -98,7 +98,7 @@ ${n === 0
 <button type="button" class="enso-play" aria-label="Play the slideshow" data-hero-play>${PAUSE}${PLAY}</button>
 </div>
 <div class="hero-chs" role="group" aria-label="Choose a chapter">
-${ch.map((c, n) => html`<button type="button" aria-pressed="${n === 0 ? 'true' : 'false'}" data-go="${n}"><span>${pad(n)}</span>${c.label}</button>`)}
+${ch.map((c, n) => html`<button type="button" aria-pressed="${n === 0 ? 'true' : 'false'}" data-go="${n}">${c.label}</button>`)}
 </div>
 </div>
 </div>
@@ -138,7 +138,7 @@ function pnBlock() {
   if (is.burnNear) {
     return html`<div class="pn-home-head">
 <div class="sec-head"><p class="eyebrow">Palenque Norte · visionary lecture series</p><h2 class="disp pn-home-title">The week in the big tent</h2>
-<p class="body">${dayRange(currentProgram)} at ${site.address}. Times are playa time.</p></div>
+<p class="body">${dayRange(currentProgram)}${atAddress}. Times are playa time.</p></div>
 <div class="pn-home-act">
 ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${ICONS.calendar}Add the week to your calendar</a>`}
 <a class="btn btn-acc" href="/palenque-norte/#program">Full program and speakers</a>
@@ -153,15 +153,31 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
 <h2 class="disp pn-home-title">Back in the big tent next burn</h2>
 <p class="body">We post the full program about a month before the burn. Until then, here's a taste of ${year}.</p>
-<div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="#ftr-news">Get the newsletter</a></div>
+<div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="/palenque-norte/">About the talks</a></div>
 </div>
 <ul class="pn-taste">${talks.map((x, i) => html`<li class="taste-${i}"><span class="eyebrow">${x.day} · ${x.time}</span><span class="serif">${x.title}</span><span>${x.person ? x.who : 'Dance floor'}</span></li>`)}</ul>
-<div class="pn-home-cta-m m-only"><a class="btn btn-acc" href="#ftr-news">Get the newsletter</a><a class="btn btn-ghost" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a></div>
+<div class="pn-home-cta-m m-only"><a class="btn btn-acc" href="/palenque-norte/">About the talks</a><a class="btn btn-ghost" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a></div>
 </div>`;
 }
 
-function body() {
+// The donate card. Until there are figures for this year's focus, it says what
+// a season of tea costs instead.
+function giveCard() {
   const f = donate.focus;
+  const figures = !unfilled('/index.html', f.raised, f.goal);
+  return html`<article class="give-card on-color">
+${figures && html`<p class="eyebrow">This year's focus</p>`}
+<h2 class="disp h2-panel">Keep the lanterns lit.</h2>
+${figures
+    ? html`<p>${f.title} Every gift also covers tea, shade, power and the stage.</p>
+<div class="progress" role="img" aria-label="${f.raised} raised of ${f.goal}"><span class="w-${Math.round(f.percent / 10) * 10}"></span></div>
+<p class="small-ink">${f.raised} raised of ${f.goal}</p>`
+    : html`<p>A season of tea costs about ${donate.seasonOfTea}. That's every leaf poured for eight days and nights.</p>`}
+<div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#where">Where it goes</a></div>
+</article>`;
+}
+
+function body() {
   return html`
 <h1 class="sr-only">Camp Soft Landing: the Full Circle Teahouse and the Palenque Norte lecture series</h1>
 ${hero()}
@@ -171,13 +187,13 @@ ${lights()}
 <div class="wrap">
 <div class="gifts-top">
 <div><p class="eyebrow" id="gifts-h">Two gifts, around the clock</p>
-<p class="serif gifts-intro">Soft Landing is a collaborative, community-based art project and Burning Man camp. In Black Rock City we host a thoughtful speaker series and a 24-hour refuge in the dust.</p></div>
-${chips(['Open 24/7, Sunday to Sunday', 'Always free', site.address, 'Bay Area · Colorado · everywhere'], 'chips-mix')}
+<p class="serif gifts-intro">Soft Landing is a collaborative, community-based art project and Burning Man camp. In Black Rock City, the temporary city of Burning Man, we host a speaker series and a 24-hour refuge in the dust.</p>
+${facts(['Always free', 'Members from the Bay Area, Colorado and beyond'])}</div>
 </div>
 <div class="gift-grid">
 <article class="gift">
 <div class="gift-media">${picture('tea-tray', 'A bamboo gong fu tea tray with glass pitchers and celadon cups', { sizes: '(min-width: 1100px) 640px, (min-width: 900px) 50vw, 100vw' })}</div>
-<div class="gift-text"><h2 class="serif gift-title">Full Circle Teahouse</h2><p class="body">Tea, a listening ear, and space for thoughtful conversation and connection. Gong fu style, on rugs and cushions, at every hour.</p><a class="lnk" href="/teahouse/">What to expect</a></div>
+<div class="gift-text"><h2 class="serif gift-title">Full Circle Teahouse</h2><p class="body">Tea served gong fu style, in small cups, on rugs and cushions at every hour. Talk, or just sit.</p><a class="lnk" href="/teahouse/">What to expect</a></div>
 </article>
 <article class="gift">
 <div class="gift-media gift-pn">${picture('sign-pn', 'The blue Palenque Norte sign: visionary lecture series', { sizes: '(min-width: 1100px) 640px, (min-width: 900px) 50vw, 100vw' })}</div>
@@ -203,11 +219,10 @@ ${chips(['Open 24/7, Sunday to Sunday', 'Always free', site.address, 'Bay Area �
 <article class="join-card on-color">
 ${picture('build', 'A camper raises shade poles during build', { sizes: '(min-width: 900px) 200px, 100vw', cls: 'join-photo' })}
 <div class="join-text">
-<p class="eyebrow">Camp with us</p>
 ${is.appsOpen
-    ? html`<h2 class="disp">Camp with us in ${site.campYear}.</h2><p>Applications close ${site.applications.closes}. Every new camper comes with a sponsor already in camp; returning campers skip straight to their pod.</p>`
-    : html`<h2 class="disp">Pour tea at 4am. You'll get it.</h2><p>Soft Landing is a service camp: we run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
-${chips(['Six-hour shifts', 'All hands for Sunday strike', 'More shifts, lower dues'])}
+    ? html`<h2 class="disp h2-panel">Camp with us in ${site.campYear}.</h2><p>Applications close ${site.applications.closes}. Every new camper comes with a sponsor already in camp; returning campers skip straight to their pod.</p>`
+    : html`<h2 class="disp h2-panel">Pour tea at 4am. You'll get it.</h2><p>Soft Landing is a service camp: we run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
+${facts(['Six-hour shifts', 'Everyone helps pack up on Sunday', 'More shifts, lower dues'])}
 <div class="join-act">
 ${is.appsOpen ? html`<a class="btn btn-ink" href="${membersUrl}">Apply for ${site.campYear}</a>` : html`<a class="btn btn-ink" href="/camp-with-us/">How joining works</a>`}
 <a class="lnk" href="/camp-with-us/#meet">No sponsor yet? Meet us</a>
@@ -215,14 +230,7 @@ ${is.appsOpen ? html`<a class="btn btn-ink" href="${membersUrl}">Apply for ${sit
 </div>
 </div>
 </article>
-<article class="give-card on-color">
-<p class="eyebrow">Donate</p>
-<h2 class="disp">Keep the lanterns lit.</h2>
-<p>This year's focus: ${f.title.replace(/^A /, 'a ').replace(/\.$/, '')}. Every gift also covers tea, shade, power and the stage.</p>
-<div class="progress" role="img" aria-label="${f.raised} raised of ${f.goal}"><span class="w-${Math.round(f.percent / 10) * 10}"></span></div>
-<p class="small-ink">${f.raised} raised of ${f.goal}</p>
-<div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#where">Where it goes</a></div>
-</article>
+${giveCard()}
 </div>
 </section>`;
 }

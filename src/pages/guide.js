@@ -89,8 +89,9 @@ function inline(text, where, links = true) {
   }
   return out + esc(text.slice(last));
 }
-const md = (text, where, links = true) => raw(inline(text, where, links));
-const plain = (text) => text.replace(INLINE, (whole, label, target, bold, token) => label ?? bold ?? TOKENS[token] ?? whole);
+// Also used by other pages whose copy is JSON in the same format (legal.js).
+export const md = (text, where, links = true) => raw(inline(text, where, links));
+export const plain = (text) => text.replace(INLINE, (whole, label, target, bold, token) => label ?? bold ?? TOKENS[token] ?? whole);
 
 // Ids for the h2s, for "On this page". An id given in the JSON wins; the rest
 // come from the heading's words.
@@ -126,7 +127,8 @@ function duesTable(n) {
 </div>`;
 }
 
-function block(b, i, where) {
+// Also used by the policy pages (policies.js), whose copy is in the same format.
+export function block(b, i, where) {
   const w = `${where}, block ${i} (${b.type})`;
   const t = (s) => md(s, w);
   switch (b.type) {
@@ -245,7 +247,6 @@ function hub() {
   return html`<section class="phero g-hub-hero">
 <div class="wrap g-hub-grid">
 <div class="phero-copy g-hub-copy">
-<p class="eyebrow">${guide.title}</p>
 <h1 class="disp">${guide.heading}</h1>
 <p class="lede">${md(guide.lede, w)}</p>
 <form class="g-search" role="search" data-guide-search="/search.json">
@@ -253,10 +254,6 @@ function hub() {
 <input id="g-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Water, strike, dues, RV…">
 <p class="small" role="status" data-guide-status></p>
 </form>
-<nav class="g-browse g-off-search" aria-labelledby="g-browse-h">
-<p class="g-label" id="g-browse-h">Browse by section</p>
-<ul>${guide.sections.map((s) => html`<li><a class="chip" href="#${s.key}">${s.title}</a></li>`)}</ul>
-</nav>
 </div>
 <section class="g-now on-color g-off-search" aria-labelledby="g-now-h">
 <h2 class="eyebrow" id="g-now-h">Right now</h2>
@@ -281,7 +278,7 @@ function hub() {
 
 <section class="sec-tight g-paths-sec g-off-search" aria-labelledby="g-paths-h">
 <div class="wrap">
-<div class="sec-head"><h2 class="disp h2-48" id="g-paths-h">Start where you are</h2></div>
+<div class="sec-head"><h2 class="disp" id="g-paths-h">Start where you are</h2></div>
 <ul class="g-paths">${guide.paths.map((path) => html`<li class="card"><h3 class="h4">${path.title}</h3><p class="small">${path.text}</p>
 <ol>${path.pages.map((slug) => html`<li>${link(slug)}</li>`)}</ol></li>`)}</ul>
 </div>
@@ -289,15 +286,15 @@ function hub() {
 
 <section class="sec g-index-sec g-off-search" aria-labelledby="g-all-h">
 <div class="wrap">
-<div class="sec-head"><h2 class="disp h2-48" id="g-all-h">Everything in the Guide</h2></div>
+<div class="sec-head"><h2 class="disp" id="g-all-h">Everything in the Guide</h2></div>
 <div class="g-secs">
 ${guide.sections.map((s) => html`<section class="g-sec" id="${s.key}" aria-labelledby="${s.key}-h">
 <h3 class="h3" id="${s.key}-h">${s.title}</h3>
 <p class="small">${s.intro}</p>
 <ul class="g-index">${s.pages.map((slug) => {
     const p = bySlug.get(slug);
-    return html`<li data-guide-page="${url(slug)}" data-guide-group="${s.title}"><a href="${url(slug)}"><strong>${p.title}</strong><span>${md(p.summary, w, false)}</span></a></li>`;
-  })}${(s.also || []).map((x) => html`<li data-guide-page="${x.to}" data-guide-group="${s.title}"><a href="${x.to}"><strong>${x.title}</strong><span>${x.summary}</span></a></li>`)}</ul>
+    return html`<li data-guide-page="${url(slug)}" data-guide-group="${s.title}"><a href="${url(slug)}"><strong>${p.title}</strong><span class="g-hint">${p.hint}</span><span class="g-sum">${md(p.summary, w, false)}</span></a></li>`;
+  })}${(s.also || []).map((x) => html`<li data-guide-page="${x.to}" data-guide-group="${s.title}"><a href="${x.to}"><strong>${x.title}</strong><span class="g-hint">${x.hint}</span><span class="g-sum">${x.summary}</span></a></li>`)}</ul>
 </section>`)}
 </div>
 <p class="body g-ask">Can't find it? Write to <a href="${mail('info')}">${site.email.info}</a>, and we'll answer and add it here.</p>

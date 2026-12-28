@@ -12,6 +12,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = mkdtempSync(join(tmpdir(), 'csl-site-'));
 process.env.OUT_DIR = out;
 const { build } = await import('./build.js');
+// What pages left out because it isn't written yet (src/lib/tbd.js).
+const { leftOut } = await import('../src/lib/tbd.js');
 
 const problems = [];
 const placeholders = [];
@@ -23,11 +25,25 @@ for (const f of readdirSync(join(root, 'public/assets/js'))) {
   if (r.status !== 0) fail(`public/assets/js/${f}`, r.stderr.trim().split('\n').slice(0, 4).join(' '));
 }
 
+// Cloudflare bundles functions/ and what it imports with a tool that can't read
+// `import … with { type: 'json' }`; one of those fails the whole deployment.
+const bundled = new Set();
+const follow = (file) => {
+  if (bundled.has(file)) return;
+  bundled.add(file);
+  const text = readFileSync(file, 'utf8');
+  if (/^(?:import|export)\b[^;]*?\bfrom\s*['"][^'"]+['"]\s*(?:with|assert)\s*\{/m.test(text) || /from\s*['"][^'"]+\.json['"]/.test(text))
+    fail(relative(root, file), 'imports JSON directly, which Cloudflare cannot bundle: use src/generated/function-content.js');
+  for (const m of text.matchAll(/from\s*['"](\.[^'"]+\.js)['"]/g)) follow(join(dirname(file), m[1]));
+};
+walk(join(root, 'functions')).filter((f) => f.endsWith('.js')).forEach(follow);
+
 const seasons = ['off-season', 'applications-open', 'burn-is-near'];
 for (const season of seasons) {
   process.env.SEASON = season;
   await build({ quiet: true });
   checkSite(season);
+  if (season === 'off-season') placeholders.push(...leftOut());
 }
 rmSync(out, { recursive: true, force: true });
 
@@ -114,6 +130,11 @@ function checkSite(season) {
     for (const m of text.matchAll(/\s(href|src|action)="([^"]*)"/g)) {
       const [, attr, url] = m;
       if (attr === 'action' && !url) continue;
+      // Forms that post to a Pages Function: functions/api/donate.js for /api/donate.
+      if (url.startsWith('/api/')) {
+        if (!existsSync(join(root, 'functions', `${url.replace(/\/$/, '')}.js`))) fail(name, `posts to ${url}, but functions${url}.js doesn't exist`);
+        continue;
+      }
       if (/^(https?:|mailto:|tel:)/.test(url)) continue;
       if (url === '' || url === '#') {
         fail(name, `empty ${attr}`);
@@ -128,7 +149,23 @@ function checkSite(season) {
       if (hash && target.endsWith('.html') && !idsOf(target).has(hash)) fail(name, `link to missing anchor ${url}`);
     }
 
+    // Pages that shouldn't turn up in search say so, and name no canonical.
+    if (['/404.html', '/donate/thanks/index.html', '/donate/unavailable/index.html'].includes(`/${relative(out, file)}`)) {
+      if (!/<meta name="robots" content="noindex">/.test(text)) fail(name, 'wants <meta name="robots" content="noindex">');
+      if (/<link rel="canonical"/.test(text)) fail(name, 'is noindex, so wants no canonical');
+    }
+    if (!/<meta name="twitter:card" content="summary_large_image">/.test(text)) fail(name, 'missing twitter:card');
+    const desc = /<meta name="description" content="([^"]*)">/.exec(text)?.[1].replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, '_') || '';
+    if (desc.length > 160) fail(name, `meta description is ${desc.length} characters; keep it to 160`);
+
     if (season === 'off-season') {
+      // Placeholders in data that site.js writes into the page count too.
+      for (const m of text.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)) {
+        JSON.parse(m[1], (key, v) => {
+          if (typeof v === 'string') for (const p of v.match(/\[[^\]<>]{1,200}\]/g) || []) placeholders.push(`/${relative(out, file)}  ${p}`);
+          return v;
+        });
+      }
       const visible = text.replace(/<script[\s\S]*?<\/script>/g, '');
       for (const m of visible.matchAll(/<span class="tbd">(\[[^\]]+\])<\/span>/g)) placeholders.push(`/${relative(out, file)}  ${m[1]}`);
     }
