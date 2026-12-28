@@ -105,6 +105,14 @@ dues goes back through Stripe, and anything else is paid by bank transfer or in 
 and how to claim something bought for camp (`/refunds/#balance`, `#how-to-ask`,
 `/privacy/` "Money").
 
+Approved by Thomas on December 28, 2026: leadership keeps a private
+log about conduct and membership across years, and it isn't in the copy a member can ask for.
+The policy now says that such notes exist, who sees them, how long they stay, and that they are
+left out (`/privacy/` "The member portal", "Who in camp can see what", "How long we keep it",
+"Seeing, correcting and deleting"). It keeps a door open for anybody with a legal right to them:
+Washington's health data law covers any health detail in a note, and if EU law applies to a
+member, opinions about them are their data too, minus what identifies others.
+
 Reworded on 28 December 2026 at Thomas's request: after August 10 a refund takes a good reason
 and is at camp leadership's discretion (all, part or nothing), in place of "exceptional
 circumstances". The examples (illness, injury, family emergency) are a suggestion.
