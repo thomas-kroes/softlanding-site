@@ -21,7 +21,9 @@ function giveForm() {
   // Until checkout is connected, say so before anyone presses Donate. With
   // JavaScript the button opens an email with the gift filled in (site.js
   // swaps the two sentences); without it, the address is right there.
+  // On Stripe's sandbox key, say that no money moves (forms.donateIsTest).
   const notice = !action && html`<p class="give-notice"><span class="give-notice-nojs">Online giving isn’t switched on yet. To give now, write to <a href="${mail('info')}">${site.email.info}</a> and we’ll send you the details.</span><span class="give-notice-js">Online giving isn’t switched on yet. Pressing Donate opens an email to <a href="${mail('info')}">${site.email.info}</a> with your choices filled in.</span></p>`;
+  const testing = action && site.forms.donateIsTest && html`<p class="give-notice"><span>We’re still testing this page. No card is charged and no real gift is made. To give now, write to <a href="${mail('info')}">${site.email.info}</a>.</span></p>`;
   const firstImpact = d.impact.once[String(d.defaults.once)];
   const ladder = (freq) => html`<div class="pills amounts ladder-${freq}">${d.ladders[freq].map((n) => html`<label><input type="radio" name="amount_${freq}" value="${n}"${n === d.defaults[freq] ? raw(' class="dflt" checked') : ''}><span>$${n}</span></label>`)}</div>`;
   const json = JSON.stringify({ impact: d.impact, fee: d.fee, limits: d.limits, email: site.email.info }).replace(/</g, '\\u003c');
@@ -54,7 +56,7 @@ ${ladder('once')}${ladder('monthly')}
 </div>
 <p class="monthly-note">${d.monthlyNote}</p>
 <div class="give-go">
-${notice}
+${notice}${testing}
 <button type="submit" class="btn btn-acc btn-wide" data-give-submit>Donate $${d.defaults.once}</button>
 <p class="give-summary" data-give-summary aria-live="polite">$${d.defaults.once} once.</p>
 </div>

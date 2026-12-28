@@ -142,14 +142,14 @@ February, and whenever Stripe writes about a change.
 | Card fee that "cover the fee" adds | `src/content/donate.json` → `fee` | 2.9% + 30¢ (Stripe's US card rate, Dec 2026). Check stripe.com/pricing |
 | Smallest and largest gift | `donate.json` → `limits` | $1 to $10,000 |
 | Stripe API version | `STRIPE_VERSION` in `src/lib/donate-checkout.js` | `2026-11-18.endive`. Read Stripe's changelog before raising it, then run `npm test` and a sandbox gift |
-| Which Stripe account the key belongs to | Cloudflare → `softlanding-site` → Variables and Secrets → `STRIPE_SECRET_KEY` | **TO FIX:** not set. Preview: a sandbox key; Production: the camp's live account |
+| Which Stripe account the key belongs to | Cloudflare → `softlanding-site` → Variables and Secrets → `STRIPE_SECRET_KEY` | The camp's sandbox, for both Preview and Production, while testing. **TO FIX** at launch: the camp's live account for Production |
 | Link where monthly donors change or stop a gift | `site.json` → `donorPortal` | **TO FIX:** Stripe customer portal not set up yet |
 | "Donation disclosure" on Stripe receipts | Stripe → Settings → Business → Customer emails | Must be off (it claims 501(c)(3) deductibility). **TO FIX:** check once the live account exists |
 | The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | "We are a Burning Man camp." (Dec 28, 2026). Nevada (NRS 82A.200) asks for it wherever we ask for money |
 | Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
 | What this round is for | `donate.json` → `goals`; the same three goals are named in `src/pages/donate.js` (opening, description) and on the home page's donate card | Our own Teahouse gear $4,000 to $5,000, a better shower $3,000 to $5,000, solar and gear upgrades $3,000 to $4,000 (Dec 28, 2026). One fund; camp decides what to buy first. The total adds itself up |
 | Which gifts count toward this round | `donate.json` → `goals.since` (site gifts from that day), `site.json` → `campYear` (the portal's season), `goals.raised` and `updated` (money in neither place, typed by hand) | Site gifts since Dec 28, 2026, plus the portal's 2027 season. **TO FIX:** `raised` is still a placeholder; what had come in before that isn't known here. Set `since` again for a new round |
-| Whether the form takes cards | `site.json` → `forms.donate` | Empty: Donate opens an email, because the live Stripe key isn't set. **TO FIX:** set it back to `/api/donate` once the key is in and a real gift has been tested |
+| Whether the form takes cards | `site.json` → `forms.donate` (empty: Donate opens an email) and `forms.donateIsTest` | On, with Stripe's **sandbox** key in Production while the site is being tested (Thomas, Dec 28, 2026); the page says no card is charged. **TO FIX** before the domain is connected: put the live key in Production, remove `donateIsTest`, make one real gift |
 
 ## Newsletter sign-up (Mailchimp)
 
