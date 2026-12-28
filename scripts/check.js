@@ -5,7 +5,7 @@
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,6 +14,8 @@ process.env.OUT_DIR = out;
 const { build } = await import('./build.js');
 // What pages left out because it isn't written yet (src/lib/tbd.js).
 const { leftOut } = await import('../src/lib/tbd.js');
+const { CARD, shareOrigin } = await import('../src/lib/share.js');
+const { dimensions } = await import('../src/lib/img.js');
 
 const problems = [];
 const placeholders = [];
@@ -70,6 +72,23 @@ function resolve(fromFile, href) {
 
 function idsOf(file) {
   return new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+}
+
+// A shared link shows a picture, a title and a line of text. Each app has its
+// own limits; these are the strictest: WhatsApp drops pictures that are too big
+// (its documentation says 600 KB, people report 300 KB).
+function checkShare(name, text) {
+  const tag = (key) => new RegExp(`<meta (?:property|name)="${key}" content="([^"]+)">`).exec(text)?.[1];
+  for (const key of ['og:title', 'og:description', 'og:image:alt']) if (!tag(key)) fail(name, `missing ${key}`);
+  if (tag('twitter:card') !== 'summary_large_image') fail(name, 'missing twitter:card');
+  if (!tag('og:url')?.startsWith(`${shareOrigin}/`)) fail(name, `og:url isn't on ${shareOrigin}`);
+  else if (!existsSync(resolve(join(out, 'index.html'), tag('og:url').slice(shareOrigin.length)))) fail(name, `og:url is a missing page: ${tag('og:url')}`);
+  const image = tag('og:image') || '';
+  const file = image.startsWith(`${shareOrigin}/`) && join(out, image.slice(shareOrigin.length).split('?')[0]);
+  if (!file || !existsSync(file)) return fail(name, `missing share picture ${image}`);
+  const { width, height } = dimensions(`../share/${basename(file)}`);
+  if (width !== CARD.width || height !== CARD.height) fail(name, `share picture is ${width}×${height}, wants ${CARD.width}×${CARD.height}: npm run cards`);
+  if (statSync(file).size > 300 * 1024) fail(name, 'share picture is over 300 KB, too big for WhatsApp');
 }
 
 function checkSite(season) {
@@ -154,7 +173,7 @@ function checkSite(season) {
       if (!/<meta name="robots" content="noindex">/.test(text)) fail(name, 'wants <meta name="robots" content="noindex">');
       if (/<link rel="canonical"/.test(text)) fail(name, 'is noindex, so wants no canonical');
     }
-    if (!/<meta name="twitter:card" content="summary_large_image">/.test(text)) fail(name, 'missing twitter:card');
+    checkShare(name, text);
     const desc = /<meta name="description" content="([^"]*)">/.exec(text)?.[1].replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, '_') || '';
     if (desc.length > 160) fail(name, `meta description is ${desc.length} characters; keep it to 160`);
 

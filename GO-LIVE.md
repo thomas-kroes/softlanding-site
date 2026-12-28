@@ -49,6 +49,17 @@ sites use the same Stripe account, so do the Stripe account steps there first.
       to the bare domain (a `_redirects` file cannot redirect by host name), and check
       the mail records (MX, SPF, DKIM, DMARC) are untouched, or info@ and care@ stop
       working. `_redirects` already covers all 50 paths of the old site's sitemap.
+- [ ] **Test shared links again on the real domain.** Do this after the domain switch and
+      before announcing the site.
+      1. Once the new site answers on `campsoftlanding.co`, change `shareOrigin` in
+         `src/content/site.json` to `https://campsoftlanding.co` and deploy. Never change it
+         before: link previews would lose their pictures.
+      2. In Signal, WhatsApp, iMessage and X, share the home page, `/donate/`, `/teahouse/`
+         and one Guide page. Each should show its own picture, title and text.
+      3. Share `www.campsoftlanding.co/donate` too: it should end up with the same picture.
+      4. If an app still shows the old Squarespace preview, it has kept a copy. Add `?v=2` to
+         the link to see the new one, and use Facebook's
+         [Sharing Debugger](https://developers.facebook.com/tools/debug/) to clear theirs.
 - [ ] **The member portal needs a camp address.** About 280 links here, including
       "Camper sign-in", point at `softlanding-camp.pages.dev`. Decide the name (for
       example `members.campsoftlanding.co`), set it up, and change the portal address

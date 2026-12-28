@@ -196,7 +196,7 @@ export const pages = [{
     title: 'Camp with us',
     description: 'Join Camp Soft Landing: about 150 people at Burning Man running a 24-hour teahouse and the Palenque Norte talks. How joining works, what we ask, and costs.',
     current: 'join',
-    image: 'tent-silks',
+    card: 'camp-with-us',
     assets,
     body: body()
   })

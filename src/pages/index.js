@@ -236,7 +236,7 @@ export const pages = [{
     description: 'Camp Soft Landing at Burning Man: the Full Circle Teahouse, open 24 hours, and Palenque Norte, a visionary lecture series since 2003. Always free.',
     current: 'home',
     over: true,
-    image: 'tea-pour',
+    card: 'camp',
     assets,
     body: body()
   })

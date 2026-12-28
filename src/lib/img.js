@@ -34,12 +34,6 @@ export function dimensions(file) {
   return size;
 }
 
-export function largestImage(name) {
-  const files = [1600, 800, 400, 200].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
-  if (!files.length) throw new Error(`No image called "${name}" in public/assets/img`);
-  return files[0];
-}
-
 // picture('tea-pour', 'Hands pouring tea', { sizes: '(min-width: 900px) 50vw, 100vw', eager: true })
 export function picture(name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
   const files = [200, 400, 800, 1600].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
