@@ -41,5 +41,5 @@
     "donate": "/api/donate",
     "donateIsTest": true
   },
-  "donorPortal": "[Stripe customer portal link]"
+  "donorPortal": "https://billing.stripe.com/p/login/test_fZudR9eje1tH9Z6cTM2sM00"
 }

@@ -61,6 +61,7 @@ ${notice}${testing}
 <p class="give-summary" data-give-summary aria-live="polite">$${d.defaults.once} once.</p>
 </div>
 ${disclosurePara()}
+${manage()}
 ${action && html`<div class="give-fine">
 <p class="give-lock">${LOCK}<span>${d.checkout}</span></p>
 </div>`}
@@ -77,6 +78,15 @@ ${action && html`<div class="give-fine">
 function disclosurePara() {
   const x = disclosure(legal, donate);
   return html`<p class="give-disclosure">${md(x.notice, 'src/content/legal.json → money.notice')} ${x.name} is a ${x.kind} organization registered in ${x.place}. ${x.purpose} Questions: <a href="${mail('info')}">${site.email.info}</a>. <a href="/legal/">Who we are, on paper</a>.</p>`;
+}
+
+// Where someone who already gives monthly stops: Stripe's own page, whose
+// address is in site.json → donorPortal. Always shown, so nobody has to start a
+// gift to find it.
+function manage() {
+  const portal = site.donorPortal;
+  const text = /^https:\/\//.test(portal) ? donate.manage.replace('{portal}', portal) : donate.manageNoPortal;
+  return html`<p class="give-manage">${md(text, 'src/content/donate.json → manage')}</p>`;
 }
 
 // "$4,000 to $5,000", from whole dollars.
