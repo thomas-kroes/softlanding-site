@@ -54,6 +54,7 @@
         ["Your season", "Your shifts and camp roles; build and strike plans; your shelter and who shares it; how and when you're arriving and leaving, parking and rides; special requests; add-ons such as water", "To plan and run camp"],
         ["Money", "Dues owed and paid, refunds and how they were paid, credits, donations made through the portal, and Stripe's reference for each payment. If you buy something for camp: what it was, who agreed to it, and a photo of the receipt. Never card or bank account numbers, so cover those if your receipt shows them", "To keep camp's accounts and answer questions about payments"],
         ["Your camp history", "Years you camped with us before, from camp's own records, when you link them to your account", "So returning campers don't start from scratch"],
+        ["Leadership's private notes", "What camp leadership writes down about conduct and membership, such as a broken agreement or the reason an application was declined", "To keep camp safe and make fair decisions from one year to the next"],
         ["Camp Wi-Fi, on the playa", "If you use camp's Wi-Fi: a scrambled code for each device, when it was connected, and how much data it used", "To share limited Wi-Fi fairly and keep it working"]
       ]
     },
@@ -87,7 +88,7 @@
         ["Other approved campers", "Your camp name (usually your first name and last initial), playa name, pod, photo if you add one, the camp roles you hold, and the shifts you've signed up for"],
         ["Your pod lead", "Your full name, email and phone, your emergency contact, the dietary and allergy notes in your profile, and your shifts, dues status and strike days, for running the pod and its private playa handbook"],
         ["Leads of other parts of camp", "What they need for their part, such as who is on their shifts or crew and how to reach them"],
-        ["Camp leadership, and the people they appoint to run the portal", "Everything in the portal, including your application, profile, money and special requests. Health and access answers in your application are seen by camp leadership only"],
+        ["Camp leadership, and the people they appoint to run the portal", "Everything in the portal, including your application, profile, money and special requests. Health and access answers in your application, and leadership's private notes, are seen by camp leadership only. If a pod declines an application, that pod's leads also see the reason they gave"],
         ["The Community Care Team", "What you or others tell them when raising a concern. [How the Community Care Team keeps its records, and who can see them]"]
       ]
     },
@@ -162,6 +163,7 @@
         ["Your account, contact details, emergency contact and profile, including dietary and allergy notes", "Carried forward from year to year so you don't have to retype them, until you change them, or ask us to delete them"],
         ["Your camp history: which years you camped, your pod and your roles", "Kept as part of camp's history, unless you ask us to remove it"],
         ["Applications that were declined or withdrawn", "Kept with camp's records, until you ask us to delete them"],
+        ["Leadership's private notes, including why an application was declined", "As long as needed to keep camp safe, even if you delete your account"],
         ["Payment and accounting records", "As long as the law and our accountants require. These can't be deleted on request"],
         ["Decisions to remove someone from camp, or not to take them back", "As long as needed to keep camp safe"],
         ["Emails to {email.info} and {email.care}", "As long as we need them to answer you, and to keep a record of what was asked and agreed"],
@@ -175,9 +177,9 @@
       "type": "list",
       "items": [
         "**See and correct it yourself.** Your contact details, profile, health notes and season answers are all in the [member portal](members), and you can change or clear them there.",
-        "**Ask us.** Write to {email.info} to ask for a copy of what we hold about you, to correct something you can't change yourself, or to delete your information. We'll answer within 45 days.",
+        "**Ask us.** Write to {email.info} to ask for a copy of what we hold about you, to correct something you can't change yourself, or to delete your information. We'll answer within 45 days. The copy leaves out leadership's private notes about conduct and membership, because they often involve other people and what they told us in confidence. If you have a legal right to see them, write to us and we'll go through them with you.",
         "**Take back a choice.** Clear an optional field, such as a health note, at any time, or unsubscribe from the newsletter from any issue.",
-        "**Delete your account.** We'll delete or anonymize your information, except what we must keep: payment and accounting records, decisions about membership that keep camp safe, and anything the law requires us to keep. Without an account you can't apply to camp."
+        "**Delete your account.** We'll delete or anonymize your information, except what we must keep: payment and accounting records, leadership's private notes and decisions about membership that keep camp safe, and anything the law requires us to keep. Without an account you can't apply to camp."
       ]
     },
     { "type": "p", "text": "To protect you, we may check that a request comes from you, usually by replying to the email address on your account. Asking is free." },
