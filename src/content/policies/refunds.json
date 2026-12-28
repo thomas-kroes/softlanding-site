@@ -24,10 +24,10 @@
     { "type": "h2", "text": "Dues", "id": "dues" },
     { "type": "p", "text": "**Until {dues.deadline}, you can have a full refund of your dues, just by asking.** You don't need to give a reason." },
     { "type": "p", "text": "After {dues.deadline}, we only give refunds in exceptional circumstances. Camp leadership decides each case. By then camp has spent much of the money on getting ready for the burn, and has planned shifts around you." },
-    { "type": "p", "text": "[What camp does about the payment processing fee when it refunds dues: Stripe doesn't return its fee to camp]" },
+    { "type": "p", "text": "Full means everything you paid in dues. Stripe keeps its processing fee when a payment is refunded, and camp covers that, not you." },
     { "type": "p", "text": "[Whether add-ons such as water service are refunded on the same terms as dues]" },
     { "type": "h3", "text": "If your shifts change after you've paid" },
-    { "type": "p", "text": "Dues depend on how many shifts you take, so changing your shifts can change what you owe. [What happens to your dues if you add or drop a shift after paying] If the member portal shows that camp owes you money, you can ask for it back there, with **Request refund**, or by writing to {email.info}." },
+    { "type": "p", "text": "Dues depend on how many shifts you take, so changing your shifts after you've paid can change what you owe. The member portal works out the difference. If you drop a shift and your dues go up, you pay the difference there. If you add a shift and your dues go down, the portal shows what camp owes you, and you can ask for it back there, with **Request refund**, or by writing to {email.info}." },
     { "type": "p", "text": "What staying for strike earns back is set each year: see [Strike and your dues](/guide/dues/#strike)." },
 
     { "type": "h2", "text": "If your application isn't approved", "id": "not-approved" },
@@ -38,7 +38,7 @@
       "type": "list",
       "items": [
         "**You can't come.** Ask for a refund. Until {dues.deadline} it's in full; after that, tell us what has happened, and camp leadership will consider it as an exceptional circumstance.",
-        "**Camp ends your membership.** [Whether camp refunds dues when it removes someone from camp, and how much]",
+        "**Camp ends your membership.** Until {dues.deadline}, you get the same full refund as anyone else. After that, camp leadership decides, case by case.",
         "**The burn, or camp's place in it, is cancelled.** [What happens to dues if Burning Man or camp's participation is cancelled]"
       ]
     },
@@ -63,7 +63,7 @@
     { "type": "h2", "text": "Donations", "id": "donations" },
     { "type": "p", "text": "Donations, including an optional donation added to your dues, are gifts to camp, and generally aren't refundable." },
     { "type": "p", "text": "If something went wrong, such as the wrong amount or a gift made twice, write to {email.info} within [N days] of the gift, and we'll refund the mistake." },
-    { "type": "p", "text": "**Monthly gifts can be stopped at any time.** [How to stop a monthly gift: a link in Stripe's emails, or writing to camp] Stopping it ends future gifts; gifts already made aren't refunded." },
+    { "type": "p", "text": "**Monthly gifts can be stopped at any time.** Write to {email.info} and we'll stop it for you. Stopping ends future gifts; gifts already made aren't refunded." },
     { "type": "p", "text": "Gifts and dues to camp aren't deductible as charitable contributions: see [Legal information](/legal/#money)." },
 
     { "type": "h2", "text": "Disputes and chargebacks", "id": "disputes" },
