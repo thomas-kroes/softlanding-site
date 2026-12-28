@@ -14,7 +14,7 @@
         ["How much", "{dues.min} to {dues.max}, depending on how many shifts you take: [see the tiers](#how-much)"],
         ["Due by", "{dues.deadline}, for shifts and dues together"],
         ["Refunds", "In full, if you ask, until {dues.deadline}"],
-        ["Where to pay", "In the member app, after you choose your shifts"],
+        ["Where to pay", "In the member portal, after you choose your shifts"],
         ["Who pays", "Everyone pays for themselves"],
         ["Kids", "Under 10 free, 10 to 15 a flat $50: [see kids](#kids)"],
         ["Money tight?", "Email [{email.info}](mail:info) to ask about reduced dues"]
@@ -37,7 +37,7 @@
     { "type": "dues" },
     {
       "type": "p",
-      "text": "Count your shifts and find your row. Some shifts earn a premium and count for more, and build week can earn shift credit too. The member app adds up your total for you. [Shifts](/guide/shifts/#how-many) explains what counts."
+      "text": "Count your shifts and find your row. Some shifts earn a premium and count for more, and build week can earn shift credit too. The member portal adds up your total for you. [Shifts](/guide/shifts/#how-many) explains what counts."
     },
     {
       "type": "p",
@@ -52,7 +52,7 @@
       "type": "steps",
       "items": [
         "Choose your shifts on the [shift schedule](members:schedule).",
-        "Open the [member app](members). It shows your shift total and the dues that go with it.",
+        "Open the [member portal](members). It shows your shift total and the dues that go with it.",
         "Pay there, by {dues.deadline}."
       ]
     },
@@ -141,14 +141,14 @@
     },
     {
       "type": "yearly",
-      "text": "What staying for strike earns you is in the member app when you sign up for strike. In 2026, staying for strike through Tuesday afternoon earned $100 back on your dues, paid in cash."
+      "text": "What staying for strike earns you is in the member portal when you sign up for strike. In 2026, staying for strike through Tuesday afternoon earned $100 back on your dues."
     },
     { "type": "h2", "text": "Questions", "id": "questions" },
     {
       "type": "faq",
       "items": [
         ["Can my partner and I pay together?", "No. Everyone pays their own dues, one payment per person."],
-        ["What if I add or drop a shift after I've paid?", "The member app works out the difference. If you drop a shift and your dues go up, you pay the difference there. If you add a shift and your dues go down, the app shows what camp owes you. Keep it for next year's dues, or ask for it back. See the [refund policy](/refunds/#balance)."],
+        ["What if I add or drop a shift after I've paid?", "The member portal works out the difference. If you drop a shift and your dues go up, you pay the difference there. If you add a shift and your dues go down, the app shows what camp owes you. Keep it for next year's dues, or ask for it back. See the [refund policy](/refunds/#balance)."],
         ["Does gear sort lower my dues?", "No. Gear sort doesn't count as a shift or lower your dues, though camp covers your lodging and food while you're there. See [Build and strike](/guide/build-and-strike/#gear-sort)."],
         ["Who can help me with paying?", "Start with your pod lead. Your pod is the small group you camp with, and its lead helps the pod keep on track with shifts and dues. Or write to [{email.info}](mail:info)."]
       ]

@@ -13,7 +13,7 @@
       "rows": [
         ["Assault, misconduct, consent, harm or safety", "Straight to the Community Care Team, at [{email.care}](mail:care)"],
         ["Anything else", "Your sponsor, then your pod lead, then camp leadership"],
-        ["On the playa", "Find camp leadership ({campLeads}). They'll point you in the right direction."],
+        ["On the playa", "Find camp leadership. They'll point you in the right direction."],
         ["Every year", "A consent discussion with your pod before the burn"]
       ]
     },
@@ -144,7 +144,7 @@
     },
     {
       "type": "p",
-      "text": "On the playa, find camp leadership ({campLeads}). They'll point you in the right direction. [Whether the team reads email during the burn]"
+      "text": "On the playa, find camp leadership. They'll point you in the right direction. Nobody reads camp email from the start of build until after strike."
     },
     {
       "type": "action",
@@ -159,7 +159,7 @@
     },
     {
       "type": "p",
-      "text": "On the playa, talk to camp leadership ({campLeads}). They'll point you in the right direction. We stand behind you."
+      "text": "On the playa, talk to camp leadership. They'll point you in the right direction. We stand behind you."
     },
     {
       "type": "note",
@@ -191,7 +191,7 @@
     { "type": "h2", "text": "If someone breaks the agreements", "id": "accountability" },
     {
       "type": "p",
-      "text": "Where it fits, we aim for a teachable moment. Camp leads sit down with each person involved, separately. If it goes further, they take what happened to the camp lead who decides on removal from camp. [Which camp lead decides on removal]"
+      "text": "Where it fits, we aim for a teachable moment. Camp leads sit down with each person involved, separately. If it goes further, camp leadership decides whether someone has to leave camp."
     },
     {
       "type": "p",
@@ -230,7 +230,7 @@
         ["Do these agreements apply to visitors?", "The ban on recording glasses covers guests as well as campers, and the Teahouse has its own house agreements, on the sign at the door: see [the Teahouse](/teahouse/). [Whether camp's other agreements apply to guests]"],
         ["What if something happens with law enforcement?", "Law enforcement is always driving around the playa, undercover officers included, and federal law is strictly enforced. Camp has hosted public talks on controversial topics for many years, so assume we're on their radar, and be mindful of strangers in camp. If anything happens, tell camp leadership as soon as you can, so we can stand behind you and support you."],
         ["Where can I find emotional support on the playa?", "Burning Man's Green Dot Rangers and its medical teams can help anyone who's struggling. Peer-support services such as Zendo and haven aren't there every year: neither was on the playa in 2026."],
-        ["Can I raise a concern without giving my name?", "[An anonymous or low-barrier way to raise a concern]"],
+        ["Can I raise a concern without giving my name?", "There's no anonymous form. You can write to {email.care}, talk to camp leadership at camp, or ask your pod lead."],
         ["Can I suggest how camp does this better?", "Yes, please! Every year we rebuild camp: its structures, its systems and its culture. Send your ideas on consent, safety and community care to [{email.care}](mail:care)."]
       ]
     }

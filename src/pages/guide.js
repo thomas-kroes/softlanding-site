@@ -38,7 +38,6 @@ if (duesByAmount.every((a) => /\d/.test(a))) duesByAmount.sort((a, b) => Number(
 
 const TOKENS = {
   campYear: site.campYear,
-  campLeads: site.campLeads,
   programYear: site.programYear,
   address: site.address,
   'dues.deadline': site.dues.deadline,
@@ -51,7 +50,7 @@ const TOKENS = {
 };
 
 // A link target in the JSON → an href. "members" and "members:<screen>" go to
-// the member app; "mail:<key>" to a role address in site.json.
+// the member portal; "mail:<key>" to a role address in site.json.
 function href(target, where) {
   if (target === 'members') return membersUrl;
   if (target.startsWith('members:')) {

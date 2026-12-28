@@ -11,20 +11,20 @@
     {
       "type": "facts",
       "rows": [
-        ["Drinking water", "Bring your own: 1 gallon per person per day"],
+        ["Your water", "Bring your own: about 1.5 gallons per person per day"],
         ["Camp's water", "For the Teahouse"],
         ["Your grey water", "Yours to carry home. Not a drop on the ground"],
         ["Water service", "Some years only. Sign up in advance"]
       ]
     },
     { "type": "h2", "text": "Bringing your own water", "id": "your-water" },
-    { "type": "p", "text": "Bring your own drinking water: **1 gallon per person per day**. Camp provides no drinking water, and there's none in the Love Kitchen." },
-    { "type": "p", "text": "You'll need more than that, because the camp shower and the kitchen's dish station run on water campers bring. [How much water to bring for washing, cooking and showers, on top of drinking water]" },
+    { "type": "p", "text": "Bring your own water: **about 1.5 gallons per person per day**. That's Burning Man's own figure, and it covers drinking, cooking and washing. Camp provides no drinking water, and there's none in the Love Kitchen." },
+    { "type": "p", "text": "The camp shower and the kitchen's dish station run on water campers bring, so bring a little extra if you plan to use them." },
     { "type": "p", "text": "Camp's own water, and its grey-water containers, are for the Teahouse. Your dues pay for the tea, water and fuel that camp's gifts run on, not for your own water." },
     { "type": "p", "text": "Bring water bottles and resealable jugs, and keep the empties: you'll carry your grey water home in them. Single-use \"suitcase\" containers, and gallon jugs with a pop top instead of a screw cap, don't reseal well." },
     { "type": "h2", "text": "The water and grey-water service", "id": "service" },
     { "type": "p", "text": "In some years camp offers two small paid services: water you pick up in the Teahouse, in your own containers, and grey-water disposal. Both are limited, so you sign up in advance." },
-    { "type": "yearly", "text": "Whether the services run, and their prices, limits and deadlines, change from year to year. The [member app](members) shows them when you sign up." },
+    { "type": "yearly", "text": "Whether the services run, and their prices, limits and deadlines, change from year to year. The [member portal](members) shows them when you sign up." },
     { "type": "h3", "text": "Water service" },
     {
       "type": "list",
@@ -46,7 +46,7 @@
         "Never accepted: black water (anything from a toilet), or grey water mixed with it. It would hurt camp's chances of getting the service again next year."
       ]
     },
-    { "type": "p", "text": "[Where in camp to drop off grey water]" },
+    { "type": "p", "text": "Drop-off is most likely at the Teahouse. We'll confirm it at camp." },
     { "type": "note", "tone": "info", "text": "Disposal takes only some of your grey water, and only in the years it runs. Plan to carry the rest home yourself." },
     { "type": "p", "text": "Questions about the services: [Water and grey-water service address]" },
     { "type": "h2", "text": "Your own grey water", "id": "grey-water" },
@@ -86,7 +86,7 @@
         ["Can I pour a little light grey water on the ground?", "No. Not a single drop may touch the playa, filtered or not."],
         ["Do my dues cover my water?", "No. Dues pay for the water camp uses to run the Teahouse and its other gifts. Your drinking water, and getting rid of your grey water, are up to you."],
         ["Is the Love Kitchen's water jug drinking water?", "No. It's for cleaning only, and campers fill it. See [The Love Kitchen](/guide/love-kitchen/#drinking-water)."],
-        ["What if I pay for the service and can't use it?", "[Refunds for the water or grey-water service if you arrive late or don't use it]"]
+        ["What if I pay for the service and can't use it?", "No. An order you don't use isn't refunded."]
       ]
     }
   ],

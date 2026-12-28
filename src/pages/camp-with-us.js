@@ -56,9 +56,9 @@ const STEPS = [
 // Short answers here; the Guide has the whole story.
 const FAQ = [
   ['Can I bring my kids?', html`Yes, but tell us before you make plans: <a href="${mail('info')}">${site.email.info}</a>. Under 10 camp free; 10 to 15 pay a flat $50, and from 12 they take one shift. From 16, it's full dues and shifts. <a href="/guide/dues/#kids">Kids, dues and shifts</a>`],
-  ['Can I bring an RV?', html`Tell camp about it in the member app by the space deadline. Camp plans its layout from those requests, so an RV nobody registered may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
-  ['I have medical or access needs', html`Tell camp in the member app, in confidence: the questions are optional, and only camp leadership sees the answers. <a href="/guide/health-and-access/">Health, safety and access needs</a> has more.`],
-  ["I'm arriving late or leaving early", html`Put your dates in the member app. Arriving after 10pm? Rest in the Teahouse and check in in the morning. Leaving before strike? Tell camp when you check in, before you set up, so we can make sure you can drive out. Everyone helps take camp down on the Sunday, so plan to be there for that if you can. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]
+  ['Can I bring an RV?', html`Tell camp about it in the member portal by the space deadline. Camp plans its layout from those requests, so an RV nobody registered may not fit. <a href="/guide/your-space/">Your space: tents, RVs and shade</a> explains how.`],
+  ['I have medical or access needs', html`Tell camp in the member portal, in confidence: the questions are optional, and only camp leadership sees the answers. <a href="/guide/health-and-access/">Health, safety and access needs</a> has more.`],
+  ["I'm arriving late or leaving early", html`Put your dates in the member portal. Arriving after 10pm? Rest in the Teahouse and check in in the morning. Leaving before strike? Tell camp when you check in, before you set up, so we can make sure you can drive out. Everyone helps take camp down on the Sunday, so plan to be there for that if you can. <a href="/guide/arriving/">Arriving and leaving</a> covers both.`]
 ];
 
 function body() {

@@ -1,7 +1,7 @@
 {
   "title": "Guide",
   "heading": "How camp works, from hello to strike.",
-  "lede": "How camp works and what to do when, from your first question to strike (taking camp down). Read about it here. Apply, choose shifts and pay dues in the member app.",
+  "lede": "How camp works and what to do when, from your first question to strike (taking camp down). Read about it here. Apply, choose shifts and pay dues in the member portal.",
   "checked": "December 2026",
   "now": {
     "off-season": {
@@ -9,11 +9,11 @@
       "pages": ["joining", "the-camp-year", "dues"]
     },
     "applications-open": {
-      "text": "Applications for {campYear} are open until {applications.closes}. Apply in the member app. New campers need a sponsor: someone already in camp who has agreed to sponsor them. Choose your shifts and pay your dues by {dues.deadline}.",
+      "text": "Applications for {campYear} are open until {applications.closes}. Apply in the member portal. New campers need a sponsor: someone already in camp who has agreed to sponsor them. Choose your shifts and pay your dues by {dues.deadline}.",
       "pages": ["joining", "shifts", "dues"]
     },
     "burn-is-near": {
-      "text": "The burn is close! Check your shifts and arrival dates in the member app, come to your pod's orientation, and start packing.",
+      "text": "The burn is close! Check your shifts and arrival dates in the member portal, come to your pod's orientation, and start packing.",
       "pages": ["orientation", "what-to-bring", "arriving"]
     }
   },
@@ -148,7 +148,7 @@
       "garbage": ["trash"],
       "rubbish": ["trash"],
       "electricity": ["power"],
-      "sap": ["stewards"],
+      "sap": ["early access"],
       "email": ["write"],
       "contact": ["ask"],
       "volunteer": ["shift"],

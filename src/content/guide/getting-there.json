@@ -4,14 +4,13 @@
   "nav": "Getting there",
   "hint": "Driving, ride shares, bus and gear truck",
   "summary": "Getting yourself and your gear to Black Rock City and home again: driving in, sharing a ride, the Burner Express bus and the Bay Area gear truck.",
-  "lede": "Black Rock City is the temporary city Burning Man builds each year on the playa, a dry lakebed near Gerlach, Nevada. Getting there is up to you, and camp doesn't pay for anyone's travel. This page covers getting in, getting your gear there and getting home.",
+  "lede": "Black Rock City is the temporary city Burning Man builds each year on the playa, a dry lakebed near Gerlach, Nevada. Getting there is up to you. This page covers getting in, getting your gear there and getting home.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Travel costs", "Yours. Camp doesn't pay for travel, build crew included"],
         ["Gates open", "12:01am on the Sunday the event begins"],
         ["Arriving early", "Only with an early access pass (SAP). Build crew get one through camp"],
         ["Your first shift", "At least 24 hours after you arrive"],
@@ -31,9 +30,9 @@
         "Don't sign up for the same shift as the people in your car."
       ]
     },
-    { "type": "p", "text": "You choose shifts in the [member app](members:schedule). More in [Shifts](/guide/shifts/)." },
+    { "type": "p", "text": "You choose shifts in the [member portal](members:schedule). More in [Shifts](/guide/shifts/)." },
     { "type": "h2", "text": "Sharing a ride", "id": "rides" },
-    { "type": "p", "text": "If you need a ride, find a ride buddy on Burning Man's [rideshare board](https://spark.burningman.org/category/carpooling/). If you're riding with another camper, say so in the arrival step of the member app." },
+    { "type": "p", "text": "If you need a ride, find a ride buddy on Burning Man's [rideshare board](https://spark.burningman.org/category/carpooling/). If you're riding with another camper, say so in the arrival step of the member portal." },
     { "type": "p", "text": "Sharing a car can help with water, too: in 2026, carpoolers got priority for camp's water service. See [Water and grey water](/guide/water/#service)." },
     { "type": "h2", "text": "Without a car", "id": "without-a-car" },
     { "type": "p", "text": "Burning Man also runs ways to get to Black Rock City without a car, including the Burner Express bus. Details and tickets are on [burningman.org](https://burningman.org/)." },
@@ -43,8 +42,8 @@
     { "type": "p", "text": "Some years, camp rents a truck to carry the Teahouse gear from Oakland and San Francisco to the burn and back, and Bay Area campers can put their own gear on it too. The more gear goes on, the bigger the truck we can get, and the less it costs per cubic foot." },
     { "type": "p", "text": "In 2024 and 2025, the truck was announced in the newsletter in July or August. [Whether the truck runs this year, and if so how to book space, the price, and when and where to drop off and pick up]. Questions go to [Gear truck address]." },
     { "type": "h2", "text": "Telling camp how you'll travel", "id": "tell-camp" },
-    { "type": "p", "text": "When you set up your season in the member app, the arrival step asks how you're traveling (car, RV, Burner Express, flying, or riding with another camper), whether a car or tow car will stay in camp, and when you'll arrive and leave. The app checks those dates against your shifts and your build and strike sign-ups." },
-    { "type": "action", "text": "Set up your arrival in the member app", "href": "members" },
+    { "type": "p", "text": "When you set up your season in the member portal, the arrival step asks how you're traveling (car, RV, Burner Express, flying, or riding with another camper), whether a car or tow car will stay in camp, and when you'll arrive and leave. The app checks those dates against your shifts and your build and strike sign-ups." },
+    { "type": "action", "text": "Set up your arrival in the member portal", "href": "members" },
     { "type": "h2", "text": "Getting home", "id": "getting-home" },
     { "type": "p", "text": "Everyone helps take camp down on the Sunday, the day of the Temple Burn. After that, shifts for strike (taking camp down) are voluntary, and we're very grateful to everyone who stays to help. Plan your trip home around the Sunday and any strike shifts you sign up for. See [Leaving](/guide/arriving/#leaving)." },
     { "type": "p", "text": "If you need to leave before strike starts, tell us when you check in, before you set up, so we can make sure you can get your car out." },
@@ -54,9 +53,8 @@
     {
       "type": "faq",
       "items": [
-        ["Does camp pay for my travel?", "No, not for anyone, build crew included."],
         ["Can I arrive before the gates open?", "Only with an early access pass (SAP). Build crew get one through camp. See [Arriving early](/guide/arriving/#early)."],
-        ["Do I need to tell camp when I'm arriving?", "Yes. Add your arrival and departure in the member app's arrival step, so we know when to expect you and the app can check them against your shifts."]
+        ["Do I need to tell camp when I'm arriving?", "Yes. Add your arrival and departure in the member portal's arrival step, so we know when to expect you and the app can check them against your shifts."]
       ]
     }
   ],

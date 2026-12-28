@@ -1,7 +1,7 @@
 # What changes every year
 
 This file lists every camp fact that changes from one year to the next, or still needs fixing:
-- where the fact lives on this site, in the Guide or in the member app
+- where the fact lives on this site, in the Guide or in the member portal
 - its current value
 - what is still missing
 
@@ -16,7 +16,7 @@ file is named after its address (`/guide/dues/`). Year-specific details on Guide
 Placeholders in the site copy, such as `[DATE]`, are listed separately by `npm run placeholders`.
 
 Sources: the 2023–2025 camper guides, the 2024–2026 newsletters, the 2026 shift, dues and
-reimbursement policy, and the member app. All of these were checked in December 2026.
+reimbursement policy, and the member portal. All of these were checked in December 2026.
 
 ## Settled policy
 
@@ -24,15 +24,15 @@ Leadership decides these. They don't change unless leadership changes them.
 
 | Policy | Current rule | Decided | Shows in |
 |---|---|---|---|
-| Dues tiers | 1 shift $450, 2 shifts $250, 3 or more shifts $150 | Dec 2026, "for now" | `src/content/site.json` → `dues.tiers`; Guide: Dues; member app: Season settings → fee tiers |
-| Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member app: Season settings → deadlines |
+| Dues tiers | 1 shift $450, 2 shifts $250, 3 or more shifts $150 | Dec 2026, "for now" | `src/content/site.json` → `dues.tiers`; Guide: Dues; member portal: Season settings → fee tiers |
+| Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member portal: Season settings → deadlines |
 | Refunds | Full refund on request until **August 10**, the same day as the deadline. After it, only with a good reason, at camp leadership's discretion: all, part or nothing. Money camp owes a camper has no deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
-| Refund details | Add-ons: the same terms as dues, until camp has ordered the item. Burn, or camp's place in it, cancelled: camp shares what it hasn't spent fairly between everyone who paid, also before August 10. Paid once approved, usually within two weeks. Donation mistakes: reported within 60 days | Dec 28, 2026 | `/refunds/`; member app: refund batch date |
-| Money camp owes a camper | Camp suggests keeping it for next year's dues; the camper can ask for it back at any time. A full refund of dues goes back through Stripe; anything else by bank transfer, or cash at camp. No Zelle | Dec 28, 2026 | `/refunds/#balance`, `#how-to-ask`; member app: My Burn |
+| Refund details | Add-ons: the same terms as dues, until camp has ordered the item. Burn, or camp's place in it, cancelled: camp shares what it hasn't spent fairly between everyone who paid, also before August 10. Paid once approved, usually within two weeks. Donation mistakes: reported within 60 days | Dec 28, 2026 | `/refunds/`; member portal: refund batch date |
+| Money camp owes a camper | Camp suggests keeping it for next year's dues; the camper can ask for it back at any time. A full refund of dues goes back through Stripe; anything else by bank transfer, or cash at camp. No Zelle | Dec 28, 2026 | `/refunds/#balance`, `#how-to-ask`; member portal: My Burn |
 | Things bought for camp | Somebody with a camp role (area lead, pod lead, leadership) approves it before buying, and the camper names them; one person in leadership approves the receipt afterwards, never their own. Receipts can be added all year | Dec 28, 2026 | `/refunds/#balance`; Guide: How camp runs, Build and strike |
-| Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
-| Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below). Signing up takes nothing off dues: people earn it once leadership confirms they were there | Dec 28, 2026 | Guide: Build and strike, Dues, The camp year; `/refunds/#dues`; `/camp-with-us/`; home page; member app |
-| Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. Without one, the best way is to meet camp this year and join next year. Somebody who can't wait applies in the member app without a sponsor, is shown camp's private welcome chat there, and needs a sponsor before camp says yes. Never publish the chat's link | Dec 28, 2026 | Guide: Joining, Pods; `/camp-with-us/`; member app: application |
+| Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member portal: shift weights |
+| Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below). Signing up takes nothing off dues: people earn it once leadership confirms they were there | Dec 28, 2026 | Guide: Build and strike, Dues, The camp year; `/refunds/#dues`; `/camp-with-us/`; home page; member portal |
+| Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. Without one, the best way is to meet camp this year and join next year. Somebody who can't wait applies in the member portal without a sponsor, is shown camp's private welcome chat there, and needs a sponsor before camp says yes. Never publish the chat's link | Dec 28, 2026 | Guide: Joining, Pods; `/camp-with-us/`; member portal: application |
 | Arrival check-in | The Camp Mayor on shift checks arrivals in and places them | Dec 2026 | Guide: Arriving and leaving, Camp jobs |
 | Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
 | Raising a concern | Any assault or misconduct (sexual or otherwise), and anything about consent, harm or safety, goes straight to the Community Care Team (care@campsoftlanding.co). Everything else: sponsor, then pod lead, then camp leadership. On the playa, camp leadership points people to the team | Dec 2026 | Guide: Community care, Contacts, Health and access, New to Burning Man |
@@ -42,7 +42,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Toilets | Camp has none of its own; Burning Man's porta-potties are always close. Emergency toilets for storms | Dec 2026 | Guide: Shared spaces → Toilets, Health and access → Severe weather |
 | Strike days | The Palenque Norte tent comes down on the Saturday, the Teahouse on the Sunday | Dec 2026 | Guide: Build and strike, Arriving and leaving, Serving tea, Palenque Norte crew |
 | Teahouse days | Open 24/7, Sunday to Sunday | Dec 2026 | Home page; `/teahouse/`; Guide: What Soft Landing is, Serving tea, The camp year |
-| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up. Water is picked up in the Teahouse, not brought to your spot (Dec 28, 2026) | Dec 2026 | Guide: Water; member app: Season settings → services |
+| Water and grey-water service | Offered or not each year; price, limits and deadlines vary. Shown in the member sign-up. Water is picked up in the Teahouse, not brought to your spot (Dec 28, 2026) | Dec 2026 | Guide: Water; member portal: Season settings → services |
 | Deadlines | Published in **February** for the whole year | Dec 2026 | Guide: The camp year; this file |
 | Applications open | **February**, every year | Dec 2026 | `site.json` → `applications.opens`; season bar; `/camp-with-us/`; Guide: Joining, The camp year |
 
@@ -72,9 +72,29 @@ replace the placeholder with `{email.tickets}`.
 
 ## Camp leadership
 
-`site.json` → `campLeads`: **Roo, Dr. Bunkin and Junction**. The Guide names them as the way to
-reach the Community Care Team on the playa (Community care, Contacts, Health and access).
-Update it whenever leadership changes. Spelling confirmed by leadership, December 2026.
+The public site names no camp lead and no Community Care Team member (Thomas, December 28,
+2026). From the public site, people reach camp by applying or by email. At camp, the Guide sends
+people to "camp leadership", through their pod lead or the Camp Mayor on shift.
+
+## Settled on December 28, 2026 (Thomas; leadership can overrule)
+
+- **One application, no Intent to Camp.** New and returning campers apply the same way, from
+  February. A returning camper is anyone who has camped with us at least once.
+- **Not on the website at all:** the Statement of Intent, Stewards Sale places, spare tickets,
+  the town where gear is stored, how camp pays money back at camp, the camp debit card, WiFi
+  details, the cost of a season's tea, the budget, rugs, the tea menu.
+- **Build week 2027:** Monday, August 23 to Saturday, August 28. A build day is confirmed once
+  leadership approves an early pass. Camp pays nobody's travel, and the Guide doesn't raise it.
+- **Water:** about 1.5 gallons per person per day, Burning Man's own figure
+  (burningman.org, water page). An unused water or grey-water order is not refunded.
+- **Palenque Norte began in 2003.** 2002 was the founders' first burn.
+- **Camp life:** no quiet hours; the shower is always open; the Teahouse is not a place to sleep
+  (a nap, a late arrival, an early departure or one stranded night is fine); bring your own
+  cooler; small solar panels and battery packs are fine; propane is a special request; first aid
+  kit and radio are in the Teahouse; nobody reads camp email from build until after strike.
+- **Watermelons:** said once, with the reason, in What to bring.
+- **Names:** "member portal", never "member app". Links that leave the site open in a new tab.
+- **Still open:** everything in the leadership questions document, parts A to G.
 
 Retire these wherever they still appear:
 - campsoftlanding@gmail.com
@@ -89,32 +109,30 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 
 | When | What | Where to set it | 2026 |
 |---|---|---|---|
-| Feb | Publish the year's deadlines (everything below) | Guide: The camp year; member app: Season settings | Not published as a set. **TO FIX** for 2027 |
+| Feb | Publish the year's deadlines (everything below) | Guide: The camp year; member portal: Season settings | Not published as a set. **TO FIX** for 2027 |
 | Feb | First newsletter | Guide: Staying in touch | Feb 23 |
-| Feb | Stewards Sale ticket requests through camp | Guide: Tickets | Requests by Feb 26 |
 | Spring | Burning Man's main ticket sale | Guide: Tickets | Not in any 2026 source. **TO FIX** |
-| Feb | New-camper applications open (February every year) and close | `site.json` → `applications`; member app | Opens in February, the same every year. No close date was ever given. **TO FIX** |
-| Mar | Intent to Camp due (returning campers) | Guide: Joining, The camp year; member app | Mar 15 |
+| Feb | New-camper applications open (February every year) and close | `site.json` → `applications`; member portal | Opens in February, the same every year. No close date was ever given. **TO FIX** |
 | Spring | Gear sort: date and place | Guide: Build and strike | Apr 18. Place not published. **TO FIX**: will 2027 have one? |
-| Jun | Placement: camp's address in Black Rock City. Fill it in then, after placement; until then `address` is `TBD` and the site says "Address TBD" | `site.json` → `address`; member app: Emergency & info | 6:30 & F |
-| Jun | Shift sign-up and dues open | Guide: Shifts, Dues; member app | Jun 14 |
-| Jun–Jul | Space requests: RVs, trailers, extra space, shade | Guide: Your space; member app: setup steps 6–8 | Jul 17 (moved from Jul 3) |
+| Jun | Placement: camp's address in Black Rock City. Fill it in then, after placement; until then `address` is `TBD` and the site says "Address TBD" | `site.json` → `address`; member portal: Emergency & info | 6:30 & F |
+| Jun | Shift sign-up and dues open | Guide: Shifts, Dues; member portal | Jun 14 |
+| Jun–Jul | Space requests: RVs, trailers, extra space, shade | Guide: Your space; member portal: setup steps 6–8 | Jul 17 (moved from Jul 3) |
 | Jun–Jul | Pod layouts from pod leads, draft and final | Guide: Pods | Jul 3 and Jul 17 (moved from Jun 15 and Jul 15) |
-| Aug | Water and grey-water service: offered? price, limit, deadlines | Member app: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21; the last payment email said Aug 23). Same prices, limits and first dates in 2025. Camp rented one 250-gallon grey-water tank each year, ordered by mid-July |
+| Aug | Water and grey-water service: offered? price, limit, deadlines | Member portal: Season settings → services | Water $2.50/gal, up to 10; grey water $5/gal, up to 5; waitlist Aug 1, pay Aug 8 (the slides said Aug 17 and 21; the last payment email said Aug 23). Same prices, limits and first dates in 2025. Camp rented one 250-gallon grey-water tank each year, ordered by mid-July |
 | Aug 10 | Shifts and dues deadline; refunds close | `site.json` → `dues.deadline` | Aug 11 (deadline), Aug 10 (refunds) |
 | Aug | Pod orientation and consent meetings | Guide: Orientation | Weeks of Aug 10 and Aug 17, Tue or Thu, 6–8pm Pacific |
 | Aug | Arrival instructions | Guide: Arriving and leaving | Aug 22 |
-| Aug | Build week | Guide: Build and strike; member app | Aug 24–29 |
+| Aug | Build week. **2027: Mon Aug 23 to Sat Aug 28** | Guide: Build and strike; member portal | Aug 24–29 |
 | Aug–Sep | The burn: gates open Sunday, ends Labor Day Monday | `site.json` → `burn` (shown on `/camp-with-us/`); Guide: The camp year | Aug 30–Sep 7. **2027: August 29 to September 6**, from burningman.org/event, read Dec 27, 2026 |
-| Burn week | Pod lead meeting, all-camp meeting, trainings, talent show, dance party | Guide: Orientation; member app: on-playa calendar | Mon Aug 31: pod leads 11:30, all-camp noon, trainings 1–2pm |
-| Sep | Strike: days, hours, what it earns | Guide: Build and strike; member app | Sep 6–8; $100 back for staying through Tuesday. Whether all-camp strike ended Sunday or ran into Monday was unclear |
+| Burn week | Pod lead meeting, all-camp meeting, trainings, talent show, dance party | Guide: Orientation; member portal: on-playa calendar | Mon Aug 31: pod leads 11:30, all-camp noon, trainings 1–2pm |
+| Sep | Strike: days, hours, what it earns | Guide: Build and strike; member portal | Sep 6–8; $100 back for staying through Tuesday. Whether all-camp strike ended Sunday or ran into Monday was unclear |
 | After | Debrief survey, refund payouts | Guide: Dues | Survey existed; no date |
 | Each issue | Add the newsletter to the archive at `/guide/dispatches/` | `src/content/dispatches/<year>-<slug>.json` (see the README) | 8 issues |
 | Feb | Check every outside link: `npm run links`. Fix or remove broken ones, update moved ones, open the "check" ones in a browser | Wherever the report says | Dec 2026: 44 links, none broken |
-| Feb | Check the policies (`/privacy/`, `/terms/`, `/refunds/`, `/health-data/`) against what the member app and the site do now: providers, cookies, retention, who sees what. Raise `version` and `effective` for any change | `src/content/policies/`; `POLICY-REVIEW.md` | Written Dec 2026. Reviewed in detail Dec 28, 2026, in place of an attorney review (`POLICY-REVIEW.md`, section 0). **TO FIX:** the decisions and facts listed there |
+| Feb | Check the policies (`/privacy/`, `/terms/`, `/refunds/`, `/health-data/`) against what the member portal and the site do now: providers, cookies, retention, who sees what. Raise `version` and `effective` for any change | `src/content/policies/`; `POLICY-REVIEW.md` | Written Dec 2026. Reviewed in detail Dec 28, 2026, in place of an attorney review (`POLICY-REVIEW.md`, section 0). **TO FIX:** the decisions and facts listed there |
 | Feb | Update every detail the Guide gives "in 2026": search the Guide for "2026" | Guide pages | Strike refund, kitchen strike, compost camp, Supper Club, shower training, storm updates, internet, peer support |
 
-## Set each year in the member app
+## Set each year in the member portal
 
 | Setting | Where | 2026 / 2027 draft |
 |---|---|---|
@@ -173,18 +191,15 @@ general answer, with a placeholder or "in 2026" where the detail is unsettled. W
 decided, update the Guide page named and move the answer into Settled policy above if it holds
 every year.
 
-- **TO FIX: Paying dues.** The Guide (Dues, Shifts) says to pay in the member app. The 2027 app
+- **TO FIX: Paying dues.** The Guide (Dues, Shifts) says to pay in the member portal. The 2027 app
   now takes card and bank payments, tested against Stripe's sandbox; the live Stripe key is not in
-  yet (the member app's `GO-LIVE.md`). Connect it before shift sign-up opens.
+  yet (the member portal's `GO-LIVE.md`). Connect it before shift sign-up opens.
 - **TO FIX: Community shade.** Guide: Your space says to ask for shade as a special request; the app has
   no shade option, only "Something else".
 - **Which shifts count.** In 2026 it depended on camp size (build and Love Kitchen counted only
   at 100 campers or more). The Guide says it's set each year. Decide for 2027.
 - **Late arrivals.** The 2026 policy had minimums (Wednesday 2 shifts, Thursday or later 1), which
   don't fit the 1-shift tier. The Guide now says "at least one, like every camper". Keep a minimum?
-- **Intent to Camp.** For everyone, or only returning campers (the March 2026 newsletter says
-  everyone)? And is mid-March the standing date (it was June 30 in 2025)?
-- **Stewards Sale places.** Does camp get an allocation every year, or was 2026 a one-off?
 - **Missed strike shifts.** The 2026 policy doc gives a penalty for missing a strike shift, written
   for the years strike counted as shifts. Strike is voluntary after the Sunday now, so the Guide
   says only that a missed shift earns nothing. Retire the penalty, or say what happens instead. (Guide: Build and strike)
@@ -215,9 +230,6 @@ Safety, to check with a medic or against Burning Man's Survival Guide:
 - **Heat stroke.** Guide: Health and access says "dry skin and confusion" and "No sweating". Heat
   stroke from exertion often comes with heavy sweating, so a reader could wrongly rule it out.
 - **Cooling somebody down.** The same page calls a cloth soaked in cooler water the fastest way.
-- **Water per person.** "1 gallon per person per day" (Health and access, Shared spaces, Water,
-  What to bring). Burning Man's Survival Guide is believed to say 1.5. Its water page could not be
-  opened from here.
 
 Burning Man's own rules, to check against burningman.org each February (Guide: Tickets, Arriving):
 - "you need a Burner Profile to buy in any sale"; "In 2024 and 2025, the main sale was in April"
@@ -249,11 +261,9 @@ Pages that disagree with each other:
 
 What a reader still cannot find out:
 - how camp confirms a sponsor
-- when returning campers can first apply, and whether Intent to Camp is the same step
 - where on the playa each training meets, how early to arrive for a shift and who to report to
 - what time Sunday strike starts
 - what happens if the build lead has not confirmed you by August 10
-- Stewards Sale requests: the price, whether a request guarantees a ticket, when camp answers
 - how and when campers pay for water service
 - who to ask before the burn if your pod lead cannot be reached
 
@@ -262,8 +272,8 @@ What a reader still cannot find out:
 These are one-off fixes rather than yearly updates.
 
 - **Arrival parking map.** It exists only as an image in the 2026 arrival newsletter. **TO FIX:** redraw it, or describe it in words.
-- **Old forms.** Before switching off the Google, Baserow and Airtable forms, check their questions against the member app. They couldn't be read from here.
-- **Missing pieces.** These are not in the member app yet:
+- **Old forms.** Before switching off the Google, Baserow and Airtable forms, check their questions against the member portal. They couldn't be read from here.
+- **Missing pieces.** These are not in the member portal yet:
   - Supper Club
   - pod layouts
   - orientation sign-ups

@@ -116,8 +116,8 @@ ${goodToKnow()}
 </article>
 <article class="give-card th-give on-color" aria-labelledby="kettle-h">
 <p class="eyebrow">Keep the kettle on</p>
-<h2 class="disp h2-panel" id="kettle-h">A season of tea costs about ${donate.seasonOfTea}.</h2>
-<p>That's every leaf poured for eight days and nights. One gift can cover it.</p>
+<h2 class="disp h2-panel" id="kettle-h">Eight days and nights of tea, and nobody pays for a cup.</h2>
+<p>Campers' dues and gifts like yours buy every leaf, and the water and fuel to brew it.</p>
 <a class="btn btn-ink" href="/donate/#give">Donate to camp</a>
 </article>
 </div>

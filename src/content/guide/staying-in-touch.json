@@ -30,7 +30,7 @@
     },
     {
       "type": "p",
-      "text": "Returning campers are on the list already. Anyone else can sign up with the form at the bottom of any page on this site. Your member app account and the newsletter are separate: making an account doesn't sign you up."
+      "text": "Returning campers are on the list already. Anyone else can sign up with the form at the bottom of any page on this site. Your member portal account and the newsletter are separate: making an account doesn't sign you up."
     },
     {
       "type": "action",
@@ -56,8 +56,8 @@
     {
       "type": "list",
       "items": [
-        "tickets, including Stewards Sale requests through camp",
-        "Intent to Camp and new-camper applications",
+        "Burning Man's ticket sales",
+        "applications",
         "space requests for RVs, trailers and extra space",
         "shifts and dues",
         "orientation",
@@ -101,7 +101,7 @@
     },
     {
       "type": "p",
-      "text": "[Whether anyone reads camp email during build week and the burn, and who to contact if something is urgent]"
+      "text": "Nobody reads camp email from the start of build until after strike. During that time, campers reach leadership on Signal, or in person at camp."
     },
     {
       "type": "h3",
@@ -118,7 +118,7 @@
         "Before a storm, leadership warns everyone hours ahead and gathers camp in the Teahouse. See [Severe weather](/guide/health-and-access/#weather).",
         "If the roads and gates close, leadership gathers everyone for updates twice a day (in 2026, at 10am and 5pm).",
         "BMIR, the event's radio station on 94.5 FM, carries announcements and updates during storms and emergencies.",
-        "In an emergency, the radio in the Teahouse reaches BRC 911, Black Rock City's emergency line. The member app's [emergency info](members:info) has the rest."
+        "In an emergency, the radio in the Teahouse reaches BRC 911, Black Rock City's emergency line. The member portal's [emergency info](members:info) has the rest."
       ]
     },
     {

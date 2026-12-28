@@ -77,7 +77,7 @@
     },
     {
       "type": "p",
-      "text": "[What to do if you can't make your pod's orientation]"
+      "text": "Join another pod's orientation. Your own is strongly recommended, because it's where you meet your pod."
     },
     {
       "type": "p",
@@ -106,7 +106,7 @@
     },
     {
       "type": "action",
-      "text": "Training materials in the member app",
+      "text": "Training materials in the member portal",
       "href": "members:welcome"
     },
     {
@@ -162,7 +162,7 @@
     },
     {
       "type": "yearly",
-      "text": "Meeting and training times change from year to year. This year's will be in the arrival instructions newsletter and the member app."
+      "text": "Meeting and training times change from year to year. This year's will be in the arrival instructions newsletter and the member portal."
     },
     {
       "type": "h2",

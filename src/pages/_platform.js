@@ -52,7 +52,7 @@ const headers = `/*
 `;
 
 // Old Squarespace address → new home. 301 where the page has truly moved;
-// 302 where the new home is a stand-in (the member app's front door).
+// 302 where the new home is a stand-in (the member portal's front door).
 const MOVED = [
   ['/home', '/', 301],
   ['/projects', '/', 301],
@@ -89,7 +89,7 @@ const NEWSLETTERS = [
   ...oldIssueUrls.map(([from, to]) => [from, to]),
   ...issueYears.flatMap((y) => [[`/newsletters-${y}`, `/guide/dispatches/#y${y}`], [`/newsletters-${y}/*`, `/guide/dispatches/#y${y}`]])
 ];
-// Things you do, rather than read about, happen in the member app.
+// Things you do, rather than read about, happen in the member portal.
 const MEMBERS = ['/shift-sign-up'];
 
 // Exact addresses go first: Cloudflare matches them faster when no wildcard

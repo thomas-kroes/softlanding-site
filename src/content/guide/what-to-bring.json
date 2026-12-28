@@ -12,7 +12,7 @@
       "type": "facts",
       "rows": [
         ["Food", "Bring all of it. There's no meal plan."],
-        ["Drinking water", "1 gallon per person per day"],
+        ["Water", "About 1.5 gallons per person per day"],
         ["Dishes", "Your own plate, bowl, cup and cutlery"],
         ["Shelter", "Your tent, and any shade you can bring"],
         ["Grey water", "Resealable containers to carry yours home"],
@@ -84,7 +84,6 @@
       "type": "list",
       "items": [
         "Pack food in zip bags to keep it dry.",
-        "Don't bring watermelons.",
         "Strip off extra packaging before you leave home (see [Before you go](#before-you-go))."
       ]
     },
@@ -93,9 +92,9 @@
     { "type": "p", "text": "On the morning of the Man Burn (the last Saturday), food in the coolers goes back to its pod. If you're staying for the Temple Burn on the Sunday, you can put yours back. Food can't be left behind or donated to the strike crew." },
     { "type": "p", "text": "In 2026, each pod took a turn fetching ice for the coolers. A bike basket or a wagon helps, and take water: it's a hot walk." },
     { "type": "h2", "text": "Water", "id": "water" },
-    { "type": "p", "text": "Bring your own drinking water: **1 gallon per person per day**. Camp has no drinking water for campers. The jug in the kitchen is for cleaning only, and campers fill it." },
+    { "type": "p", "text": "Bring your own water: **about 1.5 gallons per person per day**, for drinking, cooking and washing. That's Burning Man's own figure. Camp has no drinking water for campers. The jug in the kitchen is for cleaning only, and campers fill it." },
     { "type": "p", "text": "The camp shower runs on water you bring too, so pack extra if you plan to use it, plus a shower bag (or borrow one) and a jug to pour your used shower water into." },
-    { "type": "yearly", "text": "Some years camp runs a small paid water service for people who can't bring enough. When it runs, the member app shows the price, the limits and the deadlines when you sign up. In 2026 it was for people coming on Burning Man's Burner Express bus or traveling from far away, and Burner Express riders and carpoolers got priority." },
+    { "type": "yearly", "text": "Some years camp runs a small paid water service for people who can't bring enough. When it runs, the member portal shows the price, the limits and the deadlines when you sign up. In 2026 it was for people coming on Burning Man's Burner Express bus or traveling from far away, and Burner Express riders and carpoolers got priority." },
     { "type": "h3", "text": "Grey water containers" },
     { "type": "p", "text": "Grey water is any water you've used: washing up, brushing your teeth, the shower. Not a drop can touch the playa. Camp doesn't evaporate campers' grey water, so you carry yours home, or use camp's grey-water service in the years it runs. More in [Water and grey water](/guide/water/)." },
     {
@@ -133,7 +132,7 @@
       "type": "list",
       "items": [
         "**Personal generators.** Camp doesn't allow them, because their fumes and exhaust get trapped in tents. See [Power](/guide/power/).",
-        "**Watermelons.**",
+        "**Watermelons.** They break, soak into the ground and leave seeds everywhere, which makes them about the worst MOOP there is.",
         "**Extra packaging.** Strip it off before you leave home.",
         "**Recording glasses.** Glasses that can record aren't allowed in camp, for campers or guests. If you have them with you, keep them in your bag."
       ]
@@ -143,7 +142,7 @@
       "type": "list",
       "items": [
         "**Pre-de-MOOP.** MOOP is matter out of place: anything on the ground that doesn't belong there. Strip extra packaging off what you bring before you leave home, so you can't lose it on the playa or have to haul it back.",
-        "**Save your training offline.** If you'll serve tea, save the Teahouse training from the [member app](members:welcome) before you travel. Camp WiFi is limited."
+        "**Save your training offline.** If you'll serve tea, save the Teahouse training from the [member portal](members:welcome) before you travel. Camp WiFi is limited."
       ]
     },
     { "type": "h2", "text": "Common questions", "id": "questions" },
@@ -151,9 +150,9 @@
       "type": "faq",
       "items": [
         ["Do I need to bring cooking gear?", "Not the big items. The Love Kitchen has stoves, pots and pans, knives, cutting boards and utensils for everyone in camp. Do bring your own plate, bowl, cup and cutlery: the kitchen has very few."],
-        ["Should I bring my own cooler?", "Camp has two community coolers for everyone's food. [Whether to bring your own cooler, and how much room the community coolers have]"],
-        ["Can I get water at camp?", "Not drinking water, so bring your own. Some years camp runs a small paid water service, shown in the member app when you sign up. See [Water and grey water](/guide/water/)."],
-        ["Should I bring a bike?", "[Camp's advice on bikes, bike lights and locks]"],
+        ["Should I bring my own cooler?", "Yes. Bring your own and keep it at your tent. Camp's two community coolers are small, and all of camp shares them."],
+        ["Can I get water at camp?", "Not drinking water, so bring your own. Some years camp runs a small paid water service, shown in the member portal when you sign up. See [Water and grey water](/guide/water/)."],
+        ["Should I bring a bike?", "Yes. Make it bright, so you can find it again, and lock it with a number lock, because keys get lost."],
         ["Can I charge my phone?", "Yes, on the power strips in the Love Kitchen. For anything else, see [Power](/guide/power/)."]
       ]
     }

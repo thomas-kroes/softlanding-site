@@ -15,7 +15,7 @@
         ["Shifts", "Six hours: midnight to 6am, 6am to noon, noon to 6pm, 6pm to midnight"],
         ["Roles", "Server (front of house), runner (back of house), backup"],
         ["Training", "About 20 minutes at home, then one session on the playa before your first shift"],
-        ["Sign up", "In the member app, by {dues.deadline}"]
+        ["Sign up", "In the member portal, by {dues.deadline}"]
       ]
     },
     { "type": "h2", "text": "What the Teahouse is", "id": "what-it-is" },
@@ -42,7 +42,7 @@
       "type": "steps",
       "items": [
         "Wash your hands.",
-        "Prepare your pots: always at least one caffeinated puer, in a clay pot, and one caffeine-free herbal tea, in a glass pot. Use a heaping scoop of dry tea. Break up tea cakes with a tea pick, and touch the leaves as little as you can. Deep Heaven, a strong sedative blend, is served only when someone asks for it.",
+        "Prepare your pots: always at least one caffeinated puer, in a clay pot, and one caffeine-free herbal tea, in a glass pot. Use a heaping scoop of dry tea. Break up tea cakes with a tea pick, and touch the leaves as little as you can. Deep Heaven, a strong calming blend, is served only when someone asks for it.",
         "Set up your tray: the pots, a glass pitcher beside each one, plenty of clean cups, at least one thermos of hot water, and a service tray for dirty cups. Keep clean and dirty cups apart.",
         "Steep the tea and taste as you go: try 10 seconds, try a minute. Pour each steeping into the pitcher, then into the cups, so everyone drinks the same steeping. Always pour away the first steeping of an aged puer, which rinses the tea. Keep the tea hot and tasty and the cups full, offer each guest puer or herbal, and refresh the pot when the flavor fades.",
         "Clean up: compost the used tea. Wash glass pots, pitchers and cups with soap, then bleach, then a rinse, and dry them. Clay pots get water only, because the clay soaks up soap and bleach."
@@ -63,19 +63,19 @@
     { "type": "action", "text": "Open the training materials", "href": "members:welcome", "note": "About 20 minutes. There's often no internet in the Teahouse at 3am, so read and watch them before you travel, or save them for offline." },
     { "type": "h3", "text": "On the playa" },
     { "type": "p", "text": "Then come to tea training on the playa before your first shift. In 2026 the main session was at 1pm on the Monday of burn week (the week of the event), right after the all-camp meeting. There were make-up sessions at noon, Tuesday to Friday, and an early one on the Sunday at 9pm for anyone already there." },
-    { "type": "yearly", "text": "Training times change each year. They're on the on-playa calendar in the [member app](members:welcome)." },
+    { "type": "yearly", "text": "Training times change each year. They're on the on-playa calendar in the [member portal](members:welcome)." },
     { "type": "h2", "text": "Signing up", "id": "signing-up" },
     {
       "type": "list",
       "items": [
-        "Sign up in the [member app](members:schedule) by {dues.deadline}, the same day your dues are due.",
+        "Sign up in the [member portal](members:schedule) by {dues.deadline}, the same day your dues are due.",
         "Don't take a shift that starts within 24 hours of your arrival, or the same shift as the people in your car. Travel delays are common, and you'd leave your shift-mates stranded.",
         "One seat per person per shift.",
         "If you can't make a shift, cancel it in [your shifts](members:me) the moment you know.",
         "Before your shift, get trained and set a reminder. Come sober."
       ]
     },
-    { "type": "yearly", "text": "Some shifts earn a premium and count for more. The member app shows which when you sign up." },
+    { "type": "yearly", "text": "Some shifts earn a premium and count for more. The member portal shows which when you sign up." },
     { "type": "p", "text": "For questions about shifts, ask your pod lead (your pod is the small group you camp with) or write to {email.info} with SHIFTS in the subject line. More on how shifts work is on [Shifts](/guide/shifts/)." },
     { "type": "h2", "text": "Looking after guests", "id": "guests" },
     { "type": "p", "text": "The Teahouse offers tea, a listening ear and space for conversation. As a server, you share tea and empathy with guests." },
@@ -88,10 +88,10 @@
         "If a guest needs more than tea, find the Camp Mayor on shift. For heat illness, see [Health and access](/guide/health-and-access/#heat); for an emergency, use the radio (below)."
       ]
     },
-    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. On the playa, talk to camp leadership ({campLeads}), who will point you in the right direction. See [Community care](/guide/community-care/#raise)." },
+    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. On the playa, talk to camp leadership, who will point you in the right direction. See [Community care](/guide/community-care/#raise)." },
     { "type": "h2", "text": "Rugs and caring for the Teahouse", "id": "rugs" },
     { "type": "p", "text": "Runners keep the Teahouse tidy through every shift. The Teahouse also has its own water: camp's water cubes, grey-water cubes and the Evapotron (camp's grey-water evaporator) are for the Teahouse only. See [Water](/guide/water/#evapotron)." },
-    { "type": "p", "text": "The floor is a patchwork of rugs. In 2025, when the Teahouse moved into a new, bigger structure, camp asked campers to bring rugs: ideally 5 by 7 feet or smaller, found free or nearly free, reasonably clean and not shedding. If you'd happily sit on it, it's right. Try not to spend money on one. [Whether the Teahouse needs rugs this year]" },
+    { "type": "p", "text": "The floor is a patchwork of rugs." },
     { "type": "p", "text": "At strike, the Teahouse comes down on the Sunday, the day of the Temple Burn, when everyone helps take camp down. See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "If there's an emergency", "id": "emergency" },
     { "type": "p", "text": "The Teahouse has an emergency radio that reaches BRC 911 (Black Rock City's emergency dispatch) directly. It's for emergencies only, and it stays in the Teahouse." },

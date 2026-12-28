@@ -10,11 +10,11 @@
   "blocks": [
     {
       "type": "p",
-      "text": "On the playa (the dry lakebed where Burning Man happens), you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member app](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
+      "text": "On the playa (the dry lakebed where Burning Man happens), you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member portal](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
     },
     {
       "type": "p",
-      "text": "How many shifts to take, and how they count, is on [Shifts](/guide/shifts/). Some shifts earn a premium, and the member app marks them when you sign up."
+      "text": "How many shifts to take, and how they count, is on [Shifts](/guide/shifts/). Some shifts earn a premium, and the member portal marks them when you sign up."
     },
     { "type": "h2", "text": "Full Circle Teahouse", "id": "teahouse" },
     {
@@ -110,7 +110,7 @@
     {
       "type": "list",
       "items": [
-        "**Training:** read the sous chef training doc in the [member app](members:welcome) at home, then come to a kitchen training on the playa before your first shift. In 2026 there were two, on Monday at 1pm and 2pm."
+        "**Training:** read the sous chef training doc in the [member portal](members:welcome) at home, then come to a kitchen training on the playa before your first shift. In 2026 there were two, on Monday at 1pm and 2pm."
       ]
     },
     { "type": "h2", "text": "Build and strike crews", "id": "build-strike" },
@@ -199,7 +199,7 @@
     { "type": "h2", "text": "How to take a role", "id": "take-a-role" },
     {
       "type": "p",
-      "text": "Pick your on-playa shifts in the member app. Sign-up usually opens in June."
+      "text": "Pick your on-playa shifts in the member portal. Sign-up usually opens in June."
     },
     {
       "type": "action",

@@ -43,24 +43,24 @@
       ]
     },
     { "type": "p", "text": "Crew shifts are six hours, and you're there for the whole shift. Do the PN crew training before your first one." },
-    { "type": "yearly", "text": "Times change each year. Trainings are on the on-playa calendar in the [member app](members:welcome), and the talks are on the [Palenque Norte page](/palenque-norte/) once the program is out." },
+    { "type": "yearly", "text": "Times change each year. Trainings are on the on-playa calendar in the [member portal](members:welcome), and the talks are on the [Palenque Norte page](/palenque-norte/) once the program is out." },
     { "type": "h2", "text": "Recording and consent", "id": "recording" },
-    { "type": "p", "text": "Talks are recorded, and past talks are on the Palenque Norte YouTube channel and the Psychedelic Salon podcast. [How speakers and audiences agree to be recorded]" },
+    { "type": "p", "text": "Talks are recorded, and past talks are on the Palenque Norte YouTube channel and the Psychedelic Salon podcast. Speakers agree to be recorded when they sign up to speak, and campers are asked when they sign up for camp." },
     { "type": "p", "text": "Camp's consent rules apply in the PN tent as everywhere else. Photos, video and voice recordings are private by default, and Burning Man's policy is that you ask first: it's a private event, and some people don't want anyone to know they went. Ask before you photograph or tag anyone." },
     { "type": "note", "tone": "info", "text": "Recording glasses (Meta and similar) aren't allowed in camp, for campers or guests. Anyone wearing them is kindly asked to put them away in their bag." },
-    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. On the playa, talk to camp leadership ({campLeads}), who will point you in the right direction." },
+    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. On the playa, talk to camp leadership, who will point you in the right direction." },
     { "type": "h2", "text": "Evenings", "id": "evenings" },
-    { "type": "p", "text": "After the talks, the PN tent fills with music, workshops and shows. In 2026 there were DJ sets most nights, a comedy show on the Friday, and a camp dance party on the Thursday from 9:30pm into the early hours, open to the whole playa. [What's on in the PN tent in the evenings this year]" },
+    { "type": "p", "text": "After the talks, the PN tent fills with music, workshops and shows. In 2026 there were DJ sets most nights, a comedy show on the Friday, and a camp dance party on the Thursday from 9:30pm into the early hours, open to the whole playa. This year's evenings are on the [Palenque Norte schedule](/palenque-norte/)." },
     { "type": "p", "text": "In 2026 the Regional Burn Network also held a private event in the tent on the Wednesday, 1 to 7pm. It was closed to camp, but volunteers could help out and meet the people who run regional burns." },
     { "type": "h2", "text": "The talent show", "id": "talent-show" },
     { "type": "p", "text": "Camp's talent show is in the PN tent, and you're invited to perform. All talents are welcome: music, comedy, poetry, dance, magic, storytelling, circus arts, or something unexpected. Not performing? Come and cheer on your campmates." },
-    { "type": "p", "text": "In 2026 it was on the Tuesday of burn week, 5 to 6:30pm. [Talent show day and time this year]" },
+    { "type": "p", "text": "In 2026 it was on the Tuesday of burn week, 5 to 6:30pm. This year's day and time are on the [Palenque Norte schedule](/palenque-norte/)." },
     { "type": "p", "text": "To perform, write to [Talent show address] and say what your act needs: sound, space, props, setup time." },
     { "type": "h2", "text": "At strike", "id": "strike" },
     { "type": "p", "text": "The PN tent is the first thing to come down at strike (when we take camp apart), and it needs extra hands. It comes down on the Saturday, the day the Man burns. In 2026 that started mid-morning." },
-    { "type": "yearly", "text": "Everyone helps take camp down on the Sunday. Strike shifts after that are voluntary and very welcome: sign up in the [member app](members:strike). See [Build and strike](/guide/build-and-strike/#strike)." },
+    { "type": "yearly", "text": "Everyone helps take camp down on the Sunday. Strike shifts after that are voluntary and very welcome: sign up in the [member portal](members:strike). See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "Signing up", "id": "signing-up" },
-    { "type": "p", "text": "Sign up for PN crew shifts in the [member app](members:schedule) by {dues.deadline}, the same day your dues are due. One seat per person per shift. If you can't make it, cancel in [your shifts](members:me) the moment you know." },
+    { "type": "p", "text": "Sign up for PN crew shifts in the [member portal](members:schedule) by {dues.deadline}, the same day your dues are due. One seat per person per shift. If you can't make it, cancel in [your shifts](members:me) the moment you know." },
     { "type": "action", "text": "Find a PN crew shift", "href": "members:schedule", "note": "Shifts and dues are due by {dues.deadline}." },
     { "type": "p", "text": "Questions about Palenque Norte: [Palenque Norte address]. Questions about shifts: ask your pod lead, or write to {email.info} with SHIFTS in the subject line." },
     { "type": "h2", "text": "Common questions", "id": "questions" },
@@ -69,7 +69,7 @@
       "items": [
         ["Can I park by the PN tent when I arrive?", "Yes, for a while. Park in front of the Teahouse or the PN tent, just off the street, until you've been placed. If you arrive after 10pm, you can rest in the Teahouse or the PN tent until morning. See [Arriving and leaving](/guide/arriving/#parking)."],
         ["I'd like to give a talk. Where do I start?", "On the [Palenque Norte page](/palenque-norte/)."],
-        ["Does a PN shift count like a Teahouse shift?", "Yes. In 2026 a PN crew shift was six hours and counted just like a Teahouse shift. Some shifts earn a premium, and the member app marks them. See [Shifts](/guide/shifts/)."]
+        ["Does a PN shift count like a Teahouse shift?", "Yes. In 2026 a PN crew shift was six hours and counted just like a Teahouse shift. Some shifts earn a premium, and the member portal marks them. See [Shifts](/guide/shifts/)."]
       ]
     }
   ],
