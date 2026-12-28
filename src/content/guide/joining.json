@@ -11,7 +11,7 @@
     {
       "type": "facts",
       "rows": [
-        ["New campers", "Need a sponsor who's camping with us this year"],
+        ["New campers", "Need a sponsor who's camping with us this year. [No sponsor yet?](#no-sponsor)"],
         ["Where you apply", "The [member app](members)"],
         ["Who approves", "Camp leadership, usually as soon as we've checked with your sponsor. Each pod decides who joins it"],
         ["When", "In 2026, applications were open from late February into August. {campYear} applications open in February. [When {campYear} applications close]"],
@@ -42,13 +42,13 @@
         "**Find your sponsor.** Someone already in camp who agrees to sponsor you. Don't have one yet? [Here's what to do](#no-sponsor).",
         "**Read up on camp.** Your sponsor will make sure you've read camp's orientation guidelines before you apply. Start with [Reading and training at home](/guide/orientation/#at-home), then [Shifts](/guide/shifts/), [Dues](/guide/dues/) and [Consent and community care](/guide/community-care/).",
         "**Make your account in the [member app](members).** You'll give your name, your email, a password and, if you like, your playa name (the nickname lots of people go by at the burn). Then confirm your email address.",
-        "**Apply.** Choose your pod, name your sponsor, and agree to camp's principles: show up for your commitments, help with strike, care for camp and leave no trace.",
+        "**Apply.** Choose your pod, name your sponsor (or say you don't have one yet), and agree to camp's principles: show up for your commitments, help with strike, care for camp and leave no trace.",
         "**Wait to hear.** Camp leadership approves new campers, usually as soon as we've checked with your sponsor. The pod you chose decides whether you join it. The member app shows how it's going. [How long a decision usually takes, and how you hear back]"
       ]
     },
     {
       "type": "p",
-      "text": "Everyone applies separately. Coming with a partner or a friend? Each of you makes your own account and sends your own application, and each new camper names a sponsor."
+      "text": "Everyone applies separately. Coming with a partner or a friend? Each of you makes your own account and sends your own application, and each new camper needs a sponsor."
     },
     {
       "type": "action",
@@ -76,7 +76,7 @@
     },
     {
       "type": "p",
-      "text": "Without a sponsor, we may not be able to take you this year. We're still working out the best way to welcome new campers who don't have one yet. In the meantime, hang out with us, make friends and stay in touch, so you'll have a sponsor next year."
+      "text": "The best way in is to get to know us first. Hang out with us this year, make friends and stay in touch, and join us next year with a sponsor."
     },
     {
       "type": "list",
@@ -85,6 +85,18 @@
         "Catch a talk at [Palenque Norte](/palenque-norte/) and stay for the tea.",
         "Sign up for the newsletter at the bottom of any page on this site."
       ]
+    },
+    {
+      "type": "h3",
+      "text": "If you can't wait to camp with us"
+    },
+    {
+      "type": "p",
+      "text": "Apply in the [member app](members) anyway, and say you don't have a sponsor yet. Once you've applied, your application page shows you how to join our welcome chat and meet people in camp. When somebody agrees to sponsor you, add their name there, and camp takes it from there."
+    },
+    {
+      "type": "p",
+      "text": "We'll try to fit you in this year, but we can't promise it. You'll still need a sponsor before camp can say yes."
     },
     {
       "type": "h2",

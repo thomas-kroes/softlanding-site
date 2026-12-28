@@ -32,7 +32,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Things bought for camp | Somebody with a camp role (area lead, pod lead, leadership) approves it before buying, and the camper names them; one person in leadership approves the receipt afterwards, never their own. Receipts can be added all year | Dec 28, 2026 | `/refunds/#balance`; Guide: How camp runs, Build and strike |
 | Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
 | Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below) | Dec 2026 | Guide: Build and strike, Dues, The camp year; `/camp-with-us/`; home page; member app |
-| Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. **TO FIX:** how new campers without a sponsor can join is still being worked out | Dec 2026 | Guide: Joining, Pods; `/camp-with-us/`; member app: application |
+| Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. Without one, the best way is to meet camp this year and join next year. Somebody who can't wait applies in the member app without a sponsor, is shown camp's private welcome chat there, and needs a sponsor before camp says yes. Never publish the chat's link | Dec 28, 2026 | Guide: Joining, Pods; `/camp-with-us/`; member app: application |
 | Arrival check-in | The Camp Mayor on shift checks arrivals in and places them | Dec 2026 | Guide: Arriving and leaving, Camp jobs |
 | Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
 | Raising a concern | Any assault or misconduct (sexual or otherwise), and anything about consent, harm or safety, goes straight to the Community Care Team (care@campsoftlanding.co). Everything else: sponsor, then pod lead, then camp leadership. On the playa, camp leadership points people to the team | Dec 2026 | Guide: Community care, Contacts, Health and access, New to Burning Man |
@@ -248,7 +248,7 @@ Pages that disagree with each other:
 - **Not in any source:** "aged 5 to over 75", "about 150 of us", Zendo and haven "neither was on the playa in 2026".
 
 What a reader still cannot find out:
-- how somebody with no friends in camp meets a sponsor before the burn, and how camp confirms a sponsor
+- how camp confirms a sponsor
 - when returning campers can first apply, and whether Intent to Camp is the same step
 - where on the playa each training meets, how early to arrive for a shift and who to report to
 - what time Sunday strike starts

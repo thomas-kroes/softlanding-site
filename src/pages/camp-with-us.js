@@ -151,12 +151,14 @@ ${is.appsOpen && html`<div class="row"><a class="btn btn-acc" href="${applyHref}
 </div>
 <div class="card how-card" id="meet">
 <h3 class="h3">Not yet</h3>
-<p class="body">Hang around camp this year, make friends and stay in touch, so you have a sponsor next year.</p>
+<p class="body">The best way in is to get to know us first. Hang around camp this year, make friends and stay in touch, and join us next year with a sponsor.</p>
 <ul class="how-list">
 <li><strong>Come by the Teahouse</strong>${comeBy}</li>
 <li><strong>Catch a talk at Palenque Norte</strong> and stay for the tea.</li>
 ${!unfilled(HERE, camp.offSeasonTea) && html`<li>${camp.offSeasonTea}</li>`}
 </ul>
+<p class="body"><strong>Can't wait to camp with us?</strong> Apply anyway, and say you don't have a sponsor yet. Once you've applied, the member app shows you how to meet us, and we'll try to fit you in this year. We can't promise it.</p>
+${is.appsOpen && html`<div class="row"><a class="btn btn-ghost" href="${applyHref}">Apply without a sponsor</a></div>`}
 <p class="body">The newsletter is how we keep in touch.</p>
 </div>
 </div>
