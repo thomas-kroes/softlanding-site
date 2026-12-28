@@ -226,6 +226,8 @@ your shell; without them you get the "unavailable" page.
 
 ## Not connected yet
 
+The proposal form is `/palenque-norte/speak/` (`src/pages/speak.js`): anybody can propose a session, without an account. Its lengths and days come from `site.json` → `speakerCall`. It is a draft: nothing links to it and it posts nowhere until `forms.speak` is set, and the function that hands a proposal to the member portal is not written yet.
+
 "Apply to speak" goes nowhere until `site.json` → `forms.speak` is set; until then the page
 explains itself politely.
 
