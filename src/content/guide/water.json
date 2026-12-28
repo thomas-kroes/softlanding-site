@@ -29,7 +29,7 @@
     {
       "type": "list",
       "items": [
-        "It's for people who can't easily bring enough water, like riders on the Burner Express (Burning Man's bus) and people traveling from far away. In 2026, Burner Express riders and carpoolers got priority.",
+        "It's for people who can't easily bring enough water, like riders on the Burner Express and people traveling from far away. In 2026, Burner Express riders and carpoolers got priority.",
         "Pick your water up in the Teahouse, and bring your own containers to fill. Nobody brings it to your tent.",
         "In 2025 and 2026, each camper could buy up to 10 gallons, at $2.50 a gallon.",
         "In 2026, water was handed out up to the all-camp meeting on the Monday, with no refills mid-week. Campers arriving later said so when they signed up.",
@@ -52,7 +52,7 @@
     { "type": "h2", "text": "Your own grey water", "id": "grey-water" },
     { "type": "p", "text": "Grey water is water with soap, detergent, food scraps, food residue or flakes of skin in it. Yours is any water you use that doesn't leave your body as urine or sweat: brushing your teeth, washing dishes in the Love Kitchen, showering in the camp shower, cooking pasta for 20 people." },
     { "type": "p", "text": "Soft Landing doesn't evaporate campers' grey water, and dues don't pay to get rid of it. Come prepared to process or pack out all of your own." },
-    { "type": "note", "tone": "info", "text": "Not a single drop of grey water may touch the playa (the dry lakebed Burning Man is built on). You're responsible for all of yours, shower water included, and it all goes home with you." },
+    { "type": "note", "tone": "info", "text": "Not a single drop of grey water may touch the playa. You're responsible for all of yours, shower water included, and it all goes home with you." },
     { "type": "h3", "text": "Processing grey water, step by step" },
     {
       "type": "steps",
@@ -83,7 +83,6 @@
     {
       "type": "faq",
       "items": [
-        ["Can I pour a little light grey water on the ground?", "No. Not a single drop may touch the playa, filtered or not."],
         ["Do my dues cover my water?", "No. Dues pay for the water camp uses to run the Teahouse and its other gifts. Your drinking water, and getting rid of your grey water, are up to you."],
         ["Is the Love Kitchen's water jug drinking water?", "No. It's for cleaning only, and campers fill it. See [The Love Kitchen](/guide/love-kitchen/#drinking-water)."],
         ["What if I pay for the service and can't use it?", "No. An order you don't use isn't refunded."]

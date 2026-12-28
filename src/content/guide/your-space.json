@@ -37,7 +37,7 @@
     { "type": "yearly", "text": "Space requests are due [DATE] this year. In 2026 they were due July 17, and in 2024 and 2025, June 30. Camp publishes all the year's deadlines in February." },
     { "type": "p", "text": "Missed it? Ask camp what may still be possible, at [Pod layouts address]. Once the layout is under way, late requests may not fit." },
     { "type": "h2", "text": "Tents", "id": "tents" },
-    { "type": "p", "text": "If you sleep in a tent, you camp in the area of your pod (your smaller group within camp). Camp gives each pod its space, and your pod lead places you within it." },
+    { "type": "p", "text": "If you sleep in a tent, you camp in the area of your pod. Camp gives each pod its space, and your pod lead places you within it." },
     { "type": "p", "text": "In the Shelter step, give your tent's width and length in feet, including any shade you're putting up. Bring rebar stakes, tennis balls to mark them, and any shade structure you can, because camp shade can't cover everyone. The rest is in [What to bring](/guide/what-to-bring/)." },
     { "type": "h2", "text": "RVs, campers and trailers", "id": "rvs" },
     { "type": "p", "text": "If you're bringing an RV, camper or trailer, ask for space by the deadline, even if you're not sure yet. You can change your answer later." },

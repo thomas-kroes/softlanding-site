@@ -20,7 +20,7 @@
       ]
     },
     { "type": "h2", "text": "What the talks are", "id": "talks" },
-    { "type": "p", "text": "Palenque Norte is Soft Landing's speaker series. With the Teahouse, it's one of camp's two big gifts to the playa (the dry lakebed where Burning Man happens). It runs Tuesday to Friday of burn week (the week of the event) in the Palenque Norte tent, or PN tent, with speakers from psychedelia, technology, social justice, community building, politics and more. In 2026 there were also two talks on the Monday afternoon." },
+    { "type": "p", "text": "Palenque Norte is Soft Landing's speaker series. With the Teahouse, it's one of camp's two big gifts to the playa. It runs Tuesday to Friday of burn week (the week of the event) in the Palenque Norte tent, or PN tent, with speakers from psychedelia, technology, social justice, community building, politics and more. In 2026 there were also two talks on the Monday afternoon." },
     { "type": "p", "text": "The program comes out each year. The [Palenque Norte page](/palenque-norte/) has it, along with past talks and how to apply to speak." },
     { "type": "p", "text": "Most years, campers get postcards with the PN schedule at the all-camp meeting. Hand them out to people you meet in your first few days." },
     { "type": "h2", "text": "Crew jobs", "id": "crew" },
@@ -57,7 +57,7 @@
     { "type": "p", "text": "In 2026 it was on the Tuesday of burn week, 5 to 6:30pm. This year's day and time are on the [Palenque Norte schedule](/palenque-norte/)." },
     { "type": "p", "text": "To perform, write to [Talent show address] and say what your act needs: sound, space, props, setup time." },
     { "type": "h2", "text": "At strike", "id": "strike" },
-    { "type": "p", "text": "The PN tent is the first thing to come down at strike (when we take camp apart), and it needs extra hands. It comes down on the Saturday, the day the Man burns. In 2026 that started mid-morning." },
+    { "type": "p", "text": "The PN tent is the first thing to come down at strike, and it needs extra hands. It comes down on the Saturday, the day the Man burns. In 2026 that started mid-morning." },
     { "type": "yearly", "text": "Everyone helps take camp down on the Sunday. Strike shifts after that are voluntary and very welcome: sign up in the [member portal](members:strike). See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "Signing up", "id": "signing-up" },
     { "type": "p", "text": "Sign up for PN crew shifts in the [member portal](members:schedule) by {dues.deadline}, the same day your dues are due. One seat per person per shift. If you can't make it, cancel in [your shifts](members:me) the moment you know." },
@@ -68,7 +68,6 @@
       "type": "faq",
       "items": [
         ["Can I park by the PN tent when I arrive?", "Yes, for a while. Park in front of the Teahouse or the PN tent, just off the street, until you've been placed. If you arrive after 10pm, you can rest in the Teahouse or the PN tent until morning. See [Arriving and leaving](/guide/arriving/#parking)."],
-        ["I'd like to give a talk. Where do I start?", "On the [Palenque Norte page](/palenque-norte/)."],
         ["Does a PN shift count like a Teahouse shift?", "Yes. In 2026 a PN crew shift was six hours and counted just like a Teahouse shift. Some shifts earn a premium, and the member portal marks them. See [Shifts](/guide/shifts/)."]
       ]
     }

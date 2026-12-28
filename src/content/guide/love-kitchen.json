@@ -129,7 +129,7 @@
         "help Supper Club along, and you're welcome to eat that day's meal"
       ]
     },
-    { "type": "p", "text": "The Camp Mayor (the camper in charge of camp at the time) can help if you need it. Before you travel, read the sous chef training doc in the [member portal](members:welcome). Then, once you're in camp, go to kitchen training before your first shift: in 2026 there were two sessions, at 1 and 2pm on the Monday." },
+    { "type": "p", "text": "The Camp Mayor can help if you need it. Before you travel, read the sous chef training doc in the [member portal](members:welcome). Then, once you're in camp, go to kitchen training before your first shift: in 2026 there were two sessions, at 1 and 2pm on the Monday." },
     { "type": "yearly", "text": "Some shifts earn a premium, and whether kitchen shifts count toward your shifts can depend on how big camp is that year. The member portal shows both when you sign up. See [Shifts](/guide/shifts/#how-many)." },
     { "type": "action", "text": "Find a kitchen shift", "href": "members:schedule", "note": "Sign up for shifts by {dues.deadline}." },
     { "type": "h2", "text": "Drinking water", "id": "drinking-water" },

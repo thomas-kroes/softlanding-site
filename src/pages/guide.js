@@ -66,15 +66,43 @@ function href(target, where) {
   throw new Error(`${where}: unknown link target "${target}"`);
 }
 
+// Camp words (guide.json, "words") get a small pop-up the first time each one
+// appears in a page's running text: not in headings, links, bold or the
+// word's own page. It is plain markup shown by the stylesheet on hover, tap or
+// focus, so it works without scripts, and a screen reader reads it in place.
+// guidePage() turns it on for one page at a time.
+const WORDS = guide.words || [];
+let wordsLeft = null;
+function explain(text) {
+  if (!wordsLeft || !wordsLeft.length) return esc(text);
+  let pieces = [text];
+  for (const w of [...wordsLeft]) {
+    const re = new RegExp(`(^|[^A-Za-z-])(${w.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![A-Za-z])`);
+    for (let n = 0; n < pieces.length; n++) {
+      if (typeof pieces[n] !== 'string') continue;
+      const m = re.exec(pieces[n]);
+      if (!m) continue;
+      const at = m.index + m[1].length;
+      pieces.splice(n, 1, pieces[n].slice(0, at), { word: m[2], means: w.means }, pieces[n].slice(at + m[2].length));
+      wordsLeft.splice(wordsLeft.indexOf(w), 1);
+      break;
+    }
+  }
+  return pieces.map((p) => (typeof p === 'string'
+    ? esc(p)
+    : `<span class="term" tabindex="0">${esc(p.word)}<span class="term-tip" role="note" data-search-skip><span class="sr-only">: </span>${esc(p.means)}</span></span>`)).join('');
+}
+
 // **bold**, [text](target) and {token}. Text is escaped first; tokens become
 // text, and an email token outside a link becomes a mailto link.
 const INLINE = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|\{([\w.]+)\}/g;
-function inline(text, where, links = true) {
+function inline(text, where, links = true, words = false) {
+  const say = words ? explain : esc;
   let out = '';
   let last = 0;
   for (const m of text.matchAll(INLINE)) {
     const [whole, label, target, bold, token] = m;
-    out += esc(text.slice(last, m.index));
+    out += say(text.slice(last, m.index));
     if (label !== undefined) {
       out += links ? `<a href="${esc(href(target, where))}">${inline(label, where, false)}</a>` : inline(label, where, false);
     } else if (bold !== undefined) {
@@ -86,10 +114,10 @@ function inline(text, where, links = true) {
     }
     last = m.index + whole.length;
   }
-  return out + esc(text.slice(last));
+  return out + say(text.slice(last));
 }
 // Also used by other pages whose copy is JSON in the same format (legal.js).
-export const md = (text, where, links = true) => raw(inline(text, where, links));
+export const md = (text, where, links = true, words = false) => raw(inline(text, where, links, words));
 export const plain = (text) => text.replace(INLINE, (whole, label, target, bold, token) => label ?? bold ?? TOKENS[token] ?? whole);
 
 // Ids for the h2s, for "On this page". An id given in the JSON wins; the rest
@@ -130,12 +158,13 @@ function duesTable(n) {
 export function block(b, i, where) {
   const w = `${where}, block ${i} (${b.type})`;
   const t = (s) => md(s, w);
+  const tx = (s) => md(s, w, true, true); // running text: camp words get their pop-up
   switch (b.type) {
     case 'h2': return html`<h2 class="g-h2" id="${b.id}">${t(b.text)}</h2>`;
     case 'h3': return html`<h3 class="g-h3">${t(b.text)}</h3>`;
-    case 'p': return html`<p>${t(b.text)}</p>`;
-    case 'list': return html`<ul class="g-list">${b.items.map((x) => html`<li>${t(x)}</li>`)}</ul>`;
-    case 'steps': return html`<ol class="g-steps">${b.items.map((x) => html`<li>${t(x)}</li>`)}</ol>`;
+    case 'p': return html`<p>${tx(b.text)}</p>`;
+    case 'list': return html`<ul class="g-list">${b.items.map((x) => html`<li>${tx(x)}</li>`)}</ul>`;
+    case 'steps': return html`<ol class="g-steps">${b.items.map((x) => html`<li>${tx(x)}</li>`)}</ol>`;
     case 'links': return html`<ul class="g-links">${b.items.map((x) => html`<li><a href="${href(x.to, w)}"><small>${source(x.to)}</small><strong>${x.title}</strong>${x.text && html`<span>${md(x.text, w, false)}</span>`}</a></li>`)}</ul>`;
     case 'facts': return html`<dl class="g-facts">${b.rows.map(([k, v]) => html`<div><dt>${t(k)}</dt><dd>${t(v)}</dd></div>`)}</dl>`;
     case 'table': return html`<table class="g-table">
@@ -144,8 +173,8 @@ export function block(b, i, where) {
       ? html`<th scope="row">${t(c)}</th>`
       : html`<td data-label="${plain(b.head[j] || '')}">${t(c)}</td>`))}</tr>`)}</tbody>
 </table>`;
-    case 'note': return html`<div class="g-note${b.tone === 'important' ? ' g-important' : ''}">${b.tone === 'important' && html`<p class="g-note-label">Important</p>`}<p>${t(b.text)}</p></div>`;
-    case 'yearly': return html`<div class="g-note g-yearly"><p class="g-note-label">Set each year</p><p>${t(b.text)}</p></div>`;
+    case 'note': return html`<div class="g-note${b.tone === 'important' ? ' g-important' : ''}">${b.tone === 'important' && html`<p class="g-note-label">Important</p>`}<p>${tx(b.text)}</p></div>`;
+    case 'yearly': return html`<div class="g-note g-yearly"><p class="g-note-label">Set each year</p><p>${tx(b.text)}</p></div>`;
     case 'action': return html`<div class="g-action"><a class="btn btn-acc" href="${href(b.href, w)}">${md(b.text, w, false)}</a>${b.note && html`<p class="small">${t(b.note)}</p>`}</div>`;
     case 'faq': return html`<div class="faq g-faq">${b.items.map(([q, a]) => html`<details><summary>${md(q, w, false)}</summary><p>${t(a)}</p></details>`)}</div>`;
     case 'dues': return duesTable(i);
@@ -207,6 +236,9 @@ function guidePage(p) {
   const next = bySlug.get(ORDER[i + 1]);
   const related = (p.related || []).map((r) => bySlug.get(r));
   const onThisPage = toc(blocks, where);
+  wordsLeft = WORDS.filter((w) => w.home !== p.slug);
+  const body = blocks.map((b, n) => block(b, n, where));
+  wordsLeft = null;
   return html`<header class="g-head"><div class="wrap">
 ${crumbs([['Guide', '/guide/'], [section.title, `/guide/#${section.key}`]])}
 <h1 class="disp g-title">${p.title}</h1>
@@ -218,7 +250,7 @@ ${onThisPage.bar}
 ${sideNav(p.slug)}
 ${onThisPage.list}
 <div class="g-body">
-${blocks.map((b, n) => block(b, n, where))}
+${body}
 </div>
 <div class="g-after" data-search-skip>
 <p class="g-checked">Checked ${p.checked}. Something wrong, missing or out of date? Write to <a href="${mail('info')}">${site.email.info}</a>.</p>

@@ -54,7 +54,7 @@
       "type": "list",
       "items": [
         "**Applications, from February.** Everyone applies in the member portal, new or returning. In 2026 applications were open from February to August. A new camper needs a sponsor who's already in camp. See [Joining](/guide/joining/).",
-        "**Burning Man's main ticket sale, spring.** It was in April in 2024 and 2025. Set up your Burner Profile (your Burning Man account) and register before the sale opens.",
+        "**Burning Man's main ticket sale, spring.** It was in April in 2024 and 2025. Set up your Burner Profile and register before the sale opens.",
         "**Gear sort, April or May.** A weekend at camp's storage container, sorting and restocking camp's gear. In 2026 it was on April 18. We're moving to one gear sort every two years. [Whether there's a gear sort in {campYear}, and when]"
       ]
     },
@@ -148,7 +148,6 @@
       "type": "faq",
       "items": [
         ["When is the burn in {campYear}?", "August 29 to September 6. Burning Man sets the dates. The burn runs from a Sunday to Labor Day Monday."],
-        ["When are shifts and dues due?", "By {dues.deadline}. Until then you can have a full refund if you ask. See [Dues](/guide/dues/)."],
         ["Can I still join in the summer?", "Usually, yes. In 2026, new-camper applications were still open in August. You'll need a sponsor who's already in camp. See [Joining](/guide/joining/)."]
       ]
     }

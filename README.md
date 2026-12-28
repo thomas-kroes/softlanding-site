@@ -131,6 +131,10 @@ Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`,
 (cards for a few outside resources: `items` of `title`, `to` and `text`). Point to lists other
 people keep, such as packing lists, rather than copying them here.
 
+Camp words (MOOP, playa, SAP, pod, strike and so on) are listed once, in `guide.json` → `words`.
+The build gives each one a small pop-up the first time it appears in a page's running text, so
+pages don't define them again. Add a word there, not in a sentence.
+
 Text is escaped, and may use:
 - `**bold**`
 - `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or

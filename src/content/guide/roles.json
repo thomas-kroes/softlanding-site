@@ -10,7 +10,7 @@
   "blocks": [
     {
       "type": "p",
-      "text": "On the playa (the dry lakebed where Burning Man happens), you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member portal](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
+      "text": "On the playa, you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member portal](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
     },
     {
       "type": "p",
@@ -95,7 +95,7 @@
     {
       "type": "list",
       "items": [
-        "keeps an eye on the two ice chests, and drains their meltwater into grey-water jugs (grey water is used washing water)",
+        "keeps an eye on the two ice chests, and drains their meltwater into grey-water jugs",
         "empties the kitchen's grey-water bucket into jugs when it's two-thirds full, and keeps 3 or 4 empty gallon jugs on hand",
         "watches over device charging, and moves the power strips if they crowd people eating",
         "helps Supper Club, the shared meals campers organize themselves, run smoothly",
@@ -182,7 +182,7 @@
     { "type": "h3", "text": "Pod lead" },
     {
       "type": "p",
-      "text": "Each pod (a small group of campers who camp together) has two or more pod leads. Pod leads plan their pod's layout and place their campers, co-lead the pod's orientation meeting, help with communications, keep the pod on track with shifts and dues, help sort out disagreements, and help in emergencies. See [Pods](/guide/pods/)."
+      "text": "Each pod has two or more pod leads. Pod leads plan their pod's layout and place their campers, co-lead the pod's orientation meeting, help with communications, keep the pod on track with shifts and dues, help sort out disagreements, and help in emergencies. See [Pods](/guide/pods/)."
     },
     { "type": "h3", "text": "Other ways to help" },
     {

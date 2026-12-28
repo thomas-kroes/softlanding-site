@@ -19,7 +19,7 @@
       ]
     },
     { "type": "h2", "text": "What the Teahouse is", "id": "what-it-is" },
-    { "type": "p", "text": "The Full Circle Teahouse is one of camp's two big gifts to the playa (the dry lakebed where Burning Man happens), along with the Palenque Norte talks. We serve tea around the clock in the gong fu cha style, a Chinese way of “making tea with skill”, along with nourishing herbal blends, and we take pride in doing it properly." },
+    { "type": "p", "text": "The Full Circle Teahouse is one of camp's two big gifts to the playa, along with the Palenque Norte talks. We serve tea around the clock in the gong fu cha style, a Chinese way of “making tea with skill”, along with nourishing herbal blends, and we take pride in doing it properly." },
     { "type": "p", "text": "It's also camp's front door and shelter. Campers check in there when they arrive, late arrivals sleep there, and everyone gathers there when a storm is coming." },
     { "type": "p", "text": "For the Teahouse as guests see it, read the [Teahouse page](/teahouse/)." },
     { "type": "h2", "text": "A shift in the Teahouse", "id": "shift" },
@@ -90,7 +90,7 @@
     },
     { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at {email.care}. On the playa, talk to camp leadership, who will point you in the right direction. See [Community care](/guide/community-care/#raise)." },
     { "type": "h2", "text": "Rugs and caring for the Teahouse", "id": "rugs" },
-    { "type": "p", "text": "Runners keep the Teahouse tidy through every shift. The Teahouse also has its own water: camp's water cubes, grey-water cubes and the Evapotron (camp's grey-water evaporator) are for the Teahouse only. See [Water](/guide/water/#evapotron)." },
+    { "type": "p", "text": "Runners keep the Teahouse tidy through every shift. The Teahouse also has its own water: camp's water cubes, grey-water cubes and the Evapotron are for the Teahouse only. See [Water](/guide/water/#evapotron)." },
     { "type": "p", "text": "The floor is a patchwork of rugs." },
     { "type": "p", "text": "At strike, the Teahouse comes down on the Sunday, the day of the Temple Burn, when everyone helps take camp down. See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "If there's an emergency", "id": "emergency" },
@@ -118,7 +118,6 @@
     {
       "type": "faq",
       "items": [
-        ["What if I can't make my shift?", "Cancel it in [your shifts](members:me) the moment you know."],
         ["Who do I ask about the Teahouse?", "On the playa, the Camp Mayor on shift. Before the event, [Teahouse address]. Questions about shifts go to {email.info}."]
       ]
     }
