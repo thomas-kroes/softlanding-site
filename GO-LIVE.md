@@ -79,7 +79,7 @@ sites use the same Stripe account, so do the Stripe account steps there first.
       needs Charges: Read and Invoices: Read, for the donation total.
 - [ ] **Customer portal** switched on (Settings → Billing → Customer portal), allowing
       donors to cancel and to update their card. Copy its login link into
-      `src/content/site.json` → `donorPortal`.
+      `src/content/site.json` → `donorPortal`, in place of the sandbox's link (`test_` in it).
 - [ ] The rest of README → "Moving from a sandbox to the camp's live account": payment
       methods, public details, customer emails, "Donation disclosure" **off**, statement
       descriptor.
@@ -109,7 +109,7 @@ the preview itself. Still to do there: type a card in on Stripe's page once.
 - [ ] Apple Pay or Google Pay on a real phone.
 - [x] Leaving Stripe's page without paying returns to `/donate/`.
 - [x] With JavaScript switched off, the form still reaches Stripe.
-- [ ] The donor portal link on the thank-you page opens, and a monthly gift can be
+- [ ] The donor portal link on the donate and thank-you pages opens, and a monthly gift can be
       cancelled there.
 - [ ] **Does Stripe email a receipt for a one-time gift?** If not, the fix is one
       parameter (`customer_creation=always`); README, "Donations (Stripe)".

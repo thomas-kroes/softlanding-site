@@ -348,7 +348,8 @@ needs to: prices are made per gift. In the camp's live account:
    Better still, make sure the account's category isn't 8398 (charities).
 6. **Settings → Billing → Customer portal:** turn it on, allow cancelling and updating the
    payment method (and changing the amount, if wanted), and copy its login link into
-   `site.json` → `donorPortal`. The thank-you page links to it.
+   `site.json` → `donorPortal`. The donate and thank-you pages link to it. While testing it
+   holds the sandbox's link (with `test_` in it).
 7. **Statement descriptor:** something donors will recognise, such as `SOFT LANDING CAMP`.
 8. Give once with a real card, check the receipt, then refund it from the Dashboard.
 

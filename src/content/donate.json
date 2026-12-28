@@ -19,7 +19,9 @@
       "100": "[What $100 a month adds up to.]"
     }
   },
-  "monthlyNote": "Monthly gifts help us plan the whole year. Change or stop yours any time.",
+  "monthlyNote": "Monthly gifts help us plan the whole year. Stop yours any time.",
+  "manage": "Already give monthly? [Change your card or stop your gift]({portal}). Stripe emails you a link to sign in.",
+  "manageNoPortal": "Already give monthly? To stop or change your gift, write to {email.info}.",
   "goalsNote": "What this round is for. low and high are whole dollars; the page adds up the total. Keep their order: it matches the drawing in src/lib/camp-scene.js. A lantern lights up for every full $1,000. The page adds up gifts made on this site (from `since`) and donations in the member portal by itself. raised: only money that is in neither of those, such as $3,200 from before the portal opened; updated: the day you typed it. There is one fund: donors don't pick a goal.",
   "goals": {
     "title": "What we’re raising money for",
@@ -74,7 +76,7 @@
     "lede": "Your gift has gone through. It will go to work on the playa, cup by cup.",
     "receipt": "A receipt is on its way to your email from Stripe, who handled the payment for us. Keep it: it is your record of the gift.",
     "monthlyTitle": "If you give monthly",
-    "monthly": "Stripe charges the same card each month and sends a receipt each time. To change the amount or the card, or to stop, use [the page Stripe keeps for your gift]({portal}), or write to {email.info} and we’ll do it for you.",
+    "monthly": "Stripe charges the same card each month and sends a receipt each time. To change your card or stop, use [the page Stripe keeps for your gift]({portal}): enter the email address you gave with, and Stripe sends you a link to sign in. To change the amount, or for help with any of it, write to {email.info}.",
     "monthlyNoPortal": "Stripe charges the same card each month and sends a receipt each time. To change the amount or the card, or to stop, write to {email.info} and we’ll do it for you."
   },
   "unavailablePage": {

@@ -143,7 +143,7 @@ February, and whenever Stripe writes about a change.
 | Smallest and largest gift | `donate.json` → `limits` | $1 to $10,000 |
 | Stripe API version | `STRIPE_VERSION` in `src/lib/donate-checkout.js` | `2026-11-18.endive`. Read Stripe's changelog before raising it, then run `npm test` and a sandbox gift |
 | Which Stripe account the key belongs to | Cloudflare → `softlanding-site` → Variables and Secrets → `STRIPE_SECRET_KEY` | The camp's sandbox, for both Preview and Production, while testing. **TO FIX** at launch: the camp's live account for Production |
-| Link where monthly donors change or stop a gift | `site.json` → `donorPortal` | **TO FIX:** Stripe customer portal not set up yet |
+| Link where monthly donors change their card or stop a gift (donate and thank-you pages) | `site.json` → `donorPortal` | The sandbox's link, while testing. **TO FIX** at launch: switch the portal on in the live Stripe account and put its link here (it has no `test_` in it) |
 | "Donation disclosure" on Stripe receipts | Stripe → Settings → Business → Customer emails | Must be off (it claims 501(c)(3) deductibility). **TO FIX:** check once the live account exists |
 | The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | "We are a Burning Man camp." (Dec 28, 2026). Nevada (NRS 82A.200) asks for it wherever we ask for money |
 | Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
