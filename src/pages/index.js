@@ -3,7 +3,7 @@ import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site, is, currentProgram, isUpcoming, donate, membersUrl, atAddress } from '../content.js';
 import { facts, ICONS } from '../parts.js';
-import { unfilled } from '../lib/tbd.js';
+import { campScene } from '../lib/camp-scene.js';
 import { programGrid, sampleTalks } from '../pn.js';
 import { dayRange } from '../program.js';
 
@@ -163,6 +163,7 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
 // The donate card: what this round is for (donate.json → goals).
 function giveCard() {
   return html`<article class="give-card on-color">
+${campScene('teahouse', 440)}
 <h2 class="disp h2-panel">Keep the lanterns lit.</h2>
 <p>This year we’re raising money for our own Teahouse gear, a better shower, and solar and gear upgrades.</p>
 <div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#goals">What it pays for</a></div>

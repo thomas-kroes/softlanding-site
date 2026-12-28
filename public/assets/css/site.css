@@ -56,6 +56,9 @@
   --focus: #E9A23B; --field: #8A8170;
   /* Fixed colours: the Palenque Norte days and the placeholder face tones. */
   --ink: #1C1A14; --cream: #FAF8F0; --olive: #B4A545; --sand: #E8E1CC; --burnt: #94560F;
+  /* The donate page's drawings: a sky from night to sunrise, and the silks in the big tent. */
+  --night: #2A1F3D; --plum: #7A3355; --ember: #E0703F; --dawn: #F6C35B;
+  --silk-red: #C8402F; --silk-pink: #D0508A; --wood: #8A5530; --wood-2: #B77B45; --panel: #22375C; --water: #6FB3C4; --skin: #C98A5B;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
@@ -105,7 +108,7 @@ button { font: inherit; color: inherit; }
 /* Surfaces that don't follow the page's background set their own ring. */
 .on-photo { --focus: #E9A23B; }
 .ftr { --focus: var(--foot-fg); }
-.ready-banner, .goals-total, .th-tiles > div, .th-serve, .next-card, .quote, .price div:last-child, .promises li { --focus: var(--ink); }
+.ready-banner, .th-tiles > div, .th-serve, .next-card, .quote, .price div:last-child, .promises li { --focus: var(--ink); }
 /* On amber, an amber ring disappears; use ink there. */
 .season-bar :focus-visible, .on-color :focus-visible, .give-card :focus-visible { outline-color: var(--ink); }
 main:focus { outline: none; }
@@ -395,6 +398,7 @@ h2.hero-title { line-height: 0.98; }
 .join-card .lnk, .give-card .lnk { font-size: 16px; text-decoration-color: var(--ink); }
 .give-card { align-self: start; border-radius: 36px; background: var(--acc); color: var(--ink); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 14px; }
 .give-act { margin-top: auto; padding-top: 8px; }
+.give-card > .scene { display: block; width: calc(100% + 2 * clamp(28px, 3vw, 44px)); height: auto; aspect-ratio: 480 / 440; margin: calc(clamp(28px, 3vw, 44px) * -1) calc(clamp(28px, 3vw, 44px) * -1) 10px; border-radius: 36px 36px 0 0; }
 .join-card h2.disp, .give-card h2.disp { font-weight: 380; }
 .small-ink { font-size: 14px; }
 
@@ -993,15 +997,21 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 /* ---------------------------------------------------------------- donate */
 /* Hero: the intro and the form side by side. On phones the form comes straight
    after the intro, and the photo, the season line and the figures follow it. */
-.give-split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: 'intro form' 'extras form'; grid-template-rows: auto 1fr; gap: 24px clamp(32px, 5vw, 72px); align-items: start; }
-.give-intro { grid-area: intro; display: flex; flex-direction: column; gap: 24px; padding-top: 40px; }
-.give-intro .lede { color: var(--fg2); max-width: 580px; }
+.give-split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: 'intro form' 'extras form'; grid-template-rows: auto 1fr; gap: 24px clamp(32px, 5vw, 72px); align-items: start; width: 100%; padding-block: clamp(120px, 11vw, 148px) clamp(32px, 5vw, 64px); }
+.give-intro { grid-area: intro; display: flex; flex-direction: column; gap: 24px; padding-top: 20px; }
+.give-intro .lede { color: var(--cream); max-width: 560px; }
 .give-split > .give { grid-area: form; }
-.give-extras { grid-area: extras; display: flex; flex-direction: column; gap: 24px; }
-.give-photo { width: 100%; height: clamp(220px, 27vw, 380px); object-fit: cover; border-radius: 28px; }
+.give-extras { grid-area: extras; align-self: end; display: flex; flex-direction: column; gap: 24px; }
+.give-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(20,18,14,0.78) 0%, rgba(20,18,14,0.35) 60%, rgba(20,18,14,0.2) 100%); }
+.give-hero::after { background: linear-gradient(to top, rgba(20,18,14,0.88) 0%, rgba(20,18,14,0.2) 40%, rgba(20,18,14,0) 70%); }
+.give-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.give-hero .give { color: var(--fg); box-shadow: var(--shadow); }
+.give-hero .give a:not(.btn) { color: var(--fg); }
+.give-ic { flex: 0 0 auto; color: var(--acc-t); }
+.give-hero .give-facts .give-ic { color: var(--acc); }
 .give-facts { padding: 0; list-style: none; }
-.give-facts li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; color: var(--fg2); }
-.give-facts li:last-child { border-bottom: 1px solid var(--line); }
+.give-facts { display: flex; flex-direction: column; gap: 14px; }
+.give-facts li { display: flex; align-items: center; gap: 14px; font-size: 17px; color: var(--cream); }
 .proof-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
 .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .proof div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
@@ -1080,15 +1090,69 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .give-reasons li + li { margin-top: 6px; }
 .give-reasons li::marker { color: var(--acc); }
 
-/* What the round is for: a card for each goal, then the total in amber. */
-.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; padding: 0; list-style: none; }
-.goals li { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.4vw, 34px); border: 1px solid var(--line2); border-radius: 28px; background: var(--bg2); }
-.goal-amount, .goals-sum .big { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; line-height: 1.1; }
-.goal-amount { font-size: clamp(26px, 2.4vw, 32px); color: var(--acc-t); }
-.goals-total { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 72px; align-items: center; margin-top: 20px; padding: clamp(26px, 4vw, 48px); border-radius: 36px; background: var(--acc); color: var(--ink); }
-.goals-sum { display: flex; flex-direction: column; gap: 12px; }
-.goals-sum .big { font-size: clamp(34px, 4vw, 52px); }
-.goals-decide { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+/* What the round is for: three drawings that join into one stretch of camp. */
+.goals-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.goals-head .lede { color: var(--fg2); }
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.goals li { display: flex; flex-direction: column; gap: 26px; }
+.goals .scene { display: block; width: calc(100% + 1px); height: auto; background: var(--plum); }
+.goals li:first-child .scene { border-radius: 40px 0 0 40px; }
+.goals li:last-child .scene { margin-left: -1px; border-radius: 0 40px 40px 0; }
+.goal-copy { display: flex; flex-direction: column; gap: 10px; padding-right: clamp(20px, 3vw, 44px); }
+.goal-name { font-size: clamp(25px, 2.3vw, 32px); font-weight: 380; line-height: 1.1; }
+.goal-amount { font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 700; font-size: 20px; line-height: 1.2; color: var(--acc-t); }
+
+/* Camp scene (src/lib/camp-scene.js). */
+.sk-1 { stop-color: var(--night); } .sk-2 { stop-color: var(--plum); } .sk-3 { stop-color: var(--ember); } .sk-4 { stop-color: var(--dawn); }
+.du-1 { stop-color: color-mix(in srgb, var(--night) 60%, var(--wood)); } .du-2 { stop-color: color-mix(in srgb, var(--plum) 45%, var(--wood-2)); } .du-3 { stop-color: color-mix(in srgb, var(--sand) 55%, var(--wood-2)); }
+.c-cream { fill: var(--cream); } .c-gold { fill: var(--acc); } .c-red { fill: var(--silk-red); } .c-pink { fill: var(--silk-pink); } .c-olive { fill: var(--olive); }
+.c-wood { fill: var(--wood); } .c-wood2 { fill: var(--wood-2); } .c-ink { fill: var(--ink); } .c-panel { fill: var(--panel); } .c-skin { fill: var(--skin); }
+.c-sun { fill: var(--cream); } .c-inside { fill: color-mix(in srgb, var(--acc) 34%, var(--night)); }
+.hill-far { fill: var(--plum); opacity: 0.55; } .hill-near { fill: var(--night); opacity: 0.62; }
+.scene path[class], .scene ellipse[class], .strings path[class] { stroke-linecap: round; stroke-linejoin: round; }
+.l-sun, .wire, .rope, .crack, .gust, .drops, .pipe, .steam, .smile, .cable, .cells, .stand, .brace, .stripe, .handle, .rug-line, .rib { fill: none; }
+.l-sun { stroke: var(--cream); stroke-width: 5; }
+.wire { stroke: var(--cream); stroke-width: 2; stroke-opacity: 0.55; }
+.rope { stroke: var(--cream); stroke-width: 2; stroke-opacity: 0.4; }
+.crack { stroke: var(--night); stroke-width: 2; stroke-opacity: 0.28; }
+.gust { stroke: var(--cream); stroke-width: 5; stroke-opacity: 0.8; }
+.drops { stroke: var(--water); stroke-width: 3.5; }
+.pipe { stroke: var(--sand); stroke-width: 5; }
+.steam { stroke: var(--cream); stroke-width: 3; }
+.handle { stroke: var(--cream); stroke-width: 4; }
+.smile { stroke: var(--ink); stroke-width: 2.5; }
+.cable { stroke: var(--ink); stroke-width: 4; }
+.cells { stroke: var(--cream); stroke-width: 1.5; stroke-opacity: 0.45; }
+.shine { fill: var(--cream); opacity: 0.16; }
+.stand { stroke: var(--ink); stroke-width: 5; }
+.brace { stroke: var(--wood); stroke-width: 7; }
+.stripe, .rug-line { stroke: var(--cream); stroke-width: 3; stroke-opacity: 0.8; }
+.rug-line { stroke: var(--acc); } .rug-2 { stroke: var(--olive); stroke-dasharray: 10 8; }
+.rib { stroke: var(--ink); stroke-width: 1.5; stroke-opacity: 0.35; }
+.water { fill: var(--water); }
+.flag { fill: var(--acc); stroke: var(--wood); stroke-width: 3; }
+.scene .f1, .ln.is-next { animation: flick 6s ease-in-out infinite; }
+.scene .f2 { animation: flick 8s ease-in-out 2s infinite; }
+.scene .f3 { animation: flick 7s ease-in-out 4s infinite; }
+@keyframes steam { from { opacity: 0; transform: translateY(8px); } 45% { opacity: 0.9; } to { opacity: 0; transform: translateY(-10px); } }
+.steam { animation: steam 4.5s ease-in-out infinite; }
+
+/* The lanterns: one for every $1,000, lit as gifts come in. Night in both themes. */
+.night { --focus: var(--acc); display: flex; flex-direction: column; gap: 28px; margin-top: clamp(48px, 6vw, 80px); padding: clamp(28px, 4vw, 56px); border-radius: 40px; background: var(--night); color: var(--cream); }
+.night-copy { display: flex; flex-direction: column; gap: 10px; }
+.night-copy p { font-size: 18px; }
+.strings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: calc(clamp(28px, 4vw, 56px) * -1); }
+.strings svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ln .cap { fill: var(--wood-2); }
+.ln .halo { opacity: 0; }
+.ln.is-lit .halo { opacity: 1; }
+.ln.is-next .halo { opacity: 0.45; }
+.ln.is-next .body { fill-opacity: 0.5; stroke: var(--acc); stroke-width: 2; }
+.ln.is-out .body { fill-opacity: 0.2; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.5; }
+.ln.is-out .rib { stroke: var(--cream); stroke-opacity: 0.2; }
+.ln .mark { fill: var(--cream); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 18px; }
+.night-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: center; }
+.night-foot p { max-width: 660px; }
 
 /* Where the money goes: the heading beside the categories. */
 .where-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
@@ -1100,9 +1164,10 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 /* Other ways to give, a ruled list beside its heading. */
 .ways-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
 .ways { padding: 0; list-style: none; }
-.ways li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.ways li { display: grid; grid-template-columns: 26px minmax(0, 4fr) minmax(0, 7fr); gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
 .ways li:last-child { border-bottom: 1px solid var(--line); }
 .ways .lnk { padding: 0; }
+.ways .give-ic { align-self: start; }
 
 /* Where the money goes, and thank you. The bar is an SVG so its slices can
    take their widths from donate.json without inline styles. */
@@ -1128,7 +1193,17 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 @media (max-width: 900px) {
   .give-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'form' 'extras'; grid-template-rows: auto; gap: 32px; }
   .give-intro { padding-top: 0; }
-  .goals, .goals-total, .where-grid, .ways-grid { grid-template-columns: minmax(0, 1fr); }
+  .give-split { padding-top: 72px; }
+  .give-hero { background: var(--ink); }
+  .give-hero::before { height: 562px; bottom: auto; background: rgba(20,18,14,0.3); }
+  .give-hero .give-photo { height: 560px; }
+  .give-hero::after { height: 562px; bottom: auto; background: linear-gradient(to top, var(--ink) 0%, rgba(20,18,14,0.55) 55%, rgba(20,18,14,0.25) 100%); }
+  .goals { gap: 44px; }
+  .goals .scene, .goals li:first-child .scene, .goals li:last-child .scene { width: 100%; margin-left: 0; border-radius: 28px; }
+  .goal-copy { padding-right: 0; }
+  .strings, .night-foot { grid-template-columns: minmax(0, 1fr); }
+  .night { border-radius: 28px; }
+  .goals, .where-grid, .ways-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .give-intro { gap: 12px; }
@@ -1144,7 +1219,8 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .give-fine { gap: 6px; padding-top: 14px; font-size: 12px; color: var(--fg4); }
   .proof-row { grid-template-columns: minmax(0, 1fr); }
   .spend-bar { height: 22px; }
-  .ways li { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
+  .ways li { grid-template-columns: 26px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; }
+  .ways .body { grid-column: 2; }
   .ways .body { font-size: 14px; }
   body.give-bar-on { padding-bottom: 84px; }
 }
