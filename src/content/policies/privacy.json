@@ -52,7 +52,7 @@
         ["Optional profile details", "A photo of yourself, birthday, postal address, the email on your Burning Man account, and how you'd like to be contacted", "[What camp uses birthday, postal address and the Burning Man account email for]"],
         ["Health and access notes", "Only if you choose to give them: allergies, dietary needs, medical or access needs, and accessibility requests. The [health data notice](/health-data/) covers these in full", "To keep you safe and plan for what you need"],
         ["Your season", "Your shifts and camp roles; build and strike plans; your shelter and who shares it; how and when you're arriving and leaving, parking and rides; special requests; add-ons such as water", "To plan and run camp"],
-        ["Money", "Dues owed and paid, refunds, credits, donations made through the portal, and Stripe's reference for each payment. Never card or bank account numbers", "To keep camp's accounts and answer questions about payments"],
+        ["Money", "Dues owed and paid, refunds and how they were paid, credits, donations made through the portal, and Stripe's reference for each payment. If you buy something for camp: what it was, who agreed to it, and a photo of the receipt. Never card or bank account numbers, so cover those if your receipt shows them", "To keep camp's accounts and answer questions about payments"],
         ["Your camp history", "Years you camped with us before, from camp's own records, when you link them to your account", "So returning campers don't start from scratch"],
         ["Camp Wi-Fi, on the playa", "If you use camp's Wi-Fi: a scrambled code for each device, when it was connected, and how much data it used", "To share limited Wi-Fi fairly and keep it working"]
       ]
@@ -68,7 +68,7 @@
         "run membership: take applications, decide on them, and keep track of who is camping each year",
         "plan and run camp: shifts, pods, build and strike, placement, arrival and departure, Wi-Fi and the services camp offers",
         "look after people: reach you or your emergency contact, plan for health and access needs, and respond to concerns raised with the Community Care Team",
-        "handle money: dues, refunds, credits and donations, and keep the records the law and good bookkeeping require",
+        "handle money: dues, refunds, credits, donations and things bought for camp, and keep the records the law and good bookkeeping require",
         "keep in touch: account emails, camp news, and the newsletter if you signed up for it",
         "keep the website and portal secure, and prevent misuse and fraud",
         "follow the law, enforce our [membership terms](/terms/), and protect camp, its members and others",

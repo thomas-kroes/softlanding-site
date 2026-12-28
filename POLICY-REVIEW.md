@@ -99,6 +99,12 @@ Thomas approved these answers on December 28, 2026, and they are now in the poli
 | Refunds: donation mistakes | 60 days |
 | Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." |
 
+Proposed after that, and not approved yet (it goes with CSL-sign-up PR 34): a camper can keep
+what camp owes them for next year's dues or ask for it back at any time; only a full refund of
+dues goes back through Stripe, and anything else is paid by bank transfer or in cash at camp;
+and how to claim something bought for camp (`/refunds/#balance`, `#how-to-ask`,
+`/privacy/` "Money").
+
 Still open: how long backups are kept. Fill it once the Cloudflare plan is chosen (30 days on
 a paid plan).
 
@@ -270,7 +276,7 @@ accountant wants added about dues.
 | You only pay after approval | `src/api-season-flow.js` `checkout` (insert guarded by approved status); UI "No payment is needed while you wait" (`app.js`) |
 | Dues never renew automatically | The only charge path is a member-initiated `checkout` for the current balance; nothing schedules or repeats a charge |
 | If the bill grows after paying, you pay the difference; paid prices are locked | `api-season-flow.js` (amount is the current balance; `price_lock` written on confirmation) |
-| "Request refund" exists when the portal shows a credit | `src/public/season/app.js` (~1239); `api-season-flow.js` `requestRefund` |
+| "Keep it for next year" and "Ask for it back" when the portal shows a credit; "I bought something for camp" | `src/public/season/balance.js`; `api-season-flow.js` `keepBalance`, `requestRefund`; `src/api-expenses.js` (CSL-sign-up PR 34) |
 | Optional donations in the portal are non-refundable | `steps.js` donation disclosure text ("non-refundable") |
 | A pending application can be withdrawn in the portal | `api-season-flow.js` action `withdraw` (pending statuses only) |
 | The portal sends only account emails, through Resend | `src/core/account-mail.js` (verify_email, reset_password); `season_notification` is never delivered |
