@@ -156,7 +156,7 @@ test('the Pages Function wiring: POST works, GET goes to the form', async () => 
   }
   const get = onRequestGet({ request: new Request(`${ORIGIN}/api/newsletter`) });
   assert.equal(get.status, 303);
-  assert.equal(get.headers.get('location'), `${ORIGIN}/#ftr-news`);
+  assert.equal(get.headers.get('location'), `${ORIGIN}/newsletter/`);
 });
 
 test('the key is in no answer, and no key or address is in the log', () => {

@@ -87,8 +87,8 @@
           "to": "/guide/health-and-access/#emergency"
         },
         {
-          "title": "Past newsletters", "hint": "Every issue of Dusty dispatches",
-          "summary": "Past issues of Dusty dispatches, the camp newsletter.",
+          "title": "Past newsletters", "hint": "Every issue since 2024",
+          "summary": "Past issues of the Soft Landing Newsletter.",
           "to": "/guide/dispatches/"
         }
       ]
@@ -179,8 +179,8 @@
     }
   },
   "dispatches": {
-    "title": "Dusty dispatches",
-    "lede": "Past issues of the camp newsletter, kept as they were sent.",
+    "title": "Past newsletters",
+    "lede": "Every Soft Landing Newsletter since 2024, kept as they were sent.",
     "note": "These are a record. Dates, prices and plans in them were right when they went out, and many have changed since. For what's true now, see the [Guide](/guide/)."
   }
 }

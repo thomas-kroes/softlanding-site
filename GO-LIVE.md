@@ -148,7 +148,7 @@ npx wrangler pages secret put MAILCHIMP_LIST_ID --project-name softlanding-site
 - [ ] **Set the audience's mailing address** (Audience settings), which the email footer uses.
 - [ ] **Newsletter template:** in Mailchimp, **Content** → **Email templates** → create →
       **Paste in code**, and paste `docs/email/mailchimp.html` from the member portal
-      repository (`CSL-sign-up`). Replace `[Newsletter name]` with "Dusty dispatches".
+      repository (`CSL-sign-up`). Replace `[Newsletter name]` with "Soft Landing Newsletter".
 - [ ] **Confirmation email:** edit it in the audience's signup **Form builder**, matching
       the template's look and wording. Check whether it accepts the pasted HTML; Mailchimp's
       help only promises changes to its text and design.

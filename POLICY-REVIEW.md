@@ -482,5 +482,5 @@ In Mailchimp, turn off open and click tracking, or add it to
 
 `npm run check` passes in all three seasons. The policy pages have no inline styles or
 scripts, only site.css design tokens, ids fixed in JSON (the build stops if an h2 has
-none), and `[DATE]` and version labels on every policy. The footer links to all five
-pages on every page. The sitemap includes the four policies (`src/pages/_platform.js`).
+none), and `[DATE]` and version labels on every policy. The footer links to
+Privacy, Health data and Legal on every page; Legal lists all four policies. The sitemap includes the four policies (`src/pages/_platform.js`).

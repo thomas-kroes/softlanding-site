@@ -3,10 +3,12 @@
 import { html, raw } from './lib/html.js';
 import { site } from './content.js';
 
+export const ENVELOPE = raw('<svg class="ic" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 6 6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+
 // The newsletter sign-up. It posts to site.json → forms.newsletter
 // (/api/newsletter, this site's own function) and works without JavaScript.
 // The hidden field catches scripts that fill in every box.
-export function emailForm({ id, label, button, action, cls = '', more = '' }) {
+export function emailForm({ id, label, button, action, cls = '' }) {
   return html`<form class="email-form ${cls}" action="${action}" method="post">
 <label for="${id}">${label}</label>
 <div class="email-row">
@@ -15,7 +17,6 @@ export function emailForm({ id, label, button, action, cls = '', more = '' }) {
 </div>
 <div class="sr-only" aria-hidden="true"><label for="${id}-extra">Leave this empty</label><input id="${id}-extra" name="leave_empty" type="text" tabindex="-1" autocomplete="off"></div>
 <p class="form-hint" id="${id}-consent">News from camp, including when applications open, sent through Mailchimp. Unsubscribe from any issue. <a href="/privacy/">Privacy</a></p>
-${more && html`<p class="form-more">${more}</p>`}
 </form>`;
 }
 

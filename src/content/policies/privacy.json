@@ -33,7 +33,7 @@
     {
       "type": "list",
       "items": [
-        "**The newsletter.** If you sign up for Dusty dispatches on this website, we send your email address, and nothing else you typed, to Mailchimp, a mailing-list service in the United States that sends the newsletter for us. Mailchimp emails you a confirmation link, and you're added only if you click it. We use the address only for the newsletter and camp news. You can unsubscribe from the link in any issue, or ask us at {email.info}.",
+        "**The newsletter.** If you sign up for the Soft Landing Newsletter on this website, we send your email address, and nothing else you typed, to Mailchimp, a mailing-list service in the United States that sends the newsletter for us. Mailchimp emails you a confirmation link, and you're added only if you click it. We use the address only for the newsletter and camp news. You can unsubscribe from the link in any issue, or ask us at {email.info}.",
         "**Applying to speak.** The Palenque Norte speaker application is a form run by [the speaker form provider]. We use what you send to choose and schedule speakers. If you're chosen, your name, talk, bio and photo appear in the program, as you agree with us.",
         "**Donations.** Gifts are made on Stripe's own secure page (see [Payments](#payments)). If you ask to be thanked by name, we may list your name on the [Donate](/donate/) page.",
         "**Email.** When you write to {email.info} or {email.care}, we keep your message so we can answer it and follow up. The camp's mailboxes are hosted by [the camp's email provider]."

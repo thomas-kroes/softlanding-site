@@ -14,9 +14,9 @@ const PAGES = [
   {
     path: '/newsletter/check-your-email/',
     title: 'Check your email',
-    description: 'One more step to get Dusty dispatches: click the link in the confirmation email.',
+    description: 'One more step to get the Soft Landing Newsletter: click the link in the confirmation email.',
     body: () => html`<h1 class="disp">Check your email.</h1>
-<p class="lede">A confirmation email is on its way. Click the link in it to get Dusty dispatches.</p>
+<p class="lede">A confirmation email is on its way. Click the link in it to get the Soft Landing Newsletter.</p>
 <p class="body">You aren’t signed up until you click it. Look in your spam folder too.</p>
 <p class="body">If you’re already on the list, nothing new arrives. If nothing comes and you expected it, or you unsubscribed before, write to ${write()}.</p>
 ${home}`
@@ -24,7 +24,7 @@ ${home}`
   {
     path: '/newsletter/check-address/',
     title: 'Check your email address',
-    description: 'That email address didn’t look right. Enter it again to get Dusty dispatches.',
+    description: 'That email address didn’t look right. Enter it again to get the Soft Landing Newsletter.',
     body: () => html`<h1 class="disp">Check that address.</h1>
 <p class="lede">That didn’t look like an email address, so nothing was signed up.</p>
 ${emailForm({ id: 'news-retry', label: 'Your email address', button: 'Subscribe', action: site.forms.newsletter })}`

@@ -95,7 +95,7 @@ export const plain = (text) => text.replace(INLINE, (whole, label, target, bold,
 
 // Ids for the h2s, for "On this page". An id given in the JSON wins; the rest
 // come from the heading's words.
-const RESERVED = new Set(['main', 'ftr-news', 'ftr-news-hint']);
+const RESERVED = new Set(['main']);
 function withIds(blocks) {
   const used = new Set([...RESERVED, ...blocks.filter((b) => b.type === 'h2' && b.id).map((b) => b.id)]);
   return blocks.map((b) => {
@@ -304,13 +304,13 @@ ${guide.sections.map((s) => html`<section class="g-sec" id="${s.key}" aria-label
 
 // ------------------------------------------------------------ the newsletters
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const longDate = (iso) => {
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const longDate = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 };
-const issueUrl = (d) => `/guide/dispatches/${d.year}/${d.slug}/`;
-const issues = [...dispatches].sort((a, b) => b.date.localeCompare(a.date));
+export const issueUrl = (d) => `/guide/dispatches/${d.year}/${d.slug}/`;
+export const issues = [...dispatches].sort((a, b) => b.date.localeCompare(a.date));
 const years = [...new Set(issues.map((d) => d.year))];
 
 function archive() {
@@ -321,7 +321,7 @@ ${crumbs([['Guide', '/guide/']])}
 <p class="lede">${guide.dispatches.lede}</p>
 </div></header>
 <div class="wrap g-arch">
-<div class="g-note"><p>${md(guide.dispatches.note, w)} To get the next issue, <a href="#ftr-news">sign up below</a>.</p></div>
+<div class="g-note"><p>${md(guide.dispatches.note, w)} To get the next issue, <a href="/newsletter/">sign up here</a>.</p></div>
 ${years.map((y) => html`<section aria-labelledby="y${y}">
 <h2 class="g-h2" id="y${y}">${y}</h2>
 <ol class="g-issues">${issues.filter((d) => d.year === y).map((d) => html`<li><time datetime="${d.date}">${longDate(d.date)}</time><div><h3 class="h4"><a href="${issueUrl(d)}">${d.title}</a></h3><p class="small">${d.summary}</p></div></li>`)}</ol>
@@ -362,7 +362,7 @@ export const pages = [
     const p = bySlug.get(slug);
     return onPage(url(slug), p.title, plain(p.summary), guidePage(p));
   }),
-  onPage('/guide/dispatches/', 'Dusty dispatches', 'Past issues of Dusty dispatches, the Camp Soft Landing newsletter, kept as they were sent.', archive()),
+  onPage('/guide/dispatches/', guide.dispatches.title, 'Past issues of the Soft Landing Newsletter, kept as they were sent.', archive()),
   ...issues.map((d) => onPage(issueUrl(d), `${d.title}, ${d.year}`, plain(d.summary), issuePage(d)))
 ];
 
