@@ -5,6 +5,7 @@ import { site, donate, legal, mail } from '../content.js';
 import { md } from './guide.js';
 import { disclosure, dollars } from '../lib/giving.js';
 import { isTbd, unfilled } from '../lib/tbd.js';
+import { typedDollars } from '../lib/raised.js';
 
 const HERE = '/donate/index.html';
 
@@ -80,9 +81,9 @@ function disclosurePara() {
 const range = (low, high) => `${dollars(low * 100)} to ${dollars(high * 100)}`;
 
 // The total as a string of lanterns over camp, one for every $1,000. Gifts go
-// into one fund, so the lanterns count the total. They light up once
-// donate.json → goals.raised has a figure; until then the line above them says
-// what the goal is.
+// into one fund, so the lanterns count the total. site.js asks /api/raised for it
+// and lights them. What is written here is what stands without that: the figure
+// typed in donate.json → goals.raised, or just the goal.
 const LANTERN = 1000;
 function progress() {
   const g = donate.goals;
@@ -90,13 +91,13 @@ function progress() {
   const [low, high] = [sum('low'), sum('high')];
   const known = !unfilled(HERE, g.raised);
   const updated = !unfilled(HERE, g.updated);
-  const raised = known ? Number(g.raised.replace(/[^0-9.]/g, '')) : 0;
+  const raised = typedDollars(g.raised);
   const at = (n) => ({ [n / LANTERN]: dollars(n * 100) });
   const lanterns = { count: Math.ceil(high / LANTERN), lit: Math.floor(raised / LANTERN), marks: { ...at(low / 2), ...at(low), ...at(high) } };
-  return html`<div class="give-camp">
-<p class="raised">${known
+  return html`<div class="give-camp" data-raised data-lantern="${LANTERN}">
+<p class="raised"><span data-raised-text data-need="${range(low, high)}">${known
     ? html`<strong>${g.raised} raised</strong> of the ${range(low, high)} we need${updated && `, as of ${g.updated}`}.`
-    : html`<strong>Our goal: ${range(low, high)}.</strong>`} ${g.lanterns}</p>
+    : html`<strong>Our goal: ${range(low, high)}.</strong>`}</span> ${g.lanterns}</p>
 ${lanternRows(lanterns)}
 ${campScene(lanterns)}
 </div>`;

@@ -20,7 +20,7 @@
     }
   },
   "monthlyNote": "Monthly gifts help us plan the whole year. Change or stop yours any time.",
-  "goalsNote": "What this round is for. low and high are whole dollars; the page adds up the total. Keep their order: it matches the drawing in src/lib/camp-scene.js. raised: fill in once gifts arrive, such as $3,200, and a lantern lights up for every full $1,000. There is one fund: donors don't pick a goal.",
+  "goalsNote": "What this round is for. low and high are whole dollars; the page adds up the total. Keep their order: it matches the drawing in src/lib/camp-scene.js. A lantern lights up for every full $1,000. The page adds up gifts made on this site (from `since`) and donations in the member portal by itself. raised: only money that is in neither of those, such as $3,200 from before the portal opened; updated: the day you typed it. There is one fund: donors don't pick a goal.",
   "goals": {
     "title": "What we’re raising money for",
     "lanterns": "The lanterns show how far we’ve come: one lights up for every $1,000.",
@@ -48,6 +48,7 @@
       "title": "One fund for all three.",
       "text": "These amounts are estimates, and we may not raise all of it. Once we see what comes in, we’ll decide what to buy first, and we’ll post here what your gifts paid for."
     },
+    "since": "2026-12-28",
     "raised": "[AMOUNT]",
     "updated": "[DATE]"
   },

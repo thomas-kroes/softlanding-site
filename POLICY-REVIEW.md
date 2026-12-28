@@ -99,7 +99,7 @@ Thomas approved these answers on December 28, 2026, and they are now in the poli
 | Refunds: donation mistakes | 60 days |
 | Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." |
 
-Proposed after that, and not approved yet (it goes with CSL-sign-up PR 34): a camper can keep
+Added after that, and merged with Thomas's approval the same day (with CSL-sign-up PR 34): a camper can keep
 what camp owes them for next year's dues or ask for it back at any time; only a full refund of
 dues goes back through Stripe, and anything else is paid by bank transfer or in cash at camp;
 and how to claim something bought for camp (`/refunds/#balance`, `#how-to-ask`,

@@ -287,18 +287,16 @@ function lantern(k, x, y, { count, lit: on, marks }, r = 19) {
   const state = k < on ? 'is-lit' : k === on ? 'is-next' : 'is-out';
   const ribs = [-0.62, -0.24, 0.14, 0.52].map((t) => { const w = r * Math.sqrt(1 - t * t); return `M${n1(x - w)} ${n1(y + r * 0.86 * t)}q${n1(w)} ${n1(r * 0.2)} ${n1(w * 2)} 0`; }).join('');
   const mark = marks[k + 1];
-  return `<g class="ln ${state} ln-${PAPER[k % PAPER.length]} ln-d${k}"><circle class="halo" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.5)}" fill="url(#cs-glow)"/><path class="string" d="M${n1(x)} ${n1(y - r - 10)}v10"/><ellipse class="paper" cx="${n1(x)}" cy="${n1(y)}" rx="${r}" ry="${n1(r * 0.88)}"/><ellipse class="heart" cx="${n1(x)}" cy="${n1(y + 2)}" rx="${n1(r * 0.6)}" ry="${n1(r * 0.52)}"/><path class="rib" d="${ribs}"/><path class="cap" d="M${n1(x - 6)} ${n1(y - r * 0.88 - 2)}h12v4h-12zM${n1(x - 6)} ${n1(y + r * 0.88 - 2)}h12v4h-12z"/>${mark ? `<path class="tag-l" d="M${n1(x)} ${n1(y + r + 1)}v9"/><text class="mark" x="${n1(last ? x + r : x)}" y="${n1(y + r + 25)}" text-anchor="${last ? 'end' : 'middle'}">${mark}</text>` : ''}</g>`;
+  return `<g class="ln ${state} ln-${PAPER[k % PAPER.length]} ln-d${k}" data-ln="${k}"><circle class="halo" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.5)}" fill="url(#cs-glow)"/><path class="string" d="M${n1(x)} ${n1(y - r - 10)}v10"/><ellipse class="paper" cx="${n1(x)}" cy="${n1(y)}" rx="${r}" ry="${n1(r * 0.88)}"/><ellipse class="heart" cx="${n1(x)}" cy="${n1(y + 2)}" rx="${n1(r * 0.6)}" ry="${n1(r * 0.52)}"/><path class="rib" d="${ribs}"/><path class="cap" d="M${n1(x - 6)} ${n1(y - r * 0.88 - 2)}h12v4h-12zM${n1(x - 6)} ${n1(y + r * 0.88 - 2)}h12v4h-12z"/>${mark ? `<path class="tag-l" d="M${n1(x)} ${n1(y + r + 1)}v9"/><text class="mark" x="${n1(last ? x + r : x)}" y="${n1(y + r + 25)}" text-anchor="${last ? 'end' : 'middle'}">${mark}</text>` : ''}</g>`;
 }
 
 function string(from, count, [x0, x1], top, sag, progress, r) {
   const mid = (x0 + x1) / 2;
   let out = `<path class="string" d="M${x0} ${top}Q${mid} ${top + sag * 2} ${x1} ${top}"/>`;
-  // The string itself glows as far as the last lit lantern.
-  const on = Math.min(progress.lit - from, count);
-  if (on > 0) {
-    const pts = Array.from({ length: 25 }, (_, i) => (on === count ? 1 : (on - 0.5) / count) * (i / 24)).map((t) => `${n1(x0 + (x1 - x0) * t)} ${n1(top + sag * 4 * t * (1 - t))}`);
-    out += `<path class="string-lit" d="M${pts.join('L')}"/>`;
-  }
+  // The string itself glows as far as the last lit lantern: one dash of a
+  // 100-long line, so site.js can lengthen it when the total comes in.
+  const on = Math.max(0, Math.min(progress.lit - from, count));
+  out += `<path class="string-lit" pathLength="100" stroke-dasharray="${n1(on === count ? 100 : Math.max(0, on - 0.5) * 100 / count)} 200" data-from="${from}" data-count="${count}" d="M${x0} ${top}Q${mid} ${top + sag * 2} ${x1} ${top}"/>`;
   for (let i = 0; i < count; i++) {
     const t = (i + 0.5) / count;
     out += lantern(from + i, x0 + (x1 - x0) * t, top + sag * 4 * t * (1 - t) + (r || 19) + 10, progress, r);

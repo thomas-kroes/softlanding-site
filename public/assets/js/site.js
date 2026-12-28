@@ -1,6 +1,6 @@
 // Small enhancements. Every page works without this file: it only adds the
 // home slideshow, theme switch, program filters and talk details, the donation form's
-// live summary, the Guide's "On this page" bar, and the search.
+// live summary and lanterns, the Guide's "On this page" bar, and the search.
 (function () {
   'use strict';
 
@@ -611,6 +611,31 @@
     window.addEventListener('hashchange', fromHash);
     if (document.readyState === 'complete') fromHash();
     else window.addEventListener('load', fromHash);
+  }
+
+  // The donate page's lanterns: ask for what has come in so far and light one
+  // for every full step. No answer, or nothing yet, leaves the page as built.
+  var raisedBox = $('[data-raised]');
+  if (raisedBox && window.fetch) {
+    fetch('/api/raised').then(function (r) { return r.ok ? r.json() : null; }).then(function (got) {
+      if (!got || !(got.raised > 0)) return;
+      var text = $('[data-raised-text]', raisedBox);
+      var strong = document.createElement('strong');
+      strong.textContent = '$' + Math.floor(got.raised).toLocaleString('en-US') + ' raised';
+      text.textContent = ' of the ' + text.getAttribute('data-need') + ' we need.';
+      text.insertBefore(strong, text.firstChild);
+      var lit = Math.floor(got.raised / Number(raisedBox.getAttribute('data-lantern')));
+      $$('.ln', raisedBox).forEach(function (ln) {
+        var k = Number(ln.getAttribute('data-ln'));
+        ln.classList.remove('is-lit', 'is-next', 'is-out');
+        ln.classList.add(k < lit ? 'is-lit' : k === lit ? 'is-next' : 'is-out');
+      });
+      $$('.string-lit', raisedBox).forEach(function (line) {
+        var count = Number(line.getAttribute('data-count'));
+        var on = Math.max(0, Math.min(lit - Number(line.getAttribute('data-from')), count));
+        line.setAttribute('stroke-dasharray', (on === count ? 100 : Math.max(0, on - 0.5) * 100 / count) + ' 200');
+      });
+    }).catch(function () {});
   }
 
   // ---------------------------------------------------------- donation form

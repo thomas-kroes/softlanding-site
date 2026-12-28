@@ -63,7 +63,8 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 ## 2. Needs the camp's Stripe login
 
 - [ ] The Stripe account steps in the portal's `GO-LIVE.md` §1 are done.
-- [ ] A **restricted key** with Checkout Sessions: Write, for the sandbox.
+- [ ] A **restricted key** with Checkout Sessions: Write, for the sandbox. The live one also
+      needs Charges: Read and Invoices: Read, for the donation total.
 - [ ] **Customer portal** switched on (Settings → Billing → Customer portal), allowing
       donors to cancel and to update their card. Copy its login link into
       `src/content/site.json` → `donorPortal`.
@@ -164,6 +165,9 @@ Only after sections 1 to 4.
 - [ ] "Newsletter (Mailchimp)" below is done and tested.
 - [ ] The live restricted key in the **Production** secret; redeploy.
 - [ ] Merge the pull request.
+- [ ] `/api/raised` answers with a figure within the hour after the first live gift, and the
+      lanterns on the donate page follow it (README, "The donation total"). `null` means
+      neither the live Stripe key nor the 2027 portal is in place yet.
 - [ ] One real gift by a member of leadership; check the receipt wording says nothing
       about tax deductibility; refund it from the Stripe dashboard.
 

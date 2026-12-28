@@ -8,8 +8,9 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 
 - **Zero dependencies.** Node 20 or newer, nothing to install.
 - **Static.** Every page is plain HTML, built once and served from Cloudflare Pages. The
-  server code is two functions: `POST /api/donate`, which hands donors to Stripe (see
-  [Donations](#donations-stripe)), and `POST /api/newsletter`, which signs people up with
+  server code is three functions: `POST /api/donate`, which hands donors to Stripe (see
+  [Donations](#donations-stripe)), `GET /api/raised`, which says how much has come in (see
+  [The donation total](#the-donation-total)), and `POST /api/newsletter`, which signs people up with
   Mailchimp (see [The newsletter form](#the-newsletter-form)).
 - **Works without JavaScript.** Scripts only add the theme switch, program filters,
   talk details and the donation form's live summary.
@@ -57,8 +58,9 @@ src/lib/tbd.js      leaves a part of a page out while its copy is a placeholder
 src/lib/img.js      responsive <img> with real width and height
 src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
 src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
+src/lib/raised.js   what GET /api/raised does (the donation total)
 src/lib/newsletter-signup.js what POST /api/newsletter does (Mailchimp)
-functions/          Cloudflare Pages Functions: api/donate.js and api/newsletter.js
+functions/          Cloudflare Pages Functions: api/donate.js, api/raised.js, api/newsletter.js
 public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
 scripts/            build, dev server, checks
 ```
@@ -270,7 +272,8 @@ making two checkouts.
 The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only by its value.
 
 1. In Stripe, make a **restricted key** (Developers → API keys → Create restricted key) with
-   **Checkout Sessions: Write** and nothing else. Its name starts `rk_test_` in a sandbox and
+   **Checkout Sessions: Write**, and for the donation total **Charges: Read** and
+   **Invoices: Read**. Nothing else. Its name starts `rk_test_` in a sandbox and
    `rk_live_` in the live account. (A full `sk_` secret key also works; Stripe advises
    against it.)
 2. In Cloudflare: Workers & Pages → `softlanding-site` → Settings → Variables and Secrets →
@@ -282,6 +285,25 @@ The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only
 Until the live key is set, `forms.donate` in `site.json` stays empty and Donate opens an email
 instead. To take cards, or to test on the preview or your own computer, set it to
 `/api/donate`. With that set but no key, Donate leads to the "didn't go through" page.
+
+### The donation total
+
+The lanterns on the donate page show everything given for this round. The page asks
+`/api/raised` (`src/lib/raised.js`), which answers with one figure, `{ "raised": 2450 }`, and
+never how it splits. It adds up:
+
+- **gifts made on this site**, from Stripe, since `donate.json` → `goals.since`. The card fee
+  a donor added is left out, refunds come off, and a disputed payment doesn't count;
+- **donations in the member portal** for the season in `site.json` → `campYear`. The portal
+  (`site.json` → `membersUrl`) gives one sum at `/api/donation-total`, with no names or gifts;
+- **`goals.raised`**, typed by hand: only money that is in neither of those. Leadership can
+  record cash and bank gifts in the portal instead, and then they count by themselves.
+
+**Test money never counts.** A test key counts as no key, and the portal answers "unknown"
+until it runs on its own live key. A half that isn't live yet adds nothing. With neither
+live, without JavaScript, or when nothing has come in, the page shows what the build wrote:
+the typed figure, or only the goal. If Stripe or the portal fails, the last good figure stays
+for up to a week. Figures are counted at most once an hour in each Cloudflare location.
 
 ### Try it against a sandbox, on your own computer
 
