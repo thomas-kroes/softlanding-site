@@ -60,11 +60,11 @@
       "rows": [
         ["Health and access answers in your application", "Camp leadership only. Pod leads and build crew leads don't see them, and they're left out of camp's spreadsheet exports"],
         ["Accessibility requests", "Camp leadership, who answer special requests"],
-        ["Dietary and allergy notes in your profile", "Camp leadership and the people they appoint to run the portal, and your pod lead, who has them in the pod's private playa handbook so they can help you on the playa"],
+        ["Dietary and allergy notes in your profile", "Camp leadership and the people they appoint to run the portal, and your pod lead, who sees them in the portal and in the pod's private playa handbook, so they can help you on the playa"],
         ["What you tell someone directly", "That person, and others in camp leadership or the Community Care Team only as far as they need it to help you"]
       ]
     },
-    { "type": "p", "text": "Cloudflare, which hosts the member portal, stores this information for us, along with the rest of the portal's data. It may use it only to provide that service. [What pod leads do with printed playa handbooks after the burn]" },
+    { "type": "p", "text": "Cloudflare, which hosts the member portal, stores this information for us, along with the rest of the portal's data. It may use it only to provide that service. Pod leads who print the handbook keep it safe and destroy it when it's no longer needed, as our [membership terms](/terms/#directory) ask." },
 
     { "type": "h2", "text": "Not sold, and not shared", "id": "sharing" },
     { "type": "p", "text": "**We never sell your health information.** We don't share it with anyone outside camp, except:" },
@@ -105,7 +105,7 @@
       "items": [
         "whether we hold health information about you, and to see it",
         "for a list of everyone outside camp we have shared it with or sold it to (we sell it to no one), and how to contact them",
-        "to delete it, including from our service providers' systems",
+        "to delete it, including from our service providers' systems. Backup copies take longer to clear",
         "to stop using it, by withdrawing your consent"
       ]
     },

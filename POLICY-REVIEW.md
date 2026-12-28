@@ -1,7 +1,10 @@
 # Policy review
 
-For camp leadership and the camp's attorney. This file goes with the four policies on the
-site, drafted in December 2026:
+For camp leadership. This file goes with the four policies on the site, drafted in
+December 2026. Thomas asked for a detailed review in place of the attorney review that was
+planned; it was done on December 28, 2026, and section 0 is its result. It is a careful
+reading against the statutes, the settled camp policy and the software. It is not legal
+advice, and nobody who wrote it is a lawyer.
 
 | Page | File |
 |---|---|
@@ -12,7 +15,6 @@ site, drafted in December 2026:
 
 They render through `src/pages/policies.js`, and `/legal/` (`src/content/legal.json`) links to
 all four. Each shows "Version 1 · Effective [DATE]". None has been reviewed by a lawyer.
-Nothing here is legal advice.
 
 How the policies were written:
 - **True before roomy.** Every statement about data, cookies, access or retention was checked
@@ -33,6 +35,84 @@ Section ids are fixed in the JSON, so the portal can link to them: for example
 
 ---
 
+## 0. The December 28, 2026 review
+
+### The policies, and how each one stands
+
+| Policy | Verdict | Still open |
+|---|---|---|
+| Privacy policy (`/privacy/`) | Sound. Matches what the site and the portal do. Four gaps closed, one inaccuracy fixed | Six facts only camp knows, and the backup period |
+| Membership terms (`/terms/`) | Sound, after four corrections to match what leadership settled | Nothing but the effective date |
+| Refund policy (`/refunds/`) | Sound on the main promise. Three gaps closed | Nothing but the effective date |
+| Consumer health data notice (`/health-data/`) | Meets both statutes as read below. One inaccuracy fixed | Nothing but the effective date |
+| Legal information (`/legal/`) | Not a policy, but it carries the tax wording. Unchanged | Seven registration facts, and the 501(c)(6) question |
+
+### What was checked against the law
+
+- **Washington, RCW 19.373** (read at app.leg.wa.gov, December 28). No exemption for
+  nonprofits or small organizations. Answers are due within 45 days, with one 45-day
+  extension if the person is told why in the first 45; appeals are answered within 45
+  days. Backups may take up to six months to clear. The notice must list categories,
+  sources, purposes, sharing and how to use the rights, and be linked from the home page.
+  The notice does all of this.
+- **Nevada, NRS 603A.400 to 603A.550** (read at leg.state.nv.us, December 28). The same
+  45 days, extension and appeal (603A.510, 603A.520); a refused appeal must come with the
+  Attorney General's contact, which `/health-data/#complain` gives. Consent before
+  collection, and separate consent before sharing (603A.500). The portal's unticked
+  checkbox (5.1) is that consent.
+- This settles drafting choice 2.4. The periods in the notice are the statutory ones.
+
+### What changed in the text, and why
+
+| Where | Change | Why |
+|---|---|---|
+| Terms → facts, Joining | "camp leadership or the pod lead approves" became "Camp leadership approves new campers, and each pod decides who joins it" | Leadership's answer of December 5 (YEARLY.md, Settled policy) |
+| Terms → facts, What you commit to | Says everyone takes at least one shift, and that every shift is worked sober | Both are settled policy and were missing from the agreement itself |
+| Terms → What you commit to | "at the end of the burn" became "on the final Sunday of the burn" | Strike is not mandatory after the Sunday |
+| Terms → About | The waiver placeholder became a plain statement: the risks are yours, your ticket says so, and anything camp asks you to sign about them will be a separate document | True whether or not camp ever uses a waiver, so no placeholder is needed |
+| Terms → Joining | The reason-and-appeal placeholder became "We'll always tell you the decision. We can't always tell you why." | Promises nothing new. An appeal can be added later if leadership wants one |
+| Terms → Disagreements | Nevada law and Clark County courts are now stated, not bracketed, with a sentence keeping any rights a person's home law says can't be signed away | Camp is registered in Las Vegas. The clause was only waiting for counsel |
+| Refunds → Dues | "Full" now says camp covers Stripe's fee | A full refund with a deduction would mislead (already noted here before) |
+| Refunds → Dues; Guide → Dues FAQ | Says what happens when shifts change after paying, in the same words in both places | It is what the portal does: it recalculates, takes the difference or shows a credit |
+| Refunds → If your plans or membership change | Removal: a full refund until the deadline like anyone, case by case after it | Follows from the two rules already in the policy |
+| Refunds → Donations | Stopping a monthly gift: write to info@ | The Donate page already promises this |
+| Privacy → How long we keep it | Payment records lost "[currently N years]"; declined applications and email now have plain answers | The first needed no number. The other two describe what happens today |
+| Privacy → Seeing, correcting and deleting | Answers within 45 days | The same period as the health notice |
+| Privacy → Cookies, providers table | Mailchimp's own confirm and unsubscribe pages named as a second place where another company's cookies can appear | The old sentence said Stripe's page was the only one (5.12) |
+| Health data → Who sees it | Pod leads see dietary and allergy notes in the portal as well as the handbook; printed handbooks are destroyed when no longer needed | The first is what the portal does (5.3). The second repeats `/terms/#directory` |
+| Health data → Your rights | Backup copies take longer to clear | Both statutes allow it, and it is true |
+
+The voice was already one voice: short sentences, "camp" and "we", no legalese. It was left
+alone except where a line was changed for the reasons above. One mismatch remains across
+the site: the policies and the portal itself say "member portal", the Guide says "member
+app". Pick one.
+
+### Decisions made
+
+Thomas approved these answers on December 28, 2026, and they are now in the policies.
+
+| Decision | Wording |
+|---|---|
+| Refunds: add-ons | "Add-ons are refunded on the same terms as dues, until camp has ordered what you asked for." |
+| Refunds: the burn or camp's place in it is cancelled | "Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent." |
+| Refunds: when refunds are paid | "We send each refund once it's approved, usually within two weeks." The portal's refund batch date has to be cleared to match (`YEARLY.md`). |
+| Refunds: donation mistakes | 60 days |
+| Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." |
+
+Still open: how long backups are kept. Fill it once the Cloudflare plan is chosen (30 days on
+a paid plan).
+
+Facts only camp has: the speaker form provider, the email provider, what birthday, postal
+address and the Burning Man account email are used for (or remove the fields), how the
+Community Care Team keeps its records, how the playa copy is protected, photo credits, the
+registration details on `/legal/`, and the effective date.
+
+### Advice that needs somebody qualified
+
+- **501(c)(6).** Unusual for a camp, and the not-deductible wording depends on it. The
+  accountant can confirm it from the IRS determination letter.
+- **A liability waiver.** The terms are not one. If camp wants one, a lawyer should write it.
+
 ## 1. Placeholders: what fills each one
 
 Placeholders render highlighted on the site, and `npm run placeholders` lists them.
@@ -44,32 +124,15 @@ Placeholders render highlighted on the site, and `npm run placeholders` lists th
 | Privacy → This website, providers table | `[the camp's email provider]` | Who hosts the info@ and care@ mailboxes |
 | Privacy → What the portal collects | `[What camp uses birthday, postal address and the Burning Man account email for]` | The real purpose of each field. If there isn't one, remove the field from the portal (`src/public/screens/me.js`, the "private" group) and from this table |
 | Privacy → Who in camp can see what | `[How the Community Care Team keeps its records, and who can see them]` | Where care@ case notes are kept, who has access, and how long they're kept |
-| Privacy → How long we keep it | `[How long camp keeps declined and withdrawn applications]` | A period. The portal keeps them today until someone deletes them by hand |
-| Privacy → How long we keep it | `[currently N years]` (payment records) | The accountant's answer. Seven years is common in the US; confirm it |
-| Privacy → How long we keep it | `[How long camp keeps email]` | The mailbox policy, or "until we no longer need it to answer you" |
 | Privacy → How long we keep it | `[currently within N days]` (backups) | Cloudflare D1 Time Travel keeps 30 days on paid plans (confirm the plan). Also any copies of `data/camp.sqlite` from the playa box |
-| Privacy → Seeing, correcting and deleting | `[N days]` | Camp's answer time. 30 or 45 days is usual. The health notice already uses 45 (the statutory figure) |
-| Privacy → 18 and over | `[How campers under 18 are signed up for shifts and dues]` | Guide → Dues → Kids says 12 to 15 take one shift and 16 and over take full shifts, but portal accounts are for adults. Say how a parent registers them |
 | Privacy → Keeping it safe | `[How that copy is protected]` | The playa copy is served over plain HTTP on camp Wi-Fi (`src/session.js`, comment above `COOKIE_FLAGS`). Describe the protections (Wi-Fi password, local network only, and so on) |
 | Privacy → Photos | `[Who took the photos on this site, their credits, and the camp's photo policy.]` | Carried over from the old "Privacy and photos" page |
-| Health data → Who sees it | `[What pod leads do with printed playa handbooks after the burn]` | A rule for printed handbooks, which contain allergies and dietary notes. The terms already ask leads to destroy printed copies when they're no longer needed |
-| Terms → About | `[Camp may ask you to sign a separate acknowledgement each year…]` | Whether camp uses a yearly assumption-of-risk or waiver form, what it covers, and when it is signed. Counsel should draft it; it doesn't belong in these terms |
-| Terms → Joining camp | `[Whether camp gives a reason when it declines an application, and whether there is an appeal]` | A leadership decision. The research brief suggests a short reason and an appeal; the draft promises neither |
-| Terms → Disagreements | `[These terms are governed by the laws of the State of Nevada… Clark County, Nevada.]` | Counsel to confirm, or to change the venue (the event is in Pershing County; Clark County is where camp is registered) |
-| Refunds → Dues | `[What camp does about the payment processing fee when it refunds dues…]` | A leadership decision. Settled policy says "full refund on request until August 10", and the draft keeps that wording. If camp wants to keep back Stripe's fee, change the settled policy in `YEARLY.md` first; a "full" refund with a deduction would mislead |
-| Refunds → Dues | `[Whether add-ons such as water service are refunded on the same terms as dues]` | A leadership decision |
-| Refunds → Dues | `[What happens to your dues if you add or drop a shift after paying]` | The same open question as Guide → Dues (FAQ). Answer both in the same words |
-| Refunds → If your plans or membership change | `[Whether camp refunds dues when it removes someone from camp, and how much]` | A leadership decision. Counsel: a removal with no refund should be stated clearly in advance |
-| Refunds → If your plans or membership change | `[What happens to dues if Burning Man or camp's participation is cancelled]` | A leadership decision (for example: refunds less what is already spent, or credit toward next year) |
-| Refunds → How to ask | `[When refunds are paid: as each request is approved, or together after a set date]` | The 2027 portal draft batches refunds on Sep 30 (`policy.refund_batch`); `YEARLY.md` lists this as TO FIX |
-| Refunds → Donations | `[N days]` | How long a donor has to report a mistake. 30 to 60 days is common; card disputes can come up to about 120 days later regardless |
-| Refunds → Donations | `[How to stop a monthly gift…]` | Depends on the donation build: a Stripe customer portal link in receipts, or "write to info@" |
 
 Facts the camp must also supply for `/legal/` (already placeholders there): registered legal
 name, Nevada business ID, EIN, year formed, registered agent, mailing address, and what the
 accountant wants added about dues.
 
-## 2. Drafting choices for counsel to confirm
+## 2. Drafting choices (written for counsel; see section 0 for what the review settled)
 
 1. **Tax status.** The research brief questions whether a teahouse camp fits 501(c)(6) (a
    business league). The policies don't restate the tax status. They call camp "a

@@ -173,7 +173,7 @@ and the sitemap pick up a new policy file by themselves.
 
 When a policy changes, raise its `version`, set `effective`, and tell members (each policy
 says how). [`POLICY-REVIEW.md`](POLICY-REVIEW.md) lists every placeholder in them, the
-drafting choices for the camp's attorney, and what the member portal must do for each
+December 2026 review and its drafting choices, and what the member portal must do for each
 statement to stay true. Read it before changing what a policy says the software does.
 
 ## Copy still to write
