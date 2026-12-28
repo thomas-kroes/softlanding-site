@@ -31,7 +31,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Money camp owes a camper | Camp suggests keeping it for next year's dues; the camper can ask for it back at any time. A full refund of dues goes back through Stripe; anything else by bank transfer, or cash at camp. No Zelle | Dec 28, 2026 | `/refunds/#balance`, `#how-to-ask`; member app: My Burn |
 | Things bought for camp | Somebody with a camp role (area lead, pod lead, leadership) approves it before buying, and the camper names them; one person in leadership approves the receipt afterwards, never their own. Receipts can be added all year | Dec 28, 2026 | `/refunds/#balance`; Guide: How camp runs, Build and strike |
 | Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
-| Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below) | Dec 2026 | Guide: Build and strike, Dues, The camp year; `/camp-with-us/`; home page; member app |
+| Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below). Signing up takes nothing off dues: people earn it once leadership confirms they were there | Dec 28, 2026 | Guide: Build and strike, Dues, The camp year; `/refunds/#dues`; `/camp-with-us/`; home page; member app |
 | Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. Without one, the best way is to meet camp this year and join next year. Somebody who can't wait applies in the member app without a sponsor, is shown camp's private welcome chat there, and needs a sponsor before camp says yes. Never publish the chat's link | Dec 28, 2026 | Guide: Joining, Pods; `/camp-with-us/`; member app: application |
 | Arrival check-in | The Camp Mayor on shift checks arrivals in and places them | Dec 2026 | Guide: Arriving and leaving, Camp jobs |
 | Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
@@ -122,7 +122,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Shift deadlines | Season settings → deadlines | **TO FIX:** the 2027 draft says add by Aug 12 and change or cancel by Aug 20. Policy: Aug 10 |
 | Refund requests | Season settings → refund batch date | Refund deadline Aug 10, no batch date (refunds are paid once approved, usually within two weeks). Set on the test version Dec 28, 2026; check it in production at go-live |
 | Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
-| Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
+| Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 to $40 a block, up to $120, earned once leadership confirms people under Strike |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |
 | Services | Season settings → services | Decided Dec 28, 2026 for 2027: grey water up to 30 gallons a camper at $5/gal, 500 for the whole camp; water up to 30 gallons a camper at $2.50/gal. **TO FIX:** the 2027 draft still says 60 gallons each, both at $5; 500 gallons of grey water needs two 250-gallon tanks, or one emptied mid-week. Camp-wide totals stay adjustable: camp can order more emptyings and refills if it knows early enough, and the supplier's prepaid deadline has been early to mid July. Campers order by August 1 (decided Dec 28, 2026), so camp has to estimate its supplier order before then; decide on e-bike charging |
 | Season dates and arrival window | Seasons | **TO FIX:** the 2027 draft says Aug 29–Sep 5, build from Aug 23. Burning Man 2027 ends Monday September 6 |
@@ -187,7 +187,7 @@ every year.
 - **Stewards Sale places.** Does camp get an allocation every year, or was 2026 a one-off?
 - **Missed strike shifts.** The 2026 policy doc gives a penalty for missing a strike shift, written
   for the years strike counted as shifts. Strike is voluntary after the Sunday now, so the Guide
-  gives none. Retire the penalty, or say what happens instead. (Guide: Build and strike)
+  says only that a missed shift earns nothing. Retire the penalty, or say what happens instead. (Guide: Build and strike)
 - **Palenque Norte days.** The Guide says the talks and crew shifts run Tuesday to Friday (crew
   shifts, the slides, the speaker schedule) and notes 2026's two Monday talks; the program page
   shows each year's real days. Check the crew days each year.

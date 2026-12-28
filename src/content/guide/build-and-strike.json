@@ -130,7 +130,7 @@
     },
     {
       "type": "yearly",
-      "text": "Strike's days and hours, and what staying earns you, are in the member app when you sign up for strike."
+      "text": "Strike's days and hours, and what staying earns you, are in the member app when you sign up for strike. You earn it once strike is done and camp has confirmed you were there."
     },
     { "type": "h3", "text": "Signing up for strike" },
     {
@@ -193,7 +193,7 @@
         ["Do I have to stay for strike?", "Everyone helps take camp down on the Sunday, Temple Burn day. After that it's up to you: strike shifts are voluntary, and many hands make strike go faster."],
         ["Where do I go when I arrive for build?", "Park off the road at the edge of camp, and don't drive in. Check in with a build lead, then rest and settle in before you join the next shift. Bring food and water for the wait at the gate."],
         ["Does camp feed the strike crew?", "[Whether camp feeds the strike crew] Bring food for the days you stay: in 2026, campers who left couldn't leave their food behind or give it to the strike crew."],
-        ["What if I can't make a strike shift I signed up for?", "Let the strike crew know as soon as you can, so they can plan around it. [What happens if you miss a strike shift you signed up for]"],
+        ["What if I can't make a strike shift I signed up for?", "Let the strike crew know as soon as you can, so they can plan around it. You only earn something back for the strike shifts you do."],
         ["Does build count toward my shifts?", "It depends on the year. When it counts, the earlier you arrive, the more it's worth. In 2026 it counted: arriving before 1pm on the Wednesday counted as three shifts, before 1pm Thursday as two, before 1pm Friday as one, and later than that as none. The member app shows what each arrival day is worth, and [Shifts](/guide/shifts/#how-many) explains what counts."]
       ]
     }
