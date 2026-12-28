@@ -124,7 +124,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 | Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
 | Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |
-| Services | Season settings → services | **TO FIX:** the 2027 draft has water and grey water at $5/gal, up to 60 gallons each, with camp totals of 2,400 and 1,200 gallons. That is far over the 2025 and 2026 limits (water 10, grey water 5) and the 250-gallon tank. It also has e-bike charging. Set them to what camp will actually offer |
+| Services | Season settings → services | Decided Dec 28, 2026 for 2027: grey water up to 30 gallons a camper at $5/gal, 500 for the whole camp; water up to 30 gallons a camper at $2.50/gal. **TO FIX:** the 2027 draft still says 60 gallons each, both at $5; camp must rent room for 500 gallons of grey water (two 250-gallon tanks, or one emptied mid-week); set the camp-wide water total; decide on e-bike charging |
 | Season dates and arrival window | Seasons | **TO FIX:** the 2027 draft says Aug 29–Sep 5, build from Aug 23. Burning Man 2027 ends Monday September 6 |
 | On-playa calendar | Seeded events; there is no editor | 2026 events. **TO FIX** for 2027 |
 | Emergency & info | Hard-coded in the app | 2026: 6:30 & F, help points, Arctica ice. **TO FIX:** update after placement; 2026 sources gave ice hours as both 10–5 and 9–6 |
