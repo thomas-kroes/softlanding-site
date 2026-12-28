@@ -1065,7 +1065,8 @@ html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: 
 /* The not-deductible disclosure: its own paragraph, at body size on every
    screen (never fine print), right under the button. */
 .give-disclosure { font-size: 17px; line-height: 1.55; color: var(--fg2); }
-.give-disclosure a { color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--acc); overflow-wrap: anywhere; }
+.give-manage { font-size: 15px; color: var(--fg2); }
+.give-manage a, .give-disclosure a { color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--acc); overflow-wrap: anywhere; }
 /* The name to thank shows once "Thank me by name" is ticked; browsers
    without :has() always show it. */
 .thank-name { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 6px 34px; }
