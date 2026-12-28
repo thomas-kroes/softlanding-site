@@ -1,7 +1,8 @@
 // The frame every page shares: <head>, the season bar, header and footer.
 
 import { html, raw } from './lib/html.js';
-import { dimensions, largestImage } from './lib/img.js';
+import { dimensions } from './lib/img.js';
+import { shareTags } from './lib/share.js';
 import { site, is, membersUrl, mail, legal, policies } from './content.js';
 import { emailForm } from './parts.js';
 
@@ -107,10 +108,12 @@ ${emailForm({ id: 'ftr-news', label: 'Dusty dispatches, the camp newsletter', bu
 </footer>`;
 }
 
-export function page({ path, title, description, current = '', over = false, image = 'tea-pour', noindex = false, body, assets }) {
+// `card` names the picture in src/content/share.json that goes with a shared
+// link. `share` replaces what the preview says (path, title, description) where
+// that should differ from the page's own.
+export function page({ path, title, description, current = '', over = false, card = 'camp', share = {}, noindex = false, body, assets }) {
   const fullTitle = path === '/' ? `${site.name} · 24-hour teahouse and talks at Burning Man` : `${title} · ${site.name}`;
   const url = site.origin + path;
-  const og = `${site.origin}/assets/img/${largestImage(image)}`;
   return html`<!doctype html>
 <html lang="en">
 <head>
@@ -119,13 +122,7 @@ export function page({ path, title, description, current = '', over = false, ima
 <title>${fullTitle}</title>
 <meta name="description" content="${description}">
 ${noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="canonical" href="${url}">`}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="${site.name}">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${description}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${og}">
-<meta name="twitter:card" content="summary_large_image">
+${shareTags({ path, title: fullTitle, description, card, ...share })}
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#1C1A14">
 <link rel="icon" href="/favicon.ico" sizes="32x32">

@@ -165,6 +165,14 @@ ${thanks()}
 </aside>`;
 }
 
+// What a shared link to the donate page says. The pages a donor lands on after
+// giving share the same, so passing one on brings people here.
+export const DONATE_SHARE = {
+  path: '/donate/',
+  title: 'Donate to Camp Soft Landing',
+  description: 'This year we’re raising money for our own Teahouse gear, a better shower, and solar and gear upgrades.'
+};
+
 export const pages = [{
   path: '/donate/',
   render: (assets) => page({
@@ -173,7 +181,8 @@ export const pages = [{
     title: 'Donate',
     description: 'Give to Camp Soft Landing. This year we’re raising money for our own Teahouse gear, a better shower, and solar and gear upgrades.',
     current: 'donate',
-    image: 'tea-tray',
+    card: 'donate',
+    share: DONATE_SHARE,
     assets,
     body: body()
   })

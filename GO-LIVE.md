@@ -49,6 +49,10 @@ sites use the same Stripe account, so do the Stripe account steps there first.
       to the bare domain (a `_redirects` file cannot redirect by host name), and check
       the mail records (MX, SPF, DKIM, DMARC) are untouched, or info@ and care@ stop
       working. `_redirects` already covers all 50 paths of the old site's sitemap.
+      Once the new site answers on `campsoftlanding.co`, change `shareOrigin` in
+      `src/content/site.json` to `https://campsoftlanding.co`, deploy, and send yourself a
+      link to `/donate/` to see its picture. Never change it before: link previews would
+      lose their pictures.
 - [ ] **The member portal needs a camp address.** About 280 links here, including
       "Camper sign-in", point at `softlanding-camp.pages.dev`. Decide the name (for
       example `members.campsoftlanding.co`), set it up, and change the portal address

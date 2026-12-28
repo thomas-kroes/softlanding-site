@@ -123,7 +123,7 @@ export const pages = [{
     title: 'Our story',
     description: 'The story of Camp Soft Landing: from Palenque Norte, a lecture series on playa since 2003, to a 24-hour teahouse and about 150 campers at Burning Man.',
     current: 'story',
-    image: 'dusk-camp',
+    card: 'our-story',
     assets,
     body: body()
   })

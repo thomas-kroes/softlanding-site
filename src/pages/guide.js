@@ -351,9 +351,9 @@ ${pager(older && [issueUrl(older), older.title + ', ' + longDate(older.date)], n
 
 // ------------------------------------------------------------------ pages
 
-const onPage = (path, title, description, body, image) => ({
+const onPage = (path, title, description, body) => ({
   path,
-  render: (assets) => page({ path, title, description, current: 'guide', image, assets, body })
+  render: (assets) => page({ path, title, description, current: 'guide', card: 'guide', assets, body })
 });
 
 export const pages = [
