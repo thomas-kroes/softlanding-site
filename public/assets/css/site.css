@@ -997,10 +997,13 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
    after the intro, and the photo, the season line and the figures follow it. */
 /* The drawing's own sky and ground run on behind everything here. */
 .give-hero::after { content: none; }
+/* The page ends on this panel, so it needs the page's own margin before the footer
+   (none in the dark theme, where the panel runs edge to edge). */
+.give-hero:last-of-type { margin-bottom: calc(2 * var(--hero-mx)); }
 .give-split { display: grid; grid-template-columns: minmax(0, 1fr) 408px; grid-template-areas: 'intro form' 'camp form' 'goals form'; grid-template-rows: auto auto 1fr; gap: 20px clamp(32px, 3.5vw, 56px); align-items: start; width: 100%; padding-block: clamp(112px, 9vw, 132px) clamp(40px, 5vw, 72px); }
 .give-intro { grid-area: intro; display: flex; flex-direction: column; gap: 14px; }
 .give-intro .lede { color: var(--cream); max-width: 660px; font-size: 19px; }
-.give-split > .give { grid-area: form; }
+.give-side { grid-area: form; display: flex; flex-direction: column; gap: 32px; }
 .give-hero .give { color: var(--fg); box-shadow: var(--shadow); }
 .give-hero .give a:not(.btn) { color: var(--fg); }
 .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1090,7 +1093,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .goals li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 8px; align-content: start; font-size: 16px; line-height: 1.55; color: var(--sand); }
 .goal-name { font-size: 25px; font-weight: 380; line-height: 1.1; color: var(--cream); }
 .goal-amount { font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 700; font-size: 18px; line-height: 1.2; color: var(--acc); }
-.goals-fund { max-width: 640px; padding-top: 20px; border-top: 1px solid rgba(250,248,240,0.25); }
+.goals-fund { padding-inline: 36px; }
 
 /* Camp scene (src/lib/camp-scene.js): blue hour, lit from inside the tent. */
 .scene { display: block; width: 100%; height: auto; overflow: visible; }
@@ -1171,8 +1174,10 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .give-bar .btn { flex: 0 0 auto; min-height: 50px; white-space: nowrap; }
 
 @media (max-width: 1100px) {
-  .give-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'camp' 'form' 'goals'; grid-template-rows: auto; gap: 24px; }
-  .give-split > .give { width: 100%; max-width: 600px; margin-inline: auto; }
+  .give-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'camp' 'form' 'goals' 'fund'; grid-template-rows: auto; gap: 24px; }
+  .give-side { display: contents; }
+  .goals-fund { grid-area: fund; max-width: 640px; padding: 20px 0 0; border-top: 1px solid rgba(250,248,240,0.25); }
+  .give-side > .give { grid-area: form; width: 100%; max-width: 600px; margin-inline: auto; }
 }
 @media (max-width: 900px) {
   .give-split { padding-top: 32px; }

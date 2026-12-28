@@ -115,9 +115,14 @@ function goals() {
 <p class="goal-amount">${range(item.low, item.high)}</p>
 <p>${item.text}</p>
 </li>`)}</ul>
-<p class="goals-fund"><strong>${g.decide.title}</strong> ${g.decide.text}</p>
 ${proof.length > 0 && html`<dl class="proof">${proof.map(([n, label]) => html`<div><dt>${label}</dt><dd>${n}</dd></div>`)}</dl>`}
 </div>`;
+}
+
+// Under the form beside the goals; after the goals where there is one column.
+function fund() {
+  const { title, text } = donate.goals.decide;
+  return html`<p class="goals-fund"><strong>${title}</strong> ${text}</p>`;
 }
 
 // Names of supporters, once there are any.
@@ -145,7 +150,10 @@ function body() {
 <p class="lede">Every cup we pour in Black Rock City is free, and campers and friends like you pay for it. This year we’re also raising money for three things that will make camp better for years.</p>
 </div>
 ${progress()}
+<div class="give-side">
 ${giveForm()}
+${fund()}
+</div>
 ${goals()}
 </div>
 </section>
