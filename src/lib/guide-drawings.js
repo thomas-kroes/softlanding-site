@@ -59,7 +59,7 @@ function basket() {
   const rows = ['', ''];
   for (let r = 0; r < 9; r++) {
     const y = top + 7 + r * 5.1;
-    for (let x = left(y) + 3 + (r % 2 ? 5.6 : 0), k = r; x < right(y) - 6; x += 11.2, k++) rows[k % 2] += `M${n1(x)} ${n1(y)}q3 -1.6 6 0`;
+    for (let x = left(y) + 3 + (r % 2 ? 5.6 : 0), k = r; x < right(y) - 8; x += 11.2, k++) rows[k % 2] += `M${n1(x)} ${n1(y)}q3 -1.6 6 0`;
   }
   return `<path class="bk-stem" d="M486 138Q484 118 478 106M500 138Q502 112 504 92"/>
 <path class="bk-leaf" d="M485 126q-14-2-18-12 14 0 18 12zM503 116q12-4 13-14-12 2-13 14z"/>
@@ -72,67 +72,83 @@ ${tube('bk-brim', 6, `M${left(top) - 1} ${top}H${right(top) + 1}`)}
 <path class="s-red" d="M468 131q8-7 20-4 12 4 22 0l3 7q2 12-2 24-7-4-11 2-5-9-4-22-14 3-28 0z"/><path class="fold" d="M474 131q12-2 26 3M504 134q3 10 1 20"/>`;
 }
 
-// Four dials on a cable through the wheel and the frame. No key to lose.
-function lock() {
-  const dials = ['1', '9', '8', '6'].map((d, i) => `<rect class="bk-dial" x="${-22 + i * 11.4}" y="-9.5" width="9.6" height="19" rx="1.6"/><path class="bk-dial-s" d="M${-22 + i * 11.4} -8q0-1.5 1.6-1.5h6.4q1.6 0 1.6 1.5v2.4h-9.6zM${-22 + i * 11.4} 8q0 1.5 1.6 1.5h6.4q1.6 0 1.6-1.5v-2.4h-9.6z"/><text class="bk-num" x="${n1(-17.2 + i * 11.4)}" y="4">${d}</text>`).join('');
-  return `${tube('bk-cable', 5, 'M404 238C428 262 396 288 352 268S282 250 283 226 330 208 348 224')}
-<g transform="translate(374 232) rotate(9)"><rect class="bk-lock" x="-31" y="-8" width="62" height="16" rx="6"/>${dials}<path class="bk-lock-hi" stroke-width="1.2" d="M-28 -6h4M25 -6h3"/></g>`;
+// The lock: one loop of cable that goes in behind the seat tube, through the
+// spokes of the back wheel and out again in front, closed by the barrel with
+// the dials. The back half is drawn before the wheel and the frame, the front
+// half after them, so it holds both. No key to lose.
+const LOCK = { x: 354, y: 240, turn: 6 };
+const lockBack = () => tube('bk-cable', 5, 'M252 236C250 226 268 219 296 220S352 216 374 219C400 223 404 245 383 243');
+function lockFront() {
+  const dials = ['1', '9', '8', '6'].map((d, i) => `<rect class="bk-dial" x="${n1(-22 + i * 11.4)}" y="-9.5" width="9.6" height="19" rx="1.6"/><path class="bk-dial-s" d="M${n1(-22 + i * 11.4)} -8q0-1.5 1.6-1.5h6.4q1.6 0 1.6 1.5v2.4h-9.6zM${n1(-22 + i * 11.4)} 8q0 1.5 1.6 1.5h6.4q1.6 0 1.6-1.5v-2.4h-9.6z"/><text class="bk-num" x="${n1(-17.2 + i * 11.4)}" y="4">${d}</text>`).join('');
+  return `${tube('bk-cable', 5, 'M252 236C254 247 272 248 288 243S312 236 325 237')}
+<g transform="translate(${LOCK.x} ${LOCK.y}) rotate(${LOCK.turn})"><rect class="bk-lock" x="-34" y="-4" width="68" height="8" rx="2.5"/><rect class="bk-lock" x="-28" y="-8" width="56" height="16" rx="5"/>${dials}<path class="bk-lock-hi" stroke-width="1.2" d="M-32 -2h4M28 -2h4"/></g>`;
 }
 
-function fur(x, y) {
-  const strands = [[-42, 4], [-38, 14], [-44, 22], [-30, 26], [-34, 34], [-22, 36], [-24, 44], [-13, 42], [-12, 50], [-4, 44], [-48, 12], [-28, 42]];
-  return strands.map(([dx, dy], i) => `<path class="bk-fur-${(i % 3) + 1}" stroke-width="${i % 2 ? 2.6 : 3.4}" d="M${x} ${y}q${n1(dx * 0.35)} ${n1(dy * 0.1 - 5)} ${n1(dx * 0.6)} ${n1(dy * 0.55)}t${n1(dx * 0.4)} ${n1(dy * 0.45)}"/>`).join('');
+// Streamers from the plug in the end of the grip, in the same wind as the flag.
+function streamers(x, y) {
+  const strands = [[4, 34], [14, 38], [-2, 28], [22, 34], [9, 46], [28, 27], [18, 47], [1, 41], [25, 41]];
+  return strands.map(([dx, dy], i) => `<path class="bk-fur-${(i % 3) + 1}" stroke-width="${i % 2 ? 2.2 : 2.8}" d="M${x} ${y}q${n1(-6 + i * 0.5)} ${n1(dy * 0.3)} ${n1(dx * 0.2 - 2)} ${n1(dy * 0.55)}T${n1(x + dx)} ${n1(y + dy)}"/>`).join('');
 }
 
+// A cruiser with a coaster brake (you pedal backwards to stop), so it has no
+// brake levers or cables. The proportions are taken from photos of real ones:
+// wheels, seat tube, head tube and fork angles, bars and stem.
 function bike() {
-  const [rx, fx, hy] = [235, 485, 269];
-  const [cx, cy] = [340, 286];
-  const TOP = 'M439 168C392 172 350 184 314 202S252 244 235 269';
-  const LOW = 'M443 183C404 190 366 206 338 226S268 262 235 269';
-  const DOWN = 'M447 194C424 238 386 272 340 286';
-  const SEAT = 'M340 286L311 182';
-  const FORK = 'M446 192C452 222 468 252 485 269';
-  const BARS = 'M430 150C430 132 442 130 440 118S418 106 404 112L372 124';
+  const [rx, fx, hy] = [222, 495, 269];
+  const [cx, cy] = [338, 282];
+  const SEAT = `M${cx} ${cy}L304.8 191`;
+  const TOP = 'M439 161C404 163 350 172 306 195';
+  const STAY = `M306 195C284 214 250 248 ${rx} ${hy}`;
+  const LOW = `M445 177C405 183 360 200 318 228S258 262 ${rx} ${hy}`;
+  const DOWN = `M448 184C424 226 387 262 ${cx} ${cy}`;
+  const FORK = `M451 189L456 202C463 226 472 250 ${fx} ${hy}`;
+  const STEM = 'M436 152L428 129L440 114';
+  const BARS = 'M440 114C446 96 436 86 418 86L382 93';
+  const CHAIN = `M${rx} 277.5L${cx} 304.5A22.5 22.5 0 0 0 360.5 282`;
   // The long shadow in front: the bike again, flattened onto the ground.
-  const cast = `<g class="gd-cast" transform="translate(0 ${GROUND}) skewX(24) scale(1 -.27) translate(0 -${GROUND})"><circle stroke-width="12" cx="${rx}" cy="${hy}" r="70"/><circle stroke-width="12" cx="${fx}" cy="${hy}" r="70"/><path stroke-width="8" d="${TOP}${LOW}${DOWN}${SEAT}${FORK}${BARS}M235 269L340 286"/><path class="solid" d="M462 134h84l-10 50h-66zM276 160h62v14h-50zM300 280h80v14h-80z"/></g><path class="gd-cast-jug" d="M592 353h54l21-10 34 25H628z"/>`;
-  const crank = (deg, cls) => {
+  const cast = `<g class="gd-cast" transform="translate(0 ${GROUND}) skewX(24) scale(1 -.27) translate(0 -${GROUND})"><circle stroke-width="12" cx="${rx}" cy="${hy}" r="70"/><circle stroke-width="12" cx="${fx}" cy="${hy}" r="70"/><path stroke-width="8" d="${TOP}${STAY}${LOW}${DOWN}${SEAT}L297 168${FORK}M451 189L436 152${STEM}${BARS}M${rx} ${hy}L${cx} ${cy}M318 280L298 343"/><path stroke-width="3" d="M${rx} ${hy}L200 30M520 174L${fx} ${hy}M442 156L466 174"/><path class="solid" d="M466 122h84l-10 52h-66zM262 146h62v12h-54zM300 262h60v36h-40z"/></g><path class="gd-cast-jug" d="M592 353h54l21-10 34 25H628z"/>`;
+  const crank = (deg) => {
     const [px, py] = polar(cx, cy, 30, deg);
-    return `<path class="${cls}" stroke-width="4.6" d="M${cx} ${cy}L${n1(px)} ${n1(py)}"/><path class="bk-dark" stroke-width="6.5" d="M${n1(px - 9)} ${n1(py + 1)}h18"/>`;
+    return `${tube('bk-steel', 5, `M${cx} ${cy}L${n1(px)} ${n1(py)}`)}<path class="bk-dark" stroke-width="7" d="M${n1(px - 8)} ${n1(py)}h16"/><path class="bk-gold" stroke-width="2.4" d="M${n1(px - 6)} ${n1(py)}h3M${n1(px + 3)} ${n1(py)}h3"/>`;
   };
+  const nut = (x, y) => `<circle class="bk-hub" cx="${x}" cy="${y}" r="4.4"/><circle class="bk-eye" cx="${x}" cy="${y}" r="1.7"/>`;
+  const spring = (x) => `<path class="bk-steel" stroke-width="1.8" d="M${x} 158l5 2-6 2.4 6 2.4-6 2.4 6 2.4-5 2"/>`;
+  const teeth = `<circle class="bk-steel" stroke-width="3" stroke-dasharray="1.7 1.75" stroke-linecap="butt" cx="${cx}" cy="${cy}" r="22.5"/>`;
   return `${cast}
-<path class="gd-contact" d="M200 345q35-6 70 0-35 7-70 0zM450 345q35-6 70 0-35 7-70 0zM584 354q44-9 96-2-44 10-96 2z"/>
-<path class="bk-steel" stroke-width="2" d="M${rx} ${hy}L212 30"/><path class="bulbs gd-night" stroke-dasharray=".1 13" d="M${rx} ${hy}L212 30"/>
-<path class="flag-a" d="M212 32c22-10 34 8 56 0 12-4 20-5 30-3-9 5-13 9-10 19-16-4-28 8-46 7-11-1-19-4-27 0z"/><path class="fold" d="M226 32q8 10 4 22M250 35q8 9 3 20"/>
-${crank(200, 'bk-steel')}
-${wheel(rx, hy, 3)}${wheel(fx, hy, 9)}
-<path class="bk-steel" stroke-width="2.4" d="M${fx} ${hy}L474 186M${fx} ${hy}L532 184"/>
-${tube('bk-gold', 7, arc(rx, hy, 82, 172, 306))}${tube('bk-gold', 7, arc(fx, hy, 82, 214, 338))}
-<path class="bk-steel" stroke-width="2" d="M${rx} ${hy}L${at(rx, hy, 80, 186)}M${fx} ${hy}L${at(fx, hy, 80, 330)}"/>
-<circle class="bk-tail" cx="150" cy="252" r="5"/><g class="gd-night"><circle cx="150" cy="252" r="17" fill="url(#cs-glow)"/></g>
-<path class="bk-steel" stroke-width="4" d="M332 288L304 344h-9"/>
-${tube('bk-frame', 7, `M${rx} ${hy}L${cx} ${cy}`)}${tube('bk-frame', 9, LOW)}${tube('bk-frame', 10, DOWN, -0.7, -0.6)}${tube('bk-frame', 10, SEAT, -0.9, -0.2)}${tube('bk-frame', 10, TOP)}
-<path class="bk-steel" stroke-width="7" d="M311 182L306 164"/><path class="bk-dark" stroke-width="2" d="M313 188l-3-11"/>
-<path class="bk-dark" stroke-width="2.4" d="M286 171q-4 4 0 7t1 7M296 172q-4 4 0 7t1 6M284 186l22-6"/>
-<path class="bk-seat" d="M270 160c0-9 11-12 24-10 16 2 24 5 40 4 9 0 9 8 0 9-14 2-22 11-38 12-15 1-26-4-26-15z"/><path class="bk-seat-hi" stroke-width="2.4" d="M275 156c5-5 14-4 24-2s20 4 34 3"/>
-<path class="bk-guard" d="M226 261C262 252 300 262 322 266a27 27 0 1 1-4 37C296 292 262 280 230 279q-12-9-4-18z"/><path class="bk-guard-lo" d="M230 279C262 280 296 292 318 303a27 27 0 0 0 44 0c-14 6-28 2-40-7-26-14-60-20-92-17z"/><path class="bk-hi" stroke-width="1.8" d="M228 262c34-8 72 2 95 6"/>
-<path class="enso-b" d="M349 272a16 16 0 1 0 8 9"/>
-${crank(20, 'bk-steel')}<circle class="bk-hub" cx="${cx}" cy="${cy}" r="5"/>
-${tube('bk-frame', 13, 'M435 158L447 196', -0.9, 0.2)}<path class="bk-gold" stroke-width="3" d="M430 160l11-4M441 197l11-4"/>
-${tube('bk-frame', 9, FORK, 0.8, -0.5)}
-${tube('bk-steel', 6, BARS)}
-<path class="bk-strap" stroke-width="5" d="M439 141L470 143M441 158L472 162"/>${basket()}
-${tube('bk-dark', 9, 'M396 115L370 125')}${fur(371, 125)}
-<path class="bk-steel" stroke-width="2.4" d="M409 111l-3-5"/><path class="s-gold" d="M394 107a11 11 0 0 1 21-7z"/><path class="bk-hi" stroke-width="1.6" d="M397 102a8 8 0 0 1 8-6"/>
-<circle class="gd-night" cx="470" cy="205" r="44" fill="url(#cs-glow)"/>
-<path class="bk-dark" stroke-width="4" d="M447 200h10"/><path class="bk-steelfill" d="M453 199q3-6 14-7v26q-11-1-14-8z"/><ellipse class="bk-lamp" cx="467" cy="205" rx="3.6" ry="13"/>
-${lock()}`;
+<path class="gd-contact" d="M187 345q35-6 70 0-35 7-70 0zM460 345q35-6 70 0-35 7-70 0zM584 354q44-9 96-2-44 10-96 2z"/>
+<path class="bk-steel" stroke-width="2.2" d="M${rx} ${hy}L200 30"/><path class="bulbs gd-night" stroke-dasharray=".1 13" d="M${rx} ${hy}L200 30"/>
+<path class="flag-a" d="M200 30c22-10 34 8 56 0 12-4 20-5 30-3-9 5-13 9-10 19-16-4-28 8-46 7-11-1-19-4-28-1z"/><path class="fold" d="M214 30q8 10 4 22M238 33q8 9 3 20"/>
+${lockBack()}${crank(195)}
+${wheel(rx, hy, 8)}${wheel(fx, hy, 9)}
+${tube('bk-gold', 7, arc(rx, hy, 82, 166, 340))}${tube('bk-gold', 7, arc(fx, hy, 82, 160, 316))}
+<path class="bk-steel" stroke-width="2" d="M${rx} ${hy}L${at(rx, hy, 80, 172)}M${rx} ${hy}L${at(rx, hy, 80, 212)}M${fx} ${hy}L${at(fx, hy, 80, 166)}M${fx} ${hy}L${at(fx, hy, 80, 312)}"/>
+<path class="bk-dark" stroke-width="4" d="M${at(rx, hy, 84, 196)}L${at(rx, hy, 89, 196)}"/><circle class="bk-tail" cx="${n1(rx - 88)}" cy="${n1(hy - 25)}" r="5"/><circle class="gd-night" cx="${n1(rx - 88)}" cy="${n1(hy - 25)}" r="17" fill="url(#cs-glow)"/>
+${tube('bk-steel', 4.4, 'M318 280L298 343H288')}
+${tube('bk-frame', 7, `M${rx} ${hy}L${cx} ${cy}`)}${tube('bk-frame', 7, STAY)}${tube('bk-frame', 8, LOW)}${tube('bk-frame', 10, DOWN, -0.7, -0.6)}
+${tube('bk-steel', 6, 'M303 188L297 168', -0.9, -0.2)}${tube('bk-frame', 10, SEAT, -0.9, -0.2)}${tube('bk-frame', 10, TOP)}<path class="bk-dark" stroke-width="3" d="M298.1 188.8l10-3.8"/>
+<path class="bk-steel" stroke-width="2.4" d="M269 171.5L298 171Q308 168 315 154"/>${spring(268)}${spring(278)}<path class="bk-dark" stroke-width="7" d="M294 170.5h6"/>
+<path class="bk-seat" d="M259 150C259 142 270 141 283 144.5 298 148.5 312 145 323 145.5Q329 148 324 151.5C313 153 306 160 294 161 277 162.5 259 162 259 150z"/><path class="bk-seat-hi" stroke-width="2.2" d="M264 148c5-4 13-2 20 0s22 2.5 34 .5"/>
+<path class="bk-lo" stroke-width="3.4" d="${CHAIN}"/><path class="bk-chain" stroke-width="3" d="${CHAIN}"/><path class="bk-link" stroke-width="1.2" stroke-dasharray="1.5 2" d="${CHAIN}"/>
+<circle class="bk-dark" stroke-width="2.6" stroke-dasharray="1.6 1.5" cx="${rx}" cy="${hy}" r="8.5"/><path class="bk-plate" d="M214 262q9-7 20-4l7 6-3 11-14 3q-11-3-10-16z"/>${nut(rx, hy)}
+<circle class="bk-ring" cx="${cx}" cy="${cy}" r="21"/>${teeth}<path class="enso-b" d="M${at(cx, cy, 13, 292)}A13 13 0 1 0 ${at(cx, cy, 13, 340)}"/>
+<path class="bk-frame" stroke-width="4" d="M262 262v11M300 260v16"/><path class="bk-guard" d="M240 255Q234 260 240 266L322 264.5C334 254.5 353 258 360 270 364 277 364 284 362 291Q367 295 370 290C375 272 366 250 345 248 336 247 328 249 318 251z"/><path class="bk-guard-lo" d="M240 266L322 264.5C334 254.5 353 258 360 270 364 277 364 284 362 291 368 274 358 254 342 254 332 254 326 259 318 260.5L238 262z"/><path class="bk-hi" stroke-width="1.6" d="M242 256.5L319 253C340 246 360 252 367 270"/><path class="bolt" d="M262 260h0M300 258.5h0"/>
+${crank(15)}${nut(cx, cy)}
+${tube('bk-steel', 6, STEM, -0.9, -0.2)}${tube('bk-frame', 13, 'M439.6 161.5L450 187', -0.9, 0.2)}<path class="bk-dark" stroke-width="3.6" d="M430.4 156.2l13-5.2"/><path class="bk-gold" stroke-width="3" d="M432 160.6l13-5.2M443.5 190.4l12.5-5"/>
+${tube('bk-frame', 8, FORK, 0.8, -0.5)}
+<path class="bk-steel" stroke-width="3" d="M439 157L466 174H552M474 174L${fx} ${hy}M534 174L${fx} ${hy}"/>${nut(fx, hy)}
+<path class="bk-dark" stroke-width="3.4" d="M548 175v7"/><path class="bk-steelfill" d="M545 184q4-8 15-9v20q-11-1-15-7z"/><ellipse class="bk-lamp" cx="560" cy="185" rx="3.2" ry="10.5"/><circle class="gd-night" cx="563" cy="185" r="40" fill="url(#cs-glow)"/>
+${streamers(381, 93)}${tube('bk-steel', 6, BARS)}${tube('bk-dark', 9, 'M407 88L382 93')}<circle class="bk-hub" cx="440" cy="114" r="5.5"/><circle class="bk-eye" cx="440" cy="114" r="1.8"/>
+<path class="bk-dark" stroke-width="4" d="M418 87v-5"/><path class="s-gold" d="M407.5 82a10.5 10.5 0 0 1 21 0z"/><path class="bk-hi" stroke-width="1.6" d="M410.5 78.5a8 8 0 0 1 7-5"/>
+<g transform="translate(4 -12)">${basket()}</g>
+<path class="bk-strap" stroke-width="4.6" d="M443 108L473 124V136"/><path class="bk-gold" stroke-width="1.6" d="M470.5 128h5v5h-5z"/>
+${lockFront()}`;
 }
 
 // A seven-gallon jug, the kind that fits in a car and has a tap.
 function jug() {
   return `<g transform="translate(588 250)">
 <path class="jg-a" d="M4 24q0-8 8-9h42q8 1 8 9v72q0 8-8 8H12q-8 0-8-8z"/><path class="jg-b" d="M58 16l20-8q6 0 6 7v70q0 5-4 8l-22 11q4-3 4-8V24q0-6-4-8z"/><path class="jg-c" d="M12 15L30 6h50q3 0 4 4L58 16q-2-1-4-1z"/>
-<path class="jg-w" d="M4 42q15 4 29 0t29 0l22-9v52q0 5-4 8l-22 11q-2 0-4 0H12q-8 0-8-8z"/><path class="jg-l" stroke-width="1.6" d="M4 42q15 4 29 0t29 0l22-9"/>
+<path class="jg-w" d="M4 42q15 4 29 0t29 0l22-9v52q0 5-4 8l-22 11q-2 0-4 0H12q-8 0-8-8z"/><path class="jg-l" stroke-width="1.6" d="M5.5 42.3q14 3.7 27.5-.3t29 0l21-8.6"/>
 <path class="jg-d" stroke-width="2.2" d="M14 54h38M14 64h38M14 74h22M68 38v44M75 35v43"/><path class="jg-l" stroke-width="2" d="M8 92V26q0-6 6-7h26"/>
 <path class="bk-lo" stroke-width="6" d="M33 7q2-11 14-12h14q10 1 11 11"/>${tube('jg-hand', 6, 'M32 6q2-11 14-12h14q10 1 11 11')}
 <path class="jg-cap-d" d="M15 14v-6h16v6q-8 3-16 0z"/><path class="jg-cap" d="M15 8q0-3 8-3t8 3-8 3-8-3z"/>
@@ -143,7 +159,7 @@ function jug() {
 const DRAWINGS = {
   bike: {
     box: '56 14 636 402',
-    alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock through its frame. A full water jug stands beside it.',
+    alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
     draw: () => `${DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
 ${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}${jug()}`

@@ -1160,7 +1160,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .bk-tyre { fill: none; stroke: var(--deep); } .bk-dust { fill: none; stroke: var(--canvas-2); opacity: 0.6; } .bk-wall { fill: none; stroke: var(--cream); }
 .bk-rim { fill: none; stroke: var(--water); } .bk-halo { fill: none; stroke: var(--water); opacity: 0.2; }
 .bk-spoke { fill: none; stroke: var(--gd-steel); stroke-width: 0.9; opacity: 0.85; } .bk-bead { fill: none; stroke: var(--glow); stroke-width: 4.4; } .bk-bead-2 { fill: none; stroke: var(--silk-pink); stroke-width: 4.4; }
-.bk-hub { fill: var(--canvas); } .bk-guard { fill: var(--acc); } .bk-guard-lo { fill: var(--burnt); opacity: 0.6; }
+.bk-hub { fill: var(--canvas); } .bk-plate { fill: var(--silk-pink); } .bk-ring { fill: var(--panel); } .bk-chain { fill: none; stroke: var(--deep); } .bk-link { fill: none; stroke: var(--canvas-2); } .bk-guard { fill: var(--acc); } .bk-guard-lo { fill: var(--burnt); opacity: 0.6; }
 .bk-seat { fill: var(--wood); } .bk-seat-hi { fill: none; stroke: var(--wood-2); }
 .bk-wick { fill: var(--wood-2); } .bk-weave { fill: none; stroke: var(--canvas); stroke-width: 3.4; } .bk-weave-2 { fill: none; stroke: var(--wood); stroke-width: 3.4; } .bk-brim { fill: none; stroke: var(--canvas); }
 .bk-petal { fill: var(--acc); } .bk-petal-2 { fill: var(--glow); } .bk-eye { fill: var(--deep); } .bk-leaf { fill: var(--olive); } .bk-stem { fill: none; stroke: var(--olive); stroke-width: 2.4; }
