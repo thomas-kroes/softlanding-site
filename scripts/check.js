@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { leavesSite } from '../src/lib/outside.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = mkdtempSync(join(tmpdir(), 'csl-site-'));
@@ -144,6 +145,13 @@ function checkSite(season) {
       const before = text.slice(Math.max(0, m.index - 400), m.index);
       if (before.lastIndexOf('<label') > before.lastIndexOf('</label>')) continue;
       fail(name, `form control without a label: ${m[0].slice(0, 80)}`);
+    }
+
+    // Links that leave the site open in a new tab (scripts/build.js does this).
+    for (const m of text.matchAll(/<a\b[^>]*>/g)) {
+      const a = attrs(m[0]);
+      if (a.href && leavesSite(a.href) && (a.target !== '_blank' || a.rel !== 'noopener')) fail(name, `link that leaves the site without target="_blank" rel="noopener": ${a.href}`);
+      if (a.href && !leavesSite(a.href) && a.target) fail(name, `link inside the site that opens a new tab: ${a.href}`);
     }
 
     for (const m of text.matchAll(/\s(href|src|action)="([^"]*)"/g)) {

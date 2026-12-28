@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeFunctionContent } from './function-content.js';
+import { leavesSite } from '../src/lib/outside.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.env.OUT_DIR || join(root, 'dist');
@@ -38,7 +39,7 @@ export async function build({ quiet = false } = {}) {
       const target = join(out, file);
       mkdirSync(dirname(target), { recursive: true });
       const text = typeof p.body === 'string' ? p.body : render(p.render(assets));
-      writeFileSync(target, file.endsWith('.html') ? markPlaceholders(text) : text);
+      writeFileSync(target, file.endsWith('.html') ? openOutside(markPlaceholders(text)) : text);
       written.push(file);
     }
   }
@@ -64,6 +65,16 @@ function markPlaceholders(text) {
     }
     return inRaw ? part : part.replace(/\[[^\]<>]{1,200}\]/g, (m) => `<span class="tbd">${m}</span>`);
   }).join('');
+}
+
+// Links that leave the site open in a new tab (src/lib/outside.js says which).
+function openOutside(text) {
+  return text.replace(/<a\b[^>]*>/g, (tag) => {
+    const href = /\shref="([^"]*)"/.exec(tag)?.[1];
+    if (!href || !leavesSite(href)) return tag;
+    let out = tag.replace(/\s(target|rel)="[^"]*"/g, '');
+    return `${out.slice(0, -1)} target="_blank" rel="noopener">`;
+  });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

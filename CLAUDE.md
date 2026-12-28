@@ -37,6 +37,8 @@ YEARLY.md, and Guide pages must agree with it.
    square faces as `<name>-200.jpg` and `<name>-400.jpg`) and are placed with `picture()`
    from `src/lib/img.js`, which sets width, height and srcset.
 10. Use they/them for people unless their pronouns are known.
+11. **Links that leave the site open in a new tab**, the member portal included. The build
+    adds this by itself (`src/lib/outside.js`); never write `target` by hand.
 
 ## How to work here
 

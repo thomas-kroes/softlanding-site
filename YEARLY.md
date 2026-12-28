@@ -245,7 +245,7 @@ Pages that disagree with each other:
 - **Car damage.** Arriving: "plan on staying for a day of strike crew"; strike is voluntary after Sunday.
 - **Batteries.** Power says they are on camp's packing list; What to bring lists none.
 - **Water.** "Camp provides no drinking water", and a paid water service: is that water drinkable?
-- **Not in any source:** "aged 5 to over 75", "about 150 of us", Zendo and haven "neither was on the playa in 2026".
+- **Not in any source:** "aged 5 to over 80" (Thomas, December 28, 2026: our oldest campers are over 80), "about 150 of us", Zendo and haven "neither was on the playa in 2026".
 
 What a reader still cannot find out:
 - how camp confirms a sponsor
