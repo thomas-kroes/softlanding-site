@@ -2,8 +2,9 @@
   "slug": "the-camp-year",
   "title": "The camp year",
   "nav": "The camp year",
+  "hint": "Month by month, with the deadlines",
   "summary": "Month by month, from February's deadlines to strike: what happens when in the camp year, and what you need to do.",
-  "lede": "The camp year has the same shape every time: tickets and Intent to Camp in late winter, shifts and dues in summer, orientation in August, then build, the burn and strike. Here's how it usually runs, and what to do when.",
+  "lede": "Tickets and Intent to Camp (telling us you're coming) come first, in late winter. Shifts and dues follow in summer, orientation in August, then build, the burn and strike. Here's what to do when.",
   "for": "everyone",
   "checked": "December 2026",
   "blocks": [
@@ -26,7 +27,7 @@
       "rows": [
         ["February", "Camp publishes the year's deadlines", "Note your dates, and [get the newsletter](/guide/staying-in-touch/#newsletter)"],
         ["February", "Stewards Sale ticket requests through camp, in years camp has places (due February 26 in 2026)", "Need a ticket? [Ask camp](/guide/tickets/)"],
-        ["Spring and summer", "New-camper applications are open (February to August in 2026)", "New? [Apply with your sponsor](/guide/joining/)"],
+        ["February to summer", "New-camper applications open in February, every year (open until August in 2026)", "New? [Apply with your sponsor](/guide/joining/)"],
         ["March", "Intent to Camp is due (March 15 in 2026)", "Returning? [Tell us you're coming](/guide/joining/#returning)"],
         ["April", "Burning Man's main ticket sale (April in 2024 and 2025)", "[Register before it opens](/guide/tickets/)"],
         ["April or May", "Gear sort, in years we hold one (April 18 in 2026)", "[Lend a hand](/guide/build-and-strike/#gear-sort)"],
@@ -49,7 +50,7 @@
     },
     {
       "type": "p",
-      "text": "The year starts in February, when camp publishes the year's deadlines. The first newsletter usually comes out between late February and April: [Staying in touch](/guide/staying-in-touch/#newsletter) says how to get it."
+      "text": "The first newsletter usually comes out between late February and April: [Staying in touch](/guide/staying-in-touch/#newsletter) says how to get it."
     },
     {
       "type": "list",
@@ -106,7 +107,7 @@
     },
     {
       "type": "p",
-      "text": "Build week runs Monday to Saturday, the week before the burn. The build crew raises camp from nothing, and camp gives them an early arrival pass, food and water. See [Build and strike](/guide/build-and-strike/#build)."
+      "text": "Build week runs Monday to Saturday, the week before the burn. The build crew puts camp up from nothing, and camp gives them an early arrival pass, food and water. See [Build and strike](/guide/build-and-strike/#build)."
     },
     {
       "type": "p",

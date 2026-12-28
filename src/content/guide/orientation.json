@@ -2,8 +2,9 @@
   "slug": "orientation",
   "title": "Orientation, the camp meeting and trainings",
   "nav": "Orientation",
+  "hint": "What to attend before your first shift",
   "summary": "Your pod's orientation before the burn, the all-camp meeting on the Monday, and the trainings you need before your first shift.",
-  "lede": "Every camper, new or returning, does an orientation with their pod before the burn. On the playa, there's an all-camp meeting on the Monday, followed by short trainings for each job. Here's what each one is and when it happens.",
+  "lede": "Every camper, new or returning, does an orientation before the burn with their pod, their small group within camp. On the playa, there's an all-camp meeting on the Monday, followed by short trainings for each job.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -131,7 +132,7 @@
     },
     {
       "type": "p",
-      "text": "Around midday (at noon in 2026). Everyone on the playa by then has to come, and it takes an hour or less: hellos, camp logistics and your questions. In past years, campers have been handed postcards with the Palenque Norte schedule, to give to people they meet in their first days."
+      "text": "It's around midday (noon in 2026) and takes an hour or less: hellos, camp logistics and your questions. If you're on the playa by then, you have to come. In past years, campers have been handed postcards with the Palenque Norte schedule, to give to people they meet in their first days."
     },
     {
       "type": "p",

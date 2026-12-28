@@ -2,6 +2,7 @@
   "slug": "what-to-bring",
   "title": "What to bring, and what camp provides",
   "nav": "What to bring",
+  "hint": "What camp has, and what you pack",
   "summary": "What camp provides so you can leave it at home, what you bring yourself, and where to find a good packing list.",
   "lede": "Soft Landing runs on self-reliance. Camp shares a kitchen, a shower and some shade, but your food, water and shelter are yours to bring.",
   "for": "camper",
@@ -56,7 +57,7 @@
         "**The event:** noise, the temptation to sleep too little, intense connections, culture shock, loneliness, sadness and anxiety."
       ]
     },
-    { "type": "p", "text": "Burning Man's First-Timer's Guide and Survival Guide cover all of this. Read them before you go, even if you've been before. They're on [burningman.org](https://burningman.org/), to read online or download. New to all this? Start with [New to Burning Man](/guide/new-to-burning-man/)." },
+    { "type": "p", "text": "Before you go, read Burning Man's First-Timer's Guide and Survival Guide, even if you've been before. They cover all of this, and you can read or download them on [burningman.org](https://burningman.org/). If this is your first burn, start with [New to Burning Man](/guide/new-to-burning-man/)." },
     { "type": "h2", "text": "Food", "id": "food" },
     { "type": "p", "text": "There's no meal plan, so bring all the food you'll eat. The build crew are the one exception: camp feeds them during build week." },
     { "type": "p", "text": "You can cook in the [Love Kitchen](/guide/love-kitchen/) with camp's stoves, pots and spices. Some campers join a Supper Club, where members take turns cooking dinner for the group: you cook one night and eat most of the others." },
@@ -106,7 +107,7 @@
       ]
     },
     { "type": "h2", "text": "Packing lists", "id": "packing-list" },
-    { "type": "p", "text": "Burners have kept good packing lists for years, so we point you to theirs. Pick one and work through it. Whichever you use, make room for the essentials first: water, food and extra socks (and more extra socks)." },
+    { "type": "p", "text": "Burners have kept good packing lists for years. Pick one of these and work through it. Make room for the essentials first: water, food and extra socks (and more extra socks)." },
     {
       "type": "links",
       "items": [
@@ -116,7 +117,7 @@
       ]
     },
     { "type": "h3", "text": "What Soft Landing adds" },
-    { "type": "p", "text": "Whatever list you use, life at our camp needs a few extra things:" },
+    { "type": "p", "text": "Add these to whichever list you use:" },
     {
       "type": "list",
       "items": [
@@ -149,7 +150,7 @@
     {
       "type": "faq",
       "items": [
-        ["Do I need to bring cooking gear?", "Not the big things. The Love Kitchen has stoves, pots and pans, knives, cutting boards and utensils for everyone in camp. Do bring your own plate, bowl, cup and cutlery, though: the kitchen has very few."],
+        ["Do I need to bring cooking gear?", "Not the big items. The Love Kitchen has stoves, pots and pans, knives, cutting boards and utensils for everyone in camp. Do bring your own plate, bowl, cup and cutlery: the kitchen has very few."],
         ["Should I bring my own cooler?", "Camp has two community coolers for everyone's food. [Whether to bring your own cooler, and how much room the community coolers have]"],
         ["Can I get water at camp?", "Not drinking water, so bring your own. Some years camp runs a small paid water service, shown in the member app when you sign up. See [Water and grey water](/guide/water/)."],
         ["Should I bring a bike?", "[Camp's advice on bikes, bike lights and locks]"],

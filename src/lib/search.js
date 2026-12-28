@@ -11,7 +11,7 @@
 //
 // Kinds: "guide" for /guide/ pages, "news" for newsletter issues, "page"
 // for everything else. A page is left out if it's in SKIP, or if it
-// marks its <main> with data-search-skip.
+// marks its <main> with data-search-skip, or is noindex.
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -110,6 +110,7 @@ export function searchIndex(out, files, also = {}) {
     const url = '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/^\//, '');
     if (SKIP.has(url)) continue;
     const htmlText = readFileSync(join(out, file), 'utf8');
+    if (htmlText.includes('<meta name="robots" content="noindex">')) continue;
     const page = read(htmlText);
     if (!page || !page.title) continue;
     const desc = attr(/<meta name="description"[^>]*>/.exec(htmlText)?.[0] || '', 'content') || '';

@@ -2,8 +2,9 @@
   "slug": "tickets",
   "title": "Burning Man tickets",
   "nav": "Tickets",
+  "hint": "How the sales work, and where camp can help",
   "summary": "Camp doesn't sell tickets. How Burning Man's sales usually work, and the few ways camp can sometimes help.",
-  "lede": "Camping with Soft Landing doesn't come with a ticket: you buy your own from Burning Man. Here's how that usually works, and the few ways camp can sometimes help.",
+  "lede": "Camping with Soft Landing doesn't include a ticket. You buy your own from Burning Man. Here's how that usually works, and the few ways camp can sometimes help.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -58,7 +59,7 @@
     },
     {
       "type": "p",
-      "text": "Some years, camp gets a few places in Burning Man's Stewards Sale (once called the Directed Group Sale), an early sale that comes before the main one. [Whether camp has Stewards Sale places for {campYear}]"
+      "text": "Some years, camp gets a few places in Burning Man's Stewards Sale (once called the Directed Group Sale), a sale held before the main one. [Whether camp has Stewards Sale places for {campYear}]"
     },
     {
       "type": "p",
@@ -75,7 +76,7 @@
     },
     {
       "type": "p",
-      "text": "Send it to [Tickets address] by [DATE]. Don't wait: in 2026, camp had to fill its places by February 26. And ask only for what you need. If you need one ticket, ask for one."
+      "text": "Send it to [Tickets address] by [DATE]. Don't wait: in 2026, camp had to fill its places by February 26. Ask only for what you need. If you need one ticket, ask for one."
     },
     {
       "type": "h3",
@@ -99,7 +100,7 @@
     },
     {
       "type": "p",
-      "text": "To get in before the gates open, you need an early access pass, which Burning Man calls a SAP. Camp gives them to its build crew: sign up for build in the [member app](members:build), and the build lead will confirm your arrival and send your pass. A SAP doesn't replace your ticket, so you still need a ticket and a vehicle pass. See [Build and strike](/guide/build-and-strike/) and [Arriving early](/guide/arriving/#early)."
+      "text": "To get in before the gates open, you need an early access pass, which Burning Man calls a SAP. Camp gives them to its build crew, the campers who set camp up before the event. Sign up for build in the [member app](members:build), and the build lead will confirm your arrival and send your pass. A SAP doesn't replace your ticket, so you still need a ticket and a vehicle pass. See [Build and strike](/guide/build-and-strike/) and [Arriving early](/guide/arriving/#early)."
     },
     {
       "type": "h2",

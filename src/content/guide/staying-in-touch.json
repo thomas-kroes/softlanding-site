@@ -2,6 +2,7 @@
   "slug": "staying-in-touch",
   "title": "Newsletters and staying in touch",
   "nav": "Staying in touch",
+  "hint": "The newsletter, and how to reach us",
   "summary": "How camp keeps in touch: the Dusty dispatches newsletter, the quiet weeks while leadership is on the playa, and how to reach us.",
   "lede": "Most of what camp needs to tell you arrives in our newsletter, Dusty dispatches. Get your questions in early: once leadership heads out to build camp, email goes quiet.",
   "for": "everyone",
@@ -96,7 +97,7 @@
     },
     {
       "type": "p",
-      "text": "Before you go, find a friend or two in camp you can solve problems with while leadership is out of reach. It's radical self-reliance in action!"
+      "text": "Before you go, find a friend or two in camp you can solve problems with while leadership is out of reach."
     },
     {
       "type": "p",

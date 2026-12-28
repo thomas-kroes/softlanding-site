@@ -2,8 +2,9 @@
   "slug": "water",
   "title": "Water and grey water",
   "nav": "Water",
+  "hint": "Bring your own; take grey water home",
   "summary": "Bring your own drinking water, carry home every drop of your grey water, and how camp's water and grey-water service works in the years it runs.",
-  "lede": "Camp doesn't supply your drinking water, and it doesn't take away your grey water. Here's how much water to bring, what to do with it once you've used it, and the small service camp runs in some years.",
+  "lede": "Camp doesn't supply your drinking water, and it doesn't take away your grey water. Here's how much water to bring, what to do with it once you've used it, and the small services camp runs in some years.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -17,7 +18,7 @@
       ]
     },
     { "type": "h2", "text": "Bringing your own water", "id": "your-water" },
-    { "type": "p", "text": "Self-reliance is key! Bring your own drinking water: **1 gallon per person per day**. Camp provides no drinking water, and there's none in the Love Kitchen." },
+    { "type": "p", "text": "Bring your own drinking water: **1 gallon per person per day**. Camp provides no drinking water, and there's none in the Love Kitchen." },
     { "type": "p", "text": "You'll need more than that, because the camp shower and the kitchen's dish station run on water campers bring. [How much water to bring for washing, cooking and showers, on top of drinking water]" },
     { "type": "p", "text": "Camp's own water, and its grey-water containers, are for the Teahouse. Your dues pay for the tea, water and fuel that camp's gifts run on, not for your own water." },
     { "type": "p", "text": "Bring water bottles and resealable jugs, and keep the empties: you'll carry your grey water home in them. Single-use \"suitcase\" containers, and gallon jugs with a pop top instead of a screw cap, don't reseal well." },

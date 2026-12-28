@@ -13,6 +13,13 @@ const loadAll = (dir) => readdirSync(new URL(`./content/${dir}/`, import.meta.ur
 export const site = load('site');
 export const donate = load('donate');
 export const story = load('story');
+export const legal = load('legal');
+// Copy a page leaves out until the camp has written it (src/lib/tbd.js).
+export const teahouse = load('teahouse');
+export const camp = load('camp');
+// The privacy policy, membership terms, refunds and the health data notice:
+// one file per policy, shown in the order of each file's `order`.
+export const policies = loadAll('policies').sort((a, b) => a.order - b.order);
 export const programs = { 2026: load('program-2026') };
 
 // The Guide: the hub (sections, starting points, what's on now), one file per
@@ -41,6 +48,12 @@ if (!currentProgram) throw new Error(`site.json programYear ${site.programYear} 
 // Only the program for the coming burn can be added to a calendar or saved
 // for offline. Past programs are an archive.
 export const isUpcoming = (program) => is.burnNear && program.year === site.programYear;
+
+// The camp's address is "TBD" in site.json until placement. These word it for
+// a chip and for the end of a sentence.
+const placed = site.address !== 'TBD';
+export const addressLabel = placed ? site.address : 'Address TBD';
+export const atAddress = placed ? ` at ${site.address}` : '. Address TBD';
 
 export const membersUrl = site.membersUrl;
 export const mail = (key) => `mailto:${site.email[key]}`;

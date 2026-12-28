@@ -7,7 +7,10 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 (the `CSL-sign-up` repository), which this site only links to.
 
 - **Zero dependencies.** Node 20 or newer, nothing to install.
-- **Static.** Every page is plain HTML, built once and served from Cloudflare Pages.
+- **Static.** Every page is plain HTML, built once and served from Cloudflare Pages. The
+  server code is two functions: `POST /api/donate`, which hands donors to Stripe (see
+  [Donations](#donations-stripe)), and `POST /api/newsletter`, which signs people up with
+  Mailchimp (see [The newsletter form](#the-newsletter-form)).
 - **Works without JavaScript.** Scripts only add the theme switch, program filters,
   talk details and the donation form's live summary.
 - **Self-contained.** Fonts and photos are served from this site; nothing loads from
@@ -18,7 +21,8 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 ```sh
 npm run dev      # http://localhost:8788, rebuilds when you save
 npm run build    # writes the site to dist/
-npm run check    # builds every season and checks every page (run before you commit)
+npm run check    # tests both functions, builds every season and checks every page (run before you commit)
+npm test         # only the function tests
 npm run placeholders   # the same, and lists every bit of copy still to write
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
@@ -32,20 +36,30 @@ src/content/        everything you'd edit for a new year, as JSON
   site.json         season, dates, addresses, links, form endpoints
   program-2026.json the Palenque Norte program, one row per talk
   donate.json       amounts, funds, wishlist, this year's focus
+  teahouse.json     the Teahouse page's copy that is still to write
+  camp.json         the Camp with us page's copy that is still to write
   story.json        numbers, promises, and the history: six chapters of dated highlights,
                     each with its full story behind a disclosure, and the sources
   guide.json        the Guide's hub: its sections and their pages, "start where you are",
                     what "Right now" says in each season, and the search's other words
   guide/            one file per Guide page (see "The Guide" below)
+  legal.json        /legal/: registered details, the tax statement, links to the policies
+  policies/         the privacy policy, membership terms, refunds and health data notice,
+                    one file per policy (see "Policies" below)
   dispatches/       past newsletters, one file per issue, for the archive
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
-src/parts.js        small shared pieces: email forms, chips, icons
+src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
 src/lib/html.js     the html`` template tag (escapes everything by default)
+src/lib/tbd.js      leaves a part of a page out while its copy is a placeholder
 src/lib/img.js      responsive <img> with real width and height
-public/             copied as is: CSS, JS, fonts, photos, favicon
+src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
+src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
+src/lib/newsletter-signup.js what POST /api/newsletter does (Mailchimp)
+functions/          Cloudflare Pages Functions: api/donate.js and api/newsletter.js
+public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
 scripts/            build, dev server, checks
 ```
 
@@ -82,7 +96,7 @@ they searched and found nothing, add their word there. To keep something out of 
 as a list of other pages or a note repeated on every page, mark its element `data-search-skip`
 (on `<main>`, the whole page).
 
-A section in `guide.json` can also list `also`: links (`title`, `summary`, `to`) to a part of
+A section in `guide.json` can also list `also`: links (`title`, `hint`, `summary`, `to`) to a part of
 a page that belongs under that section too. "Help and contact" uses it for "Raise a concern"
 and "In an emergency"; those links also sit at the foot of the Guide menu on every page.
 
@@ -94,6 +108,7 @@ Each page is `src/content/guide/<slug>.json`:
 ```json
 {
   "slug": "dues", "title": "Dues, and what they pay for", "nav": "Dues",
+  "hint": "A few words for the hub's list on a phone.",
   "summary": "One sentence for the hub, search and the meta description.",
   "lede": "The opening sentence or two.",
   "for": "everyone | new | camper | lead",
@@ -146,6 +161,21 @@ roles, and personal emails and phones come out.
    can't check in a browser.
 6. `npm run check`.
 
+## Policies
+
+`/privacy/`, `/terms/`, `/refunds/` and `/health-data/` are JSON in `src/content/policies/`,
+one file per policy, written in the Guide's block and text format, and rendered by
+`src/pages/policies.js`. Each has `order` (its place in the footer), `slug`, `path`, `short`
+(its footer label), `title`, `description`, `lede`, `version`, `effective` and `blocks`.
+Every `h2` needs a fixed `id`: the member portal links to sections such as `/terms/#directory`
+and `/refunds/#how-to-ask`, so rename headings freely but never change an id. The footer
+and the sitemap pick up a new policy file by themselves.
+
+When a policy changes, raise its `version`, set `effective`, and tell members (each policy
+says how). [`POLICY-REVIEW.md`](POLICY-REVIEW.md) lists every placeholder in them, the
+drafting choices for the camp's attorney, and what the member portal must do for each
+statement to stay true. Read it before changing what a policy says the software does.
+
 ## Copy still to write
 
 Anything in square brackets, such as `[DATE]` or `[Two lines on the early years.]`, is a
@@ -155,27 +185,135 @@ the coming year, role addresses that don't exist yet, and details leadership has
 (YEARLY.md lists those questions). The rest are dates, figures, and history that needs the
 people who were there.
 
+A placeholder inside a sentence shows on the page. A heading, card, figure or section that
+would be nothing but placeholders is left out, or shown in a words-only form, and comes back
+by itself on the next build once the JSON is filled in (`src/lib/tbd.js`). That covers the
+donate page's amounts, totals, shares, progress, wishlist and thank-you names, the home
+page's focus card, the Teahouse's "Good to know" and fourth tea, the speaker call's dates,
+length and guide, and the Camp with us quote. `npm run placeholders` still lists them.
+
 Facts about real people (bios, quotes, photos) stay placeholders until the person has said
 yes. The 2026 program's bios and photos come from the official Palenque Norte site, where
 the speakers published them. The history comes from the camp's own written history, with
 its sources listed at the end of the page.
 
+## The newsletter form
+
+"Dusty dispatches", in the footer, is the only email sign-up. Everything that used to be a
+separate "tell me when" form (the program, the speaker call, applications, meet-ups) links to
+it instead. It is a plain form that posts the address to `site.json` → `forms.newsletter`
+(`/api/newsletter`), so it works without JavaScript.
+
+`functions/api/newsletter.js` (logic in `src/lib/newsletter-signup.js`) adds the address to
+the Mailchimp audience as `pending`: Mailchimp sends a confirmation email, and nobody is
+subscribed until they click it. It sends the address and nothing else, and needs two secrets,
+`MAILCHIMP_API_KEY` and `MAILCHIMP_LIST_ID` ([`GO-LIVE.md`](GO-LIVE.md), "Newsletter
+(Mailchimp)"). Visitors land on `/newsletter/check-your-email/` (also when already on the
+list, so the form can't be used to find that out), `/newsletter/check-address/` (not an email
+address) or `/newsletter/unavailable/` (secrets not set, or Mailchimp failed). Logs hold
+neither the address nor the key. `npm run dev` runs it too, with the two variables set in
+your shell; without them you get the "unavailable" page.
+
 ## Not connected yet
 
-These render and explain themselves politely, but go nowhere until an endpoint is set in
-`site.json` → `forms`:
+"Apply to speak" goes nowhere until `site.json` → `forms.speak` is set; until then the page
+explains itself politely.
 
-| Form | Key |
-|---|---|
-| The newsletter ("Dusty dispatches", in the footer) | `newsletter` |
-| "Apply to speak" | `speak` |
-| Donation checkout | `donate` |
+`forms.donate` is set to `/api/donate`, this site's own function (next section). Emptying it
+puts the donate form back to opening an email with the gift filled in.
 
-The newsletter is the only email sign-up. Everything that used to be a separate "tell me
-when" form (the program, the speaker call, applications, meet-ups) links to it instead.
+Setting a form to another site's address also allows its host in the security policy
+automatically (`_headers` is generated from `site.json`).
 
-Setting one also allows its host in the security policy automatically (`_headers` is
-generated from `site.json`).
+## Donations (Stripe)
+
+The donate form posts to `/api/donate`, a Cloudflare Pages Function
+(`functions/api/donate.js`, with the logic in `src/lib/donate-checkout.js`). It checks the
+gift against `donate.json` (ladder or a typed amount from `limits.min` to `limits.max`, a
+known fund, a name of 80 characters at most), checks the request came from this site, then
+asks Stripe for a hosted Checkout page and redirects the donor there (303). Nothing loads
+from Stripe on our pages; the donor leaves for `checkout.stripe.com` and comes back to
+`/donate/thanks/` (paid) or `/donate/` (cancelled). If the key isn't set, the gift doesn't
+check out, or Stripe fails or takes longer than 10 seconds, the donor lands on
+`/donate/unavailable/`, which says nothing was charged. The donate form works without
+JavaScript; with it, the page shows the total and a random nonce stops a double press from
+making two checkouts.
+
+- **One-time** gifts are `mode=payment` with a "Donate" button on Stripe's page; **monthly**
+  gifts are `mode=subscription` with a monthly price made on the fly. No products or prices
+  need setting up in Stripe.
+- **Covering the fee** adds a second line, worked out so the camp receives the whole gift at
+  2.9% + 30¢ (`donate.json` → `fee`; `$50` becomes `$51.81`).
+- **Payment methods:** card only (which includes Apple Pay and Google Pay), through
+  `allowed_payment_method_types`. Link is hidden with `wallet_options`: it brought Klarna, a
+  bank option and a required phone number with it. Bank debit (ACH) is off for donations.
+- **What Stripe asks the donor for:** email and card. No phone; an address only if Stripe
+  needs one for a card (`billing_address_collection=auto`).
+- **Metadata** on the session and on the payment or subscription: `fund`, `gift_cents`,
+  `fee_cents`, `cover_fee`, `thank_by_name`, `thank_name`. Filter by them in the Dashboard;
+  that's where to find who asked to be thanked by name.
+- **The disclosure** (not deductible as charitable contributions, the legal name, purpose
+  and contact) sits under the button and above Stripe's Pay button
+  (`custom_text.submit`). Its wording comes from `legal.json`, the purpose from
+  `donate.json` → `disclosure.purpose`. On Stripe's page any `[placeholder]` is left out.
+- **The API version** is pinned in one place, `STRIPE_VERSION` in
+  `src/lib/donate-checkout.js` (`2026-11-18.endive`). `payment_method_types` no longer
+  exists from `2026-09-30.endive`; don't add it back.
+- **Logs** say only what went wrong (`refused: amount`, `stripe-error: 400 …`), never the
+  key, the amount or anything about the donor.
+
+### Set the key
+
+The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only by its value.
+
+1. In Stripe, make a **restricted key** (Developers → API keys → Create restricted key) with
+   **Checkout Sessions: Write** and nothing else. Its name starts `rk_test_` in a sandbox and
+   `rk_live_` in the live account. (A full `sk_` secret key also works; Stripe advises
+   against it.)
+2. In Cloudflare: Workers & Pages → `softlanding-site` → Settings → Variables and Secrets →
+   Add, type **Secret**, name `STRIPE_SECRET_KEY`. Set it for **Preview** with the sandbox
+   key and for **Production** with the live one.
+3. Redeploy (Deployments → the latest → Retry deployment, or push a commit). A secret takes
+   effect from the next deployment.
+
+Until the key is set, Donate leads to the "didn't go through" page.
+
+### Try it against a sandbox, on your own computer
+
+```sh
+STRIPE_SECRET_KEY=rk_test_… npm run dev
+```
+
+`npm run dev` runs `/api/donate` too. Open <http://localhost:8788/donate/>, give, and pay
+with card `4242 4242 4242 4242`, any future date and any CVC. Then look for the payment (or
+subscription) and its metadata in the sandbox Dashboard. Without a key, the same steps end on
+`/donate/unavailable/`, which is a quick check that the redirect works. Keep the key in your
+shell, never in a file in this repository. (Cloudflare's own `npx wrangler pages dev dist`,
+with the key in a `.dev.vars` file, also works, but needs Wrangler.)
+
+### Moving from a sandbox to the camp's live account
+
+Nothing in Stripe carries over between accounts or from a sandbox to live, and nothing here
+needs to: prices are made per gift. In the camp's live account:
+
+1. Make the restricted key (above) and put it in the **Production** secret; redeploy.
+2. **Settings → Payment methods:** card, Apple Pay and Google Pay on (Google Pay was off
+   by default in the sandbox). The form only ever asks for card, so other methods can stay as they are for the member portal.
+3. **Settings → Business → Business details → Public details:** the legal name,
+   `info@campsoftlanding.co` as support email, a support address, and the privacy policy
+   address. Stripe requires these on receipts.
+4. **Settings → Business → Customer emails:** turn on **Successful payments** (and, for
+   monthly gifts, the subscription emails you want). Receipts are only sent in live mode.
+5. **Settings → Business → Customer emails: switch off "Donation disclosure".** Stripe adds
+   it to receipts of US accounts with merchant category 8398 or 8661, and it says the camp
+   is "a registered 501(c)(3)" and the gift "tax-deductible", which is wrong for a
+   501(c)(6). The switch only appears on accounts that get it; if it's there, turn it off.
+   Better still, make sure the account's category isn't 8398 (charities).
+6. **Settings → Billing → Customer portal:** turn it on, allow cancelling and updating the
+   payment method (and changing the amount, if wanted), and copy its login link into
+   `site.json` → `donorPortal`. The thank-you page links to it.
+7. **Statement descriptor:** something donors will recognise, such as `SOFT LANDING CAMP`.
+8. Give once with a real card, check the receipt, then refund it from the Dashboard.
 
 ## Deploy: Cloudflare Pages
 
@@ -193,6 +331,15 @@ Workers & Pages, created through the "Pages" option.
 
 `dist/_headers` (security headers, caching) and `dist/_redirects` (every old Squarespace
 address) are generated by `src/pages/_platform.js`.
+
+The functions can't import JSON (Cloudflare's bundler refuses it), so the build writes what
+they need to `src/generated/function-content.js`, which isn't committed.
+
+Cloudflare finds Pages Functions in `functions/` at the root of the repository, beside the
+output directory (not inside `dist`), so none of the settings above changes for
+`/api/donate`. `public/_routes.json` (copied to `dist/`) runs the function only for `/api/*`;
+every other address is served as a static file. The `STRIPE_SECRET_KEY` secret is described
+under [Donations](#donations-stripe).
 
 ### Domains
 
@@ -217,5 +364,6 @@ also comes from.
 
 - No tracking, analytics or cookies. (The theme choice is kept in the visitor's browser.)
 - No CMS. Content is JSON in this repository; editing it on GitHub is enough.
-- No accounts, payments or personal data. Those live in the member portal and with the
-  payment provider.
+- No accounts, payments or stored personal data. Those live in the member portal, with Stripe
+  and with Mailchimp: `/api/donate` passes a gift to Stripe, `/api/newsletter` passes an email
+  address to Mailchimp, and neither keeps anything.

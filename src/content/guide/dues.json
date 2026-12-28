@@ -2,8 +2,9 @@
   "slug": "dues",
   "title": "Dues, and what they pay for",
   "nav": "Dues",
+  "hint": "How much, by when, and refunds",
   "summary": "The dues tiers, the deadline and refunds, how to pay, what dues pay for and what they don't, and what to do if money is tight.",
-  "lede": "Everyone gives a mix of time and money to bring camp to the burn: shifts and dues. Here's how much you pay, by when, and where the money goes.",
+  "lede": "Everyone helps bring camp to the burn with time (shifts) and money (dues). Here's how much you pay, by when, and where the money goes.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -30,7 +31,7 @@
     },
     {
       "type": "p",
-      "text": "Shifts and dues go together. We mix time and money so camp is affordable for everyone: the more shifts you work, the less you pay. Paying your dues is also a promise to work the shifts you signed up for."
+      "text": "Shifts and dues go together, so camp stays affordable for everyone: the more shifts you work, the less you pay. Paying your dues is also a promise to work the shifts you signed up for."
     },
     { "type": "h2", "text": "How much", "id": "how-much" },
     { "type": "dues" },
@@ -69,7 +70,7 @@
     { "type": "h3", "text": "If you're on build crew" },
     {
       "type": "p",
-      "text": "Wait until the build lead confirms your build days before you pay. Build spots are limited, and your build credit changes what you owe. See [Build and strike](/guide/build-and-strike/#build)."
+      "text": "The build crew sets camp up before the burn. If you're on it, wait until the build lead confirms your build days before you pay. Build spots are limited, and your build credit changes what you owe. See [Build and strike](/guide/build-and-strike/#build)."
     },
     { "type": "h2", "text": "Refunds", "id": "refunds" },
     {
@@ -78,7 +79,7 @@
     },
     {
       "type": "p",
-      "text": "To ask for one, write to [{email.info}](mail:info). [How the money comes back, and how long it takes]"
+      "text": "To ask for a refund, write to [{email.info}](mail:info). The [refund policy](/refunds/) has the details, including how the money comes back."
     },
     { "type": "h2", "text": "If you can't afford dues", "id": "hardship" },
     {
@@ -145,7 +146,7 @@
         ["Can my partner and I pay together?", "No. Everyone pays their own dues, one payment per person."],
         ["What if I add or drop a shift after I've paid?", "[What happens to your dues if you add or drop a shift after paying]"],
         ["Does gear sort lower my dues?", "No. Gear sort doesn't count as a shift or lower your dues, though camp covers your lodging and food while you're there. See [Build and strike](/guide/build-and-strike/#gear-sort)."],
-        ["Who can help me with paying?", "Start with your pod lead, who helps the pod keep on track with shifts and dues. Or write to [{email.info}](mail:info)."]
+        ["Who can help me with paying?", "Start with your pod lead. Your pod is the small group you camp with, and its lead helps the pod keep on track with shifts and dues. Or write to [{email.info}](mail:info)."]
       ]
     }
   ],
