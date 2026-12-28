@@ -29,15 +29,18 @@ sites use the same Stripe account, so do the Stripe account steps there first.
 - [ ] **Facts to confirm from the copy pass (2026-12-27).** `YEARLY.md`, "Found in the copy
       pass": three safety statements for a medic, Burning Man's own rules, and the pages that
       disagree with each other.
-- [ ] **Copy still to write: 188 placeholders.** `npm run placeholders` prints every one
+- [ ] **Copy still to write: 162 placeholders.** `npm run placeholders` prints every one
       with its page; the check prints the count. Where they are: the Guide 120 (Contacts
       15, Build and strike 9, Joining 8; mostly "which", "whether" and "who" questions
-      only leadership can answer, and the role addresses on Contacts), the donate page 17
-      (what each amount pays for, the shower fund's goal and progress, supporters), the
+      only leadership can answer, and the role addresses on Contacts), the donate page 13
+      (what each amount pays for, how much has been raised, supporters), the
       policies and legal page 37 (`POLICY-REVIEW.md`), Palenque Norte 5, the teahouse 3,
-      Camp with us 3, home 2 (the fund's amount and goal).
+      Camp with us 3.
 - [ ] **The donate page is not finished.** Beyond its placeholders, leadership should
-      read it top to bottom once the fund's real numbers exist.
+      read it top to bottom.
+- [ ] **Switch card payments on.** `forms.donate` in `src/content/site.json` is empty, so
+      Donate opens an email. Once the live Stripe key is set, change it to `/api/donate`,
+      deploy, and make one real gift.
 - [ ] **The camp address** reads "Address TBD" everywhere. Fill in `address` in
       `src/content/site.json` after placement (`YEARLY.md` has the row).
 - [ ] **The domain switch.** The old site answers on `www.campsoftlanding.co` and the

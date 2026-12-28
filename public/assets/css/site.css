@@ -105,7 +105,7 @@ button { font: inherit; color: inherit; }
 /* Surfaces that don't follow the page's background set their own ring. */
 .on-photo { --focus: #E9A23B; }
 .ftr { --focus: var(--foot-fg); }
-.focus-panel, .ready-banner, .th-tiles > div, .th-serve, .next-card, .quote, .price div:last-child, .promises li { --focus: var(--ink); }
+.ready-banner, .goals-total, .th-tiles > div, .th-serve, .next-card, .quote, .price div:last-child, .promises li { --focus: var(--ink); }
 /* On amber, an amber ring disappears; use ink there. */
 .season-bar :focus-visible, .on-color :focus-visible, .give-card :focus-visible { outline-color: var(--ink); }
 main:focus { outline: none; }
@@ -1024,7 +1024,6 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 .pills input:not(:checked):hover + span { border-color: var(--fg3); }
 .pills.amounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pills.amounts span { min-height: 64px; border-radius: 18px; font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 26px; }
-.pills.funds span { min-height: 44px; padding: 0 16px; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 700; }
 .seg input:checked + span, .pills input:checked + span { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
 .seg input:focus-visible + span, .pills input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
 .give:has(#freq-monthly:checked) .ladder-once, .give:not(:has(#freq-monthly:checked)) .ladder-monthly { display: none; }
@@ -1035,13 +1034,6 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
    so it steps aside for any other choice rather than describe the wrong one. */
 html:not(.js) .give:has(#freq-monthly:checked) .impact,
 html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: hidden; }
-.give-fund > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; font-weight: 700; font-size: 15px; border-block: 1px solid var(--line); }
-.give-fund > summary::-webkit-details-marker { display: none; }
-.give-fund > summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--acc-t); }
-.give-fund[open] > summary::after { content: '\2013'; }
-.give-fund[open] > fieldset { padding-top: 12px; }
-/* Without JavaScript the summary line can only name the default fund. */
-html:not(.js) .give:not(:has(input[name='fund'][value='any']:checked)) .give-summary { visibility: hidden; }
 #freq-monthly:target + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 .other { display: flex; flex-direction: column; gap: 8px; }
 .other label { font-weight: 700; font-size: 15px; }
@@ -1088,24 +1080,16 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .give-reasons li + li { margin-top: 6px; }
 .give-reasons li::marker { color: var(--acc); }
 
-/* This year's focus: one amber panel, as on the home page. */
-.focus-panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 72px; align-items: center; border-radius: 40px; padding: clamp(26px, 4vw, 56px); background: var(--acc); color: var(--ink); }
-.focus-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.focus-copy > p { font-size: 17px; line-height: 1.6; max-width: 560px; }
-.focus-act { grid-column: 1; }
-.focus-figure { grid-column: 2; grid-row: 1 / span 2; }
-.focus-panel.is-copy { grid-template-columns: minmax(0, 1fr) auto; }
-.focus-panel.is-copy .focus-act { grid-column: 2; }
-.focus-panel .eyebrow { color: var(--ink); }
-.focus-panel .tbd, .next-card .tbd { background: color-mix(in srgb, var(--ink) 16%, transparent); color: var(--ink); }
-.focus-figure { display: flex; flex-direction: column; gap: 14px; }
-.focus-figure p { font-size: 16px; }
-.focus-figure .big { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 48px; line-height: 1; }
-.focus-figure .focus-updated { font-size: 14px; }
-.focus-panel .progress { height: 16px; }
-.focus-panel .progress > .w-0 { min-width: 0; }
+/* What the round is for: a card for each goal, then the total in amber. */
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; padding: 0; list-style: none; }
+.goals li { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.4vw, 34px); border: 1px solid var(--line2); border-radius: 28px; background: var(--bg2); }
+.goal-amount, .goals-sum .big { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; line-height: 1.1; }
+.goal-amount { font-size: clamp(26px, 2.4vw, 32px); color: var(--acc-t); }
+.goals-total { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 72px; align-items: center; margin-top: 20px; padding: clamp(26px, 4vw, 48px); border-radius: 36px; background: var(--acc); color: var(--ink); }
+.goals-sum { display: flex; flex-direction: column; gap: 12px; }
+.goals-sum .big { font-size: clamp(34px, 4vw, 52px); }
+.goals-decide { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 
-/* Other ways to give, and the wishlist. */
 /* Where the money goes: the heading beside the categories. */
 .where-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
 .where-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -1114,29 +1098,11 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .spend-list li { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
 .spend-share { margin-left: auto; font-weight: 700; }
 /* Other ways to give, a ruled list beside its heading. */
-.sec.give-ways { padding-top: 0; }
 .ways-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
 .ways { padding: 0; list-style: none; }
 .ways li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
 .ways li:last-child { border-bottom: 1px solid var(--line); }
 .ways .lnk { padding: 0; }
-.wish-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 36px; }
-.wish-title { display: flex; flex-direction: column; gap: 14px; }
-.wish-head > .body { max-width: 460px; }
-.table-wrap { position: relative; overflow-x: auto; background: var(--bg); border: 1px solid var(--line2); border-radius: 28px; }
-.wish { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 16px; }
-.wish th, .wish td { text-align: left; vertical-align: top; padding: 20px 24px; border-bottom: 1px solid var(--line2); }
-.wish thead th { padding-block: 18px; border-bottom-color: var(--line); font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg3); }
-.wish thead .col-need { color: var(--acc-t); }
-.wish tbody tr:last-child > * { border-bottom: 0; }
-.wish tbody th { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 400; font-size: 22px; line-height: 1.2; }
-.wish .wish-cost { display: block; color: var(--fg3); }
-.wish .give-cell { text-align: right; vertical-align: middle; padding-block: 14px; }
-.wish .btn { min-height: 44px; padding: 0 18px; font-size: 13px; }
-.wish-acc { display: none; }
-.wish-acc details > p { font-size: 15px; }
-.wish-acc strong { color: var(--fg); }
-.wish-acc .btn { margin: -6px 0 18px; min-height: 44px; }
 
 /* Where the money goes, and thank you. The bar is an SVG so its slices can
    take their widths from donate.json without inline styles. */
@@ -1162,8 +1128,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 @media (max-width: 900px) {
   .give-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'form' 'extras'; grid-template-rows: auto; gap: 32px; }
   .give-intro { padding-top: 0; }
-  .focus-panel, .focus-panel.is-copy, .where-grid, .ways-grid { grid-template-columns: minmax(0, 1fr); }
-  .focus-panel .focus-act, .focus-panel.is-copy .focus-act, .focus-figure { grid-column: 1; grid-row: auto; }
+  .goals, .goals-total, .where-grid, .ways-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .give-intro { gap: 12px; }
@@ -1171,8 +1136,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .seg span { min-height: 46px; font-size: 15px; }
   .pills.amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pills.amounts span { min-height: 56px; border-radius: 16px; font-size: 24px; }
-  .pills.funds { gap: 6px; }
-  .pills.funds span { padding: 0 14px; font-size: 13px; }
   .impact { font-size: 14px; }
   .other label { font-weight: 400; font-size: 14px; color: var(--fg3); }
   .checks label { font-size: 14px; }
@@ -1180,13 +1143,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .give-summary { font-size: 13px; }
   .give-fine { gap: 6px; padding-top: 14px; font-size: 12px; color: var(--fg4); }
   .proof-row { grid-template-columns: minmax(0, 1fr); }
-  .focus-panel { gap: 24px; border-radius: 28px; padding: 26px 22px; }
-  .focus-panel .btn { width: 100%; }
-  .focus-figure .big { font-size: 36px; }
-  .wish-head { margin-bottom: 18px; }
-  .table-wrap { display: none; }
-  .wish-acc { display: block; }
-  .wish-acc summary { min-height: 60px; font-size: 17px; }
   .spend-bar { height: 22px; }
   .ways li { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
   .ways .body { font-size: 14px; }

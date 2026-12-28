@@ -419,7 +419,7 @@ handle Stripe's `charge.dispute.created` in the payment adapter.
   The policy promises a full refund only until `{dues.deadline}`; requests after that are
   "exceptional". Either show the deadline in the dialog, or flag late requests for
   leadership. (`YEARLY.md` → TO FIX: no Aug 10 cut-off.)
-- **Donations via the website** (another workstream): if donors' names, the fund or
+- **Donations via the website** (another workstream): if donors' names or
   "thank me by name" are stored anywhere beyond Stripe, add that to `/privacy/#website`.
   If monthly gifts use a Stripe customer portal, fill the "how to stop" placeholder.
 

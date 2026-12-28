@@ -673,8 +673,6 @@
       var freq = value('frequency') || 'once';
       var t = typed();
       var amount = t.empty ? Number(value('amount_' + freq)) : (t.ok ? t.n : 0);
-      var fundId = value('fund') || 'any';
-      var fund = (giveData.funds.filter(function (f) { return f[0] === fundId; })[0] || giveData.funds[0])[2];
       var fees = !!(feeBox && feeBox.checked);
       // Covering the fee adds it in, and the line says exactly how much.
       var cents = Math.round(amount * 100);
@@ -686,7 +684,7 @@
       var shown = money(total);
       return {
         freq: freq, t: t, amount: amount, fees: fees,
-        line: amount ? money(total) + when + feeNote + ', to ' + fund : '',
+        line: amount ? money(total) + when + feeNote : '',
         button: !amount ? 'Donate' : freq === 'once' ? 'Donate ' + shown : 'Give ' + shown + ' a month'
       };
     };
@@ -716,12 +714,6 @@
       }
     };
 
-    // Links such as /donate/?fund=tea arrive with a fund already picked.
-    var wanted = new URLSearchParams(location.search).get('fund');
-    var wantedInput = wanted && $('input[name="fund"][value="' + wanted.replace(/[^a-z]/g, '') + '"]', give);
-    if (wantedInput) wantedInput.checked = true;
-    var chooser = $('[data-give-fund]', give);
-    if (wanted && chooser) chooser.open = true;
     var toForm = function (input) {
       give.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
       input.focus({ preventScroll: true });
@@ -766,19 +758,6 @@
     freshGift();
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) freshGift();
-    });
-
-    // "Give" buttons elsewhere on the page pick a fund and bring the form into view.
-    $$('[data-pick-fund]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        var input = $('input[name="fund"][value="' + btn.getAttribute('data-pick-fund') + '"]', give);
-        if (!input) return;
-        e.preventDefault();
-        input.checked = true;
-        if (chooser) chooser.open = true;
-        update();
-        toForm(input);
-      });
     });
 
     give.addEventListener('submit', function (e) {

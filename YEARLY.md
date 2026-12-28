@@ -145,7 +145,8 @@ February, and whenever Stripe writes about a change.
 | "Donation disclosure" on Stripe receipts | Stripe → Settings → Business → Customer emails | Must be off (it claims 501(c)(3) deductibility). **TO FIX:** check once the live account exists |
 | The camp's purpose, in one sentence, on the donate page | `donate.json` → `disclosure.purpose` | **TO FIX:** placeholder. Nevada (NRS 82A.200) asks for it wherever we ask for money |
 | Legal name and the not-deductible wording | `src/content/legal.json` (shared with `/legal/`) | Registered legal name still a placeholder |
-| This year's focus and the wishlist | `donate.json` → `focus`, `wishlist` | A new camp shower. No amounts yet, so there is no progress bar; the wishlist appears once three groups have a real need |
+| What this round is for | `donate.json` → `goals`; the same three goals are named in `src/pages/donate.js` (opening, description) and on the home page's donate card | Our own Teahouse gear $4,000 to $5,000, a better shower $3,000 to $5,000, solar and gear upgrades $3,000 to $4,000 (Dec 28, 2026). One fund; camp decides what to buy first. Update `raised` and `updated` as gifts come in |
+| Whether the form takes cards | `site.json` → `forms.donate` | Empty: Donate opens an email, because the live Stripe key isn't set. **TO FIX:** set it back to `/api/donate` once the key is in and a real gift has been tested |
 
 ## Newsletter sign-up (Mailchimp)
 

@@ -20,36 +20,40 @@
     }
   },
   "monthlyNote": "Monthly gifts help us plan the whole year. Change or stop yours any time.",
-  "fundsNote": "Each fund is [id, button label, how it reads in a sentence].",
-  "funds": [
-    ["any", "Where needed most", "wherever it is needed most"],
-    ["shower", "The new shower", "the new shower"],
-    ["tea", "Teahouse", "the Teahouse"],
-    ["pn", "Palenque Norte", "Palenque Norte"],
-    ["kitchen", "Kitchen", "the kitchen"],
-    ["solar", "Solar", "solar power"]
-  ],
-  "focus": {
-    "title": "A new camp shower.",
-    "text": "After a 4am shift, a shower gets the dust off. [One or two lines from leadership on what the new shower adds and what it replaces.]",
-    "fund": "shower",
-    "button": "Give to the shower",
+  "goalsNote": "What this round is for. low and high are whole dollars; the page adds up the total. raised: fill in once gifts arrive, such as $1,200, and one progress bar appears, counting towards the low total. There is one fund: donors don't pick a goal.",
+  "goals": {
+    "title": "What we’re raising money for",
+    "items": [
+      {
+        "name": "Our own Teahouse gear",
+        "low": 4000,
+        "high": 5000,
+        "text": "The Teahouse is open day and night for eight days, and everything in it has to travel to the desert and back. We’re putting together a full set that belongs to camp. We can choose it for the dust and the long nights, look after it between burns, and bring it back every year."
+      },
+      {
+        "name": "A better shower",
+        "low": 3000,
+        "high": 5000,
+        "text": "It’s time for a new camp shower. We want one with a solid frame that stays put when the wind picks up, and that’s comfortable to use when you come off a 4am shift covered in dust."
+      },
+      {
+        "name": "Solar and gear upgrades",
+        "low": 3000,
+        "high": 4000,
+        "text": "In 2026 we were given some really good solar panels. Now we need the equipment that turns them into power for camp, so the sun can supply part of our electricity and the generators the rest. This also covers gear upgrades around camp."
+      }
+    ],
+    "decide": {
+      "title": "One fund for all three",
+      "text": "These amounts are estimates, and we may not raise all of it. Once we see what comes in, we’ll decide what to buy first, and we’ll post here what your gifts paid for.",
+      "button": "Donate to camp"
+    },
     "raised": "[AMOUNT]",
-    "goal": "[GOAL]",
-    "supporters": "[N]",
-    "percent": 0,
     "updated": "[DATE]"
   },
   "proof": [
     ["[N]", "people gave in 2026"],
     ["[x%]", "of every dollar goes to camp, not fees"]
-  ],
-  "wishlist": [
-    { "group": "Teahouse", "fund": "tea", "need": ["Tea for a season", "$300 to $400"], "nice": ["[Item]", "[cost]"], "dream": ["A back-of-house of our own", "[cost]"] },
-    { "group": "Palenque Norte", "fund": "pn", "need": ["[Item]", "[cost]"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] },
-    { "group": "Kitchen", "fund": "kitchen", "need": ["[Item]", "[cost]"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] },
-    { "group": "Shower", "fund": "shower", "need": ["The new shower", "this year's focus"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] },
-    { "group": "Solar", "fund": "solar", "need": ["[Item]", "[cost]"], "nice": ["[Item]", "[cost]"], "dream": ["[Item]", "[cost]"] }
   ],
   "spending": {
     "year": 2026,

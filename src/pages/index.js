@@ -160,20 +160,12 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
 </div>`;
 }
 
-// The donate card. Until there are figures for this year's focus, it says what
-// a season of tea costs instead.
+// The donate card: what this round is for (donate.json → goals).
 function giveCard() {
-  const f = donate.focus;
-  const figures = !unfilled('/index.html', f.raised, f.goal);
   return html`<article class="give-card on-color">
-${figures && html`<p class="eyebrow">This year's focus</p>`}
 <h2 class="disp h2-panel">Keep the lanterns lit.</h2>
-${figures
-    ? html`<p>${f.title} Every gift also covers tea, shade, power and the stage.</p>
-<div class="progress" role="img" aria-label="${f.raised} raised of ${f.goal}"><span class="w-${Math.round(f.percent / 10) * 10}"></span></div>
-<p class="small-ink">${f.raised} raised of ${f.goal}</p>`
-    : html`<p>A season of tea costs about ${donate.seasonOfTea}. That's every leaf poured for eight days and nights.</p>`}
-<div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#where">Where it goes</a></div>
+<p>This year we’re raising money for our own Teahouse gear, a better shower, and solar and gear upgrades.</p>
+<div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#goals">What it pays for</a></div>
 </article>`;
 }
 
