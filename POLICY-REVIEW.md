@@ -128,7 +128,7 @@ Placeholders render highlighted on the site, and `npm run placeholders` lists th
 | All four → top | `[DATE]` (effective date) | The date each policy takes effect, after counsel review and after the portal changes in section 5 are live |
 | Privacy → This website | `[the speaker form provider]` | The service behind `site.json` → `forms.speak` (for example a form builder) |
 | Privacy → This website, providers table | `[the camp's email provider]` | Who hosts the info@ and care@ mailboxes |
-| Privacy → What the portal collects | `[What camp uses birthday, postal address and the Burning Man account email for]` | The real purpose of each field. If there isn't one, remove the field from the portal (`src/public/screens/me.js`, the "private" group) and from this table |
+| Privacy → What the portal collects | `[What camp uses birthday and the Burning Man account email for]` | The real purpose of each field. If there isn't one, remove the field from the portal (`src/public/screens/me.js`, the "private" group) and from this table |
 | Privacy → Who in camp can see what | `[How the Community Care Team keeps its records, and who can see them]` | Where care@ case notes are kept, who has access, and how long they're kept |
 | Privacy → How long we keep it | `[currently within N days]` (backups) | Cloudflare D1 Time Travel keeps 30 days on paid plans (confirm the plan). Also any copies of `data/camp.sqlite` from the playa box |
 | Privacy → Keeping it safe | `[How that copy is protected]` | The playa copy is served over plain HTTP on camp Wi-Fi (`src/session.js`, comment above `COOKIE_FLAGS`). Describe the protections (Wi-Fi password, local network only, and so on) |

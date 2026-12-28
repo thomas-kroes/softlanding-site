@@ -15,7 +15,7 @@
         ["What", "Allergies, dietary needs, medical and access needs, and accessibility requests"],
         ["Optional?", "Yes, every field. You can camp without giving any of it"],
         ["Why", "To keep you safe, help in an emergency, and plan for what you need"],
-        ["Who sees it", "Camp leadership; your pod lead sees the dietary and allergy notes in your profile"],
+        ["Who sees it", "Camp leadership; your pod lead sees your diet and allergies"],
         ["Sold or shared?", "Never sold. Not shared outside camp, except to get you help in an emergency or when the law requires it"],
         ["Take it back", "Clear the fields in the member portal at any time, or write to {email.care}"]
       ]
@@ -28,8 +28,8 @@
       "type": "table",
       "head": ["Where", "What"],
       "rows": [
-        ["Each year's application, after you're approved", "Allergies, and other medical requirements or accessibility needs, such as medication that needs refrigerating, power for medical equipment, or access arrangements"],
-        ["Your profile, and the build crew sign-up", "Dietary requirements and allergies"],
+        ["Setting up your season each year, after you're approved", "Diet and allergies, which are kept in your profile, and medical or access needs for that year, such as medication that needs refrigerating, power for medical equipment, or access arrangements"],
+        ["Your profile, and the build crew sign-up", "The same diet and allergy notes"],
         ["Special requests", "Accessibility requests, such as a spot that is easier to reach or quieter"]
       ]
     },
@@ -38,8 +38,8 @@
     { "type": "p", "text": "We don't ask for anything else about your health, and we don't try to work out more than you tell us." },
 
     { "type": "h2", "text": "It's your choice", "id": "optional" },
-    { "type": "p", "text": "Every one of these fields is optional, and you can leave any of them blank. We ask after camp has approved your application, and we don't use health information to decide on applications. If you leave a field blank, camp may not know to plan for a need, so tell us whatever would help us look after you." },
-    { "type": "p", "text": "Before you add any health information, the portal asks you to tick a box agreeing to this notice. Leaving it unticked leaves the fields empty. You can change your mind at any time: see [Withdrawing consent](#withdraw)." },
+    { "type": "p", "text": "Every one of these fields is optional, and you can leave any of them blank. When you set up your season we ask you either to agree to this notice or to tick that there is nothing camp needs to know, so that nobody misses the question. We ask after camp has approved your application, and we don't use health information to decide on applications. If you leave a field blank, camp may not know to plan for a need, so tell us whatever would help us look after you." },
+    { "type": "p", "text": "Before you add any health information, the portal asks you to tick a box agreeing to this notice. Until you tick it, nothing you type there is kept. You can change your mind at any time: see [Withdrawing consent](#withdraw)." },
 
     { "type": "h2", "text": "Why we ask", "id": "why" },
     {
@@ -58,9 +58,9 @@
       "type": "table",
       "head": ["What", "Who in camp can see it"],
       "rows": [
-        ["Health and access answers in your application", "Camp leadership only. Pod leads and build crew leads don't see them, and they're left out of camp's spreadsheet exports"],
+        ["Medical and access needs you give for the year", "Camp leadership only. Pod leads and build crew leads don't see them, and they're left out of camp's spreadsheet exports"],
         ["Accessibility requests", "Camp leadership, who answer special requests"],
-        ["Dietary and allergy notes in your profile", "Camp leadership and the people they appoint to run the portal, and your pod lead, who sees them in the portal and in the pod's private playa handbook, so they can help you on the playa"],
+        ["Your diet and allergies, whether you type them in your profile or while setting up your season", "Camp leadership and the people they appoint to run the portal, and your pod lead, who sees them in the portal and in the pod's private playa handbook, so they can help you on the playa"],
         ["What you tell someone directly", "That person, and others in camp leadership or the Community Care Team only as far as they need it to help you"]
       ]
     },
@@ -83,7 +83,7 @@
     {
       "type": "list",
       "items": [
-        "**Yourself:** clear the fields in the [member portal](members). Each year's application answers and your profile notes can both be cleared there.",
+        "**Yourself:** clear the fields in the [member portal](members). Your medical and access needs for the year and your profile notes can both be cleared there.",
         "**By email:** write to {email.care} or {email.info} and ask us to stop using and delete your health information."
       ]
     },
@@ -93,7 +93,7 @@
     {
       "type": "list",
       "items": [
-        "**Answers in each year's application, and accessibility requests:** cleared automatically a while after that year's season closes, currently about 90 days. Camp leadership can change this period.",
+        "**Medical and access needs you give for the year, and accessibility requests:** cleared automatically a while after that year's season closes, currently about 90 days. Camp leadership can change this period.",
         "**Dietary and allergy notes in your profile:** kept from year to year so you don't have to retype them, until you change or clear them, or ask us to delete them. Please check them each year."
       ]
     },
