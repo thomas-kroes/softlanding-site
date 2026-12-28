@@ -7,9 +7,7 @@ import { unfilled } from '../lib/tbd.js';
 
 const HERE = '/camp-with-us/index.html';
 
-const comeBy = site.address === 'TBD'
-  ? ', any hour, for a cup of tea and a chat. Address TBD.'
-  : ` at ${site.address}, any hour, for a cup of tea and a chat.`;
+const teahouseAt = site.address === 'TBD' ? '' : ` (${site.address})`;
 
 const FIT = [
   'like to serve, and find joy in a well-made cup',
@@ -83,7 +81,7 @@ function body() {
 <h1 class="disp">Come for the tea. Stay for the crew.</h1>
 <p class="lede">Soft Landing is a <strong>service camp</strong>. We run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. There are about 150 of us, from the Bay Area, Colorado and beyond, and we value cooperation, transparency, creativity and radical self-reliance.</p>
 <p class="join-status"><span class="dot" aria-hidden="true"></span>${status}</p>
-<div class="row join-ctas"><a class="btn btn-acc cta-lg join-apply" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg join-meet" href="#meet">No sponsor yet? Meet us</a></div>
+<div class="row join-ctas"><a class="btn btn-acc cta-lg join-apply" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg join-meet" href="#meet">Don't have a sponsor?</a></div>
 <p class="small join-signin">Already a camper? <a href="${membersUrl}">Sign in</a> to choose your shifts.</p>
 <nav class="join-jump" aria-labelledby="join-jump-h"><span class="g-label" id="join-jump-h">On this page</span><a href="#ask">What we ask</a><a href="#cost">What it costs</a><a href="#how">How joining works</a><a href="#faq">Questions</a></nav>
 </div>
@@ -138,28 +136,27 @@ ${picture('build', 'A camper raises shade poles during build', { cls: 'join-circ
 
 <section class="sec sec-alt" id="how" aria-labelledby="how-h">
 <div class="wrap">
-<div class="sec-head how-head"><p class="eyebrow">How joining works</p><h2 class="disp" id="how-h">Every newcomer has someone looking out for them.</h2>
-<p class="body">A sponsor is someone camping with us this year who knows you and will help you find your feet. No sponsor yet? <a href="#meet">Meet us first.</a></p>
-<p class="body how-pods">Every camper belongs to a pod, a small group that camps together. Pod leads place their campers and look out for them. Last year's pods:</p>
-${facts(PODS)}
+<div class="sec-head how-head"><h2 class="disp" id="how-h">How joining works</h2>
+<p class="body">Every new camper needs a sponsor: someone camping with us this year who knows you and will help you find your feet.</p>
 </div>
 <div class="how-grid">
 <div class="card how-card how-sponsor" id="apply">
-<h3 class="h3">I have a sponsor</h3>
+<h3 class="h3">If you have a sponsor</h3>
 <ol class="steps">${STEPS.map(([lead, rest]) => html`<li><span><strong>${lead}</strong> ${rest}</span></li>`)}</ol>
 ${is.appsOpen && html`<div class="row"><a class="btn btn-acc" href="${applyHref}">${applyCta}</a></div>`}
 </div>
 <div class="card how-card" id="meet">
-<h3 class="h3">Not yet</h3>
-<p class="body">Hang around camp this year, make friends and stay in touch, so you have a sponsor next year.</p>
+<h3 class="h3">If you don't have a sponsor</h3>
 <ul class="how-list">
-<li><strong>Come by the Teahouse</strong>${comeBy}</li>
-<li><strong>Catch a talk at Palenque Norte</strong> and stay for the tea.</li>
+<li><strong>The best way: join us next year.</strong> Visit us at the Teahouse${teahouseAt} this year, make friends, and find a sponsor.</li>
 ${!unfilled(HERE, camp.offSeasonTea) && html`<li>${camp.offSeasonTea}</li>`}
+<li><strong>Can't wait? Apply ${is.appsOpen ? 'now' : `in ${applications.opens}`}.</strong> Tick “I don't have a sponsor yet”, and we'll show you how to meet us. We'll try to fit you in this year, but we can't promise it.</li>
 </ul>
-<p class="body">The newsletter is how we keep in touch.</p>
+${is.appsOpen && html`<div class="row"><a class="btn btn-ghost" href="${applyHref}">Apply without a sponsor</a></div>`}
 </div>
 </div>
+<p class="body how-pods">Every camper belongs to a pod, a small group that camps together. Pod leads place their campers and look out for them. Last year's pods:</p>
+${facts(PODS)}
 <p class="small how-note">Camped with us before? Create your account with the email you used then, and you'll skip camp approval and go straight to your pod. Every step, for new and returning campers, is in the Guide: <a href="/guide/joining/">Joining Soft Landing</a>.</p>
 </div>
 </section>
