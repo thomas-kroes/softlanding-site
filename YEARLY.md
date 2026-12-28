@@ -26,7 +26,7 @@ Leadership decides these. They don't change unless leadership changes them.
 |---|---|---|---|
 | Dues tiers | 1 shift $450, 2 shifts $250, 3 or more shifts $150 | Dec 2026, "for now" | `src/content/site.json` → `dues.tiers`; Guide: Dues; member app: Season settings → fee tiers |
 | Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member app: Season settings → deadlines |
-| Refunds | Full refund on request until **August 10**, the same day as the deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
+| Refunds | Full refund on request until **August 10**, the same day as the deadline. After it, only with a good reason, at camp leadership's discretion: all, part or nothing. Money camp owes a camper has no deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
 | Refund details | Add-ons: the same terms as dues, until camp has ordered the item. Burn, or camp's place in it, cancelled: camp shares what it hasn't spent fairly between everyone who paid, also before August 10. Paid once approved, usually within two weeks. Donation mistakes: reported within 60 days | Dec 28, 2026 | `/refunds/`; member app: refund batch date |
 | Money camp owes a camper | Camp suggests keeping it for next year's dues; the camper can ask for it back at any time. A full refund of dues goes back through Stripe; anything else by bank transfer, or cash at camp. No Zelle | Dec 28, 2026 | `/refunds/#balance`, `#how-to-ask`; member app: My Burn |
 | Things bought for camp | Somebody with a camp role (area lead, pod lead, leadership) approves it before buying, and the camper names them; one person in leadership approves the receipt afterwards, never their own. Receipts can be added all year | Dec 28, 2026 | `/refunds/#balance`; Guide: How camp runs, Build and strike |
@@ -120,7 +120,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 |---|---|---|
 | Fee tiers | Season settings | 2027 draft matches the policy: $450 / $250 / $150 |
 | Shift deadlines | Season settings → deadlines | **TO FIX:** the 2027 draft says add by Aug 12 and change or cancel by Aug 20. Policy: Aug 10 |
-| Refund requests | Season settings → refund batch date | **TO FIX:** the 2027 draft pays refunds on Sep 30 but has no Aug 10 cut-off. Policy: refunds are paid once approved, usually within two weeks, so clear the batch date and set the cut-off |
+| Refund requests | Season settings → refund batch date | Refund deadline Aug 10, no batch date (refunds are paid once approved, usually within two weeks). Set on the test version Dec 28, 2026; check it in production at go-live |
 | Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
 | Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |

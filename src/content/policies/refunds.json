@@ -13,7 +13,7 @@
       "type": "facts",
       "rows": [
         ["Dues", "A full refund, just by asking, until {dues.deadline}"],
-        ["After {dues.deadline}", "Only in exceptional circumstances"],
+        ["After {dues.deadline}", "Only with a good reason, and camp leadership decides"],
         ["Not approved?", "You only pay once you're approved, so there's nothing to refund"],
         ["How to ask", "Write to [{email.info}](mail:info)"],
         ["Camp owes you money?", "Keep it for next year's dues, or ask for it back"],
@@ -24,7 +24,8 @@
 
     { "type": "h2", "text": "Dues", "id": "dues" },
     { "type": "p", "text": "**Until {dues.deadline}, you can have a full refund of your dues, just by asking.** You don't need to give a reason. The one exception is a cancelled burn: see [If your plans or membership change](/refunds/#ending)." },
-    { "type": "p", "text": "After {dues.deadline}, we only give refunds in exceptional circumstances. Camp leadership decides each case. By then camp has spent much of the money on getting ready for the burn, and has planned shifts around you." },
+    { "type": "p", "text": "**After {dues.deadline}, a refund isn't automatic.** It takes a good reason, such as illness, an injury or a family emergency. Tell us what happened; you don't need to share medical details. Camp leadership decides each request at its discretion, and may refund all of your dues, part of them or nothing. By then camp has spent much of the money on getting ready for the burn, and has planned shifts around you." },
+    { "type": "p", "text": "This deadline is only for getting your dues back because you're not coming. Money camp owes you has no deadline: see [When camp owes you money](/refunds/#balance)." },
     { "type": "p", "text": "Full means everything you paid in dues. Stripe keeps its processing fee when a payment is refunded, and camp covers that, not you." },
     { "type": "p", "text": "Add-ons, such as water service, are refunded on the same terms as dues, until camp has ordered what you asked for." },
     { "type": "h3", "text": "If your shifts change after you've paid" },
@@ -43,7 +44,7 @@
     {
       "type": "list",
       "items": [
-        "**You can't come.** Ask for a refund. Until {dues.deadline} it's in full; after that, tell us what has happened, and camp leadership will consider it as an exceptional circumstance.",
+        "**You can't come.** Ask for a refund. Until {dues.deadline} it's in full; after that, tell us what happened, and camp leadership decides.",
         "**Camp ends your membership.** Until {dues.deadline}, you get the same full refund as anyone else. After that, camp leadership decides, case by case.",
         "**The burn, or camp's place in it, is cancelled.** Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent. This applies before {dues.deadline} too, in place of the full refund, because camp may already have spent part of the dues."
       ]
