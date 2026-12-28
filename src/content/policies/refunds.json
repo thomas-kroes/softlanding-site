@@ -22,7 +22,7 @@
     },
 
     { "type": "h2", "text": "Dues", "id": "dues" },
-    { "type": "p", "text": "**Until {dues.deadline}, you can have a full refund of your dues, just by asking.** You don't need to give a reason." },
+    { "type": "p", "text": "**Until {dues.deadline}, you can have a full refund of your dues, just by asking.** You don't need to give a reason. The one exception is a cancelled burn: see [If your plans or membership change](/refunds/#ending)." },
     { "type": "p", "text": "After {dues.deadline}, we only give refunds in exceptional circumstances. Camp leadership decides each case. By then camp has spent much of the money on getting ready for the burn, and has planned shifts around you." },
     { "type": "p", "text": "Full means everything you paid in dues. Stripe keeps its processing fee when a payment is refunded, and camp covers that, not you." },
     { "type": "p", "text": "Add-ons, such as water service, are refunded on the same terms as dues, until camp has ordered what you asked for." },
@@ -39,7 +39,7 @@
       "items": [
         "**You can't come.** Ask for a refund. Until {dues.deadline} it's in full; after that, tell us what has happened, and camp leadership will consider it as an exceptional circumstance.",
         "**Camp ends your membership.** Until {dues.deadline}, you get the same full refund as anyone else. After that, camp leadership decides, case by case.",
-        "**The burn, or camp's place in it, is cancelled.** Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent."
+        "**The burn, or camp's place in it, is cancelled.** Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent. This applies before {dues.deadline} too, in place of the full refund, because camp may already have spent part of the dues."
       ]
     },
 
