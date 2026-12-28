@@ -43,7 +43,7 @@ Section ids are fixed in the JSON, so the portal can link to them: for example
 |---|---|---|
 | Privacy policy (`/privacy/`) | Sound. Matches what the site and the portal do. Four gaps closed, one inaccuracy fixed | Six facts only camp knows, and the backup period |
 | Membership terms (`/terms/`) | Sound, after four corrections to match what leadership settled | Nothing but the effective date |
-| Refund policy (`/refunds/`) | Sound on the main promise. Three gaps closed | Four leadership decisions about money |
+| Refund policy (`/refunds/`) | Sound on the main promise. Three gaps closed | Nothing but the effective date |
 | Consumer health data notice (`/health-data/`) | Meets both statutes as read below. One inaccuracy fixed | Nothing but the effective date |
 | Legal information (`/legal/`) | Not a policy, but it carries the tax wording. Unchanged | Seven registration facts, and the 501(c)(6) question |
 
@@ -87,16 +87,20 @@ alone except where a line was changed for the reasons above. One mismatch remain
 the site: the policies and the portal itself say "member portal", the Guide says "member
 app". Pick one.
 
-### Decisions still needed, with a suggested answer for each
+### Decisions made
 
-| Placeholder | Suggested wording |
+Thomas approved these answers on December 28, 2026, and they are now in the policies.
+
+| Decision | Wording |
 |---|---|
 | Refunds: add-ons | "Add-ons are refunded on the same terms as dues, until camp has ordered what you asked for." |
 | Refunds: the burn or camp's place in it is cancelled | "Camp refunds what it hasn't already spent, shared fairly between everyone who paid, and tells members what was spent." |
-| Refunds: when refunds are paid | "We send each refund once it's approved, usually within two weeks." (The portal can also batch them on one date; choose one.) |
+| Refunds: when refunds are paid | "We send each refund once it's approved, usually within two weeks." The portal's refund batch date has to be cleared to match (`YEARLY.md`). |
 | Refunds: donation mistakes | 60 days |
-| Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." True only if camp runs it that way |
-| Privacy: backups | Fill once the Cloudflare plan is chosen (30 days on a paid plan) |
+| Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." |
+
+Still open: how long backups are kept. Fill it once the Cloudflare plan is chosen (30 days on
+a paid plan).
 
 Facts only camp has: the speaker form provider, the email provider, what birthday, postal
 address and the Burning Man account email are used for (or remove the fields), how the
@@ -121,13 +125,8 @@ Placeholders render highlighted on the site, and `npm run placeholders` lists th
 | Privacy → What the portal collects | `[What camp uses birthday, postal address and the Burning Man account email for]` | The real purpose of each field. If there isn't one, remove the field from the portal (`src/public/screens/me.js`, the "private" group) and from this table |
 | Privacy → Who in camp can see what | `[How the Community Care Team keeps its records, and who can see them]` | Where care@ case notes are kept, who has access, and how long they're kept |
 | Privacy → How long we keep it | `[currently within N days]` (backups) | Cloudflare D1 Time Travel keeps 30 days on paid plans (confirm the plan). Also any copies of `data/camp.sqlite` from the playa box |
-| Privacy → 18 and over | `[How campers under 18 are signed up for shifts and dues]` | Guide → Dues → Kids says 12 to 15 take one shift and 16 and over take full shifts, but portal accounts are for adults. Say how a parent registers them |
 | Privacy → Keeping it safe | `[How that copy is protected]` | The playa copy is served over plain HTTP on camp Wi-Fi (`src/session.js`, comment above `COOKIE_FLAGS`). Describe the protections (Wi-Fi password, local network only, and so on) |
 | Privacy → Photos | `[Who took the photos on this site, their credits, and the camp's photo policy.]` | Carried over from the old "Privacy and photos" page |
-| Refunds → Dues | `[Whether add-ons such as water service are refunded on the same terms as dues]` | A leadership decision |
-| Refunds → If your plans or membership change | `[What happens to dues if Burning Man or camp's participation is cancelled]` | A leadership decision (for example: refunds less what is already spent, or credit toward next year) |
-| Refunds → How to ask | `[When refunds are paid: as each request is approved, or together after a set date]` | The 2027 portal draft batches refunds on Sep 30 (`policy.refund_batch`); `YEARLY.md` lists this as TO FIX |
-| Refunds → Donations | `[N days]` | How long a donor has to report a mistake. 30 to 60 days is common; card disputes can come up to about 120 days later regardless |
 
 Facts the camp must also supply for `/legal/` (already placeholders there): registered legal
 name, Nevada business ID, EIN, year formed, registered agent, mailing address, and what the

@@ -27,6 +27,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Dues tiers | 1 shift $450, 2 shifts $250, 3 or more shifts $150 | Dec 2026, "for now" | `src/content/site.json` → `dues.tiers`; Guide: Dues; member app: Season settings → fee tiers |
 | Shifts and dues deadline | Sign up for shifts and pay dues by **August 10** | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues, The camp year; member app: Season settings → deadlines |
 | Refunds | Full refund on request until **August 10**, the same day as the deadline | Dec 2026 | `site.json` → `dues.deadline`; Guide: Dues |
+| Refund details | Add-ons: the same terms as dues, until camp has ordered the item. Burn, or camp's place in it, cancelled: camp shares what it hasn't spent fairly between everyone who paid. Paid once approved, usually within two weeks. Donation mistakes: reported within 60 days | Dec 28, 2026 | `/refunds/`; member app: refund batch date |
 | Premium shifts | Some shifts earn a premium. Which ones, and what they count for, is set each year (see below). The Guide and site only say that some shifts earn a premium | Dec 2026 | Guide: Shifts; member app: shift weights |
 | Strike | Not mandatory. Everyone helps take camp down on the Sunday; after that, strike shifts are voluntary and very welcome. What staying for strike earns is set each year (see below) | Dec 2026 | Guide: Build and strike, Dues, The camp year; `/camp-with-us/`; home page; member app |
 | Joining | Camp leadership approves new campers. With a sponsor, that usually happens as soon as camp has checked with them. Each pod decides who joins it. **TO FIX:** how new campers without a sponsor can join is still being worked out | Dec 2026 | Guide: Joining, Pods; `/camp-with-us/`; member app: application |
@@ -34,7 +35,7 @@ Leadership decides these. They don't change unless leadership changes them.
 | Harm-reduction volunteers | They join by a different path. **TO FIX:** write up that path and give a contact | Dec 2026 | Guide: Joining |
 | Raising a concern | Any assault or misconduct (sexual or otherwise), and anything about consent, harm or safety, goes straight to the Community Care Team (care@campsoftlanding.co). Everything else: sponsor, then pod lead, then camp leadership. On the playa, camp leadership points people to the team | Dec 2026 | Guide: Community care, Contacts, Health and access, New to Burning Man |
 | Reduced dues and refunds | Ask by email, at info@campsoftlanding.co | Dec 2026 | Guide: Dues, Contacts |
-| Kids | Welcome, but parents tell camp first, at info@. Under 10 free; 10–15 a flat $50; 12–15 also one shift; 16 and over full dues and shifts. Burning Man's own rules for under-18s apply | Dec 2026, final for now | Guide: Dues → Kids, Health and access; `/camp-with-us/` FAQ |
+| Kids | Welcome, but parents tell camp first, at info@. Under 10 free; 10–15 a flat $50; 12–15 also one shift; 16 and over full dues and shifts. A parent or guardian arranges them with camp by email; kids have no portal account. Burning Man's own rules for under-18s apply | Dec 2026, final for now | Guide: Dues → Kids, Health and access; `/camp-with-us/` FAQ; `/privacy/#age` |
 | Alcohol | Not a high-alcohol camp. Drinking in camp is fine, with respect for people who'd rather not be around much of it. Every shift is done sober. Nothing that alters you before a storm | Dec 2026 | Guide: Community care → Alcohol, New to Burning Man, Shifts → The rules, Serving tea |
 | Toilets | Camp has none of its own; Burning Man's porta-potties are always close. Emergency toilets for storms | Dec 2026 | Guide: Shared spaces → Toilets, Health and access → Severe weather |
 | Strike days | The Palenque Norte tent comes down on the Saturday, the Teahouse on the Sunday | Dec 2026 | Guide: Build and strike, Arriving and leaving, Serving tea, Palenque Norte crew |
@@ -117,7 +118,7 @@ Set these dates every February. The 2026 column shows last year's value, for ref
 |---|---|---|
 | Fee tiers | Season settings | 2027 draft matches the policy: $450 / $250 / $150 |
 | Shift deadlines | Season settings → deadlines | **TO FIX:** the 2027 draft says add by Aug 12 and change or cancel by Aug 20. Policy: Aug 10 |
-| Refund requests | Season settings → refund batch date | **TO FIX:** the 2027 draft pays refunds on Sep 30 but has no Aug 10 cut-off |
+| Refund requests | Season settings → refund batch date | **TO FIX:** the 2027 draft pays refunds on Sep 30 but has no Aug 10 cut-off. Policy: refunds are paid once approved, usually within two weeks, so clear the batch date and set the cut-off |
 | Premium shifts | Shift weights | 2026: 2× for Camp Mayor, teahouse Thu 6pm–Sun 6am, Love Kitchen Thu–Sat |
 | Strike | Season settings → strike credit | 2026: $100 back for all four strike shifts. 2027 draft: $20 per block, up to $120 |
 | Build credit by arrival day | Build arrival options | 2026: the first days count 3 shifts, tapering |

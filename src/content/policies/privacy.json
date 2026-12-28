@@ -191,7 +191,7 @@
     { "type": "p", "text": "Camp is based in the United States, and so are our service providers. Wherever you live, your information is stored and processed in the United States, and wherever our providers run their systems. Privacy law there may differ from where you live. We apply this policy to everyone, wherever they are." },
 
     { "type": "h2", "text": "18 and over", "id": "age" },
-    { "type": "p", "text": "The member portal and camp membership are for adults 18 and over. Kids come to camp with a parent or guardian, who tells camp about them first at {email.info}: see [Kids](/guide/dues/#kids). [How campers under 18 are signed up for shifts and dues]" },
+    { "type": "p", "text": "The member portal and camp membership are for adults 18 and over. Kids come to camp with a parent or guardian, who tells camp about them first at {email.info}: see [Kids](/guide/dues/#kids). A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." },
     { "type": "p", "text": "This website isn't aimed at children. If we learn that someone under 13 has given us personal information, we'll delete it." },
 
     { "type": "h2", "text": "Keeping it safe", "id": "security" },
