@@ -84,7 +84,7 @@
       "type": "list",
       "items": [
         "Pack food in zip bags to keep it dry.",
-        "Strip off extra packaging before you leave home (see [Before you go](#before-you-go))."
+        "Strip off extra packaging before you leave home, so you can't lose it on the playa or have to haul it back."
       ]
     },
     { "type": "h3", "text": "The community coolers" },
@@ -133,7 +133,6 @@
       "items": [
         "**Personal generators.** Camp doesn't allow them, because their fumes and exhaust get trapped in tents. See [Power](/guide/power/).",
         "**Watermelons.** They break, soak into the ground and leave seeds everywhere, which makes them about the worst MOOP there is.",
-        "**Extra packaging.** Strip it off before you leave home.",
         "**Recording glasses.** Glasses that can record aren't allowed in camp, for campers or guests. If you have them with you, keep them in your bag."
       ]
     },
@@ -141,7 +140,6 @@
     {
       "type": "list",
       "items": [
-        "**Pre-de-MOOP.** Strip extra packaging off what you bring before you leave home, so you can't lose it on the playa or have to haul it back.",
         "**Save your training offline.** If you'll serve tea, save the Teahouse training from the [member portal](members:welcome) before you travel. Camp WiFi is limited."
       ]
     },
@@ -149,11 +147,8 @@
     {
       "type": "faq",
       "items": [
-        ["Do I need to bring cooking gear?", "Not the big items. The Love Kitchen has stoves, pots and pans, knives, cutting boards and utensils for everyone in camp. Do bring your own plate, bowl, cup and cutlery: the kitchen has very few."],
         ["Should I bring my own cooler?", "Yes. Bring your own and keep it at your tent. Camp's two community coolers are small, and all of camp shares them."],
-        ["Can I get water at camp?", "Not drinking water, so bring your own. Some years camp runs a small paid water service, shown in the member portal when you sign up. See [Water and grey water](/guide/water/)."],
-        ["Should I bring a bike?", "Yes. Make it bright, so you can find it again, and lock it with a number lock, because keys get lost."],
-        ["Can I charge my phone?", "Yes, on the power strips in the Love Kitchen. For anything else, see [Power](/guide/power/)."]
+        ["Should I bring a bike?", "Yes. Make it bright, so you can find it again, and lock it with a number lock, because keys get lost."]
       ]
     }
   ],

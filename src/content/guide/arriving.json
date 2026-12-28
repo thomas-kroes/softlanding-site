@@ -57,7 +57,7 @@
     { "type": "p", "text": "Every camper belongs to a pod, a smaller group within camp. Before the burn, each pod lead plans their pod's layout, and camp fits the pods together. See [Pods](/guide/pods/)." },
     { "type": "p", "text": "If you're bringing an RV or trailer, or need extra space, ask before the space request deadline, so it's in the plan. See [Your space](/guide/your-space/)." },
     { "type": "h2", "text": "Parking", "id": "parking" },
-    { "type": "p", "text": "When you first arrive, park in front of camp (see [Check-in](#check-in)). Once you're placed, your car goes in the parking area. Parking is right next to camp." },
+    { "type": "p", "text": "Once you're placed, your car goes in the parking area, right next to camp." },
     {
       "type": "list",
       "items": [
@@ -67,7 +67,7 @@
       ]
     },
     { "type": "h2", "text": "Arriving at night", "id": "night" },
-    { "type": "p", "text": "If you arrive after 10pm, park in front of the Teahouse (never on the street or in a fire lane). Then relax or sleep in the Teahouse or the Palenque Norte tent until morning." },
+    { "type": "p", "text": "If you arrive after 10pm, park in front of the Teahouse. Then relax or sleep in the Teahouse or the Palenque Norte tent until morning." },
     { "type": "p", "text": "Once the Camp Mayor has had their coffee, usually between 8 and 9am, they'll welcome you, check you in and place you." },
     { "type": "h2", "text": "Arriving early", "id": "early" },
     { "type": "p", "text": "Nobody gets in before the gates open without a SAP. The way to come early with camp is to join the build crew, who put camp up in the week before the event." },

@@ -173,9 +173,7 @@
       "type": "faq",
       "items": [
         ["How do I find out when my pod's orientation is?", "Ask your pod lead. They set the time."],
-        ["I've camped with you for years. Do I still go?", "Yes. Everyone goes, every year, veterans and camp leadership included. Each year's orientation covers that year's camp, and we talk about consent every time."],
-        ["Who runs orientation?", "Your pod lead, with a member of the acculturation team. The acculturation team works with the Community Care Team on which consent topics to cover."],
-        ["Who do I ask about orientation?", "Your pod lead first. For anything else, write to [{email.info}](mail:info). For the Community Care Team, write to [{email.care}](mail:care)."]
+        ["I've camped with you for years. Do I still go?", "Yes. Everyone goes, every year, veterans and camp leadership included. Each year's orientation covers that year's camp, and we talk about consent every time."]
       ]
     }
   ],

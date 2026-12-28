@@ -106,7 +106,6 @@
     {
       "type": "faq",
       "items": [
-        ["I used to camp with Zendo or haven. Who do I write to?", "Write to [{email.info}](mail:info). Friends of Zendo (FoZ) is one of our pods."],
         ["Who do I ask about a refund or reduced dues?", "Write to [{email.info}](mail:info) for either. Full refunds are available on request until {dues.deadline}. [Dues](/guide/dues/#refunds) has the details."],
         ["I wrote to an old camp address. Did it arrive?", "It may not have. Old camp Gmail addresses, and anything ending in .com, are out of date. Write again to an address on this page."],
         ["Where do I sign up for things?", "In the [member portal](members): applying, shifts, dues, build and strike. This Guide explains how things work, and the member portal is where you do them."]

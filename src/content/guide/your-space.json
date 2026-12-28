@@ -59,7 +59,6 @@
       "items": [
         ["I'm sharing a tent or RV. Do we both fill this in?", "One of you gives the shelter details, and the other chooses “Another camper will provide them”. Add each other as sleepers. The shared shelter is confirmed once you both agree."],
         ["I'm not sure yet whether I'm bringing an RV.", "Ask by the deadline anyway, and update it later. Camp doesn't plan for RVs nobody registered."],
-        ["I told my pod lead about my RV. Isn't that enough?", "No. Camp plans space from requests in the member portal. Without one, there may be no room for your RV, even if your pod lead knows all about it."],
         ["Can I see where my pod will be?", "[Whether campers get a camp layout or pod map, and where]"]
       ]
     }

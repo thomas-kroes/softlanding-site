@@ -37,6 +37,7 @@
     { "type": "p", "text": "Backup seats open only once every other seat is full. Whatever your role, know what it involves before your shift starts." },
     { "type": "p", "text": "The Camp Mayor on shift is in charge of camp and the Teahouse, and trains new servers. Find them if you need help. In 2026 the on-playa Teahouse lead shift became part of the Camp Mayor's job." },
     { "type": "h2", "text": "How we serve tea", "id": "how-we-serve" },
+    { "type": "p", "text": "We pour a lot of different teas: caffeinated and caffeine-free, puer and oolong, blends that calm you down and blends that make you sleepy. Two rules cover most of it: puer goes in a clay pot, and herbal tea goes in a glass pot. [Which pot the other teas go in, such as oolong and green tea]" },
     { "type": "p", "text": "The training doc is the full guide to how we make tea, and two diagrams show the serving station (front of house) and the tea kitchen (back of house). Here are its five steps of service in short:" },
     {
       "type": "steps",
@@ -113,14 +114,7 @@
         "Don't change the channel, switch the radio off or take it out of the Teahouse."
       ]
     },
-    { "type": "p", "text": "If the radio fails, send two people to Rangers HQ, the base of Burning Man's volunteer Rangers (in 2026, straight down our street at Esplanade & 6:30), or flag down anyone with a radio. If you call by phone, say “Burning Man, outside Gerlach, Nevada”. More on emergencies is on [Health and access](/guide/health-and-access/#emergency)." },
-    { "type": "h2", "text": "Common questions", "id": "questions" },
-    {
-      "type": "faq",
-      "items": [
-        ["Who do I ask about the Teahouse?", "On the playa, the Camp Mayor on shift. Before the event, [Teahouse address]. Questions about shifts go to {email.info}."]
-      ]
-    }
+    { "type": "p", "text": "If the radio fails, send two people to Rangers HQ, the base of Burning Man's volunteer Rangers (in 2026, straight down our street at Esplanade & 6:30), or flag down anyone with a radio. If you call by phone, say “Burning Man, outside Gerlach, Nevada”. More on emergencies is on [Health and access](/guide/health-and-access/#emergency)." }
   ],
   "related": ["shifts", "orientation", "palenque-norte-crew", "community-care"]
 }

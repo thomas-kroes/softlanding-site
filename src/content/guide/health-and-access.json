@@ -60,7 +60,7 @@
     { "type": "h3", "text": "Where help is" },
     { "type": "p", "text": "Burning Man runs medical stations around the city and a playa hospital, Rampart, open around the clock. Rangers have a headquarters and outposts, and you can always find them at the Man and the Temple. These addresses change every year. Once camp's placement is known, they're in the member portal's [emergency info](members:info), with camp's own address." },
     { "type": "p", "text": "If someone is struggling emotionally, the Green Dot Rangers and Medical can help. Rangers and Emergency Services can also call in the Crisis Intervention Team, who are trained professionals." },
-    { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is in the member portal's [emergency info](members:info)." },
+    { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is there too." },
     { "type": "h2", "text": "Severe weather", "id": "weather" },
     { "type": "p", "text": "Wind, rain and lightning storms on the playa can be really dangerous. Leadership will announce a storm hours before it hits. When they do, come back to camp straight away and gather in the Teahouse, so leadership can do a head count." },
     {
@@ -93,8 +93,6 @@
     {
       "type": "faq",
       "items": [
-        ["Who sees my medical information?", "Only you and camp leadership. Your pod lead doesn't, and other campers don't."],
-        ["Do I have to tell camp about my health?", "No. The questions about allergies and medical or accessibility needs are optional. Your emergency contact is required."],
         ["Where's the nearest medical station to camp?", "It depends on camp's address, which changes every year. Once camp's placement is known, the member portal's [emergency info](members:info) lists the nearest help points."]
       ]
     }

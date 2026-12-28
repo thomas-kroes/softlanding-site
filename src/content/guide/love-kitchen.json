@@ -141,8 +141,7 @@
         ["Is there a meal plan?", "No. Bring your own food and cook it in the Love Kitchen, or join a Supper Club and cook one dinner for your club."],
         ["Do I have to join Supper Club?", "No. It's voluntary, and the kitchen is yours to use either way."],
         ["I'll be late for my club's dinner. What do I do?", "Let someone in your club know, such as that day's cook."],
-        ["Can I keep my own cooler in the kitchen?", "No. Keep your cooler at your tent: the kitchen has no room for it."],
-        ["Who do I ask about the kitchen, or a dietary need?", "Write to the Love Kitchen team at [Love Kitchen address]. In camp, ask whoever's on kitchen shift."]
+        ["Can I keep my own cooler in the kitchen?", "No. Keep your cooler at your tent: the kitchen has no room for it."]
       ]
     }
   ],

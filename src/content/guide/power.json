@@ -36,15 +36,7 @@
     { "type": "p", "text": "The Love Kitchen cooks on three propane stoves, one with a griddle, and any camper can use them. The camp shower runs on solar power." },
     { "type": "p", "text": "Never pour grey water into the fuel containment at camp's fuel depot. Someone once did." },
     { "type": "h3", "text": "Your own propane" },
-    { "type": "p", "text": "Personal propane is a special request. Ask camp leadership before you bring any." },
-    { "type": "h2", "text": "Common questions", "id": "questions" },
-    {
-      "type": "faq",
-      "items": [
-        ["Can I bring a small generator if I keep it outside my tent?", "No. Personal generators aren't allowed in camp. If you need power for a medical reason, talk to your pod lead or email [{email.info}](mail:info)."],
-        ["Who looks after camp's power?", "The Camp Mayor on shift. They're also the person to ask about how camp is running day to day."]
-      ]
-    }
+    { "type": "p", "text": "Personal propane is a special request. Ask camp leadership before you bring any." }
   ],
   "related": ["your-space", "health-and-access", "shared-spaces", "what-to-bring"]
 }
