@@ -1,6 +1,6 @@
 // Small enhancements. Every page works without this file: it only adds the
 // home slideshow, theme switch, program filters and talk details, the donation form's
-// live summary, the Guide's "On this page" bar, and the search.
+// live summary and lanterns, the Guide's "On this page" bar, and the search.
 (function () {
   'use strict';
 
@@ -613,6 +613,31 @@
     else window.addEventListener('load', fromHash);
   }
 
+  // The donate page's lanterns: ask for what has come in so far and light one
+  // for every full step. No answer, or nothing yet, leaves the page as built.
+  var raisedBox = $('[data-raised]');
+  if (raisedBox && window.fetch) {
+    fetch('/api/raised').then(function (r) { return r.ok ? r.json() : null; }).then(function (got) {
+      if (!got || !(got.raised > 0)) return;
+      var text = $('[data-raised-text]', raisedBox);
+      var strong = document.createElement('strong');
+      strong.textContent = '$' + Math.floor(got.raised).toLocaleString('en-US') + ' raised';
+      text.textContent = ' of the ' + text.getAttribute('data-need') + ' we need.';
+      text.insertBefore(strong, text.firstChild);
+      var lit = Math.floor(got.raised / Number(raisedBox.getAttribute('data-lantern')));
+      $$('.ln', raisedBox).forEach(function (ln) {
+        var k = Number(ln.getAttribute('data-ln'));
+        ln.classList.remove('is-lit', 'is-next', 'is-out');
+        ln.classList.add(k < lit ? 'is-lit' : k === lit ? 'is-next' : 'is-out');
+      });
+      $$('.string-lit', raisedBox).forEach(function (line) {
+        var count = Number(line.getAttribute('data-count'));
+        var on = Math.max(0, Math.min(lit - Number(line.getAttribute('data-from')), count));
+        line.setAttribute('stroke-dasharray', (on === count ? 100 : Math.max(0, on - 0.5) * 100 / count) + ' 200');
+      });
+    }).catch(function () {});
+  }
+
   // ---------------------------------------------------------- donation form
   // Keeps the button and the one live line under it (the summary) in step with
   // the choices. A typed amount stands in for the amount buttons; anything that
@@ -673,8 +698,6 @@
       var freq = value('frequency') || 'once';
       var t = typed();
       var amount = t.empty ? Number(value('amount_' + freq)) : (t.ok ? t.n : 0);
-      var fundId = value('fund') || 'any';
-      var fund = (giveData.funds.filter(function (f) { return f[0] === fundId; })[0] || giveData.funds[0])[2];
       var fees = !!(feeBox && feeBox.checked);
       // Covering the fee adds it in, and the line says exactly how much.
       var cents = Math.round(amount * 100);
@@ -686,7 +709,7 @@
       var shown = money(total);
       return {
         freq: freq, t: t, amount: amount, fees: fees,
-        line: amount ? money(total) + when + feeNote + ', to ' + fund : '',
+        line: amount ? money(total) + when + feeNote : '',
         button: !amount ? 'Donate' : freq === 'once' ? 'Donate ' + shown : 'Give ' + shown + ' a month'
       };
     };
@@ -715,27 +738,6 @@
             : 'Pick an amount to continue.';
       }
     };
-
-    // Links such as /donate/?fund=tea arrive with a fund already picked.
-    var wanted = new URLSearchParams(location.search).get('fund');
-    var wantedInput = wanted && $('input[name="fund"][value="' + wanted.replace(/[^a-z]/g, '') + '"]', give);
-    if (wantedInput) wantedInput.checked = true;
-    var chooser = $('[data-give-fund]', give);
-    if (wanted && chooser) chooser.open = true;
-    var toForm = function (input) {
-      give.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      input.focus({ preventScroll: true });
-    };
-    // "Monthly" under Other ways to give picks it, not just points at it.
-    $$('[data-pick-monthly]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        var input = $('#freq-monthly', give);
-        e.preventDefault();
-        input.checked = true;
-        update();
-        toForm(input);
-      });
-    });
 
     give.addEventListener('change', function (e) {
       if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) {
@@ -766,19 +768,6 @@
     freshGift();
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) freshGift();
-    });
-
-    // "Give" buttons elsewhere on the page pick a fund and bring the form into view.
-    $$('[data-pick-fund]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        var input = $('input[name="fund"][value="' + btn.getAttribute('data-pick-fund') + '"]', give);
-        if (!input) return;
-        e.preventDefault();
-        input.checked = true;
-        if (chooser) chooser.open = true;
-        update();
-        toForm(input);
-      });
     });
 
     give.addEventListener('submit', function (e) {

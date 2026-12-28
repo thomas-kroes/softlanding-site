@@ -33,6 +33,7 @@ for (const dir of ['src', 'public']) {
 //   STRIPE_SECRET_KEY=sk_test_… npm run dev
 const FUNCTIONS = {
   '/api/donate': join(root, 'functions/api/donate.js'),
+  '/api/raised': join(root, 'functions/api/raised.js'),
   '/api/newsletter': join(root, 'functions/api/newsletter.js')
 };
 const ENV = ['STRIPE_SECRET_KEY', 'MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID'];

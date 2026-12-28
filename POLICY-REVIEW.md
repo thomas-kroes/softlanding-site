@@ -99,7 +99,7 @@ Thomas approved these answers on December 28, 2026, and they are now in the poli
 | Refunds: donation mistakes | 60 days |
 | Privacy: under-18s | "A parent or guardian arranges a young camper's shifts and dues with camp by email. Kids don't have their own portal account." |
 
-Proposed after that, and not approved yet (it goes with CSL-sign-up PR 34): a camper can keep
+Added after that, and merged with Thomas's approval the same day (with CSL-sign-up PR 34): a camper can keep
 what camp owes them for next year's dues or ask for it back at any time; only a full refund of
 dues goes back through Stripe, and anything else is paid by bank transfer or in cash at camp;
 and how to claim something bought for camp (`/refunds/#balance`, `#how-to-ask`,
@@ -425,7 +425,7 @@ handle Stripe's `charge.dispute.created` in the payment adapter.
   The policy promises a full refund only until `{dues.deadline}`; requests after that are
   "exceptional". Either show the deadline in the dialog, or flag late requests for
   leadership. (`YEARLY.md` → TO FIX: no Aug 10 cut-off.)
-- **Donations via the website** (another workstream): if donors' names, the fund or
+- **Donations via the website** (another workstream): if donors' names or
   "thank me by name" are stored anywhere beyond Stripe, add that to `/privacy/#website`.
   If monthly gifts use a Stripe customer portal, fill the "how to stop" placeholder.
 

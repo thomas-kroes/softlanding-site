@@ -42,7 +42,7 @@ function stripe(reply = () => ({ status: 200, body: { id: 'cs_test_abc123', url:
   return { fetch, calls };
 }
 
-const base = { frequency: 'once', amount_once: '50', amount_monthly: '25', other: '', fund: 'any' };
+const base = { frequency: 'once', amount_once: '50', amount_monthly: '25', other: '' };
 const run = (fields, env = { STRIPE_SECRET_KEY: KEY }, s = stripe(), opts = {}) =>
   handleDonation(request(fields, opts), env, { donate, legal, site, fetch: s.fetch, log, now: 1_800_000_000_000 }).then((res) => ({ res, s }));
 
@@ -50,7 +50,7 @@ const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
 test('one-time gift from the ladder goes to Stripe Checkout', async () => {
-  const { res, s } = await run({ ...base, fund: 'shower' });
+  const { res, s } = await run(base);
   assert.equal(res.status, 303);
   assert.equal(res.headers.get('location'), CHECKOUT_URL);
   assert.equal(s.calls.length, 1);
@@ -76,8 +76,7 @@ test('one-time gift from the ladder goes to Stripe Checkout', async () => {
   assert.equal(p.get('billing_address_collection'), 'auto');
   assert.equal(p.get('success_url'), `${ORIGIN}/donate/thanks/`);
   assert.equal(p.get('cancel_url'), `${ORIGIN}/donate/`);
-  assert.equal(p.get('metadata[fund]'), 'shower');
-  assert.equal(p.get('payment_intent_data[metadata][fund]'), 'shower');
+  assert.equal(p.get('line_items[0][price_data][product_data][name]'), 'Gift to Camp Soft Landing');
   assert.equal(p.get('metadata[cover_fee]'), 'no');
   assert.equal(p.get('metadata[thank_by_name]'), 'no');
   const text = p.get('custom_text[submit][message]');
@@ -90,17 +89,16 @@ test('one-time gift from the ladder goes to Stripe Checkout', async () => {
 });
 
 test('monthly gift with a typed amount is a subscription', async () => {
-  const { res, s } = await run({ ...base, frequency: 'monthly', other: ' $1,025.5 ', fund: 'pn', thank_by_name: 'on', thank_name: NAME });
+  const { res, s } = await run({ ...base, frequency: 'monthly', other: ' $1,025.5 ', thank_by_name: 'on', thank_name: NAME });
   assert.equal(res.headers.get('location'), CHECKOUT_URL);
   const p = s.calls[0].params;
   assert.equal(p.get('mode'), 'subscription');
   assert.equal(p.get('submit_type'), null);
   assert.equal(p.get('line_items[0][price_data][unit_amount]'), '102550');
   assert.equal(p.get('line_items[0][price_data][recurring][interval]'), 'month');
-  assert.equal(p.get('subscription_data[metadata][fund]'), 'pn');
   assert.equal(p.get('subscription_data[metadata][thank_name]'), NAME);
+  assert.equal(p.get('payment_intent_data[metadata][thank_name]'), null);
   assert.equal(p.get('metadata[thank_by_name]'), 'yes');
-  assert.equal(p.get('payment_intent_data[metadata][fund]'), null);
 });
 
 test('covering the fee adds a fee line so the camp receives the whole gift', async () => {
@@ -152,17 +150,17 @@ test('limits are inclusive', async () => {
   }
 });
 
-test('unknown fund, odd flags, repeated fields and long names are refused', async () => {
-  for (const b of [{ fund: 'yacht' }, { fund: '' }, { cover_fees: 'yes' }, { thank_by_name: 'true' }, { thank_name: 'x'.repeat(81), thank_by_name: 'on' }, { thank_name: 'a\u0000b', thank_by_name: 'on' }]) {
+test('odd flags, repeated fields and long names are refused', async () => {
+  for (const b of [{ cover_fees: 'yes' }, { thank_by_name: 'true' }, { thank_name: 'x'.repeat(81), thank_by_name: 'on' }, { thank_name: 'a\u0000b', thank_by_name: 'on' }]) {
     const { res, s } = await run({ ...base, ...b });
     assert.equal(res.headers.get('location'), UNAVAILABLE, JSON.stringify(b));
     assert.equal(s.calls.length, 0);
   }
   const twice = new URLSearchParams(base);
-  twice.append('fund', 'tea');
+  twice.append('frequency', 'monthly');
   const { res } = await run(twice);
   assert.equal(res.headers.get('location'), UNAVAILABLE);
-  const { res: missing } = await run(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'fund')));
+  const { res: missing } = await run(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'frequency')));
   assert.equal(missing.headers.get('location'), UNAVAILABLE);
 });
 

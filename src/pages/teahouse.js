@@ -118,7 +118,7 @@ ${goodToKnow()}
 <p class="eyebrow">Keep the kettle on</p>
 <h2 class="disp h2-panel" id="kettle-h">A season of tea costs about ${donate.seasonOfTea}.</h2>
 <p>That's every leaf poured for eight days and nights. One gift can cover it.</p>
-<a class="btn btn-ink" href="/donate/?fund=tea#give">Donate to the tea fund</a>
+<a class="btn btn-ink" href="/donate/#give">Donate to camp</a>
 </article>
 </div>
 </section>`;

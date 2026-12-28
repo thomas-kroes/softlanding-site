@@ -59,10 +59,6 @@ export function validate(form, donate) {
   }
   if (!Number.isInteger(cents) || cents < donate.limits.min * 100 || cents > donate.limits.max * 100) throw new Refused('amount');
 
-  const fundId = one('fund');
-  const fund = donate.funds.find(([id]) => id === fundId);
-  if (!fund) throw new Refused('fund');
-
   const flag = (name) => {
     const v = one(name);
     if (v !== null && v !== 'on') throw new Refused(name);
@@ -80,7 +76,6 @@ export function validate(form, donate) {
     frequency,
     cents,
     feeCents: coverFee ? grossUp(cents, donate.fee) - cents : 0,
-    fund,
     coverFee,
     thankByName,
     thankName,
@@ -98,7 +93,6 @@ export function validate(form, donate) {
 export function sessionParams(gift, { origin, donate, legal, email }) {
   const p = new URLSearchParams();
   const monthly = gift.frequency === 'monthly';
-  const [fundId, fundText] = gift.fund;
   p.set('mode', monthly ? 'subscription' : 'payment');
   p.set('success_url', origin + PATHS.thanks);
   p.set('cancel_url', origin + PATHS.cancel);
@@ -115,13 +109,12 @@ export function sessionParams(gift, { origin, donate, legal, email }) {
     p.set(`line_items[${i}][price_data][product_data][name]`, name);
     if (monthly) p.set(`line_items[${i}][price_data][recurring][interval]`, 'month');
   };
-  item(0, `Gift to Camp Soft Landing: ${fundText}`, gift.cents);
+  item(0, 'Gift to Camp Soft Landing', gift.cents);
   if (gift.feeCents) item(1, 'Card fee, covered by you', gift.feeCents);
 
   p.set('custom_text[submit][message]', checkoutText(legal, donate, email));
 
   const meta = {
-    fund: fundId,
     gift_cents: String(gift.cents),
     fee_cents: String(gift.feeCents),
     cover_fee: gift.coverFee ? 'yes' : 'no',
@@ -137,7 +130,7 @@ export function sessionParams(gift, { origin, donate, legal, email }) {
     p.set(`metadata[${k}]`, v);
     p.set(`${target}[metadata][${k}]`, v);
   }
-  p.set(`${target}[description]`, `Gift to Camp Soft Landing: ${fundText}${monthly ? ', monthly' : ''}`);
+  p.set(`${target}[description]`, `Gift to Camp Soft Landing${monthly ? ', monthly' : ''}`);
   return p;
 }
 

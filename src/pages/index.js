@@ -3,7 +3,7 @@ import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site, is, currentProgram, isUpcoming, donate, membersUrl, atAddress } from '../content.js';
 import { facts, ICONS } from '../parts.js';
-import { unfilled } from '../lib/tbd.js';
+import { teahouseScene } from '../lib/camp-scene.js';
 import { programGrid, sampleTalks } from '../pn.js';
 import { dayRange } from '../program.js';
 
@@ -60,7 +60,7 @@ function chapters() {
       title: 'Keep the lanterns lit.',
       text: "Everything here is a gift. If you'd like to help us bring it back to the playa, we'd be eternally grateful.",
       cta: ['Donate to the camp', '/donate/'],
-      aside: html`<a class="lnk" href="/donate/#where">Where it goes</a>`
+      aside: html`<a class="lnk" href="/donate/#goals">What it pays for</a>`
     }
   ];
 }
@@ -160,20 +160,13 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
 </div>`;
 }
 
-// The donate card. Until there are figures for this year's focus, it says what
-// a season of tea costs instead.
+// The donate card: what this round is for (donate.json → goals).
 function giveCard() {
-  const f = donate.focus;
-  const figures = !unfilled('/index.html', f.raised, f.goal);
   return html`<article class="give-card on-color">
-${figures && html`<p class="eyebrow">This year's focus</p>`}
+${teahouseScene()}
 <h2 class="disp h2-panel">Keep the lanterns lit.</h2>
-${figures
-    ? html`<p>${f.title} Every gift also covers tea, shade, power and the stage.</p>
-<div class="progress" role="img" aria-label="${f.raised} raised of ${f.goal}"><span class="w-${Math.round(f.percent / 10) * 10}"></span></div>
-<p class="small-ink">${f.raised} raised of ${f.goal}</p>`
-    : html`<p>A season of tea costs about ${donate.seasonOfTea}. That's every leaf poured for eight days and nights.</p>`}
-<div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#where">Where it goes</a></div>
+<p>This year we’re raising money for our own Teahouse gear, a better shower, and solar and gear upgrades.</p>
+<div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#goals">What it pays for</a></div>
 </article>`;
 }
 
