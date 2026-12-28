@@ -56,6 +56,11 @@
   --focus: #E9A23B; --field: #8A8170;
   /* Fixed colours: the Palenque Norte days and the placeholder face tones. */
   --ink: #1C1A14; --cream: #FAF8F0; --olive: #B4A545; --sand: #E8E1CC; --burnt: #94560F;
+  /* The donate page's drawing: blue hour over camp, lamplight, canvas, silks and timber. */
+  --sky-1: #10262B; --sky-2: #1F4448; --sky-3: #55807A; --sky-4: #D3A767; --sky-5: #EE9A4A; --glow: #FFD58A; --ember: #D9662F;
+  --hill-1: #4A5F5C; --hill-2: #213B3D; --dust-1: #7A5C41; --dust-2: #45372A; --deep: #2B1711; --deep-2: #4A2320;
+  --canvas: #D9C39A; --canvas-2: #BFA57C; --canvas-3: #8F7C62;
+  --silk-red: #C8402F; --silk-pink: #C94B84; --wood: #7A4A2A; --wood-2: #B47A48; --panel: #16304A; --water: #8CC1CC;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
@@ -105,7 +110,7 @@ button { font: inherit; color: inherit; }
 /* Surfaces that don't follow the page's background set their own ring. */
 .on-photo { --focus: #E9A23B; }
 .ftr { --focus: var(--foot-fg); }
-.focus-panel, .ready-banner, .th-tiles > div, .th-serve, .next-card, .quote, .price div:last-child, .promises li { --focus: var(--ink); }
+.ready-banner, .th-tiles > div, .th-serve, .next-card, .quote, .price div:last-child, .promises li { --focus: var(--ink); }
 /* On amber, an amber ring disappears; use ink there. */
 .season-bar :focus-visible, .on-color :focus-visible, .give-card :focus-visible { outline-color: var(--ink); }
 main:focus { outline: none; }
@@ -395,13 +400,10 @@ h2.hero-title { line-height: 0.98; }
 .join-card .lnk, .give-card .lnk { font-size: 16px; text-decoration-color: var(--ink); }
 .give-card { align-self: start; border-radius: 36px; background: var(--acc); color: var(--ink); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 14px; }
 .give-act { margin-top: auto; padding-top: 8px; }
+.give-card > .scene { display: block; width: calc(100% + 2 * clamp(28px, 3vw, 44px)); height: auto; overflow: hidden; margin: calc(clamp(28px, 3vw, 44px) * -1) calc(clamp(28px, 3vw, 44px) * -1) 10px; border-radius: 36px 36px 0 0; }
 .join-card h2.disp, .give-card h2.disp { font-weight: 380; }
 .small-ink { font-size: 14px; }
 
-.progress { height: 12px; border-radius: 999px; background: rgba(28,26,20,0.18); overflow: hidden; }
-.progress > span { display: block; height: 100%; background: var(--ink); border-radius: 999px; min-width: 12px; }
-.progress > span.w-0 { min-width: 0; }
-.w-0 { width: 0; } .w-10 { width: 10%; } .w-20 { width: 20%; } .w-30 { width: 30%; } .w-40 { width: 40%; } .w-50 { width: 50%; } .w-60 { width: 60%; } .w-70 { width: 70%; } .w-80 { width: 80%; } .w-90 { width: 90%; } .w-100 { width: 100%; }
 
 /* ---------------------------------------------------------------- Palenque Norte */
 /* Each program day has a colour. Anything marked with data-day picks it up as
@@ -993,21 +995,21 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 /* ---------------------------------------------------------------- donate */
 /* Hero: the intro and the form side by side. On phones the form comes straight
    after the intro, and the photo, the season line and the figures follow it. */
-.give-split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: 'intro form' 'extras form'; grid-template-rows: auto 1fr; gap: 24px clamp(32px, 5vw, 72px); align-items: start; }
-.give-intro { grid-area: intro; display: flex; flex-direction: column; gap: 24px; padding-top: 40px; }
-.give-intro .lede { color: var(--fg2); max-width: 580px; }
-.give-split > .give { grid-area: form; }
-.give-extras { grid-area: extras; display: flex; flex-direction: column; gap: 24px; }
-.give-photo { width: 100%; height: clamp(220px, 27vw, 380px); object-fit: cover; border-radius: 28px; }
-.give-facts { padding: 0; list-style: none; }
-.give-facts li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; color: var(--fg2); }
-.give-facts li:last-child { border-bottom: 1px solid var(--line); }
-.proof-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+/* The drawing's own sky and ground run on behind everything here. */
+.give-hero::after { content: none; }
+/* The page ends on this panel, so it needs the page's own margin before the footer
+   (none in the dark theme, where the panel runs edge to edge). */
+.give-hero:last-of-type { margin-bottom: calc(2 * var(--hero-mx)); }
+.give-split { display: grid; grid-template-columns: minmax(0, 1fr) 408px; grid-template-areas: 'intro form' 'camp form' 'goals form'; grid-template-rows: auto auto 1fr; gap: 20px clamp(32px, 3.5vw, 56px); align-items: start; width: 100%; padding-block: clamp(112px, 9vw, 132px) clamp(40px, 5vw, 72px); }
+.give-intro { grid-area: intro; display: flex; flex-direction: column; gap: 14px; }
+.give-intro .lede { color: var(--cream); max-width: 660px; font-size: 19px; }
+.give-side { grid-area: form; display: flex; flex-direction: column; gap: 32px; }
+.give-hero .give { color: var(--fg); box-shadow: var(--shadow); }
+.give-hero .give a:not(.btn) { color: var(--fg); }
 .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .proof div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
 .proof dd { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 28px; line-height: 1.1; }
 .proof dt { font-size: 14px; line-height: 1.45; color: var(--fg3); }
-.proof-row .lnk { justify-self: start; padding: 4px 0; font-size: 16px; }
 
 /* The form. All three choices (how often, how much, where) share one picked
    style: the amber of the Donate button. */
@@ -1024,7 +1026,6 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 .pills input:not(:checked):hover + span { border-color: var(--fg3); }
 .pills.amounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pills.amounts span { min-height: 64px; border-radius: 18px; font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 26px; }
-.pills.funds span { min-height: 44px; padding: 0 16px; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 700; }
 .seg input:checked + span, .pills input:checked + span { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
 .seg input:focus-visible + span, .pills input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
 .give:has(#freq-monthly:checked) .ladder-once, .give:not(:has(#freq-monthly:checked)) .ladder-monthly { display: none; }
@@ -1035,13 +1036,6 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
    so it steps aside for any other choice rather than describe the wrong one. */
 html:not(.js) .give:has(#freq-monthly:checked) .impact,
 html:not(.js) .give:not(:has(.ladder-once .dflt:checked)) .impact { visibility: hidden; }
-.give-fund > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; font-weight: 700; font-size: 15px; border-block: 1px solid var(--line); }
-.give-fund > summary::-webkit-details-marker { display: none; }
-.give-fund > summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--acc-t); }
-.give-fund[open] > summary::after { content: '\2013'; }
-.give-fund[open] > fieldset { padding-top: 12px; }
-/* Without JavaScript the summary line can only name the default fund. */
-html:not(.js) .give:not(:has(input[name='fund'][value='any']:checked)) .give-summary { visibility: hidden; }
 #freq-monthly:target + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 .other { display: flex; flex-direction: column; gap: 8px; }
 .other label { font-weight: 700; font-size: 15px; }
@@ -1088,67 +1082,87 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .give-reasons li + li { margin-top: 6px; }
 .give-reasons li::marker { color: var(--acc); }
 
-/* This year's focus: one amber panel, as on the home page. */
-.focus-panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 72px; align-items: center; border-radius: 40px; padding: clamp(26px, 4vw, 56px); background: var(--acc); color: var(--ink); }
-.focus-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.focus-copy > p { font-size: 17px; line-height: 1.6; max-width: 560px; }
-.focus-act { grid-column: 1; }
-.focus-figure { grid-column: 2; grid-row: 1 / span 2; }
-.focus-panel.is-copy { grid-template-columns: minmax(0, 1fr) auto; }
-.focus-panel.is-copy .focus-act { grid-column: 2; }
-.focus-panel .eyebrow { color: var(--ink); }
-.focus-panel .tbd, .next-card .tbd { background: color-mix(in srgb, var(--ink) 16%, transparent); color: var(--ink); }
-.focus-figure { display: flex; flex-direction: column; gap: 14px; }
-.focus-figure p { font-size: 16px; }
-.focus-figure .big { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 48px; line-height: 1; }
-.focus-figure .focus-updated { font-size: 14px; }
-.focus-panel .progress { height: 16px; }
-.focus-panel .progress > .w-0 { min-width: 0; }
+/* The camp drawing, and what the round is for on the ground beneath it. */
+.give-camp { grid-area: camp; display: flex; flex-direction: column; gap: 14px; }
+.give-camp .scene { position: relative; z-index: -1; }
+.raised { font-size: 18px; color: var(--cream); }
+.raised strong { font-family: 'Archivo', sans-serif; font-stretch: 112%; font-size: 21px; color: var(--glow); }
+.ln-rows { display: none; width: 100%; height: auto; overflow: visible; }
+.give-goals { grid-area: goals; display: flex; flex-direction: column; gap: 24px; padding-top: 12px; }
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; padding: 0; list-style: none; }
+.goals li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 8px; align-content: start; font-size: 16px; line-height: 1.55; color: var(--sand); }
+.goal-name { font-size: 25px; font-weight: 380; line-height: 1.1; color: var(--cream); }
+.goal-amount { font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 700; font-size: 18px; line-height: 1.2; color: var(--acc); }
+.goals-fund { padding-inline: 36px; }
 
-/* Other ways to give, and the wishlist. */
-/* Where the money goes: the heading beside the categories. */
-.where-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
-.where-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.where-body { display: flex; flex-direction: column; gap: 24px; }
-.spend-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 0; list-style: none; }
-.spend-list li { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
-.spend-share { margin-left: auto; font-weight: 700; }
-/* Other ways to give, a ruled list beside its heading. */
-.sec.give-ways { padding-top: 0; }
-.ways-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
-.ways { padding: 0; list-style: none; }
-.ways li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
-.ways li:last-child { border-bottom: 1px solid var(--line); }
-.ways .lnk { padding: 0; }
-.wish-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 36px; }
-.wish-title { display: flex; flex-direction: column; gap: 14px; }
-.wish-head > .body { max-width: 460px; }
-.table-wrap { position: relative; overflow-x: auto; background: var(--bg); border: 1px solid var(--line2); border-radius: 28px; }
-.wish { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 16px; }
-.wish th, .wish td { text-align: left; vertical-align: top; padding: 20px 24px; border-bottom: 1px solid var(--line2); }
-.wish thead th { padding-block: 18px; border-bottom-color: var(--line); font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg3); }
-.wish thead .col-need { color: var(--acc-t); }
-.wish tbody tr:last-child > * { border-bottom: 0; }
-.wish tbody th { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 400; font-size: 22px; line-height: 1.2; }
-.wish .wish-cost { display: block; color: var(--fg3); }
-.wish .give-cell { text-align: right; vertical-align: middle; padding-block: 14px; }
-.wish .btn { min-height: 44px; padding: 0 18px; font-size: 13px; }
-.wish-acc { display: none; }
-.wish-acc details > p { font-size: 15px; }
-.wish-acc strong { color: var(--fg); }
-.wish-acc .btn { margin: -6px 0 18px; min-height: 44px; }
+/* Camp scene (src/lib/camp-scene.js): blue hour, lit from inside the tent. */
+.scene { display: block; width: 100%; height: auto; overflow: visible; }
+.scene path, .ln-rows path { stroke-linecap: round; stroke-linejoin: round; }
+.g-sky1 { stop-color: var(--sky-1); } .g-sky2 { stop-color: var(--sky-2); } .g-sky3 { stop-color: var(--sky-3); } .g-sky4 { stop-color: var(--sky-4); } .g-sky5 { stop-color: var(--sky-5); }
+.g-gr1 { stop-color: var(--dust-1); } .g-gr2 { stop-color: var(--dust-2); } .g-gr3 { stop-color: var(--ink); }
+.g-hz0 { stop-color: var(--sky-5); stop-opacity: 0; } .g-hz1 { stop-color: var(--sky-5); stop-opacity: 0.5; }
+.g-af1 { stop-color: var(--glow); stop-opacity: 0.75; } .g-af0 { stop-color: var(--sky-5); stop-opacity: 0; }
+.g-gl1 { stop-color: var(--glow); stop-opacity: 0.6; } .g-gl0 { stop-color: var(--acc); stop-opacity: 0; }
+.g-in1 { stop-color: var(--glow); stop-opacity: 0.8; } .g-in0 { stop-color: var(--ember); stop-opacity: 0.08; }
+.g-rf1 { stop-color: var(--glow); stop-opacity: 0.85; } .g-rf0 { stop-color: var(--ember); stop-opacity: 0; }
+.g-sh1 { stop-color: var(--glow); stop-opacity: 0.95; } .g-sh2 { stop-color: var(--acc); stop-opacity: 0.75; }
+.g-sp1 { stop-color: var(--acc); stop-opacity: 0.6; } .g-sp2 { stop-color: var(--acc); stop-opacity: 0.34; }
+.g-ss1 { stop-color: var(--sky-4); stop-opacity: 0.2; } .g-ss2 { stop-color: var(--sky-3); stop-opacity: 0.12; } .g-ss3 { stop-color: var(--glow); stop-opacity: 0.55; }
+.star { fill: var(--cream); opacity: 0.8; }
+.h1 { fill: var(--hill-1); } .h1-s { fill: var(--sky-2); opacity: 0.45; } .h2 { fill: var(--hill-2); } .h2-s { fill: var(--sky-1); opacity: 0.45; }
+.cl0 { fill: var(--sky-3); opacity: 0.32; } .cl1 { fill: color-mix(in srgb, var(--silk-pink) 55%, var(--sky-5)); opacity: 0.38; } .cl2 { fill: var(--ember); opacity: 0.4; }
+.crack, .crack-l { fill: none; stroke-width: 1.3; } .crack { stroke: var(--ink); opacity: 0.42; } .crack-l { stroke: var(--sky-5); opacity: 0.14; } .crack-far { opacity: 0.2; stroke-width: 1; }
+.tm { fill: var(--sky-1); } .tm-in { fill: var(--acc); } .tm-bar { stroke: var(--sky-1); stroke-width: 1.8; fill: none; } .tm-door { fill: var(--glow); } .tm-lamps { stroke: var(--glow); stroke-width: 2.4; }
+.car-l { fill: none; stroke: var(--silk-pink); stroke-width: 1.8; stroke-dasharray: 0.1 3; }
+.wheel { fill: none; stroke-width: 3; } .w-b { stroke: var(--water); } .w-p { stroke: var(--silk-pink); } .bike { fill: none; stroke: var(--ink); stroke-width: 1.8; } .rider { fill: var(--ink); }
+.bulbs { stroke: var(--glow); stroke-width: 3.6; }
+.power { fill: none; stroke: var(--glow); stroke-width: 2.6; stroke-dasharray: 7 63; animation: power 3.5s linear infinite; }
+@keyframes power { to { stroke-dashoffset: -70; } }
+.roofs { fill: var(--sky-1); } .city { stroke: var(--glow); stroke-width: 1.7; fill: none; }
+.gr-l, .gr-d { fill: none; stroke-width: 1.3; } .gr-l { stroke: var(--sky-5); opacity: 0.35; } .gr-d { stroke: var(--ink); opacity: 0.5; }
+.scene .guy { fill: none; stroke: var(--sand); stroke-width: 1.2; opacity: 0.55; } .stake { stroke: var(--wood-2); stroke-width: 3; }
+.in { fill: var(--deep); } .floor { fill: var(--wood); opacity: 0.7; }
+.t1 { fill: var(--sky-2); } .t2 { fill: var(--ink); } .t3 { fill: var(--silk-red); opacity: 0.7; }
+.t-line { fill: none; stroke: var(--sand); stroke-width: 1.4; opacity: 0.75; } .t-sun { fill: var(--ember); }
+.rug { fill: var(--silk-red); } .rug-b { fill: none; stroke: var(--glow); stroke-width: 1.6; opacity: 0.8; } .rug-c { fill: var(--glow); opacity: 0.8; }
+.s-red { fill: var(--silk-red); } .s-gold { fill: var(--acc); } .s-pink { fill: var(--silk-pink); } .s-olive { fill: var(--olive); }
+.fold { fill: none; stroke: var(--deep); stroke-width: 1.2; opacity: 0.4; } .fold-d { fill: none; stroke: var(--sky-1); stroke-width: 1.6; opacity: 0.35; }
+.pole { fill: var(--wood-2); } .cord { stroke: var(--deep); stroke-width: 1; } .lamp { fill: var(--cream); }
+.rim { fill: var(--glow); stroke: var(--glow); stroke-width: 0; } .limb { fill: none; stroke-width: 6; }
+.p1 { fill: var(--deep); stroke: var(--deep); stroke-width: 0; } .p2 { fill: var(--sky-1); stroke: var(--sky-1); stroke-width: 0; } .p3 { fill: var(--deep-2); stroke: var(--deep-2); stroke-width: 0; }
+.scene .limb { stroke-width: 6; }
+.table { fill: var(--deep); } .pot { fill: var(--cream); } .pot-h { fill: none; stroke: var(--cream); stroke-width: 2.6; } .cup { fill: var(--cream); }
+.steam { fill: none; stroke: var(--cream); stroke-width: 2; }
+.cva { fill: var(--canvas); } .cvb { fill: var(--canvas-2); } .cvc { fill: var(--canvas); } .cvd { fill: var(--canvas-2); }
+.wall-a { fill: var(--canvas-2); } .wall-b { fill: var(--canvas-3); } .tie { stroke: var(--silk-red); stroke-width: 3; }
+.mast { fill: var(--wood-2); } .flag-a { fill: var(--silk-red); }
+.wd { fill: var(--wood-2); } .wd-s { fill: var(--wood); } .wd-d { fill: var(--deep); }
+.board { fill: var(--ink); } .enso-b { fill: none; stroke: var(--water); stroke-width: 4; } .board-t { fill: var(--cream); font-family: 'Fraunces', Georgia, serif; font-size: 9.6px; } .board-e { fill: none; stroke: var(--acc); stroke-width: 1; opacity: 0.6; }
+.glass { fill: var(--deep); } .pipe { fill: none; stroke: var(--deep); stroke-width: 3; } .pipe-f { fill: var(--deep); }
+.drops { stroke: var(--cream); stroke-width: 1.8; } .slot { stroke: var(--deep); stroke-width: 1.2; } .bolt { stroke: var(--deep); stroke-width: 3; }
+.sl0 { fill: var(--wood-2); } .sl1 { fill: color-mix(in srgb, var(--wood-2) 82%, var(--wood)); } .sl2 { fill: color-mix(in srgb, var(--wood-2) 60%, var(--wood)); } .sl-sh { fill: var(--deep); opacity: 0.3; }
+.towel { fill: none; stroke: var(--cream); stroke-width: 1.4; opacity: 0.7; } .boot { fill: var(--deep); } .boot-t { fill: var(--wood-2); }
+.cable { fill: none; stroke: var(--ink); stroke-width: 2.6; } .pshadow, .p-sh, .box-sh { fill: var(--ink); opacity: 0.4; }
+.leg, .leg-b { fill: none; stroke: var(--canvas-3); stroke-width: 3; } .leg-b { stroke: var(--sky-1); }
+.frame { fill: var(--sand); } .cell { fill: var(--panel); } .glint { fill: var(--cream); opacity: 0.13; } .edge { stroke: var(--cream); stroke-width: 1.6; }
+.scarf { fill: var(--silk-red); }
+.box { fill: var(--deep-2); } .box-t { fill: var(--canvas-3); } .box-r { fill: var(--deep); } .bolt-i { fill: var(--acc); } .led { fill: var(--olive); }
 
-/* Where the money goes, and thank you. The bar is an SVG so its slices can
-   take their widths from donate.json without inline styles. */
-.spend-bar { height: 28px; border-radius: 999px; overflow: hidden; }
-.spend-bar svg { display: block; width: 100%; height: 100%; }
-.swatch { width: 14px; height: 14px; border-radius: 4px; flex: 0 0 auto; }
-.spend-bar .s1 { fill: var(--acc); } .swatch.s1 { background: var(--acc); }
-.spend-bar .s2 { fill: var(--olive); } .swatch.s2 { background: var(--olive); }
-.spend-bar .s3 { fill: var(--sand); } .swatch.s3 { background: var(--sand); }
-.spend-bar .s4 { fill: var(--burnt); } .swatch.s4 { background: var(--burnt); }
-.spend-bar .s5 { fill: color-mix(in srgb, var(--fg4) 55%, var(--bg)); } .swatch.s5 { background: color-mix(in srgb, var(--fg4) 55%, var(--bg)); }
-.spend-bar .s6 { fill: var(--wire); } .swatch.s6 { background: var(--wire); }
+/* The lanterns: the progress bar. Lit ones come on one after another. */
+.string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
+.ln-gold { --paper: var(--acc); } .ln-red { --paper: var(--silk-red); } .ln-olive { --paper: var(--olive); } .ln-pink { --paper: var(--silk-pink); }
+.ln .paper { fill: var(--paper); } .ln .heart { fill: var(--glow); opacity: 0.75; } .ln .rib { fill: none; stroke: var(--deep); stroke-width: 1; opacity: 0.35; } .ln .cap { fill: var(--wood); }
+.ln.is-out .paper, .ln.is-next .paper { fill: color-mix(in srgb, var(--paper) 14%, var(--sky-1)); stroke: var(--sand); stroke-width: 1.2; stroke-opacity: 0.55; }
+.ln.is-out .heart, .ln.is-next .heart, .ln.is-out .halo { opacity: 0; } .ln.is-next .halo { opacity: 0.45; }
+.ln.is-out .rib, .ln.is-next .rib { stroke: var(--sand); opacity: 0.3; }
+.ln .mark { fill: var(--cream); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; } .tag-l { stroke: var(--cream); stroke-width: 1.4; }
+.string-lit { fill: none; stroke: var(--glow); stroke-width: 3; }
+@keyframes light-up { from { opacity: 0; } }
+.ln.is-lit .halo, .ln.is-lit .heart { animation: light-up .6s ease-out calc(.3s + var(--i, 0) * .16s) backwards; }
+.ln-d1 { --i: 1; } .ln-d2 { --i: 2; } .ln-d3 { --i: 3; } .ln-d4 { --i: 4; } .ln-d5 { --i: 5; } .ln-d6 { --i: 6; } .ln-d7 { --i: 7; } .ln-d8 { --i: 8; } .ln-d9 { --i: 9; } .ln-d10 { --i: 10; } .ln-d11 { --i: 11; } .ln-d12 { --i: 12; } .ln-d13 { --i: 13; }
+@keyframes steam { from { opacity: 0; transform: translateY(6px); } 45% { opacity: 0.8; } to { opacity: 0; transform: translateY(-8px); } }
+.steam { animation: steam 4.5s ease-in-out infinite; }
+
 .thanks-card { display: flex; flex-direction: column; gap: 16px; background: var(--bg2); border-color: var(--line2); }
 .thanks-names { font-size: 20px; line-height: 1.6; }
 
@@ -1159,37 +1173,32 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .give-bar p { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--fg3); }
 .give-bar .btn { flex: 0 0 auto; min-height: 50px; white-space: nowrap; }
 
+@media (max-width: 1100px) {
+  .give-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'camp' 'form' 'goals' 'fund'; grid-template-rows: auto; gap: 24px; }
+  .give-side { display: contents; }
+  .goals-fund { grid-area: fund; max-width: 640px; padding: 20px 0 0; border-top: 1px solid rgba(250,248,240,0.25); }
+  .give-side > .give { grid-area: form; width: 100%; max-width: 600px; margin-inline: auto; }
+}
 @media (max-width: 900px) {
-  .give-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'form' 'extras'; grid-template-rows: auto; gap: 32px; }
-  .give-intro { padding-top: 0; }
-  .focus-panel, .focus-panel.is-copy, .where-grid, .ways-grid { grid-template-columns: minmax(0, 1fr); }
-  .focus-panel .focus-act, .focus-panel.is-copy .focus-act, .focus-figure { grid-column: 1; grid-row: auto; }
+  .give-split { padding-top: 32px; }
 }
 @media (max-width: 600px) {
   .give-intro { gap: 12px; }
+  .ln-rows { display: block; }
+  .give-camp .wide { display: none; }
+  .give-camp .scene { margin-top: -72px; }
+  .goals { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .goals li + li { margin-top: 24px; }
   .give { padding: 20px; gap: 16px; border-radius: 24px; }
   .seg span { min-height: 46px; font-size: 15px; }
   .pills.amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pills.amounts span { min-height: 56px; border-radius: 16px; font-size: 24px; }
-  .pills.funds { gap: 6px; }
-  .pills.funds span { padding: 0 14px; font-size: 13px; }
   .impact { font-size: 14px; }
   .other label { font-weight: 400; font-size: 14px; color: var(--fg3); }
   .checks label { font-size: 14px; }
   .give-go .btn { min-height: 56px; font-size: 15px; }
   .give-summary { font-size: 13px; }
   .give-fine { gap: 6px; padding-top: 14px; font-size: 12px; color: var(--fg4); }
-  .proof-row { grid-template-columns: minmax(0, 1fr); }
-  .focus-panel { gap: 24px; border-radius: 28px; padding: 26px 22px; }
-  .focus-panel .btn { width: 100%; }
-  .focus-figure .big { font-size: 36px; }
-  .wish-head { margin-bottom: 18px; }
-  .table-wrap { display: none; }
-  .wish-acc { display: block; }
-  .wish-acc summary { min-height: 60px; font-size: 17px; }
-  .spend-bar { height: 22px; }
-  .ways li { grid-template-columns: minmax(0, 1fr); padding: 14px 0; }
-  .ways .body { font-size: 14px; }
   body.give-bar-on { padding-bottom: 84px; }
 }
 @media (min-width: 601px) {
@@ -1575,7 +1584,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 /* Camp with us: links from the top of the page to what people come for
    (what we ask, what it costs), which sit several screens down a phone. */
 .join-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding-top: 10px; border-top: 1px solid var(--line2); font-size: 15px; }
-.proof-row .lnk, .prose p > .lnk:only-child { display: inline-flex; align-items: center; min-height: 44px; }
 .join-jump .g-label { flex: 0 0 100%; padding-top: 6px; }
 .join-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg2); text-underline-offset: 4px; text-decoration-color: var(--acc); }
 #ask, #cost, #faq { scroll-margin-top: 8px; }

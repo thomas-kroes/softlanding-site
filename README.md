@@ -8,8 +8,9 @@ It replaces the Squarespace site. Campers sign in to a separate app, the member 
 
 - **Zero dependencies.** Node 20 or newer, nothing to install.
 - **Static.** Every page is plain HTML, built once and served from Cloudflare Pages. The
-  server code is two functions: `POST /api/donate`, which hands donors to Stripe (see
-  [Donations](#donations-stripe)), and `POST /api/newsletter`, which signs people up with
+  server code is three functions: `POST /api/donate`, which hands donors to Stripe (see
+  [Donations](#donations-stripe)), `GET /api/raised`, which says how much has come in (see
+  [The donation total](#the-donation-total)), and `POST /api/newsletter`, which signs people up with
   Mailchimp (see [The newsletter form](#the-newsletter-form)).
 - **Works without JavaScript.** Scripts only add the theme switch, program filters,
   talk details and the donation form's live summary.
@@ -35,7 +36,7 @@ Preview another season with `SEASON=burn-is-near npm run dev`.
 src/content/        everything you'd edit for a new year, as JSON
   site.json         season, dates, addresses, links, form endpoints
   program-2026.json the Palenque Norte program, one row per talk
-  donate.json       amounts, funds, wishlist, this year's focus
+  donate.json       amounts, and what this round is for (goals)
   teahouse.json     the Teahouse page's copy that is still to write
   camp.json         the Camp with us page's copy that is still to write
   story.json        numbers, promises, and the history: six chapters of dated highlights,
@@ -57,8 +58,9 @@ src/lib/tbd.js      leaves a part of a page out while its copy is a placeholder
 src/lib/img.js      responsive <img> with real width and height
 src/lib/giving.js   donation rules shared by the page and the function: fee, amounts, disclosure
 src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
+src/lib/raised.js   what GET /api/raised does (the donation total)
 src/lib/newsletter-signup.js what POST /api/newsletter does (Mailchimp)
-functions/          Cloudflare Pages Functions: api/donate.js and api/newsletter.js
+functions/          Cloudflare Pages Functions: api/donate.js, api/raised.js, api/newsletter.js
 public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
 scripts/            build, dev server, checks
 ```
@@ -152,7 +154,7 @@ roles, and personal emails and phones come out.
    `[time, title, who, kind]`), then register it in `src/content.js` and set
    `programYear` in `site.json`. The 2026 page and calendar stay online as an archive.
 2. Update `campYear`, `address` (after placement), `dues`, the application and
-   speaker-call dates, and the donation focus.
+   speaker-call dates, and the donation goals.
 3. Go through [`YEARLY.md`](YEARLY.md): every fact that changes from year to year,
    where it lives (here, in the Guide or in the member app) and what is still to fix.
 4. Check each Guide page, update its `checked`, and set "Right now" in `guide.json`. Search
@@ -180,7 +182,7 @@ statement to stay true. Read it before changing what a policy says the software 
 
 Anything in square brackets, such as `[DATE]` or `[Two lines on the early years.]`, is a
 placeholder. It renders highlighted so nobody mistakes it for finished copy, and
-`npm run placeholders` lists every one. About 190 are left. Most are in the Guide: dates for
+`npm run placeholders` lists every one. About 160 are left. Most are in the Guide: dates for
 the coming year, role addresses that don't exist yet, and details leadership hasn't settled
 (YEARLY.md lists those questions). The rest are dates, figures, and history that needs the
 people who were there.
@@ -188,8 +190,7 @@ people who were there.
 A placeholder inside a sentence shows on the page. A heading, card, figure or section that
 would be nothing but placeholders is left out, or shown in a words-only form, and comes back
 by itself on the next build once the JSON is filled in (`src/lib/tbd.js`). That covers the
-donate page's amounts, totals, shares, progress, wishlist and thank-you names, the home
-page's focus card, the Teahouse's "Good to know" and fourth tea, the speaker call's dates,
+donate page's amounts, totals, shares, progress and thank-you names, the Teahouse's "Good to know" and fourth tea, the speaker call's dates,
 length and guide, and the Camp with us quote. `npm run placeholders` still lists them.
 
 Facts about real people (bios, quotes, photos) stay placeholders until the person has said
@@ -229,8 +230,8 @@ automatically (`_headers` is generated from `site.json`).
 
 The donate form posts to `/api/donate`, a Cloudflare Pages Function
 (`functions/api/donate.js`, with the logic in `src/lib/donate-checkout.js`). It checks the
-gift against `donate.json` (ladder or a typed amount from `limits.min` to `limits.max`, a
-known fund, a name of 80 characters at most), checks the request came from this site, then
+gift against `donate.json` (ladder or a typed amount from `limits.min` to `limits.max`,
+a name of 80 characters at most), checks the request came from this site, then
 asks Stripe for a hosted Checkout page and redirects the donor there (303). Nothing loads
 from Stripe on our pages; the donor leaves for `checkout.stripe.com` and comes back to
 `/donate/thanks/` (paid) or `/donate/` (cancelled). If the key isn't set, the gift doesn't
@@ -242,6 +243,10 @@ making two checkouts.
 - **One-time** gifts are `mode=payment` with a "Donate" button on Stripe's page; **monthly**
   gifts are `mode=subscription` with a monthly price made on the fly. No products or prices
   need setting up in Stripe.
+- **One fund.** Donors don't pick a goal. The page shows what each goal in `donate.json` →
+  `goals` needs, and camp sets the priorities. Fill in `goals.raised` and a lantern
+  lights up for every full $1,000 of the total. The camp drawing and its
+  lanterns are in `src/lib/camp-scene.js`.
 - **Covering the fee** adds a second line, worked out so the camp receives the whole gift at
   2.9% + 30¢ (`donate.json` → `fee`; `$50` becomes `$51.81`).
 - **Payment methods:** card only (which includes Apple Pay and Google Pay), through
@@ -249,7 +254,7 @@ making two checkouts.
   bank option and a required phone number with it. Bank debit (ACH) is off for donations.
 - **What Stripe asks the donor for:** email and card. No phone; an address only if Stripe
   needs one for a card (`billing_address_collection=auto`).
-- **Metadata** on the session and on the payment or subscription: `fund`, `gift_cents`,
+- **Metadata** on the session and on the payment or subscription: `gift_cents`,
   `fee_cents`, `cover_fee`, `thank_by_name`, `thank_name`. Filter by them in the Dashboard;
   that's where to find who asked to be thanked by name.
 - **The disclosure** (not deductible as charitable contributions, the legal name, purpose
@@ -267,7 +272,8 @@ making two checkouts.
 The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only by its value.
 
 1. In Stripe, make a **restricted key** (Developers → API keys → Create restricted key) with
-   **Checkout Sessions: Write** and nothing else. Its name starts `rk_test_` in a sandbox and
+   **Checkout Sessions: Write**, and for the donation total **Charges: Read** and
+   **Invoices: Read**. Nothing else. Its name starts `rk_test_` in a sandbox and
    `rk_live_` in the live account. (A full `sk_` secret key also works; Stripe advises
    against it.)
 2. In Cloudflare: Workers & Pages → `softlanding-site` → Settings → Variables and Secrets →
@@ -276,7 +282,28 @@ The function reads one secret, `STRIPE_SECRET_KEY`. Sandbox and live differ only
 3. Redeploy (Deployments → the latest → Retry deployment, or push a commit). A secret takes
    effect from the next deployment.
 
-Until the key is set, Donate leads to the "didn't go through" page.
+Until the live key is set, `forms.donate` in `site.json` stays empty and Donate opens an email
+instead. To take cards, or to test on the preview or your own computer, set it to
+`/api/donate`. With that set but no key, Donate leads to the "didn't go through" page.
+
+### The donation total
+
+The lanterns on the donate page show everything given for this round. The page asks
+`/api/raised` (`src/lib/raised.js`), which answers with one figure, `{ "raised": 2450 }`, and
+never how it splits. It adds up:
+
+- **gifts made on this site**, from Stripe, since `donate.json` → `goals.since`. The card fee
+  a donor added is left out, refunds come off, and a disputed payment doesn't count;
+- **donations in the member portal** for the season in `site.json` → `campYear`. The portal
+  (`site.json` → `membersUrl`) gives one sum at `/api/donation-total`, with no names or gifts;
+- **`goals.raised`**, typed by hand: only money that is in neither of those. Leadership can
+  record cash and bank gifts in the portal instead, and then they count by themselves.
+
+**Test money never counts.** A test key counts as no key, and the portal answers "unknown"
+until it runs on its own live key. A half that isn't live yet adds nothing. With neither
+live, without JavaScript, or when nothing has come in, the page shows what the build wrote:
+the typed figure, or only the goal. If Stripe or the portal fails, the last good figure stays
+for up to a week. Figures are counted at most once an hour in each Cloudflare location.
 
 ### Try it against a sandbox, on your own computer
 
