@@ -1,7 +1,6 @@
-// Camp on the horizon, along the top of the footer: the big Palenque Norte
-// tent on its two poles with the sign hung between them, and the round
-// one-pole Teahouse beside it with its ensō board, under one string of
-// lanterns. It is drawn 2400 units wide around those two, so a wide screen
+// Camp on the horizon, along the top of the footer: the big tent on
+// its two poles, and the round one-pole Teahouse beside it with its ensō
+// board, under one string of lanterns. It is drawn 2400 units wide around those two, so a wide screen
 // shows more of camp and a phone shows the tents.
 //
 // Inline SVG, coloured by classes in site.css ("the skyline").
@@ -52,9 +51,7 @@ function bigTent(x) {
 <path class="fs-flap" d="M${mid - 44} ${EAVE}H${mid - 26}Q${mid - 32} 128 ${mid - 44} 134ZM${mid + 44} ${EAVE}H${mid + 26}Q${mid + 32} 128 ${mid + 44} 134Z"/>
 <path class="fs-folk" d="M${mid - 3} ${GROUND - 14}l1 -15q2 -3 4 0l1 15ZM${mid - 3} ${GROUND - 34}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z${heads}"/>
 ${striped([...pairs(left).map(([a, b]) => gore(p1, a, b)), ...middle, ...pairs(right).map(([a, b]) => gore(p2, a, b))])}
-${edge}${pole(p1, 'fs-red')}${pole(p2, 'fs-amber')}
-<path class="fs-rope" d="M${p1 + 2} ${PEAK + 4}L${mid - 44} 65M${p2 - 2} ${PEAK + 4}L${mid + 44} 65"/>
-<rect class="fs-sign" x="${mid - 51}" y="64" width="102" height="27" rx="2"/><text class="fs-name" x="${mid}" y="81.5" text-anchor="middle">palenque norte</text>`;
+${edge}${pole(p1, 'fs-red')}${pole(p2, 'fs-amber')}`;
 }
 
 function teahouse(cx) {

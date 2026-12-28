@@ -246,8 +246,7 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .fs-rope, .fs-wire { fill: none; stroke: var(--fs-rope); stroke-width: 1.2; }
 .fs-pole { stroke: var(--wood-2); stroke-width: 2.4; } .fs-post { fill: none; stroke: var(--wood-2); stroke-width: 3; }
 .fs-bulb { fill: var(--acc); }
-.fs-sign { fill: var(--panel); stroke: var(--water); stroke-width: 1; } .fs-board { fill: var(--ink); }
-.fs-name { fill: var(--sand); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 12px; }
+.fs-board { fill: var(--ink); }
 .fs-enso { fill: none; stroke: var(--water); stroke-width: 3; stroke-linecap: round; }
 .fs-steam { fill: none; stroke: var(--sand); stroke-width: 1.2; stroke-linecap: round; }
 .ftr { background: var(--foot-bg); color: var(--foot-fg); padding: 32px 0 24px; }
