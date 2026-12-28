@@ -112,7 +112,7 @@
     },
     {
       "type": "p",
-      "text": "Buying something for build or gear sort? If you want it reimbursed, get the build lead's OK before you buy. Use the camp debit card where you can, and keep your receipts."
+      "text": "Buying something for camp? Get the OK of the lead for that area before you buy; for build and gear sort, that's the build lead. Use the camp debit card where you can. If you pay yourself, send a photo of the receipt in the member app: in My Burn, choose **I bought something for camp**."
     },
     {
       "type": "p",
@@ -147,7 +147,7 @@
         ["Do I need experience to lead?", "No. Camp especially wants new campers in leadership, and roles are shared, so you learn from people who've done them before."],
         ["Does a leadership role count toward my shifts or dues?", "[Whether year-round leadership roles count toward shifts or dues]"],
         ["Who's in charge if something goes wrong on the playa?", "The Camp Mayor on duty looks after camp day to day. Anything about assault or misconduct, consent, harm or safety goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, talk to camp leadership ({campLeads}), who will point you in the right direction. For anything else, start with your sponsor, then your pod lead. In a medical emergency, see [In an emergency](/guide/health-and-access/#emergency)."],
-        ["Who do I ask about a reimbursement?", "For build and gear sort purchases, ask the build lead before you buy. [Who to ask about other reimbursements]"]
+        ["Who do I ask about a reimbursement?", "The lead for that area, before you buy. For build and gear sort, that's the build lead. Afterwards, send the receipt in the member app, and camp leadership approves it. See the [refund policy](/refunds/#balance)."]
       ]
     }
   ],

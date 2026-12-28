@@ -16,6 +16,7 @@
         ["After {dues.deadline}", "Only in exceptional circumstances"],
         ["Not approved?", "You only pay once you're approved, so there's nothing to refund"],
         ["How to ask", "Write to [{email.info}](mail:info)"],
+        ["Camp owes you money?", "Keep it for next year's dues, or ask for it back"],
         ["Donations", "Not refundable, except for mistakes"],
         ["Monthly gifts", "Stop any time"]
       ]
@@ -27,8 +28,13 @@
     { "type": "p", "text": "Full means everything you paid in dues. Stripe keeps its processing fee when a payment is refunded, and camp covers that, not you." },
     { "type": "p", "text": "Add-ons, such as water service, are refunded on the same terms as dues, until camp has ordered what you asked for." },
     { "type": "h3", "text": "If your shifts change after you've paid" },
-    { "type": "p", "text": "Dues depend on how many shifts you take, so changing your shifts after you've paid can change what you owe. The member portal works out the difference. If you drop a shift and your dues go up, you pay the difference there. If you add a shift and your dues go down, the portal shows what camp owes you, and you can ask for it back there, with **Request refund**, or by writing to {email.info}." },
+    { "type": "p", "text": "Dues depend on how many shifts you take, so changing your shifts after you've paid can change what you owe. The member portal works out the difference. If you drop a shift and your dues go up, you pay the difference there. If you add a shift and your dues go down, the portal shows what camp owes you: see [When camp owes you money](/refunds/#balance)." },
     { "type": "p", "text": "What staying for strike earns back is set each year: see [Strike and your dues](/guide/dues/#strike)." },
+
+    { "type": "h2", "text": "When camp owes you money", "id": "balance" },
+    { "type": "p", "text": "Camp can owe you money, for example after you've paid and then added a shift, or when you bought something camp agreed to pay for. My Burn, in the member portal, shows how much." },
+    { "type": "p", "text": "**We'd love you to keep it with camp**, and we take it off your dues when you camp with us next year. It's your choice, and it's still your money: you can ask for it back at any time, also after {dues.deadline} and also if you don't come back. Use **Ask for it back** in My Burn, or write to {email.info}." },
+    { "type": "p", "text": "**If you buy something for camp**, ask the lead of that area before you buy, and keep the receipt. In My Burn, use **I bought something for camp** to say what it was and add a photo of the receipt. Camp leadership looks at each one. What they approve comes off your dues, or camp owes it to you." },
 
     { "type": "h2", "text": "If your application isn't approved", "id": "not-approved" },
     { "type": "p", "text": "You don't pay dues until camp has approved your application, so there is nothing to refund. If you ever paid camp before a decision and aren't approved, you get everything you paid back." },
@@ -52,12 +58,12 @@
     {
       "type": "steps",
       "items": [
-        "Write to [{email.info}](mail:info) with your name, your playa name if you have one, and what you'd like refunded. You can also ask in the member portal: in My Burn, use **Request refund** if it shows camp owes you money, or **I can’t come any more** if you’ve paid and can no longer come.",
+        "Write to [{email.info}](mail:info) with your name, your playa name if you have one, and what you'd like refunded. You can also ask in the member portal: in My Burn, use **Ask for it back** if it shows camp owes you money, or **I can’t come any more** if you’ve paid and can no longer come.",
         "Camp leadership checks the request against this policy and replies to you.",
-        "We send the refund back to the card or bank account you paid with, through Stripe. If that isn't possible, for example because the card has been closed, we'll work out another way with you."
+        "If you can't come and you're getting all your dues back, we send them to the card or bank account you paid with, through Stripe. We pay anything else by bank transfer, or in cash at camp, because that costs camp less. We'll write to you to arrange it. If the usual way doesn't work, for example because a card has been closed, we'll work out another way with you."
       ]
     },
-    { "type": "p", "text": "We send each refund once it's approved, usually within two weeks. After that, your bank or card company usually takes a few more business days to show it." },
+    { "type": "p", "text": "We send each refund once it's approved, usually within two weeks. After that, a card refund or bank transfer usually takes a few more business days to reach you." },
     { "type": "p", "text": "If money is the reason you can't come, ask about reduced dues at {email.info} before you give up your place." },
 
     { "type": "h2", "text": "Donations", "id": "donations" },
