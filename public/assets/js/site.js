@@ -714,10 +714,6 @@
       }
     };
 
-    var toForm = function (input) {
-      give.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      input.focus({ preventScroll: true });
-    };
     give.addEventListener('change', function (e) {
       if (e.target.name && e.target.name.indexOf('amount_') === 0 && other) {
         other.value = '';
