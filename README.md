@@ -52,6 +52,7 @@ src/content/        everything you'd edit for a new year, as JSON
   share.json        the picture a shared link shows, one entry per card
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
+src/lib/skyline.js  the drawing of camp on top of the footer
 src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
@@ -206,9 +207,10 @@ its sources listed at the end of the page.
 
 ## The newsletter form
 
-The Soft Landing Newsletter is the only email list. Its sign-up form is on `/newsletter/`
-(`src/pages/newsletter.js`) and, while applications are closed, at the end of Camp with us; the
-footer and the season bar link to the page. Everything that used to be a separate "tell me when" form (the program, the speaker call, applications, meet-ups) links to
+The Soft Landing Newsletter is the only email list. Its sign-up form is in the footer of every
+page and on `/newsletter/` (`src/pages/newsletter.js`), beside the latest three issues; pages with
+a form of their own pass `news: false` to `page()` and the footer leaves its form out. The season
+bar links to `/newsletter/`. Everything that used to be a separate "tell me when" form (the program, the speaker call, applications, meet-ups) links to
 it instead. It is a plain form that posts the address to `site.json` → `forms.newsletter`
 (`/api/newsletter`), so it works without JavaScript.
 

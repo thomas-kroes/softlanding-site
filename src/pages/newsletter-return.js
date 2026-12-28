@@ -47,6 +47,7 @@ export const pages = PAGES.map(({ path, title, description, body }) => ({
     title,
     description,
     noindex: true,
+    news: false,
     assets,
     body: html`<section class="sec give-return" data-search-skip><div class="wrap wrap-narrow prose-page">
 <p class="eyebrow">Newsletter</p>

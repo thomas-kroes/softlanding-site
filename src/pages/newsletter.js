@@ -1,7 +1,8 @@
-import { html } from '../lib/html.js';
+import { html, raw } from '../lib/html.js';
+import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site } from '../content.js';
-import { emailForm, ICONS } from '../parts.js';
+import { emailForm } from '../parts.js';
 import { issues, issueUrl, longDate, MONTHS } from './guide.js';
 
 // The newsletter: the sign-up form beside the latest issues, so people can see
@@ -20,8 +21,12 @@ function lately() {
   return `In ${year} we sent ${NUMBERS[sent.length] || sent.length}, ${from === to ? `in ${from}` : `from ${from} to ${to}`}.`;
 }
 
-const letter = (d) => html`<li><a href="${issueUrl(d)}"><span><strong>${d.title}</strong><span class="nl-sum">${d.summary}</span></span>
-<span class="nl-mark"><span class="nl-stamp">${ICONS.cup}</span><time class="nl-date" datetime="${d.date}" aria-label="${longDate(d.date)}">${month(d).slice(0, 3)} ${Number(d.date.slice(8))}<br>${d.year}</time></span></a></li>`;
+// The latest three as post, each with a photo from camp for a stamp.
+const STAMPS = ['stamp-tea', 'stamp-sign', 'stamp-dusk'];
+const WAVES = raw('<svg class="nl-waves" viewBox="0 0 92 40" width="92" height="40" aria-hidden="true"><path d="M0 5q8-6 15 0t15 0 15 0 15 0 15 0 15 0M0 15q8-6 15 0t15 0 15 0 15 0 15 0 15 0M0 25q8-6 15 0t15 0 15 0 15 0 15 0 15 0M0 35q8-6 15 0t15 0 15 0 15 0 15 0 15 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>');
+const letter = (d, i) => html`<li><a href="${issueUrl(d)}">
+<span class="nl-text"><strong>${d.title}</strong><span class="nl-sum">${d.summary}</span></span>
+<span class="nl-mark"><span class="nl-stamp">${picture(STAMPS[i], '', { sizes: '96px' })}</span>${WAVES}<time class="nl-date" datetime="${d.date}" aria-label="${longDate(d.date)}">${month(d).slice(0, 3)}<b>${Number(d.date.slice(8))}</b>${d.year}</time></span></a></li>`;
 
 function body() {
   return html`<section class="sec"><div class="wrap nl">
@@ -44,6 +49,7 @@ export const pages = [{
     path: '/newsletter/',
     title: 'Newsletter',
     description: 'Sign up for the Soft Landing Newsletter: when camp applications open, plus the dates and news that campers need.',
+    news: false,
     assets,
     body: body()
   })

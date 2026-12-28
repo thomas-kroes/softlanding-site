@@ -2,7 +2,7 @@ import { html } from '../lib/html.js';
 import { picture } from '../lib/img.js';
 import { page } from '../layout.js';
 import { site, is, camp, membersUrl, mail } from '../content.js';
-import { facts, emailForm } from '../parts.js';
+import { facts } from '../parts.js';
 import { unfilled } from '../lib/tbd.js';
 
 const HERE = '/camp-with-us/index.html';
@@ -67,14 +67,9 @@ function body() {
   const { campYear, applications } = site;
   const applyCta = is.appsOpen ? `Apply for ${campYear}` : 'Get the newsletter';
   // Out of season the newsletter is how people hear that applications are
-  // open, so the banner at the end has the sign-up form in it. While they are
-  // open, "Just get the newsletter" goes to its own page.
-  const updatesHref = '/newsletter/';
-  const applyHref = is.appsOpen ? membersUrl : updatesHref;
+  // open. The footer asks for their address, so the page needs no closing call.
+  const applyHref = is.appsOpen ? membersUrl : '/newsletter/';
   const status = is.appsOpen ? `Applications for ${campYear} close ${applications.closes}` : `Applications for ${campYear} open in ${applications.opens}`;
-  const readyNote = is.appsOpen
-    ? `${status}.`
-    : `${status}. The newsletter tells you the day they do.`;
   return html`
 <section class="phero">
 <div class="wrap phero-grid join-grid">
@@ -175,19 +170,13 @@ ${FAQ.map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>
 </div>
 </div>
 </section>
-
-<section class="sec sec-cont" id="updates" aria-labelledby="ready-h">
+${is.appsOpen && html`
+<section class="sec sec-cont closer" id="updates" aria-labelledby="ready-h">
 <div class="wrap">
-<div class="ready-banner on-color">
-<div class="ready-top">
-<div class="ready-copy"><h2 class="disp h2-panel" id="ready-h">Ready when you are.</h2><p>${readyNote}</p></div>
-${is.appsOpen
-    ? html`<div class="row ready-ctas"><a class="btn btn-ink cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ink-line cta-lg" href="#meet">Meet us</a><a class="lnk" href="${updatesHref}">Just get the newsletter</a></div>`
-    : emailForm({ id: 'ready-news', label: 'Your email address', button: 'Get the newsletter', action: site.forms.newsletter, cls: 'ready-form' })}
+<h2 class="disp" id="ready-h">Ready when you are.</h2><p>${status}.</p>
+<div class="row"><a class="btn btn-acc cta-lg" href="${applyHref}">${applyCta}</a><a class="btn btn-ghost cta-lg" href="#meet">Meet us</a></div>
 </div>
-</div>
-</div>
-</section>`;
+</section>`}`;
 }
 
 export const pages = [{
