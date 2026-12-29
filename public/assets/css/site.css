@@ -1923,7 +1923,10 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .sp-num { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--acc); color: var(--acc-t); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 700; font-size: 16px; }
 .sp-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sp-field label, .sp-set legend { font-weight: 700; font-size: 16px; }
-.sp-field input[type='text'], .sp-field input[type='email'], .sp-field textarea { width: 100%; border-radius: 16px; }
+.sp-field input[type='text'], .sp-field input[type='email'], .sp-field input[type='tel'], .sp-field textarea { width: 100%; border-radius: 16px; }
+.sp-field input[type='tel'] { min-height: 52px; padding: 0 18px; border: 1.5px solid var(--field); background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; }
+.sp-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 16px; }
+.sp-set .sp-hint { margin: -6px 0 10px; }
 .sp-field textarea { padding: 14px 18px; line-height: 1.5; resize: vertical; }
 .sp-hint { font-size: 15px; line-height: 1.45; color: var(--fg3); margin-top: -4px; }
 .sp-opt { font-weight: 400; font-size: 14px; color: var(--fg3); }

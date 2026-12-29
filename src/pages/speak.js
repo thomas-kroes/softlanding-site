@@ -3,6 +3,7 @@ import { page } from '../layout.js';
 import { site, mail } from '../content.js';
 import { GLYPH } from '../pn.js';
 import { unfilled } from '../lib/tbd.js';
+import { HONEYPOT, KINDS as KIND_KEYS, NEEDS as NEED_KEYS } from '../lib/speak-proposal.js';
 
 // Propose a session for Palenque Norte. Anybody can: campers, other camps,
 // people who have never been. No account. The form posts to site.json →
@@ -11,9 +12,6 @@ import { unfilled } from '../lib/tbd.js';
 // email address instead. It works without JavaScript.
 
 const HERE = '/palenque-norte/speak/index.html';
-// Robots fill in every field; people never see this one.
-export const HONEYPOT = 'leave_empty';
-
 const KINDS = [
   ['talk', 'talk', 'Talk', 'You speak, then take questions'],
   ['workshop', 'hands', 'Workshop', 'People do something with you'],
@@ -21,7 +19,10 @@ const KINDS = [
   ['music', 'music', 'Music', 'A set, live or DJ'],
   ['show', 'show', 'Show', 'Comedy, theatre, anything staged']
 ];
-const NEEDS = [['mic', 'A microphone'], ['screen', 'A screen for slides'], ['sound', 'Sound from my laptop or phone'], ['floor', 'Open floor, no chairs'], ['table', 'A table']];
+const NEEDS = [['mic', 'A microphone'], ['screen', 'A screen for slides'], ['sound', 'Sound from my laptop or phone'], ['table', 'A table']];
+
+// The page and the function must offer the same choices.
+if (KINDS.map(([k]) => k).join() !== KIND_KEYS.join() || NEEDS.map(([k]) => k).join() !== NEED_KEYS.join()) throw new Error('speak.js and speak-proposal.js disagree on the choices');
 
 const ic = (paths, size = 22) => raw(`<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`);
 const MARK = {
@@ -59,7 +60,7 @@ ${step(1, 'You', html`
 ${text('name', 'Your name', { auto: 'name' })}
 ${text('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
 </div>
-${text('phone', 'Phone or Signal', { auto: 'tel', max: 40, required: false, hint: 'Only if you’d like us to reach you that way.' })}
+${text('phone', 'Phone number', { type: 'tel', auto: 'tel', max: 40, hint: 'With the country code if it isn’t a US number.' })}
 <fieldset class="sp-set">
 <legend>Are you camping with Soft Landing this year?</legend>
 <div class="pills sp-pills">${[['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure yet']].map(([v, l]) => html`<label><input type="radio" name="camping" value="${v}" required><span>${l}</span></label>`)}</div>
@@ -78,7 +79,8 @@ ${area('about', 'What’s it about?', 'Two or three sentences: the question, and
 </fieldset>
 <fieldset class="sp-set">
 <legend>Which days work for you?</legend>
-<div class="pills sp-pills">${call.days.map((d) => html`<label><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`)}</div>
+<p class="sp-hint">Tick every day you can do.</p>
+<div class="checks sp-days">${call.days.map((d) => html`<label><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`)}</div>
 </fieldset>
 ${text('times', 'Anything about timing?', { required: false, max: 200, placeholder: 'Mornings only, not Thursday night…' })}`)}
 ${step(3, 'On the program', html`
@@ -87,9 +89,10 @@ ${area('bio', 'Short bio', 'A few sentences, and one link to your work if you ha
 <div class="sp-photo">
 <span class="sp-photo-ic">${MARK.camera}</span>
 <div class="sp-field">
-<label for="sp-photo">A picture of you <span class="sp-opt">optional</span></label>
-<p class="sp-hint" id="sp-photo-hint">A clear photo of your face, JPEG or PNG. It goes next to your session.</p>
-<input id="sp-photo" name="photo" type="file" accept="image/jpeg,image/png" aria-describedby="sp-photo-hint">
+<label for="sp-photo">A picture of you <span class="sp-opt">optional, but please do</span></label>
+<p class="sp-hint" id="sp-photo-hint">People come for a face they recognise. A clear photo of you, JPEG or PNG. It goes next to your session on the program.</p>
+<input id="sp-photo" name="photo" type="file" accept="image/jpeg,image/png" aria-describedby="sp-photo-hint" data-speak-photo>
+<p class="sp-hint" data-speak-photo-note hidden aria-live="polite">We made the picture smaller so it sends quickly.</p>
 </div>
 </div>`)}
 ${step(4, 'In the tent', html`
@@ -97,6 +100,10 @@ ${step(4, 'In the tent', html`
 <legend>What do you need?</legend>
 <div class="checks">${NEEDS.map(([v, l]) => html`<label><input type="checkbox" name="needs" value="${v}"><span>${l}</span></label>`)}</div>
 </fieldset>
+<div class="sp-field">
+<label for="sp-needs_note">Anything else you need, in your own words <span class="sp-opt">optional</span></label>
+<textarea id="sp-needs_note" name="needs_note" rows="3" maxlength="600"></textarea>
+</div>
 <fieldset class="sp-set">
 <legend>We record the talks and share them afterward. OK with you?</legend>
 <div class="pills sp-pills">${[['yes', 'Yes, record it'], ['no', 'Please don’t']].map(([v, l]) => html`<label><input type="radio" name="recording" value="${v}" required><span>${l}</span></label>`)}</div>
@@ -113,14 +120,14 @@ ${!action && html`<p class="give-notice"><span>This form isn’t switched on yet
 const NEXT = [
   ['send', 'You send it', 'One page. No account.'],
   ['read', 'The crew reads it', 'Campers who run the tent. They write back to everybody.'],
-  ['tent', 'You get a day and a time', 'And a tent full of curious people.']
+  ['tent', 'You get a day and a time', 'And an audience that came to listen.']
 ];
 
 function body() {
   return html`<section class="sec sp"><div class="wrap sp-grid">
 <div class="sp-side">
 <p class="eyebrow"><a href="/palenque-norte/">Palenque Norte</a> · ${site.campYear}</p>
-<h1 class="disp">Bring something to the big tent.</h1>
+<h1 class="disp">Speak at Palenque Norte.</h1>
 <p class="lede">A talk, a workshop, a practice, a set, a show. You don’t have to camp with us, and you don’t have to have done this before.</p>
 <ol class="sp-next">${NEXT.map(([icon, title, sub]) => html`<li><span class="sp-next-ic">${MARK[icon]}</span><span><b>${title}</b><span>${sub}</span></span></li>`)}</ol>
 <p class="sp-help">Questions first? <a href="${mail('info')}">${site.email.info}</a></p>
@@ -134,7 +141,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/palenque-norte/speak/',
     title: 'Propose a session for Palenque Norte',
-    description: 'Propose a talk, workshop, practice, set or show for Palenque Norte, the speaker series in the big tent at Camp Soft Landing. Open to everybody.',
+    description: 'Propose a talk, workshop, practice, set or show for Palenque Norte, the speaker series at Camp Soft Landing. Open to everybody.',
     current: 'pn',
     assets,
     body: body()

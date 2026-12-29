@@ -170,6 +170,23 @@ Optional: a Cloudflare rate-limiting rule on `/api/newsletter`, so nobody can us
 send confirmation emails in bulk. The built-in protection is light (a hidden field, a
 same-site check and a size limit).
 
+
+## Speaker proposals
+
+The form at `/palenque-norte/speak/` is built and switched off. It needs the member portal to
+have the Palenque Norte program (CSL-sign-up, `POST /api/program/proposal`) first.
+
+- [ ] **Make one secret**, at least 32 random characters, and set it in both places. Paste it
+      at the prompt, never into a file or a chat:
+      `npx wrangler pages secret put PROGRAM_INTAKE_KEY --project-name softlanding-site` here,
+      and `CSL_PROGRAM_INTAKE_KEY` on the portal's Pages project (its GO-LIVE.md).
+- [ ] In the portal, somebody with the "Palenque Norte program" role opens proposals.
+- [ ] Set `site.json` → `forms.speak` to `/api/speak` and fill `speakerCall` (`opens`,
+      `closes`, `replyBy`, `lengths`, `days`); update `YEARLY.md`.
+- [ ] Send one proposal with a photo from a phone. It must show up in the portal with the
+      contact details and the picture. Delete it there with "Not a proposal".
+- [ ] The privacy policy says what the form collects and how long it is kept.
+
 ## 5. Switching to live
 
 Only after sections 1 to 4.
