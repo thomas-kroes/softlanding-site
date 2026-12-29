@@ -24,8 +24,8 @@ export const CAMPING = ['yes', 'no', 'unsure'];
 export const MAX_BODY = 8 * 1024 * 1024;
 export const MAX_PHOTO = 1400 * 1024;
 // What goes on the program is short. The form counts down, and the portal checks again.
-export const MAX_ABOUT = 1000;
-export const MAX_BIO = 1500;
+export const MAX_ABOUT = 1500;
+export const MAX_BIO = 1000;
 const PHOTO_TYPES = ['image/jpeg', 'image/png'];
 const TIMEOUT_MS = 15000;
 
