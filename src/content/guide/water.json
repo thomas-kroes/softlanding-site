@@ -54,16 +54,17 @@
     { "type": "p", "text": "Soft Landing doesn't evaporate campers' grey water, and dues don't pay to get rid of it. Come prepared to process or pack out all of your own." },
     { "type": "note", "tone": "info", "text": "Not a single drop of grey water may touch the playa (the dry lakebed Burning Man is built on). You're responsible for all of yours, shower water included, and it all goes home with you." },
     { "type": "h3", "text": "Processing grey water, step by step" },
+    { "type": "drawing", "name": "grey-water" },
     {
       "type": "steps",
       "items": [
-        "Filter it through a piece of cloth, such as a bandana.",
-        "Lay a paper towel on top to soak up the oil.",
-        "Put the chunks from the cloth, and the paper towel, in the doubled-up trash bag at your tent.",
-        "What's left is light grey water. Pour it onto a towel or moving blanket on top of your cooler, for evaporative cooling, or into a swamp cooler to keep your tent pleasant during the day. Whatever you do with it, not a drop goes on the ground."
+        "Wipe plates and pans with a paper towel before you wash them, so the grease and sauce never get into the water. The paper towel goes in the doubled-up trash bag at your tent.",
+        "Wash over a basin, with as little water as you can.",
+        "Pour the dirty water through a bandana in a funnel, into an empty jug your water came in. Shake the food scraps out of the bandana into your trash bag.",
+        "Screw the cap on tight. If you signed up for grey-water disposal, bring the jug to a drop-off. Otherwise, take it home with you."
       ]
     },
-    { "type": "p", "text": "Grey water you haven't filtered goes into an empty container your water came in. Sanitize the container or recycle it when you get home." },
+    { "type": "p", "text": "A splash of bleach in the jug keeps it from smelling. Mark the jug so nobody drinks from it, and never put drinking water in it again." },
     { "type": "h3", "text": "Shower and kitchen grey water" },
     {
       "type": "list",
