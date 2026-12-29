@@ -8,6 +8,7 @@
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
+import { teaTray } from './drawings/tea-tray.js';
 import { greyWater } from './drawings/grey-water.js';
 import { washingUp } from './drawings/washing-up.js';
 import { arriving } from './drawings/arriving.js';
@@ -176,6 +177,7 @@ const DRAWINGS = {
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
 ${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}${jug()}`
   },
+  'tea-tray': teaTray,
   moop,
   build
 };

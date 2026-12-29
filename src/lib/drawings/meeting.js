@@ -10,7 +10,7 @@ import { DEFS, HORIZON, backdrop, grain, n1 } from '../camp-scene.js';
 const GROUND = 349;
 
 // A rounded limb through joints [x, y, half its width there].
-function limb(joints) {
+export function limb(joints) {
   const side = (sgn) => joints.map(([x, y, r], i) => {
     const [ax, ay] = joints[Math.max(0, i - 1)];
     const [bx, by] = joints[Math.min(joints.length - 1, i + 1)];
@@ -33,9 +33,9 @@ const line = (cls, w, d) => `<path class="${cls}" stroke-width="${w}" d="${d}"/>
 const ellipse = (cx, cy, rx, ry) => `M${n1(cx - rx)} ${n1(cy)}a${rx} ${ry} 0 1 0 ${n1(rx * 2)} 0a${rx} ${ry} 0 1 0 ${n1(-rx * 2)} 0z`;
 
 // A head in profile, facing right: 100 from crown to chin, neck below.
-const FACE = 'M56 126C55 114 54 106 50 99C55 101 61 101.5 66 100.5C73 99.5 76.5 95 75.5 89.5C75 86.5 74 85 75.5 82.5C78.5 81 79 78 76 76C80 74.5 80 71.5 77.5 68.5C81 68.5 86 67.5 87.5 64.5C88.5 61 83 55 80 50C78 46.5 76 44 76.5 40C78 34 78 26 74.5 19C68 6 56 0 42 0C18 0 2 18 2 42C2 58 7 68 14 76C17 88 14 108 8 126z';
-const features = (brow) => `${line('mt-line', 2.6, 'M76 76.2C72 78.5 65 77.5 61 71.5')}${line('mt-line', 2, 'M59.5 70C60 72 61 73 62.5 73.5')}${line('mt-line', 3, 'M63 50.5C65 45.5 70.5 45.5 73 49.5')}${line('mt-line', 1.8, 'M63 50.5L59.5 48.5M61 54q-2 .5 -3.5 -.5')}${line(brow, 3.6, 'M61 39.5C65 35 71 34.5 75.5 37.5')}<path class="mt-blush" d="${ellipse(62, 64, 7, 5)}"/><path class="mt-shade" d="M50 99C40 95 33 88 30 78C34 100 28 112 24 126H56C55 114 54 106 50 99z"/>${line('mt-line', 1.8, 'M78 67.5q-3.5 -2.5 -5.5 .5')}`;
-const ear = (skin) => `<path class="${skin}" d="M33 50C36 43 46 44 46 53C46 60 41 62 40 67C38 71 33 69 33 64z"/>${line('mt-line', 1.8, 'M36.5 53C39 48.5 43 50 42.5 54.5C42 58 38.5 58.5 38 63')}`;
+export const FACE = 'M56 126C55 114 54 106 50 99C55 101 61 101.5 66 100.5C73 99.5 76.5 95 75.5 89.5C75 86.5 74 85 75.5 82.5C78.5 81 79 78 76 76C80 74.5 80 71.5 77.5 68.5C81 68.5 86 67.5 87.5 64.5C88.5 61 83 55 80 50C78 46.5 76 44 76.5 40C78 34 78 26 74.5 19C68 6 56 0 42 0C18 0 2 18 2 42C2 58 7 68 14 76C17 88 14 108 8 126z';
+export const features = (brow) => `${line('mt-line', 2.6, 'M76 76.2C72 78.5 65 77.5 61 71.5')}${line('mt-line', 2, 'M59.5 70C60 72 61 73 62.5 73.5')}${line('mt-line', 3, 'M63 50.5C65 45.5 70.5 45.5 73 49.5')}${line('mt-line', 1.8, 'M63 50.5L59.5 48.5M61 54q-2 .5 -3.5 -.5')}${line(brow, 3.6, 'M61 39.5C65 35 71 34.5 75.5 37.5')}<path class="mt-blush" d="${ellipse(62, 64, 7, 5)}"/><path class="mt-shade" d="M50 99C40 95 33 88 30 78C34 100 28 112 24 126H56C55 114 54 106 50 99z"/>${line('mt-line', 1.8, 'M78 67.5q-3.5 -2.5 -5.5 .5')}`;
+export const ear = (skin) => `<path class="${skin}" d="M33 50C36 43 46 44 46 53C46 60 41 62 40 67C38 71 33 69 33 64z"/>${line('mt-line', 1.8, 'M36.5 53C39 48.5 43 50 42.5 54.5C42 58 38.5 58.5 38 63')}`;
 
 // A boot, its sole on y, the ankle over x, toe to the right.
 const boot = (x, y) => ({
