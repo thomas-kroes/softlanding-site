@@ -1192,6 +1192,46 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .gw-bubble { fill: var(--water); fill-opacity: 0.3; stroke: var(--cream); } .gw-brush { fill: none; stroke: var(--silk-pink); } .gw-funnel { fill: var(--ink); } .gw-funnel-hi { fill: none; stroke: var(--sand); opacity: 0.6; }
 .gw-rope { fill: none; stroke: var(--canvas); } .gw-tag { fill: var(--cream); } .gw-house { fill: var(--silk-red); }
 
+/* The four camp jobs (src/lib/drawings/camp-jobs.js). */
+.jb-g1 { stop-color: var(--panel); stop-opacity: 0.75; } .jb-g2 { stop-color: var(--silk-pink); stop-opacity: 0.6; } .jb-g3 { stop-color: var(--ember); stop-opacity: 0.55; }
+.jb-g4 { stop-color: var(--silk-pink); stop-opacity: calc(0.15 + var(--gd-night) * 0.35); } .jb-g5 { stop-color: var(--silk-pink); stop-opacity: 0; }
+.gd { --jb-white: color-mix(in srgb, var(--canvas) calc(35% + var(--gd-night) * 40%), var(--cream)); --jb-skin: color-mix(in srgb, var(--wood-2) 70%, var(--canvas)); --jb-iron: #2B2A2C; }
+.jb-tent { fill: var(--jb-white); } .jb-tent-b { fill: color-mix(in srgb, var(--jb-white) 86%, var(--canvas-3)); } .jb-tent-c { fill: color-mix(in srgb, var(--jb-white) 62%, var(--canvas-3)); } .jb-tent-sh { fill: var(--canvas-3); opacity: 0.32; } .jb-hem { fill: color-mix(in srgb, var(--jb-white) 72%, var(--canvas-3)); }
+.jb-pole-l { fill: none; stroke: var(--wood-2); } .jb-floor { fill: var(--panel); opacity: 0.6; }
+.jb-black { fill: var(--jb-iron); } .jb-black-l, .jb-iron { fill: none; stroke: var(--jb-iron); } .jb-iron-f { fill: var(--jb-iron); } .jb-iron-i { fill: none; stroke: var(--canvas-3); stroke-width: 1.2; opacity: 0.7; }
+.jb-film { fill: #1E4FA0; } .jb-petal-0 { fill: var(--water); opacity: 0.45; } .jb-petal-1 { fill: #16357A; opacity: 0.7; } .jb-moon { fill: var(--ember); }
+.jb-pn { fill: var(--glow); font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 12px; }
+.jb-skin { fill: var(--jb-skin); } .jb-skin-l { fill: none; stroke: var(--jb-skin); } .jb-skin-s { fill: var(--wood); opacity: 0.45; } .jb-skin-2 { fill: var(--wood); } .jb-skin-2l { fill: none; stroke: var(--wood); } .jb-hair { fill: var(--deep); }
+.jb-jean { fill: #35617A; } .jb-sleeve { fill: none; stroke: var(--acc); } .jb-mic { fill: none; stroke: var(--ink); } .jb-mesh { fill: var(--sand); } .jb-tripod { fill: none; stroke: var(--canvas-3); } .jb-cone { fill: #55555A; }
+.jb-alu { fill: none; stroke: var(--sand); } .jb-alu-f, .jb-steel-f { fill: #B9BDBB; } .jb-steel-l { fill: none; stroke: #A9AEAC; } .jb-flame { fill: none; stroke: var(--water); }
+.jb-pot { fill: #C9CDCA; } .jb-pot-s { fill: #8D9391; } .jb-stew { fill: var(--ember); } .jb-bowl { fill: var(--cream); } .jb-lid { fill: var(--cream); } .jb-cool { fill: #4F8E9C; } .jb-cool-l { fill: none; stroke: var(--cream); opacity: 0.8; }
+.jb-gas { fill: var(--cream); } .jb-gas-s { fill: var(--canvas-2); } .jb-gas-l { fill: none; stroke: var(--sand); } .jb-brass { fill: var(--acc); }
+.jb-stripe { fill: none; stroke: var(--olive); } .jb-stripe-f { fill: var(--olive); } .jb-apron { fill: var(--cream); } .jb-apron-l { fill: none; stroke: var(--cream); } .jb-fold-l { fill: none; stroke: var(--canvas-3); } .jb-face { fill: none; stroke: var(--deep); } .jb-wood-l { fill: none; stroke: var(--wood-2); }
+.jb-cast { opacity: 0.42; fill: var(--deep); } .jb-rope { fill: none; stroke: var(--cream); } .jb-board-e { fill: none; stroke: var(--cream); stroke-width: 1; opacity: 0.35; } .jb-blue { fill: #1F5C86; } .jb-red { fill: #A63427; }
+.jb-t { fill: var(--cream); font-family: 'Fraunces', Georgia, serif; font-size: 23px; } .jb-t-pn { fill: var(--cream); font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 23px; } .jb-enso { fill: none; stroke: var(--water); stroke-width: 5; } .jb-heart { fill: var(--glow); }
+.jb-coat, .jb-lapel { fill: var(--silk-red); } .jb-lapel { stroke: var(--deep-2); stroke-width: 1.4; } .jb-coat-s { fill: var(--deep-2); opacity: 0.5; } .jb-coat-in { fill: var(--deep-2); } .jb-sleeve-r { fill: none; stroke: var(--silk-red); }
+.jb-trouser { fill: var(--panel); } .jb-trouser-s { fill: var(--ink); opacity: 0.4; } .jb-boot { fill: var(--wood); } .jb-boot-s { fill: var(--deep); } .jb-boot-l { fill: none; stroke: var(--canvas); } .jb-dusty { fill: var(--canvas); opacity: 0.55; }
+.jb-vest { fill: var(--acc); } .jb-vest-l { fill: none; stroke: var(--burnt); } .jb-shirt, .jb-paper { fill: var(--cream); } .jb-paper-s { fill: var(--canvas-2); } .jb-button { fill: none; stroke: var(--glow); stroke-width: 5; } .jb-vest-l + .jb-button { stroke: var(--deep-2); stroke-width: 4; }
+.jb-scarf { fill: var(--water); } .jb-scarf-s { fill: var(--panel); opacity: 0.4; } .jb-sash { fill: var(--cream); } .jb-none { fill: none; } .jb-mayor { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; }
+.jb-lens { fill: var(--ink); stroke: var(--acc); stroke-width: 2; } .jb-lens-h { fill: none; stroke: var(--cream); opacity: 0.75; } .jb-nose { fill: none; stroke: var(--deep-2); opacity: 0.7; } .jb-smile { fill: var(--cream); }
+.jb-hat { fill: #2C2340; } .jb-hat-s { fill: var(--ink); opacity: 0.4; } .jb-hat-t { fill: #43365E; } .jb-hat-h, .jb-hi { fill: none; stroke: var(--glow); opacity: 0.7; } .jb-feather { fill: var(--water); } .jb-feather-l { fill: none; stroke: var(--panel); opacity: 0.6; } .jb-strap-l { fill: none; stroke: var(--wood); } .jb-gog { fill: #35617A; }
+.jb-staff { fill: none; stroke: var(--wood-2); } .jb-gold-l { fill: none; stroke: var(--acc); } .jb-lamp-c { fill: var(--jb-iron); } .jb-glass { fill: var(--glow); opacity: 0.55; } .jb-wick { fill: var(--glow); } .jb-lo { fill: var(--deep); opacity: 0.4; } .jb-ink { fill: none; stroke: var(--canvas-3); } .jb-tick { fill: none; stroke: var(--silk-red); } .jb-hole { fill: var(--jb-iron); }
+
+/* Build week: the shades going up. */
+.bd-red { fill: var(--silk-red); } .bd-red-lo { fill: var(--deep); opacity: 0.1; } .bd-pink { fill: var(--silk-pink); } .bd-pale { fill: var(--sand); } .bd-canvas { fill: var(--canvas-3); }
+.bd-g0 { stop-color: var(--deep); stop-opacity: 0.32; } .bd-g1 { stop-color: var(--glow); stop-opacity: 0.42; }
+.bd-under { fill: none; stroke: var(--deep); opacity: 0.28; } .bd-crease { fill: none; stroke: var(--glow); stroke-width: 1.3; opacity: 0.45; } .bd-hem { fill: none; stroke: var(--deep); opacity: 0.35; }
+.bd-tie { fill: none; stroke: var(--cream); } .bd-eye { stroke: var(--acc); } .bd-ball { stroke: var(--deep); } .bd-strap { fill: none; stroke: var(--acc); }
+.gd-day { opacity: calc(1 - var(--gd-night)); } .bd-sun { fill: var(--glow); } .bd-sun-day { fill: var(--cream); }
+.bd-fall { fill: var(--deep); stroke: none; opacity: 0.42; } .bd-rim { fill: var(--glow); }
+.bd-skin { fill: var(--wood-2); } .bd-skin-lo { fill: var(--wood); } .bd-shin, .bd-shirt-sh { fill: var(--deep); opacity: 0.2; } .bd-ear, .bd-seam { fill: none; stroke: var(--deep); stroke-width: 1.4; opacity: 0.4; } .bd-hair { fill: var(--deep); }
+.bd-shirt { fill: var(--cream); } .bd-shirt-lo { fill: var(--canvas-2); } .bd-shorts, .bd-pants { fill: var(--panel); } .bd-shorts-lo { fill: color-mix(in srgb, var(--panel) 70%, var(--deep)); } .bd-top { fill: var(--silk-red); }
+.bd-boot { fill: var(--deep-2); } .bd-sole { fill: none; stroke: var(--canvas-2); stroke-width: 2.4; } .bd-sock { fill: var(--olive); } .bd-lace { fill: none; stroke: var(--canvas); stroke-width: 1.6; } .bd-enso { fill: none; stroke: var(--cream); stroke-width: 3; } .bd-glove { fill: var(--acc); } .bd-finger { fill: none; stroke: var(--burnt); stroke-width: 1.6; }
+.bd-belt, .bd-hat-band { fill: var(--deep); } .bd-pouch { fill: var(--wood); } .bd-scarf { fill: var(--water); } .bd-band { fill: none; stroke: var(--ink); stroke-width: 3; } .bd-lens { fill: none; stroke: var(--ember); stroke-width: 3.4; }
+.bd-hat { fill: var(--canvas-3); } .bd-hat-lo { fill: var(--canvas-2); } .bd-straw { fill: var(--canvas); } .bd-pole { fill: var(--gd-steel); }
+.bd-tr { fill: var(--sand); } .bd-tr-side { fill: var(--canvas-2); } .bd-tr-in { fill: var(--wood); } .bd-ramp { fill: var(--canvas-3); }
+.bd-loop { fill: none; stroke: var(--cream); stroke-width: 1.8; } .bd-mug { fill: var(--silk-red); } .bd-mug-h { fill: none; stroke: var(--silk-red); stroke-width: 3; }
+
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
 .ln-gold { --paper: var(--acc); } .ln-red { --paper: var(--silk-red); } .ln-olive { --paper: var(--olive); } .ln-pink { --paper: var(--silk-pink); }
