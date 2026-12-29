@@ -9,6 +9,10 @@
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
 import { arriving } from './drawings/arriving.js';
+import { moop } from './drawings/moop.js';
+import { meeting } from './drawings/meeting.js';
+import { campJobs } from './drawings/camp-jobs.js';
+import { build } from './drawings/build.js';
 
 const GROUND = 345;
 
@@ -159,13 +163,17 @@ function jug() {
 
 const DRAWINGS = {
   arriving,
+  meeting,
+  'camp-jobs': campJobs,
   bike: {
     box: '56 14 636 402',
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
     draw: () => `${DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
 ${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}${jug()}`
-  }
+  },
+  moop,
+  build
 };
 
 /** The drawing called `name`, for a Guide page. */
