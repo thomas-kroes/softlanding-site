@@ -1224,4 +1224,19 @@
       }).catch(function () {});
     });
   }
+
+  // ---- the proposal form: how many characters are left in a long answer.
+  $$('[data-speak-count]').forEach(function (box) {
+    var out = document.getElementById(box.getAttribute('data-speak-count'));
+    var max = Number(box.getAttribute('maxlength'));
+    if (!out || !max) return;
+    var count = function () {
+      var left = max - box.value.length;
+      out.textContent = left + (left === 1 ? ' character left' : ' characters left');
+      out.classList.toggle('is-low', left <= 40);
+    };
+    out.hidden = false;
+    box.addEventListener('input', count);
+    count();
+  });
 })();

@@ -23,6 +23,9 @@ export const CAMPING = ['yes', 'no', 'unsure'];
 // it is sent; without JavaScript a large one is left out, and we say so.
 export const MAX_BODY = 8 * 1024 * 1024;
 export const MAX_PHOTO = 1400 * 1024;
+// What goes on the program is short. The form counts down, and the portal checks again.
+export const MAX_ABOUT = 600;
+export const MAX_BIO = 500;
 const PHOTO_TYPES = ['image/jpeg', 'image/png'];
 const TIMEOUT_MS = 15000;
 
@@ -44,7 +47,8 @@ function sameOrigin(request) {
 
 const one = (form, name, max) => {
   const all = form.getAll(name).filter((v) => typeof v === 'string');
-  const value = all.length === 1 ? all[0].trim() : '';
+  // A browser sends a line break as two characters and counts it as one.
+  const value = all.length === 1 ? all[0].replace(/\r\n?/g, '\n').trim() : '';
   return value.length <= max ? value : null;
 };
 const many = (form, name, allowed) => {
@@ -55,20 +59,21 @@ const many = (form, name, allowed) => {
 // What the form says, or the name of the first thing that is missing.
 export function readProposal(form, call) {
   const p = {
-    name: one(form, 'name', 120), email: one(form, 'email', 254), phone: one(form, 'phone', 40),
+    first_name: one(form, 'first_name', 60), last_name: one(form, 'last_name', 60), playa_name: one(form, 'playa_name', 60),
+    email: one(form, 'email', 254), phone: one(form, 'phone', 40),
     camping: one(form, 'camping', 10), kind: one(form, 'kind', 20), title: one(form, 'title', 120),
-    about: one(form, 'about', 800), minutes: Number(one(form, 'minutes', 4)), days: many(form, 'days', call.days),
-    times_note: one(form, 'times', 200), speaker: one(form, 'speaker', 120), bio: one(form, 'bio', 800),
+    about: one(form, 'about', MAX_ABOUT), minutes: Number(one(form, 'minutes', 4)), days: many(form, 'days', call.days),
+    times_note: one(form, 'times', 200), speaker: one(form, 'speaker', 120), bio: one(form, 'bio', MAX_BIO),
     needs: many(form, 'needs', NEEDS), needs_note: one(form, 'needs_note', 600), recording: one(form, 'recording', 3)
   };
-  const need = ['name', 'email', 'phone', 'title', 'about', 'speaker', 'bio'].find((k) => !p[k]);
+  const need = ['first_name', 'last_name', 'email', 'phone', 'title', 'about', 'speaker', 'bio'].find((k) => !p[k]);
   if (need) return { missing: need };
   if (!validEmail(p.email)) return { missing: 'email' };
   if (!/\d.*\d.*\d.*\d.*\d.*\d/.test(p.phone)) return { missing: 'phone' };
   if (!CAMPING.includes(p.camping)) return { missing: 'camping' };
   if (!KINDS.includes(p.kind)) return { missing: 'kind' };
   if (!call.lengths.includes(p.minutes)) return { missing: 'minutes' };
-  if (!p.days || !p.needs || p.times_note === null || p.needs_note === null) return { missing: 'choices' };
+  if (!p.days || !p.needs || p.times_note === null || p.needs_note === null || p.playa_name === null) return { missing: 'choices' };
   if (!['yes', 'no'].includes(p.recording)) return { missing: 'recording' };
   return { proposal: { ...p, recording: p.recording === 'yes' } };
 }

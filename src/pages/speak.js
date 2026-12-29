@@ -3,7 +3,7 @@ import { page } from '../layout.js';
 import { site, mail } from '../content.js';
 import { GLYPH } from '../pn.js';
 import { unfilled } from '../lib/tbd.js';
-import { HONEYPOT, KINDS as KIND_KEYS, NEEDS as NEED_KEYS } from '../lib/speak-proposal.js';
+import { HONEYPOT, KINDS as KIND_KEYS, NEEDS as NEED_KEYS, MAX_ABOUT, MAX_BIO } from '../lib/speak-proposal.js';
 
 // Propose a session for Palenque Norte. Anybody can: campers, other camps,
 // people who have never been. No account. The form posts to site.json →
@@ -40,39 +40,48 @@ const text = (id, label, { hint = '', type = 'text', max = 120, auto = 'off', re
 ${hint && html`<p class="sp-hint" id="sp-${id}-hint">${hint}</p>`}
 <input id="sp-${id}" name="${id}" type="${type}" maxlength="${max}" autocomplete="${auto}"${placeholder ? html` placeholder="${placeholder}"` : ''}${hint ? html` aria-describedby="sp-${id}-hint"` : ''}${required ? raw(' required') : ''}>
 </div>`;
+// The limit is in the hint, so it is there without JavaScript; site.js counts down.
 const area = (id, label, hint, max, rows) => html`<div class="sp-field">
 <label for="sp-${id}">${label}</label>
-<p class="sp-hint" id="sp-${id}-hint">${hint}</p>
-<textarea id="sp-${id}" name="${id}" rows="${rows}" maxlength="${max}" aria-describedby="sp-${id}-hint" required></textarea>
+<p class="sp-hint" id="sp-${id}-hint">${hint} Up to ${max} characters.</p>
+<textarea id="sp-${id}" name="${id}" rows="${rows}" maxlength="${max}" aria-describedby="sp-${id}-hint" data-speak-count="sp-${id}-count" required></textarea>
+<p class="sp-count" id="sp-${id}-count" hidden></p>
 </div>`;
-const step = (n, title, body) => html`<section class="sp-step" aria-labelledby="sp-h${n}">
+const step = (n, title, sub, body) => html`<section class="sp-step" aria-labelledby="sp-h${n}">
+<div class="sp-step-head">
 <h2 class="sp-step-h" id="sp-h${n}"><span class="sp-num" aria-hidden="true">${n}</span>${title}</h2>
-${body}
+${sub}
+</div>
+<div class="sp-step-body">${body}</div>
 </section>`;
+const sub = (words) => html`<p class="sp-step-sub">${words}</p>`;
 
 function form() {
   const call = site.speakerCall;
   const action = site.forms.speak;
   const target = action ? html` action="${action}" method="post" enctype="multipart/form-data"` : raw(' data-not-connected');
   return html`<form class="sp-form"${target} aria-label="Propose a session">
-${step(1, 'You', html`
+${step(1, 'You', html`<p class="sp-private">${MARK.lock}<span>Only the program crew sees how to reach you. It never goes on the website. <a href="/privacy/">Privacy</a></span></p>`, html`
 <div class="sp-two">
-${text('name', 'Your name', { auto: 'name' })}
-${text('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
+${text('first_name', 'First name', { auto: 'given-name', max: 60 })}
+${text('last_name', 'Last name', { auto: 'family-name', max: 60 })}
 </div>
-${text('phone', 'Phone number', { type: 'tel', auto: 'tel', max: 40, hint: 'With the country code if it isn’t a US number.' })}
+${text('playa_name', 'Playa name', { required: false, max: 60 })}
+<div class="sp-two">
+${text('email', 'Email', { type: 'email', auto: 'email', max: 200 })}
+${text('phone', 'Phone number', { type: 'tel', auto: 'tel', max: 40, placeholder: '+1 415 555 0100' })}
+</div>
 <fieldset class="sp-set">
 <legend>Are you camping with Soft Landing this year?</legend>
 <div class="pills sp-pills">${[['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure yet']].map(([v, l]) => html`<label><input type="radio" name="camping" value="${v}" required><span>${l}</span></label>`)}</div>
-</fieldset>
-<p class="sp-private">${MARK.lock}<span>Only the program crew sees how to reach you. It never goes on the website. <a href="/privacy/">Privacy</a></span></p>`)}
-${step(2, 'Your session', html`
+</fieldset>`)}
+${step(2, 'Your session', sub('What you’d like to do, and when you can.'), html`
 <fieldset class="sp-set">
 <legend>What is it?</legend>
 <div class="pills sp-kinds">${KINDS.map(([v, icon, l, sub]) => html`<label><input type="radio" name="kind" value="${v}" required><span>${mark(icon)}<b>${l}</b><small>${sub}</small></span></label>`)}</div>
 </fieldset>
 ${text('title', 'Title', { hint: 'A working title is fine.' })}
-${area('about', 'What’s it about?', 'Two or three sentences: the question, and why it matters out here.', 800, 5)}
+${area('about', 'What’s it about?', 'Two or three sentences: the question, and why it matters out here.', MAX_ABOUT, 5)}
 <fieldset class="sp-set">
 <legend>How long?</legend>
 <div class="pills sp-pills">${call.lengths.map((m) => html`<label><input type="radio" name="minutes" value="${m}" required><span>${m} min</span></label>`)}</div>
@@ -83,9 +92,9 @@ ${area('about', 'What’s it about?', 'Two or three sentences: the question, and
 <div class="checks sp-days">${call.days.map((d) => html`<label><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`)}</div>
 </fieldset>
 ${text('times', 'Anything about timing?', { required: false, max: 200, placeholder: 'Mornings only, not Thursday night…' })}`)}
-${step(3, 'On the program', html`
+${step(3, 'On the program', sub('What people read when they choose what to come to.'), html`
 ${text('speaker', 'Name on the program', { hint: 'Your name, playa name, or the name of your group.' })}
-${area('bio', 'Short bio', 'A few sentences, and one link to your work if you have one.', 800, 4)}
+${area('bio', 'Short bio', 'A few sentences, and one link to your work if you have one.', MAX_BIO, 4)}
 <div class="sp-photo">
 <span class="sp-photo-ic">${MARK.camera}</span>
 <div class="sp-field">
@@ -95,7 +104,7 @@ ${area('bio', 'Short bio', 'A few sentences, and one link to your work if you ha
 <p class="sp-hint" data-speak-photo-note hidden aria-live="polite">We made the picture smaller so it sends quickly.</p>
 </div>
 </div>`)}
-${step(4, 'In the tent', html`
+${step(4, 'In the tent', sub('What we set up for you. The tent has no chairs.'), html`
 <fieldset class="sp-set">
 <legend>What do you need?</legend>
 <div class="checks">${NEEDS.map(([v, l]) => html`<label><input type="checkbox" name="needs" value="${v}"><span>${l}</span></label>`)}</div>
@@ -124,13 +133,17 @@ const NEXT = [
 ];
 
 function body() {
-  return html`<section class="sec sp"><div class="wrap sp-grid">
-<div class="sp-side">
+  return html`<section class="sec sp"><div class="wrap">
+<div class="sp-top">
+<div class="sp-intro">
 <p class="eyebrow"><a href="/palenque-norte/">Palenque Norte</a> · ${site.campYear}</p>
 <h1 class="disp">Speak at Palenque Norte.</h1>
 <p class="lede">A talk, a workshop, a practice, a set, a show. You don’t have to camp with us, and you don’t have to have done this before.</p>
+</div>
+<div class="sp-how">
 <ol class="sp-next">${NEXT.map(([icon, title, sub]) => html`<li><span class="sp-next-ic">${MARK[icon]}</span><span><b>${title}</b><span>${sub}</span></span></li>`)}</ol>
 <p class="sp-help">Questions first? <a href="${mail('info')}">${site.email.info}</a></p>
+</div>
 </div>
 ${form()}
 </div></section>`;

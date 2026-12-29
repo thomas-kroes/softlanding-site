@@ -1905,11 +1905,13 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 
 /* ---------------------------------------------------------------- propose a session (/palenque-norte/speak/) */
 .sp { padding-top: clamp(120px, 12vw, 168px); }
-.sp-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
-.sp-side { position: sticky; top: calc(var(--sticky-top) + 32px); display: flex; flex-direction: column; gap: 22px; }
-.sp-side .disp { font-size: clamp(44px, 5.4vw, 76px); }
-.sp-side .eyebrow a { color: inherit; text-underline-offset: 4px; }
-.sp-next { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sp-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 88px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.sp-intro { display: flex; flex-direction: column; gap: 22px; }
+.sp-intro .disp { font-size: clamp(44px, 6vw, 88px); }
+.sp-intro .lede { max-width: 34em; }
+.sp-intro .eyebrow a { color: inherit; text-underline-offset: 4px; }
+.sp-how { display: flex; flex-direction: column; gap: 14px; }
+.sp-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .sp-next li { position: relative; display: flex; gap: 16px; align-items: center; padding-block: 10px; }
 .sp-next li + li::before { content: ''; position: absolute; left: 25px; top: -14px; height: 24px; border-left: 2px dotted var(--wire); }
 .sp-next-ic { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--acc); color: var(--on-acc); }
@@ -1918,9 +1920,14 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .sp-help { font-size: 15px; color: var(--fg3); }
 .sp-help a, .sp-private a { color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--acc); }
 .sp-form { display: flex; flex-direction: column; gap: 16px; }
-.sp-step { display: flex; flex-direction: column; gap: 22px; border-radius: 28px; background: var(--bg2); border: 1px solid var(--line2); padding: clamp(20px, 2.8vw, 36px); }
+.sp-step { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; border-radius: 28px; background: var(--bg2); border: 1px solid var(--line2); padding: clamp(20px, 2.8vw, 36px); }
 .sp-step-h { display: flex; align-items: center; gap: 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.1; }
 .sp-num { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--acc); color: var(--acc-t); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 700; font-size: 16px; }
+.sp-step-head { position: sticky; top: calc(var(--sticky-top) + 24px); display: flex; flex-direction: column; gap: 14px; }
+.sp-step-body { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.sp-step-sub { font-size: 16px; line-height: 1.5; color: var(--fg3); max-width: 26em; }
+.sp-count { font-size: 14px; color: var(--fg3); text-align: right; margin-top: -2px; font-variant-numeric: tabular-nums; }
+.sp-count.is-low { color: var(--acc-t); font-weight: 700; }
 .sp-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sp-field label, .sp-set legend { font-weight: 700; font-size: 16px; }
 .sp-field input[type='text'], .sp-field input[type='email'], .sp-field input[type='tel'], .sp-field textarea { width: 100%; border-radius: 16px; }
@@ -1934,7 +1941,7 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .sp-set { border: 0; padding: 0; margin: 0; min-width: 0; }
 .sp-set legend { padding: 0; margin-bottom: 12px; }
 .sp-pills span { min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 16px; }
-.sp-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.sp-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
 .sp-kinds span { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; height: 100%; padding: 16px 18px; border-radius: 20px; text-align: left; }
 .sp-kinds span svg { margin-bottom: 6px; color: var(--acc-t); }
 .sp-kinds input:checked + span svg { color: inherit; }
@@ -1948,14 +1955,16 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .sp-photo input[type='file'] { font: inherit; font-size: 15px; color: var(--fg2); max-width: 100%; }
 .sp-photo input[type='file']::file-selector-button { font: inherit; font-weight: 700; margin-right: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--field); background: var(--bg); color: var(--fg); cursor: pointer; }
 .sp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.sp-go { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.sp-go { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; width: min(100%, 560px); margin-inline: auto; }
 .sp-go .btn { min-height: 60px; font-size: 16px; }
 .sp-go .btn:disabled { cursor: not-allowed; background: var(--line2); color: var(--fg3); filter: none; }
 .sp-go .give-notice { background: var(--bg2); }
 .sp-after { font-size: 15px; color: var(--fg3); text-align: center; }
 @media (max-width: 900px) {
-  .sp-grid { grid-template-columns: 1fr; }
-  .sp-side { position: static; }
+  .sp-top, .sp-step { grid-template-columns: 1fr; }
+  .sp-top { align-items: start; }
+  .sp-step { gap: 20px; }
+  .sp-step-head { position: static; }
   .sp-two { grid-template-columns: 1fr; }
   .sp-kinds { grid-template-columns: 1fr 1fr; }
 }

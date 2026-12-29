@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { onRequestGet } from '../functions/api/speak.js';
-import { handleProposal, readProposal, HONEYPOT, KEY_HEADER, PATHS, MAX_PHOTO, KINDS, NEEDS } from '../src/lib/speak-proposal.js';
+import { handleProposal, readProposal, HONEYPOT, KEY_HEADER, PATHS, MAX_PHOTO, KINDS, NEEDS, MAX_ABOUT, MAX_BIO } from '../src/lib/speak-proposal.js';
 import site from '../src/content/site.json' with { type: 'json' };
 
 const ORIGIN = 'https://campsoftlanding.co';
@@ -18,7 +18,7 @@ const log = (line) => logged.push(String(line));
 for (const k of ['log', 'info', 'warn', 'error', 'debug']) console[k] = (...a) => logged.push(a.join(' '));
 
 const GOOD = {
-  name: 'Maya Okafor', email: 'maya@example.org', phone: '+1 415 555 0100', camping: 'no', kind: 'talk',
+  first_name: 'Maya', last_name: 'Okafor', playa_name: 'Dustdevil', email: 'maya@example.org', phone: '+1 415 555 0100', camping: 'no', kind: 'talk',
   title: 'What the desert teaches about rest', about: 'Why rest is a skill, and how to practise it out here.',
   minutes: '45', days: ['Tuesday', 'Thursday'], times: 'Not before noon', speaker: 'Maya O.', bio: 'Sleep researcher.',
   needs: ['mic', 'screen'], needs_note: 'A stool, if there is one.', recording: 'yes'
@@ -63,7 +63,7 @@ const eq = (label, actual, expected) => { assert.deepEqual(actual, expected, lab
   eq('at its own address', calls[0].url, new URL('/api/program/proposal', site.membersUrl).href);
   eq('with the shared key', calls[0].init.headers[KEY_HEADER], KEY);
   eq('and everything the person wrote', calls[0].body, {
-    year: site.campYear, name: GOOD.name, email: GOOD.email, phone: GOOD.phone, camping: 'no', kind: 'talk', title: GOOD.title, about: GOOD.about,
+    year: site.campYear, first_name: 'Maya', last_name: 'Okafor', playa_name: 'Dustdevil', email: GOOD.email, phone: GOOD.phone, camping: 'no', kind: 'talk', title: GOOD.title, about: GOOD.about,
     minutes: 45, days: GOOD.days, times_note: GOOD.times, speaker: GOOD.speaker, bio: GOOD.bio, needs: GOOD.needs, needs_note: GOOD.needs_note,
     recording: true, photo: null
   });
@@ -85,7 +85,7 @@ const eq = (label, actual, expected) => { assert.deepEqual(actual, expected, lab
 
 // -- what is missing sends them back, and the portal never hears of it
 for (const [label, change] of [
-  ['no name', { name: '' }], ['no email', { email: '' }], ['a bad email', { email: 'maya at example' }],
+  ['no first name', { first_name: '' }], ['no last name', { last_name: '' }], ['a description over the limit', { about: 'x'.repeat(MAX_ABOUT + 1) }], ['a bio over the limit', { bio: 'x'.repeat(MAX_BIO + 1) }], ['no email', { email: '' }], ['a bad email', { email: 'maya at example' }],
   ['no phone', { phone: '' }], ['a phone with no number in it', { phone: 'call me' }], ['no camping answer', { camping: '' }],
   ['an unknown kind', { kind: 'party' }], ['no title', { title: '' }], ['no description', { about: '' }],
   ['a length we do not offer', { minutes: '240' }], ['a day we do not offer', { days: ['Sunday'] }], ['no name for the program', { speaker: '' }],
@@ -95,6 +95,8 @@ for (const [label, change] of [
   const { to, calls } = await send({ ...GOOD, ...change });
   eq(`${label}: back to the form`, [to, calls.length], [at(PATHS.check), 0]);
 }
+eq('a playa name is optional', (await send({ ...GOOD, playa_name: '' })).calls[0].body.playa_name, '');
+eq('a description at the limit is fine, line breaks counted once', (await send({ ...GOOD, about: ('x'.repeat(99) + '\r\n').repeat(6).slice(0, -2) })).to, at(PATHS.sent));
 eq('no days at all is fine: the crew will ask', (await send({ ...GOOD, days: [] })).to, at(PATHS.sent));
 eq('chairs are not something to ask for', NEEDS.includes('floor') || NEEDS.includes('chairs'), false);
 eq('a party is not something to propose', KINDS.includes('party'), false);
@@ -128,7 +130,7 @@ eq('a portal that cannot be reached', (await send(GOOD, { stub: portal(() => new
 
 // -- nothing about the person, and no key, in any log line
 const all = logged.join('\n');
-for (const secret of [KEY, GOOD.email, GOOD.name, GOOD.phone, GOOD.title, 'Sleep researcher']) eq('the logs hold nothing of theirs', all.includes(secret), false);
+for (const secret of [KEY, GOOD.email, GOOD.last_name, GOOD.playa_name, GOOD.phone, GOOD.title, 'Sleep researcher']) eq('the logs hold nothing of theirs', all.includes(secret), false);
 eq('but they do say what happened', /"outcome":"portal-error","status":500/.test(all), true);
 
 process.stdout.write(`${checks} speak checks passed\n`);
