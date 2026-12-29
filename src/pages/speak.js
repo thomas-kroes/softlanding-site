@@ -80,7 +80,7 @@ ${step(2, 'Your session', sub('What you’d like to do, and when you can.'), htm
 <legend>What is it?</legend>
 <div class="pills sp-kinds">${KINDS.map(([v, icon, l, sub]) => html`<label><input type="radio" name="kind" value="${v}" required><span>${mark(icon)}<b>${l}</b><small>${sub}</small></span></label>`)}</div>
 </fieldset>
-${text('title', 'Title', { hint: 'A working title is fine.' })}
+${text('title', 'Title of the session', { hint: 'A working title is fine.' })}
 ${area('about', 'What’s it about?', 'Two or three sentences: the question, and why it matters out here.', MAX_ABOUT, 5)}
 <fieldset class="sp-set">
 <legend>How long?</legend>
@@ -92,21 +92,21 @@ ${area('about', 'What’s it about?', 'Two or three sentences: the question, and
 <div class="checks sp-days">${call.days.map((d) => html`<label><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`)}</div>
 </fieldset>
 ${text('times', 'Anything about timing?', { required: false, max: 200, placeholder: 'Mornings only, not Thursday night…' })}`)}
-${step(3, 'On the program', sub('What people read when they choose what to come to.'), html`
-${text('speaker', 'Name on the program', { hint: 'Your name, playa name, or the name of your group.' })}
+${step(3, 'Your name and bio', sub('What people read when they choose what to come to.'), html`
+${text('speaker', 'Name we show with your session', { hint: 'Your name, playa name, or the name of your group.' })}
 ${area('bio', 'Short bio', 'A few sentences, and one link to your work if you have one.', MAX_BIO, 4)}
 <div class="sp-photo">
 <span class="sp-photo-ic">${MARK.camera}</span>
 <div class="sp-field">
 <label for="sp-photo">A picture of you <span class="sp-opt">optional, but please do</span></label>
-<p class="sp-hint" id="sp-photo-hint">People come for a face they recognise. A clear photo of you, JPEG or PNG. It goes next to your session on the program.</p>
+<p class="sp-hint" id="sp-photo-hint">People come for a face they recognise. A clear photo of you, JPEG or PNG. It goes next to your session.</p>
 <input id="sp-photo" name="photo" type="file" accept="image/jpeg,image/png" aria-describedby="sp-photo-hint" data-speak-photo>
 <p class="sp-hint" data-speak-photo-note hidden aria-live="polite">We made the picture smaller so it sends quickly.</p>
 </div>
 </div>`)}
-${step(4, 'In the tent', sub('What we set up for you. The tent has no chairs.'), html`
+${step(4, 'What you need', sub('What we set up for you. The tent has no chairs.'), html`
 <fieldset class="sp-set">
-<legend>What do you need?</legend>
+<legend>Tick what we should set up</legend>
 <div class="checks">${NEEDS.map(([v, l]) => html`<label><input type="checkbox" name="needs" value="${v}"><span>${l}</span></label>`)}</div>
 </fieldset>
 <div class="sp-field">
