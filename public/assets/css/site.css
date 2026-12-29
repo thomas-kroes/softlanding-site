@@ -56,6 +56,9 @@
   --focus: #E9A23B; --field: #8A8170;
   /* Fixed colours: the Palenque Norte days and the placeholder face tones. */
   --ink: #1C1A14; --cream: #FAF8F0; --olive: #B4A545; --sand: #E8E1CC; --burnt: #94560F;
+  /* The Guide's drawings share those colours, but the hour follows the theme: blue hour in the dark, early morning in the light. */
+  --gd-sky-1: #10262B; --gd-sky-2: #1F4448; --gd-sky-3: #55807A; --gd-sky-4: #D3A767; --gd-sky-5: #EE9A4A; --gd-hill-1: #4A5F5C; --gd-hill-2: #213B3D;
+  --gd-dust-1: #7A5C41; --gd-dust-2: #45372A; --gd-dust-3: #1C1A14; --gd-night: 1; --gd-steel: #D9C39A;
   /* The donate page's drawing: blue hour over camp, lamplight, canvas, silks and timber. */
   --sky-1: #10262B; --sky-2: #1F4448; --sky-3: #55807A; --sky-4: #D3A767; --sky-5: #EE9A4A; --glow: #FFD58A; --ember: #D9662F;
   --hill-1: #4A5F5C; --hill-2: #213B3D; --dust-1: #7A5C41; --dust-2: #45372A; --deep: #2B1711; --deep-2: #4A2320;
@@ -77,6 +80,8 @@
     --tbd-bg: rgba(233,162,59,0.22); --tbd-fg: #6B3E0C;
     --tt-on: 1; --tt-moon: #5A5245; --tt-sun: #1C1A14;
     --focus: #94560F;
+    --gd-sky-1: #5FA3AC; --gd-sky-2: #86BDBC; --gd-sky-3: #BCD6C6; --gd-sky-4: #F6DFA9; --gd-sky-5: #F7BE73; --gd-hill-1: #8FAAA0; --gd-hill-2: #6C8C85;
+    --gd-dust-1: #E3C796; --gd-dust-2: #D6B47F; --gd-dust-3: #C39A66; --gd-night: 0; --gd-steel: #6E6250;
   }
 }
 :root[data-theme='light'] {
@@ -93,6 +98,8 @@
   --tbd-bg: rgba(233,162,59,0.22); --tbd-fg: #6B3E0C;
   --tt-on: 1; --tt-moon: #5A5245; --tt-sun: #1C1A14;
   --focus: #94560F;
+  --gd-sky-1: #5FA3AC; --gd-sky-2: #86BDBC; --gd-sky-3: #BCD6C6; --gd-sky-4: #F6DFA9; --gd-sky-5: #F7BE73; --gd-hill-1: #8FAAA0; --gd-hill-2: #6C8C85;
+  --gd-dust-1: #E3C796; --gd-dust-2: #D6B47F; --gd-dust-3: #C39A66; --gd-night: 0; --gd-steel: #6E6250;
 }
 
 /* ---------------------------------------------------------------- base */
@@ -1135,6 +1142,36 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .frame { fill: var(--sand); } .cell { fill: var(--panel); } .glint { fill: var(--cream); opacity: 0.13; } .edge { stroke: var(--cream); stroke-width: 1.6; }
 .scarf { fill: var(--silk-red); }
 .box { fill: var(--deep-2); } .box-t { fill: var(--canvas-3); } .box-r { fill: var(--deep); } .bolt-i { fill: var(--acc); } .led { fill: var(--olive); }
+
+/* The Guide's drawings (src/lib/guide-drawings.js): the camp scene's world, close up. */
+.gd { --sky-1: var(--gd-sky-1); --sky-2: var(--gd-sky-2); --sky-3: var(--gd-sky-3); --sky-4: var(--gd-sky-4); --sky-5: var(--gd-sky-5); --hill-1: var(--gd-hill-1); --hill-2: var(--gd-hill-2); --dust-1: var(--gd-dust-1); --dust-2: var(--gd-dust-2); border-radius: 24px; overflow: hidden; }
+.g-body > .gd + * { margin-top: 1.6em; }
+.gd .scene { overflow: hidden; }
+.gd .g-gr3 { stop-color: var(--gd-dust-3); }
+.gd .star, .gd .city { opacity: calc(var(--gd-night) * 0.8); }
+.gd .roofs { fill: var(--hill-2); }
+.gd-night { opacity: var(--gd-night); }
+.gd-cast { opacity: 0.42; } .gd-cast path, .gd-cast circle { fill: none; stroke: var(--deep); } .gd-cast .solid { fill: var(--deep); }
+.gd-cast-jug { fill: var(--deep); opacity: 0.42; } .gd-contact { fill: var(--deep); opacity: 0.45; }
+.gd .p2 { fill: var(--panel); stroke: var(--panel); }
+/* The bike. */
+.bk-frame { fill: none; stroke: var(--silk-pink); } .bk-gold { fill: none; stroke: var(--acc); } .bk-steel { fill: none; stroke: var(--gd-steel); } .bk-strap { fill: none; stroke: var(--wood); } .bk-dark { fill: none; stroke: var(--deep); }
+.bk-hi { fill: none; stroke: var(--glow); opacity: 0.8; } .bk-lo { fill: none; stroke: var(--deep); opacity: 0.42; }
+.bk-tyre { fill: none; stroke: var(--deep); } .bk-dust { fill: none; stroke: var(--canvas-2); opacity: 0.6; } .bk-wall { fill: none; stroke: var(--cream); }
+.bk-rim { fill: none; stroke: var(--water); } .bk-halo { fill: none; stroke: var(--water); opacity: 0.2; }
+.bk-spoke { fill: none; stroke: var(--gd-steel); stroke-width: 0.9; opacity: 0.85; } .bk-bead { fill: none; stroke: var(--glow); stroke-width: 4.4; } .bk-bead-2 { fill: none; stroke: var(--silk-pink); stroke-width: 4.4; }
+.bk-hub { fill: var(--canvas); } .bk-plate { fill: var(--silk-pink); } .bk-ring { fill: var(--panel); } .bk-chain { fill: none; stroke: var(--deep); } .bk-link { fill: none; stroke: var(--canvas-2); } .bk-guard { fill: var(--acc); } .bk-guard-lo { fill: var(--burnt); opacity: 0.6; }
+.bk-seat { fill: var(--wood); } .bk-seat-hi { fill: none; stroke: var(--wood-2); }
+.bk-wick { fill: var(--wood-2); } .bk-weave { fill: none; stroke: var(--canvas); stroke-width: 3.4; } .bk-weave-2 { fill: none; stroke: var(--wood); stroke-width: 3.4; } .bk-brim { fill: none; stroke: var(--canvas); }
+.bk-petal { fill: var(--acc); } .bk-petal-2 { fill: var(--glow); } .bk-eye { fill: var(--deep); } .bk-leaf { fill: var(--olive); } .bk-stem { fill: none; stroke: var(--olive); stroke-width: 2.4; }
+.bk-fur-1 { fill: none; stroke: var(--acc); } .bk-fur-2 { fill: none; stroke: var(--cream); } .bk-fur-3 { fill: none; stroke: var(--silk-red); }
+.bk-lock { fill: var(--ink); } .bk-lock-hi { fill: none; stroke: var(--sand); opacity: 0.55; } .bk-cable { fill: none; stroke: var(--olive); } .bk-dial { fill: var(--cream); } .bk-dial-s { fill: var(--canvas-3); opacity: 0.55; }
+.bk-num { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 11px; text-anchor: middle; }
+.bk-lamp { fill: var(--glow); } .bk-tail { fill: var(--silk-red); }
+.bk-flask { fill: var(--panel); } .bk-band { fill: var(--silk-pink); } .bk-flask-hi { fill: none; stroke: var(--water); } .bk-steelfill { fill: var(--sand); }
+/* The water jug. */
+.jg-a { fill: var(--water); } .jg-b { fill: color-mix(in srgb, var(--water) 58%, var(--panel)); } .jg-c { fill: color-mix(in srgb, var(--water) 60%, var(--cream)); }
+.jg-hand { fill: none; stroke: var(--water); } .jg-w { fill: var(--panel); opacity: 0.42; } .jg-l { fill: none; stroke: var(--cream); opacity: 0.8; } .jg-d { fill: none; stroke: var(--panel); opacity: 0.5; } .jg-cap { fill: var(--silk-red); } .jg-cap-d { fill: var(--deep-2); }
 
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
