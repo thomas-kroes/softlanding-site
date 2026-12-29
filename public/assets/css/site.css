@@ -1172,6 +1172,10 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 /* The water jug. */
 .jg-a { fill: var(--water); } .jg-b { fill: color-mix(in srgb, var(--water) 58%, var(--panel)); } .jg-c { fill: color-mix(in srgb, var(--water) 60%, var(--cream)); }
 .jg-hand { fill: none; stroke: var(--water); } .jg-w { fill: var(--panel); opacity: 0.42; } .jg-l { fill: none; stroke: var(--cream); opacity: 0.8; } .jg-d { fill: none; stroke: var(--panel); opacity: 0.5; } .jg-cap { fill: var(--silk-red); } .jg-cap-d { fill: var(--deep-2); }
+/* Step lanterns: the numbers over drawings that show steps (src/lib/drawings/step-lanterns.js). */
+.sl-gold { --paper: var(--acc); } .sl-red { --paper: var(--silk-red); } .sl-olive { --paper: var(--olive); } .sl-pink { --paper: var(--silk-pink); } .sl-blue { --paper: var(--water); }
+.sl-cord { fill: none; stroke: var(--deep); stroke-width: 1.6; } .sl-paper { fill: var(--paper); } .sl-shade { fill: var(--deep); opacity: 0.24; } .sl-rib { fill: none; stroke: var(--deep); stroke-width: 1; opacity: 0.4; } .sl-cap { fill: var(--wood); }
+.sl-disc { fill: var(--cream); } .sl-num { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; text-anchor: middle; }
 
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
