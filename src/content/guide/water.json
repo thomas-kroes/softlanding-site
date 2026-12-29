@@ -54,6 +54,7 @@
     { "type": "p", "text": "Soft Landing doesn't evaporate campers' grey water, and dues don't pay to get rid of it. Come prepared to process or pack out all of your own." },
     { "type": "note", "tone": "info", "text": "Not a single drop of grey water may touch the playa (the dry lakebed Burning Man is built on). You're responsible for all of yours, shower water included, and it all goes home with you." },
     { "type": "h3", "text": "Processing grey water, step by step" },
+    { "type": "drawing", "name": "grey-water" },
     {
       "type": "steps",
       "items": [

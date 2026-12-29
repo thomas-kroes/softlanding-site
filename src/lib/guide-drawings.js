@@ -8,11 +8,12 @@
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
+import { greyWater } from './drawings/grey-water.js';
 
 const GROUND = 345;
 
 // A round tube: its colour, the side in shade, and the light along its top.
-const tube = (cls, w, d, dx = 0, dy = -1) => `<path class="${cls}" stroke-width="${w}" d="${d}"/><path class="bk-lo" stroke-width="${n1(w * 0.36)}" transform="translate(${n1(-dx * w * 0.3)} ${n1(-dy * w * 0.3)})" d="${d}"/><path class="bk-hi" stroke-width="${n1(w * 0.2)}" transform="translate(${n1(dx * w * 0.27)} ${n1(dy * w * 0.27)})" d="${d}"/>`;
+export const tube = (cls, w, d, dx = 0, dy = -1) => `<path class="${cls}" stroke-width="${w}" d="${d}"/><path class="bk-lo" stroke-width="${n1(w * 0.36)}" transform="translate(${n1(-dx * w * 0.3)} ${n1(-dy * w * 0.3)})" d="${d}"/><path class="bk-hi" stroke-width="${n1(w * 0.2)}" transform="translate(${n1(dx * w * 0.27)} ${n1(dy * w * 0.27)})" d="${d}"/>`;
 
 const polar = (cx, cy, r, deg) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
 const at = (...p) => polar(...p).map(n1).join(' ');
@@ -157,6 +158,7 @@ function jug() {
 }
 
 const DRAWINGS = {
+  'grey-water': greyWater,
   bike: {
     box: '56 14 636 402',
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
