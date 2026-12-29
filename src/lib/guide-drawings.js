@@ -9,6 +9,9 @@
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
 import { washingUp } from './drawings/washing-up.js';
+import { moop } from './drawings/moop.js';
+import { meeting } from './drawings/meeting.js';
+import { campJobs } from './drawings/camp-jobs.js';
 import { build } from './drawings/build.js';
 
 const GROUND = 345;
@@ -18,7 +21,7 @@ export const tube = (cls, w, d, dx = 0, dy = -1) => `<path class="${cls}" stroke
 
 const polar = (cx, cy, r, deg) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
 const at = (...p) => polar(...p).map(n1).join(' ');
-const arc = (cx, cy, r, a, b) => `M${at(cx, cy, r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(cx, cy, r, b)}`;
+export const arc = (cx, cy, r, a, b) => `M${at(cx, cy, r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(cx, cy, r, b)}`;
 
 function wheel(cx, cy, turn) {
   // Spokes leave the hub at a slant and cross on their way to the rim.
@@ -45,7 +48,7 @@ ${ring('bk-tyre', 70.5, 11)}<path class="bk-dust" stroke-width="1.2" d="${tread}
 <circle class="bk-hub" cx="${cx}" cy="${cy}" r="7"/><circle class="bk-eye" cx="${cx}" cy="${cy}" r="2.6"/>`;
 }
 
-function flower(x, y, r, petal, turn) {
+export function flower(x, y, r, petal, turn) {
   const petals = Array.from({ length: 13 }, (_, i) => {
     const a = turn + (i * 360) / 13;
     return `M${at(x, y, r * 0.3, a - 16)}Q${at(x, y, r * 0.85, a - 17)} ${at(x, y, r, a)}Q${at(x, y, r * 0.85, a + 17)} ${at(x, y, r * 0.3, a + 16)}z`;
@@ -160,6 +163,8 @@ function jug() {
 
 const DRAWINGS = {
   'washing-up': washingUp,
+  meeting,
+  'camp-jobs': campJobs,
   bike: {
     box: '56 14 636 402',
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
@@ -167,6 +172,7 @@ const DRAWINGS = {
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
 ${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}${jug()}`
   },
+  moop,
   build
 };
 
