@@ -8,6 +8,7 @@
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
+import { campMap } from './drawings/camp-map.js';
 
 const GROUND = 345;
 
@@ -157,6 +158,7 @@ function jug() {
 }
 
 const DRAWINGS = {
+  'camp-map': campMap,
   bike: {
     box: '56 14 636 402',
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
