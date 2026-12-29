@@ -1173,6 +1173,27 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .jg-a { fill: var(--water); } .jg-b { fill: color-mix(in srgb, var(--water) 58%, var(--panel)); } .jg-c { fill: color-mix(in srgb, var(--water) 60%, var(--cream)); }
 .jg-hand { fill: none; stroke: var(--water); } .jg-w { fill: var(--panel); opacity: 0.42; } .jg-l { fill: none; stroke: var(--cream); opacity: 0.8; } .jg-d { fill: none; stroke: var(--panel); opacity: 0.5; } .jg-cap { fill: var(--silk-red); } .jg-cap-d { fill: var(--deep-2); }
 
+/* The newcomer and their sponsor (src/lib/drawings/meeting.js). */
+.mt-skin-b-l { fill: none; stroke: color-mix(in srgb, var(--wood) 78%, var(--wood-2)); }
+.mt-rim { fill: var(--glow); } .mt-rimline { fill: none; stroke: var(--glow); }
+.mt-skin-a { fill: color-mix(in srgb, var(--wood-2) 72%, var(--canvas)); } .mt-skin-b { fill: color-mix(in srgb, var(--wood) 78%, var(--wood-2)); }
+.mt-line { fill: none; stroke: var(--deep); opacity: 0.8; } .mt-fold { fill: none; stroke: var(--deep); opacity: 0.4; } .mt-shade { fill: var(--deep); opacity: 0.26; } .mt-blush { fill: var(--silk-red); opacity: 0.28; }
+.mt-hair-a { fill: var(--deep); } .mt-hair-line { fill: none; stroke: var(--deep); } .mt-curl { fill: none; stroke: var(--wood-2); opacity: 0.55; }
+.mt-hair-b { fill: var(--sand); } path.mt-hair-b[stroke-width] { fill: none; stroke: var(--sand); } .mt-hair-b-line { fill: none; stroke: var(--canvas-3); }
+.mt-shirt { fill: var(--olive); } .mt-shirt-lo { fill: color-mix(in srgb, var(--olive) 72%, var(--deep)); } .mt-scarf { fill: var(--silk-red); } .mt-scarf-dot { stroke: var(--cream); stroke-width: 2.2; }
+.mt-denim { fill: color-mix(in srgb, var(--panel) 62%, var(--water)); } .mt-denim-lo { fill: var(--panel); } .mt-seam { fill: none; stroke: var(--glow); stroke-dasharray: 2.4 2.4; opacity: 0.6; }
+.mt-pack { fill: var(--panel); } .mt-pack-2 { fill: color-mix(in srgb, var(--panel) 76%, var(--water)); } .mt-strap { fill: none; stroke: var(--wood); } .mt-strap-lo { fill: none; stroke: var(--deep); } .mt-buckle { fill: var(--acc); } .mt-mat { fill: var(--silk-pink); }
+.mt-mug { fill: var(--cream); } .mt-mug-rim { fill: var(--silk-red); } .mt-mug-hand { fill: none; stroke: var(--cream); } .mt-speck { stroke: var(--panel); stroke-width: 1.6; } .mt-steel { fill: none; stroke: var(--gd-steel); }
+.mt-gog { fill: var(--wood-2); } .mt-glass { fill: var(--water); } .mt-watch { fill: none; stroke: var(--ink); }
+.mt-boot { fill: var(--wood); } .mt-boot-2 { fill: var(--deep-2); } .mt-sole { fill: var(--deep); } .mt-lace { fill: none; stroke: var(--canvas); } .mt-dust { fill: none; stroke: var(--canvas-2); opacity: 0.6; } .mt-sock { fill: none; stroke: var(--cream); } .mt-sock-b { fill: none; stroke: var(--silk-red); }
+.scene .mt-sock, .scene .mt-sock-b, .scene .mt-watch { stroke-linecap: butt; }
+.mt-thread-1 { fill: none; stroke: var(--silk-red); } .mt-thread-2 { fill: none; stroke: var(--acc); } .mt-water { fill: none; stroke: var(--water); } .mt-gold { fill: none; stroke: var(--acc); } .mt-cream { fill: none; stroke: var(--cream); }
+.mt-robe { fill: var(--silk-pink); } .mt-robe-lo { fill: color-mix(in srgb, var(--silk-pink) 70%, var(--deep)); } .mt-trim { fill: none; stroke: var(--acc); } .mt-tunic { fill: var(--cream); } .mt-enso { fill: none; stroke: var(--glow); opacity: 0.85; } .mt-dots { stroke: var(--glow); stroke-width: 2.6; opacity: 0.7; }
+.mt-sash { fill: var(--panel); } .mt-sash-k { fill: color-mix(in srgb, var(--panel) 70%, var(--water)); } .mt-stick { fill: none; stroke: var(--wood); } .mt-bead { fill: var(--silk-red); } .mt-beads { fill: none; stroke: var(--water); stroke-dasharray: 0.1 4; }
+.mt-cup, .mt-cup-in { fill: var(--cream); } .mt-cup-b { fill: var(--panel); } .mt-tea { fill: var(--burnt); }
+.mt-tie { fill: var(--silk-red); } .mt-lan { fill: var(--deep); } .mt-lan-l { fill: var(--glow); } .mt-pot { fill: var(--cream); } .mt-pot-h { fill: none; stroke: var(--cream); }
+.mt-edge { fill: none; stroke: var(--acc); opacity: 0.6; } .mt-sign { fill: var(--cream); font-family: 'Fraunces', Georgia, serif; font-size: 13px; } .mt-ring { fill: none; stroke: var(--water); } .mt-bolt { stroke: var(--canvas-3); stroke-width: 3; }
+.mt-rope { fill: none; stroke: var(--gd-steel); } .mt-heart { fill: var(--glow); } .mt-rib { fill: none; stroke: var(--deep); opacity: 0.35; }
 /* The four camp jobs (src/lib/drawings/camp-jobs.js). */
 .jb-g1 { stop-color: var(--panel); stop-opacity: 0.75; } .jb-g2 { stop-color: var(--silk-pink); stop-opacity: 0.6; } .jb-g3 { stop-color: var(--ember); stop-opacity: 0.55; }
 .jb-g4 { stop-color: var(--silk-pink); stop-opacity: calc(0.15 + var(--gd-night) * 0.35); } .jb-g5 { stop-color: var(--silk-pink); stop-opacity: 0; }
