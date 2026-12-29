@@ -1,6 +1,6 @@
 // The four washing-up steps at the Love Kitchen: four campers side by side at
 // the long table, each at one step. What they use comes from the kitchen
-// team's own notes: spray bottles, one big bin that catches the water, a
+// team's own notes: spray bottles, plastic bins that catch the water, a
 // wooden rack with a baking sheet under it, and funnels for the grey water
 // jugs. The bottles and the rack are drawn from shops' photos of real ones.
 
@@ -86,15 +86,15 @@ const scrubbing = { arm: 'M49 203Q44 215 20 212', hold: (hand) => `${bubble(-31,
 <circle class="${hand}-f" cx="18" cy="212" r="9"/><path class="${hand}" stroke-width="6.5" d="M17 206L1 200M18 213L4 208M18 219L7 215.5"/><path class="wu-joint" d="M16 209.7L5 205.5M17 216L8 212.5"/>
 ${bubble(-22, 219, 4.5)}${bubble(-13, 186, 5)}${bubble(-9, 225, 5)}${bubble(-24, 198, 3)}${bubble(-19, 240, 3.5)}${bubble(-31, 171, 2.5)}` };
 
-// The big bin that catches the water. The back of its rim is drawn before the
-// plates and the front after them, so everything drips inside it.
-const [BL, BR] = [184, 562];
-const binBack = () => `<path class="wu-bin-in" d="M${BL + 3} ${RIM}q2-7 12-7H${BR - 15}q10 0 12 7z"/><path class="wu-lip" stroke-width="3" d="M${BL + 3} ${RIM}q2-7 12-7H${BR - 15}q10 0 12 7"/>`;
-function binFront() {
-  const [l, r] = [BL, BR];
+// The plastic bins that catch the water, one each for soap, bleach water and
+// clean water, under the camper at that step. The back of a rim is drawn
+// before the plates and the front after them, so everything drips inside.
+const BINS = STEPS.slice(1).map((x) => [x - 60, x + 60]);
+const binBack = ([BL, BR]) => `<path class="wu-bin-in" d="M${BL + 3} ${RIM}q2-7 12-7H${BR - 15}q10 0 12 7z"/><path class="wu-lip" stroke-width="3" d="M${BL + 3} ${RIM}q2-7 12-7H${BR - 15}q10 0 12 7"/>`;
+function binFront([l, r]) {
   let ribs = '';
-  for (let x = l + 40; x < r - 20; x += 37.5) ribs += `M${n1(x)} ${RIM + 13}L${n1(x + (x < (l + r) / 2 ? 2 : -2))} ${TABLE - 7}`;
-  return `<path class="wu-shadow" d="M${l + 14} ${TABLE + 1}H${r - 14}l22-3-26-4z"/><path class="wu-bin" d="M${l + 5} ${RIM}H${r - 5}L${r - 15} ${TABLE - 5}q-1 5-6 5H${l + 21}q-5 0-6-5z"/><path class="wu-level" d="M${l + 9.5} ${RIM + 24}q12-2 24 0t24 0H${r - 9.5}L${r - 15} ${TABLE - 5}q-1 5-6 5H${l + 21}q-5 0-6-5z"/>
+  for (let x = l + 26; x < r - 20; x += 22.5) ribs += `M${n1(x)} ${RIM + 13}L${n1(x + (x < (l + r) / 2 ? 2 : -2))} ${TABLE - 7}`;
+  return `<path class="wu-shadow" d="M${l + 14} ${TABLE + 1}H${r - 14}l22-3-26-4z"/><path class="wu-bin" d="M${l + 5} ${RIM}H${r - 5}L${r - 15} ${TABLE - 5}q-1 5-6 5H${l + 21}q-5 0-6-5z"/><path class="wu-level" d="M${l + 9.5} ${RIM + 24}q12-2 25 0t25 0t25 0t26 0L${r - 15} ${TABLE - 5}q-1 5-6 5H${l + 21}q-5 0-6-5z"/>
 <path class="wu-rib" d="${ribs}"/><path class="bk-lo" stroke-width="5" d="M${l + 9} ${RIM + 8}H${r - 9}"/><path class="wu-bin-lip" d="M${l} ${RIM - 2}q0-2 2-2H${r - 2}q2 0 2 2v6q0 3-3 3H${l + 3}q-3 0-3-3z"/><path class="bk-hi" stroke-width="1.6" d="M${l + 4} ${RIM - 1.5}H${r - 4}"/>`;
 }
 
@@ -136,7 +136,7 @@ function table() {
 
 export const washingUp = {
   box: '56 14 636 402',
-  alt: 'Drawing: four campers wash up side by side at the Love Kitchen, under lanterns numbered 1 to 4. The first wipes food off a plate with a paper towel. The others work over one big bin that catches the water: the second scrubs a plate with a soapy sponge, the third sprays it with bleach water and the fourth with clean water. Clean plates dry in a wooden rack on a baking sheet, and jugs for the grey water stand under the table.',
+  alt: 'Drawing: four campers wash up side by side at the Love Kitchen, under lanterns numbered 1 to 4. The first wipes food off a plate with a paper towel. The others each work over a plastic bin that catches the water: the second scrubs a plate with a soapy sponge, the third sprays one with bleach water and the fourth with clean water. Clean plates dry in a wooden rack on a baking sheet, and jugs for the grey water stand under the table.',
   draw: () => {
     const t = table();
     const [a, b, c, d] = STEPS;
@@ -152,9 +152,9 @@ ${grain('gr-d', 8, 200, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}
 ${stepLanterns(STEPS, 10, 20, 730, 12)}
 ${campers.map((p) => p.body).join('')}
 ${t.under}${t.shelf}${gallon(190, 398, 31)}${gallon(234, 398, 24)}${gallon(330, 398, 34, 'funnel')}${gallon(520, 398, 0)}${gallon(564, 398, 0)}
-${t.top}${roll(84, 311)}${binBack()}
+${t.top}${roll(84, 311)}${BINS.map(binBack).join('')}
 ${campers.map((p) => p.work).join('')}
 ${drips(c - 17, 240)}${drips(d - 17, 240)}${drips(b - 14, 246)}
-${binFront()}${soap(262)}${rack(626, 308)}${t.front}`;
+${BINS.map(binFront).join('')}${soap(262)}${rack(626, 308)}${t.front}`;
   }
 };

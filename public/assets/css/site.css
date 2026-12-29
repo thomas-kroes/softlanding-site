@@ -1192,6 +1192,21 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .wu-jug { fill: color-mix(in srgb, var(--cream) 80%, var(--water)); } .wu-jug-h { stroke: var(--canvas-3); stroke-width: 2.4; } .wu-grey { fill: var(--hill-1); opacity: 0.75; } .wu-funnel { fill: var(--ink); } .wu-funnel-in { fill: var(--deep-2); }
 .wu-top { fill: color-mix(in srgb, var(--wood-2) 80%, var(--canvas)); } .wu-grain { fill: none; stroke: var(--wood); stroke-width: 1; opacity: 0.5; } .wu-under { fill: var(--deep); opacity: 0.55; }
 
+/* Build week: the shades going up. */
+.bd-red { fill: var(--silk-red); } .bd-red-lo { fill: var(--deep); opacity: 0.1; } .bd-pink { fill: var(--silk-pink); } .bd-pale { fill: var(--sand); } .bd-canvas { fill: var(--canvas-3); }
+.bd-g0 { stop-color: var(--deep); stop-opacity: 0.32; } .bd-g1 { stop-color: var(--glow); stop-opacity: 0.42; }
+.bd-under { fill: none; stroke: var(--deep); opacity: 0.28; } .bd-crease { fill: none; stroke: var(--glow); stroke-width: 1.3; opacity: 0.45; } .bd-hem { fill: none; stroke: var(--deep); opacity: 0.35; }
+.bd-tie { fill: none; stroke: var(--cream); } .bd-eye { stroke: var(--acc); } .bd-ball { stroke: var(--deep); } .bd-strap { fill: none; stroke: var(--acc); }
+.gd-day { opacity: calc(1 - var(--gd-night)); } .bd-sun { fill: var(--glow); } .bd-sun-day { fill: var(--cream); }
+.bd-fall { fill: var(--deep); stroke: none; opacity: 0.42; } .bd-rim { fill: var(--glow); }
+.bd-skin { fill: var(--wood-2); } .bd-skin-lo { fill: var(--wood); } .bd-shin, .bd-shirt-sh { fill: var(--deep); opacity: 0.2; } .bd-ear, .bd-seam { fill: none; stroke: var(--deep); stroke-width: 1.4; opacity: 0.4; } .bd-hair { fill: var(--deep); }
+.bd-shirt { fill: var(--cream); } .bd-shirt-lo { fill: var(--canvas-2); } .bd-shorts, .bd-pants { fill: var(--panel); } .bd-shorts-lo { fill: color-mix(in srgb, var(--panel) 70%, var(--deep)); } .bd-top { fill: var(--silk-red); }
+.bd-boot { fill: var(--deep-2); } .bd-sole { fill: none; stroke: var(--canvas-2); stroke-width: 2.4; } .bd-sock { fill: var(--olive); } .bd-lace { fill: none; stroke: var(--canvas); stroke-width: 1.6; } .bd-enso { fill: none; stroke: var(--cream); stroke-width: 3; } .bd-glove { fill: var(--acc); } .bd-finger { fill: none; stroke: var(--burnt); stroke-width: 1.6; }
+.bd-belt, .bd-hat-band { fill: var(--deep); } .bd-pouch { fill: var(--wood); } .bd-scarf { fill: var(--water); } .bd-band { fill: none; stroke: var(--ink); stroke-width: 3; } .bd-lens { fill: none; stroke: var(--ember); stroke-width: 3.4; }
+.bd-hat { fill: var(--canvas-3); } .bd-hat-lo { fill: var(--canvas-2); } .bd-straw { fill: var(--canvas); } .bd-pole { fill: var(--gd-steel); }
+.bd-tr { fill: var(--sand); } .bd-tr-side { fill: var(--canvas-2); } .bd-tr-in { fill: var(--wood); } .bd-ramp { fill: var(--canvas-3); }
+.bd-loop { fill: none; stroke: var(--cream); stroke-width: 1.8; } .bd-mug { fill: var(--silk-red); } .bd-mug-h { fill: none; stroke: var(--silk-red); stroke-width: 3; }
+
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
 .ln-gold { --paper: var(--acc); } .ln-red { --paper: var(--silk-red); } .ln-olive { --paper: var(--olive); } .ln-pink { --paper: var(--silk-pink); }
