@@ -8,15 +8,16 @@
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
+import { campJobs } from './drawings/camp-jobs.js';
 
 const GROUND = 345;
 
 // A round tube: its colour, the side in shade, and the light along its top.
-const tube = (cls, w, d, dx = 0, dy = -1) => `<path class="${cls}" stroke-width="${w}" d="${d}"/><path class="bk-lo" stroke-width="${n1(w * 0.36)}" transform="translate(${n1(-dx * w * 0.3)} ${n1(-dy * w * 0.3)})" d="${d}"/><path class="bk-hi" stroke-width="${n1(w * 0.2)}" transform="translate(${n1(dx * w * 0.27)} ${n1(dy * w * 0.27)})" d="${d}"/>`;
+export const tube = (cls, w, d, dx = 0, dy = -1) => `<path class="${cls}" stroke-width="${w}" d="${d}"/><path class="bk-lo" stroke-width="${n1(w * 0.36)}" transform="translate(${n1(-dx * w * 0.3)} ${n1(-dy * w * 0.3)})" d="${d}"/><path class="bk-hi" stroke-width="${n1(w * 0.2)}" transform="translate(${n1(dx * w * 0.27)} ${n1(dy * w * 0.27)})" d="${d}"/>`;
 
 const polar = (cx, cy, r, deg) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
 const at = (...p) => polar(...p).map(n1).join(' ');
-const arc = (cx, cy, r, a, b) => `M${at(cx, cy, r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(cx, cy, r, b)}`;
+export const arc = (cx, cy, r, a, b) => `M${at(cx, cy, r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(cx, cy, r, b)}`;
 
 function wheel(cx, cy, turn) {
   // Spokes leave the hub at a slant and cross on their way to the rim.
@@ -43,7 +44,7 @@ ${ring('bk-tyre', 70.5, 11)}<path class="bk-dust" stroke-width="1.2" d="${tread}
 <circle class="bk-hub" cx="${cx}" cy="${cy}" r="7"/><circle class="bk-eye" cx="${cx}" cy="${cy}" r="2.6"/>`;
 }
 
-function flower(x, y, r, petal, turn) {
+export function flower(x, y, r, petal, turn) {
   const petals = Array.from({ length: 13 }, (_, i) => {
     const a = turn + (i * 360) / 13;
     return `M${at(x, y, r * 0.3, a - 16)}Q${at(x, y, r * 0.85, a - 17)} ${at(x, y, r, a)}Q${at(x, y, r * 0.85, a + 17)} ${at(x, y, r * 0.3, a + 16)}z`;
@@ -157,6 +158,7 @@ function jug() {
 }
 
 const DRAWINGS = {
+  'camp-jobs': campJobs,
   bike: {
     box: '56 14 636 402',
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
