@@ -1178,19 +1178,19 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .sl-disc { fill: var(--cream); } .sl-num { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; text-anchor: middle; }
 /* The grey water steps (src/lib/drawings/grey-water.js). */
 .g-body > .g-h3 + .gd { margin-top: 1em; }
-.gw-water { fill: color-mix(in srgb, var(--water) 50%, var(--canvas-3)); opacity: 0.72; } .gw-top { fill: color-mix(in srgb, var(--water) 55%, var(--sand)); } .gw-ring { fill: none; stroke: var(--cream); opacity: 0.8; } .gw-drop { fill: var(--water); }
+.gw-water { fill: color-mix(in srgb, var(--water) 50%, var(--canvas-3)); opacity: 0.72; } .gw-top { fill: color-mix(in srgb, var(--water) 55%, var(--sand)); } .gw-ring { fill: none; stroke: var(--cream); opacity: 0.8; } 
 .gw-pour { fill: none; stroke: color-mix(in srgb, var(--water) 65%, var(--canvas-2)); } .gw-pour-hi { fill: none; stroke: var(--cream); opacity: 0.75; } .gw-foam { fill: var(--cream); }
-.gw-wall { fill: var(--sand); opacity: 0.2; } .gw-back { fill: none; stroke: var(--sand); opacity: 0.6; } .gw-edge { fill: none; stroke: var(--cream); opacity: 0.85; } .gw-rim { fill: none; stroke: var(--sand); } .gw-lug { fill: var(--sand); } .gw-glare { fill: var(--cream); opacity: 0.35; } .gw-mark { fill: none; stroke: var(--deep); opacity: 0.45; }
+.gw-edge { fill: none; stroke: var(--cream); opacity: 0.85; } .gw-mark { fill: none; stroke: var(--deep); opacity: 0.45; }
 .gw-cloth-top { fill: var(--silk-red); } .gw-cloth-in { fill: color-mix(in srgb, var(--silk-red) 72%, var(--deep)); } .gw-stitch, .gw-dots { fill: none; stroke: var(--cream); }
-.gw-peg { fill: var(--canvas); } .gw-peg-d { fill: none; stroke: var(--wood); }
 .gw-pasta { fill: none; stroke: var(--glow); } .gw-pasta-hi { fill: none; stroke: var(--cream); } .gw-carrot { fill: var(--ember); } .gw-carrot-hi { fill: var(--acc); }
 .gw-pan { fill: var(--panel); } .gw-pan-lo, .gw-pan-in { fill: var(--deep); } .gw-pan-lo { opacity: 0.4; } .gw-speck { fill: none; stroke: var(--cream); opacity: 0.8; } .gw-lip { fill: none; stroke: var(--cream); } .gw-handle { fill: none; stroke: var(--panel); } .gw-shine { fill: none; stroke: var(--cream); opacity: 0.6; }
 .gw-palm { fill: none; stroke: color-mix(in srgb, var(--wood-2) 70%, var(--wood)); } .gw-skin { fill: none; stroke: var(--wood-2); } .gw-skin-lo { fill: none; stroke: var(--deep); opacity: 0.5; } .gw-sleeve { fill: var(--acc); } .gw-cuff { fill: none; stroke: var(--burnt); }
-.gw-paper { fill: var(--cream); } .gw-soak { fill: var(--acc); opacity: 0.55; } .gw-paper-lo { fill: var(--canvas-3); opacity: 0.4; } .gw-tube { fill: var(--wood); } .gw-oil { fill: var(--acc); } .gw-quilt { fill: none; stroke: var(--canvas-2); opacity: 0.7; }
+.gw-paper { fill: var(--cream); } .gw-soak { fill: var(--acc); opacity: 0.55; } .gw-paper-lo { fill: var(--canvas-3); opacity: 0.4; } .gw-tube { fill: var(--wood); } .gw-quilt { fill: none; stroke: var(--canvas-2); opacity: 0.7; }
 .gw-bag { fill: color-mix(in srgb, var(--panel) 60%, var(--ink)); } .gw-bag-lo { fill: var(--ink); opacity: 0.5; } .gw-bag-hi { fill: none; stroke: var(--water); opacity: 0.55; } .gw-bag-in { fill: var(--canvas-3); } .gw-liner { fill: var(--sand); } .gw-liner-lo { fill: none; stroke: var(--canvas-3); } .gw-liner-e { fill: none; stroke: var(--cream); }
-.gw-cool { fill: var(--olive); } .gw-cool-s { fill: color-mix(in srgb, var(--olive) 60%, var(--deep)); } .gw-lid-t { fill: color-mix(in srgb, var(--olive) 70%, var(--cream)); } .gw-white { fill: var(--cream); } .gw-white-s { fill: var(--canvas-2); }
-.gw-towel { fill: var(--cream); } .gw-towel-2 { fill: var(--silk-pink); } .gw-towel-3 { fill: var(--acc); } .gw-damp { fill: var(--panel); opacity: 0.34; } .gw-wet { fill: none; stroke: var(--cream); opacity: 0.85; } .gw-fold { fill: none; stroke: var(--deep); opacity: 0.3; } .gw-fringe { fill: none; stroke: var(--cream); }
 .gw-jug { fill: var(--sand); opacity: 0.6; } .gw-jug-lo { fill: var(--panel); opacity: 0.3; } .gw-jug-h { fill: none; stroke: var(--sand); }
+.gw-plate { fill: var(--cream); } .gw-plate-e { fill: var(--canvas-3); } .gw-plate-r { fill: none; stroke: var(--water); } .gw-plate-in { fill: var(--sand); } .gw-sauce { fill: var(--ember); } .gw-sauce-2 { fill: var(--acc); }
+.gw-bubble { fill: var(--water); fill-opacity: 0.3; stroke: var(--cream); } .gw-brush { fill: none; stroke: var(--silk-pink); } .gw-funnel { fill: var(--ink); } .gw-funnel-hi { fill: none; stroke: var(--sand); opacity: 0.6; }
+.gw-rope { fill: none; stroke: var(--canvas); } .gw-tag { fill: var(--cream); } .gw-house { fill: var(--silk-red); }
 
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
