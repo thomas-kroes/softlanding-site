@@ -1,12 +1,12 @@
-// MOOP on the playa: a watermelon that burst, a bottle cap and one sequin,
-// seen from a few inches off the ground, with camp and people picking up
+// MOOP on the playa: a watermelon that burst, a bottle cap, a cigarette butt
+// and one sequin, seen from a few inches off the ground, with people picking up
 // behind. Placed with { "type": "drawing", "name": "moop" }.
 //
 // The melon is worked out as a solid, so its stripes run pole to pole and the
 // two halves would fit back together. Proportions are from photos of real
 // ones: a melon broken in half, a 21-tooth crown cap, an 8 mm cup sequin.
 
-import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from '../camp-scene.js';
+import { DEFS, HORIZON, backdrop, grain, n1 } from '../camp-scene.js';
 
 function seeded(seed) {
   let s = seed;
@@ -235,6 +235,17 @@ function sequin(x, y, r) {
 <path class="sq-glint" transform="translate(${n1(r * 0.6)} ${n1(up - r * 0.62)}) rotate(8)" d="${ray(r * 0.95, 1.6)}"/></g>`;
 }
 
+// What is left of a cigarette, stubbed out: the cork-coloured filter with its
+// end toward us, then a crumpled bit of white paper, burnt at the tip.
+const butt = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">
+<path class="gd-cast-jug" d="M-44 10L48 2 74 14Q30 26-20 23-40 20-44 10z"/><path class="gd-contact" d="M-52 13Q-44 9 0 6L52 1 50 7Q0 22-44 21-52 19-52 13z"/>
+<g transform="rotate(-7)"><path class="cb-burn" d="M44-11L52-10Q57-8 54-5 59-3 56 1 58 5 53 7 50 11 45 11z"/><path class="cb-ash" d="M49-8l5 2-4 3zM52 0l4 2-5 3z"/>
+<path class="cb-paper" d="M17-12.5L24-11 29-13 37-10.5 47-11.5 45-7 49-3 46 1 49 6 45 11.5 35 10 28 13 17 12.5z"/><path class="cb-fold" d="M25-11Q28-3 25 3M34-10.5Q30-2 36 9M42-10L39-3"/><path class="cb-char" d="M47-11.5L45-7 49-3 46 1 49 6 45 11.5 42 8 44 3 41-1 44-5 42-10z"/>
+<path class="cb-cork" d="M-42-12.5H19Q23 0 19 12.5H-42z"/><path class="cb-speck" d="M-31-7h2M-22-3h3M-28 1h1M-14-8h2M-8 0h3M1-5h2M7 1h1M-18 4h2M-2-9h1M4-1h2M-11-4h1M-24-9h1"/>
+<path class="cb-shade" d="M-42 4H20.5Q20.5 9 19 12.5H-42zM20.5 4H46L49 6 45 11.5 35 10 28 13 19 12.5Q20.5 9 20.5 4z"/><path class="cp-hi" stroke-width="1.6" d="M-34-9.5H10"/>
+<ellipse class="cb-cork-l" cx="-42" rx="6.5" ry="12.5"/><ellipse class="cb-end" cx="-42.3" rx="5.2" ry="10.8"/><ellipse class="cb-tar" cx="-42" cy=".5" rx="4.4" ry="9.4"/></g>
+<path class="cb-ash" d="M62 1l4-2 3 2-3 2zM71 4l2-1 2 1-2 1z"/></g>`;
+
 // People walking the ground in a line, picking up what they find.
 const sweeper = (x, y, k, flip, tone) => `<g transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})"><path class="mp-far-sh" d="M-22 1H14L40 7H2z"/><path class="mp-limb ${tone}-l" stroke-width="5" d="M21-60L12-49 12-39"/><path class="mp-pail" d="M3-39H21L19-22H5z"/><path class="mp-pail-l" d="M4-39Q12-50 20-39"/>
 <path class="mp-limb ${tone}-l" stroke-width="8" d="M-6-46L-14-24-20-3M-5-46L2-25 1-3"/><path class="mp-limb ${tone}-l" stroke-width="5" d="M-20-2h6M1-2h6"/>
@@ -242,10 +253,9 @@ const sweeper = (x, y, k, flip, tone) => `<g transform="translate(${x} ${y}) sca
 
 export const moop = {
   box: '60 66 636 402',
-  alt: 'Drawing: three things that don’t belong on the playa, seen from close to the ground: a watermelon burst in two with its seeds scattered, a bent bottle cap, and one pink sequin glinting in a crack. Behind them, people from camp walk past the Teahouse, picking up what they find.',
+  alt: 'Drawing: four things that don’t belong on the playa, seen from close to the ground: a watermelon burst in two with its seeds scattered, a bent bottle cap, a cigarette butt, and one pink sequin glinting in a crack. Behind them, people from camp walk in a line, picking up what they find.',
   draw: () => `${DEFS}<g transform="translate(-250 ${n1(HORIZON * -0.25)}) scale(1.25)">${backdrop(false)}</g>
-<g transform="translate(66 88) scale(.46)">${teahouse()}</g>
-${sweeper(642, 262, 0.72, true, 'p2')}${sweeper(590, 256, 0.6, true, 'p3')}
+${sweeper(118, 258, 0.64, true, 'p2')}${sweeper(642, 262, 0.72, true, 'p2')}${sweeper(590, 256, 0.6, true, 'p3')}
 ${grain('gr-d', 8, 340, [40, HORIZON + 40, 720, 480], (u, v) => 0.3 + v * 0.6)}
-${melon()}${cap(196, 412, 1.12)}${sequin(533, 420.5, 16)}`
+${melon()}${cap(196, 412, 1.12)}${butt(352, 432, 0.92)}${sequin(533, 420.5, 16)}`
 };
