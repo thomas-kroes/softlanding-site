@@ -8,6 +8,7 @@
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
+import { build } from './drawings/build.js';
 
 const GROUND = 345;
 
@@ -163,7 +164,8 @@ const DRAWINGS = {
     draw: () => `${DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
 ${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}${jug()}`
-  }
+  },
+  build
 };
 
 /** The drawing called `name`, for a Guide page. */
