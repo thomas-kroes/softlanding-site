@@ -9,6 +9,7 @@
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
 import { moop } from './drawings/moop.js';
+import { meeting } from './drawings/meeting.js';
 import { campJobs } from './drawings/camp-jobs.js';
 import { build } from './drawings/build.js';
 
@@ -160,6 +161,7 @@ function jug() {
 }
 
 const DRAWINGS = {
+  meeting,
   'camp-jobs': campJobs,
   bike: {
     box: '56 14 636 402',
