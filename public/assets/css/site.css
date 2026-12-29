@@ -1270,6 +1270,28 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .bd-tr { fill: var(--sand); } .bd-tr-side { fill: var(--canvas-2); } .bd-tr-in { fill: var(--wood); } .bd-ramp { fill: var(--canvas-3); }
 .bd-loop { fill: none; stroke: var(--cream); stroke-width: 1.8; } .bd-mug { fill: var(--silk-red); } .bd-mug-h { fill: none; stroke: var(--silk-red); stroke-width: 3; }
 
+/* Arriving at the Teahouse (drawings/arriving.js). The bubbles are cream in both themes. */
+.gd { --ar-car: color-mix(in srgb, var(--water) 62%, var(--panel)); }
+.ar-car { fill: var(--ar-car); } .ar-car-hi { fill: color-mix(in srgb, var(--ar-car) 55%, var(--cream)); } .ar-car-lo { fill: color-mix(in srgb, var(--ar-car) 55%, var(--panel)); }
+.ar-glass { fill: var(--panel); } .ar-shine { fill: var(--cream); opacity: 0.2; } .ar-black { fill: var(--ink); } .ar-arch { fill: var(--deep); } .ar-trim { fill: none; stroke: var(--ink); } .ar-steel { fill: none; stroke: var(--sand); } .ar-steel-f { fill: var(--sand); }
+.ar-hi { fill: none; stroke: var(--glow); opacity: 0.8; } .ar-seam { fill: none; stroke: var(--panel); opacity: 0.7; } .ar-dust { fill: var(--canvas); opacity: 0.45; } .ar-dust-l { fill: none; stroke: var(--canvas); opacity: 0.6; }
+.ar-lamp { fill: var(--cream); } .ar-amber { fill: var(--acc); } .ar-strap { fill: none; stroke: var(--ink); } .ar-lo { fill: var(--deep); opacity: 0.3; } .ar-wood-l { fill: none; stroke: var(--wood); }
+.ar-car-l { fill: none; stroke: var(--ar-car); } .ar-sl { fill: none; stroke: var(--silk-pink); } .ar-mat { fill: none; stroke: var(--water); }
+.ar-tracks { fill: none; stroke: var(--deep); opacity: 0.26; } .ar-cast { fill: var(--deep); opacity: 0.42; }
+.ar-shorts { fill: var(--panel); } .ar-leg { fill: none; stroke: var(--wood); } .ar-sock { fill: none; stroke: var(--cream); } .ar-hat { fill: var(--canvas); } .ar-hat-b { fill: var(--silk-red); } .ar-skin { fill: var(--wood); } .ar-pack { fill: var(--acc); } .ar-pack-2 { fill: var(--burnt); }
+.ar-bub { fill: var(--cream); } .ar-bub-s { fill: var(--ink); opacity: 0.34; } .ar-num-b { fill: var(--ink); } .ar-num, .ar-t { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--acc); } .ar-t { font-weight: 700; font-size: 22.5px; text-anchor: start; fill: var(--ink); }
+
+/* The Camp Mayor (drawings/mayor.js). */
+.gd { --my-skin: color-mix(in srgb, var(--wood-2) 70%, var(--canvas)); --my-iron: #2B2A2C; } .my-skin { fill: var(--my-skin); } .my-skin-s { fill: var(--wood); opacity: 0.45; } .my-hair { fill: var(--deep); } .my-steel-f { fill: #B9BDBB; } .my-brass { fill: var(--acc); }
+.my-cast { opacity: 0.42; fill: var(--deep); } .my-coat, .my-lapel { fill: var(--silk-red); } .my-lapel { stroke: var(--deep-2); stroke-width: 1.4; } .my-coat-s { fill: var(--deep-2); opacity: 0.5; } .my-coat-in { fill: var(--deep-2); } .my-sleeve-r { fill: none; stroke: var(--silk-red); }
+.my-trouser { fill: var(--panel); } .my-trouser-s { fill: var(--ink); opacity: 0.4; } .my-boot { fill: var(--wood); } .my-boot-s { fill: var(--deep); } .my-boot-l { fill: none; stroke: var(--canvas); } .my-dusty { fill: var(--canvas); opacity: 0.55; } .my-vest { fill: var(--acc); }
+.my-vest-l { fill: none; stroke: var(--burnt); } .my-shirt, .my-paper { fill: var(--cream); } .my-paper-s { fill: var(--canvas-2); } .my-button { fill: none; stroke: var(--glow); stroke-width: 5; } .my-vest-l + .my-button { stroke: var(--deep-2); stroke-width: 4; } .my-scarf { fill: var(--water); }
+.my-scarf-s { fill: var(--panel); opacity: 0.4; } .my-sash { fill: var(--cream); } .my-none { fill: none; } .my-mayor { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; } .my-lens { fill: var(--ink); stroke: var(--acc); stroke-width: 2; }
+.my-lens-h { fill: none; stroke: var(--cream); opacity: 0.75; } .my-nose { fill: none; stroke: var(--deep-2); opacity: 0.7; } .my-smile { fill: var(--cream); } .my-hat { fill: #2C2340; } .my-hat-s { fill: var(--ink); opacity: 0.4; } .my-hat-t { fill: #43365E; }
+.my-hat-h, .my-hi { fill: none; stroke: var(--glow); opacity: 0.7; } .my-feather { fill: var(--water); } .my-feather-l { fill: none; stroke: var(--panel); opacity: 0.6; } .my-strap-l { fill: none; stroke: var(--wood); } .my-gog { fill: #35617A; } .my-staff { fill: none; stroke: var(--wood-2); }
+.my-gold-l { fill: none; stroke: var(--acc); } .my-lamp-c { fill: var(--my-iron); } .my-glass { fill: var(--glow); opacity: 0.55; } .my-wick { fill: var(--glow); } .my-lo { fill: var(--deep); opacity: 0.4; } .my-ink { fill: none; stroke: var(--canvas-3); }
+.my-tick { fill: none; stroke: var(--silk-red); } .my-hole { fill: var(--my-iron); }
+
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
 .ln-gold { --paper: var(--acc); } .ln-red { --paper: var(--silk-red); } .ln-olive { --paper: var(--olive); } .ln-pink { --paper: var(--silk-pink); }
