@@ -1172,6 +1172,20 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 /* The water jug. */
 .jg-a { fill: var(--water); } .jg-b { fill: color-mix(in srgb, var(--water) 58%, var(--panel)); } .jg-c { fill: color-mix(in srgb, var(--water) 60%, var(--cream)); }
 .jg-hand { fill: none; stroke: var(--water); } .jg-w { fill: var(--panel); opacity: 0.42; } .jg-l { fill: none; stroke: var(--cream); opacity: 0.8; } .jg-d { fill: none; stroke: var(--panel); opacity: 0.5; } .jg-cap { fill: var(--silk-red); } .jg-cap-d { fill: var(--deep-2); }
+/* MOOP: the burst melon, the bottle cap, the sequin and the people picking up. */
+.gd { --mp-green: color-mix(in srgb, var(--olive) 72%, var(--water)); --mp-dark: color-mix(in srgb, var(--olive) 30%, var(--panel)); --mp-red: color-mix(in srgb, var(--silk-red) 78%, var(--silk-pink)); }
+.mp-skin { fill: var(--mp-green); } .mp-skin-d { fill: var(--mp-dark); } .mp-stripe { fill: var(--mp-dark); } .mp-vein { fill: none; stroke: var(--mp-dark); stroke-width: 1.2; opacity: 0.55; }
+.mp-shade { fill: var(--deep); opacity: 0.4; } .mp-sheen { fill: none; stroke: var(--glow); stroke-width: 2.6; opacity: 0.55; }
+.mp-rind { fill: color-mix(in srgb, var(--mp-green) 45%, var(--cream)); } .mp-pith { fill: var(--cream); } .mp-pink { fill: color-mix(in srgb, var(--mp-red) 50%, var(--cream)); }
+.mp-red { fill: var(--mp-red); } .mp-red-d { fill: color-mix(in srgb, var(--mp-red) 72%, var(--deep)); } .mp-red-l { fill: color-mix(in srgb, var(--mp-red) 72%, var(--cream)); } .mp-heart { fill: color-mix(in srgb, var(--mp-red) 55%, var(--deep)); }
+.mp-seed { fill: var(--deep); } .mp-dot { stroke: var(--cream); stroke-width: 1.1; opacity: 0.8; } .mp-edge { fill: none; stroke: var(--glow); stroke-width: 2; }
+.mp-wet { fill: var(--deep); opacity: 0.34; } .mp-wet-2 { fill: var(--silk-red); opacity: 0.45; } .mp-gloss { fill: none; stroke: var(--cream); stroke-width: 1.6; opacity: 0.7; }
+.mp-crack, .mp-crack-l { fill: none; stroke-width: 1.7; } .mp-crack { stroke: var(--ink); opacity: 0.42; } .mp-crack-l { stroke: var(--sky-5); opacity: 0.14; } .mp-crack-w { fill: var(--deep); opacity: 0.75; }
+.mp-limb { fill: none; } .mp-rimlight { fill: none; stroke: var(--glow); stroke-width: 1.6; opacity: 0.8; } .p2-l { stroke: var(--panel); } .p3-l { stroke: var(--deep-2); } .mp-pail { fill: var(--acc); } .mp-pail-l { fill: none; stroke: var(--acc); stroke-width: 1.6; } .mp-far-sh { fill: var(--deep); opacity: 0.35; }
+.cp-a { fill: var(--water); } .cp-d { fill: color-mix(in srgb, var(--water) 45%, var(--panel)); } .cp-l { fill: color-mix(in srgb, var(--water) 82%, var(--cream)); } .cp-lo { fill: var(--panel); opacity: 0.22; } .cp-star { fill: var(--panel); } .cp-dent { fill: color-mix(in srgb, var(--water) 62%, var(--panel)); }
+.cp-hi { fill: none; stroke: var(--cream); opacity: 0.8; } .cp-dust { fill: none; stroke: var(--canvas-2); stroke-width: 2.4; opacity: 0.8; }
+.sq-1 { fill: var(--silk-pink); } .sq-2 { fill: color-mix(in srgb, var(--silk-pink) 60%, var(--cream)); } .sq-3 { fill: color-mix(in srgb, var(--silk-pink) 72%, var(--deep)); } .sq-4 { fill: color-mix(in srgb, var(--silk-pink) 50%, var(--deep)); } .sq-5 { fill: color-mix(in srgb, var(--silk-pink) 30%, var(--cream)); }
+.sq-line { fill: none; stroke: var(--cream); stroke-width: 0.7; opacity: 0.8; } .sq-hole { fill: var(--deep); } .sq-rim { fill: none; stroke: var(--cream); stroke-width: 1; } .sq-glint { fill: var(--cream); }
 
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
