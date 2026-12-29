@@ -126,7 +126,7 @@ const DAY_ICONS = {
 
 const DAY = [
   ['sun', '9:30 am', 'Sound bowls and yoga', 'Ease into the day with a ceremony and a stretch.'],
-  ['tent', 'Noon to 5 pm', 'Talks in the big tent', 'Palenque Norte speakers, about one an hour, with time for questions.'],
+  ['tent', 'Noon to 5 pm', 'Talks at Palenque Norte', 'Palenque Norte speakers, about one an hour, with time for questions.'],
   ['moon', 'From 6 pm', 'Ceremonies and DJ sets', 'The lanterns come on and the dance floor wakes up.'],
   ['cup', 'The small hours', 'Tea and quiet talk', 'The Teahouse never closes. Some say the best conversations happen now.']
 ];
@@ -137,7 +137,7 @@ function pnBlock() {
   const ics = `/palenque-norte/${year}/program.ics`;
   if (is.burnNear) {
     return html`<div class="pn-home-head">
-<div class="sec-head"><p class="eyebrow">Palenque Norte · visionary lecture series</p><h2 class="disp pn-home-title">The week in the big tent</h2>
+<div class="sec-head"><p class="eyebrow">Palenque Norte · visionary lecture series</p><h2 class="disp pn-home-title">The week at Palenque Norte</h2>
 <p class="body">${dayRange(currentProgram)}${atAddress}. Times are playa time.</p></div>
 <div class="pn-home-act">
 ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${ICONS.calendar}Add the week to your calendar</a>`}
@@ -151,7 +151,7 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
   return html`<div class="pn-home-off">
 <div class="pn-home-intro">
 <p class="eyebrow">Palenque Norte · visionary lecture series</p>
-<h2 class="disp pn-home-title">Back in the big tent next burn</h2>
+<h2 class="disp pn-home-title">Back next burn</h2>
 <p class="body">We post the full program about a month before the burn. Until then, here's a taste of ${year}.</p>
 <div class="row pn-home-cta d-only"><a class="btn btn-acc" href="/palenque-norte/#speak">Propose a talk for ${site.campYear}</a><a class="btn btn-ghost" href="/palenque-norte/">About the talks</a></div>
 </div>

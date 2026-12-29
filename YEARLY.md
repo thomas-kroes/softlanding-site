@@ -93,7 +93,7 @@ people to "camp leadership", through their pod lead or the Camp Mayor on shift.
   cooler; small solar panels and battery packs are fine; propane is a special request; first aid
   kit and radio are in the Teahouse; nobody reads camp email from build until after strike.
 - **Watermelons:** said once, with the reason, in What to bring.
-- **Names:** "member portal", never "member app". Links that leave the site open in a new tab.
+- **Names:** "member portal", never "member app". "Palenque Norte" or "the Palenque Norte tent", never "the big tent" (Thomas, December 29, 2026). Links that leave the site open in a new tab.
 - **Still open:** everything in the leadership questions document, parts A to G.
 
 Retire these wherever they still appear:

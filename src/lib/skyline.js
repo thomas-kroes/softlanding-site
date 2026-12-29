@@ -1,4 +1,4 @@
-// Camp on the horizon, along the top of the footer: the big tent on
+// Camp on the horizon, along the top of the footer: the Palenque Norte tent on
 // its two poles, and the round one-pole Teahouse beside it with its ensō
 // board, under one string of lanterns. It is drawn 2400 units wide around those two, so a wide screen
 // shows more of camp and a phone shows the tents.

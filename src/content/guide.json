@@ -107,7 +107,7 @@
     { "word": "Burner Express", "means": "Burning Man's bus to Black Rock City." },
     { "word": "Burner Profile", "means": "Your account with Burning Man. You need one to buy a ticket." , "home": "tickets" },
     { "word": "Love Kitchen", "means": "Camp's shared kitchen.", "home": "love-kitchen" },
-    { "word": "PN tent", "means": "The big tent where the Palenque Norte talks happen.", "home": "palenque-norte-crew" },
+    { "word": "PN tent", "means": "The Palenque Norte tent, where the talks happen.", "home": "palenque-norte-crew" },
     { "word": "do-ocracy", "means": "If you see something that needs doing, you do it.", "home": "how-camp-runs" },
     { "word": "acculturation team", "means": "The campers who pass on how camp works and what it values." },
     { "word": "Evapotron", "means": "Camp's grey-water evaporator. It's for the Teahouse's water only.", "home": "water" }
