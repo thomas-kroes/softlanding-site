@@ -8,6 +8,7 @@
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
+import { arriving } from './drawings/arriving.js';
 import { moop } from './drawings/moop.js';
 import { meeting } from './drawings/meeting.js';
 import { campJobs } from './drawings/camp-jobs.js';
@@ -161,6 +162,7 @@ function jug() {
 }
 
 const DRAWINGS = {
+  arriving,
   meeting,
   'camp-jobs': campJobs,
   bike: {
