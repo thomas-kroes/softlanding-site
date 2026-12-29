@@ -96,7 +96,7 @@ for (const [label, change] of [
   eq(`${label}: back to the form`, [to, calls.length], [at(PATHS.check), 0]);
 }
 eq('a playa name is optional', (await send({ ...GOOD, playa_name: '' })).calls[0].body.playa_name, '');
-eq('a description at the limit is fine, line breaks counted once', (await send({ ...GOOD, about: ('x'.repeat(99) + '\r\n').repeat(6).slice(0, -2) })).to, at(PATHS.sent));
+eq('a description at the limit is fine, line breaks counted once', (await send({ ...GOOD, about: ('x'.repeat(99) + '\r\n').repeat(MAX_ABOUT / 100).slice(0, -2) })).to, at(PATHS.sent));
 eq('no days at all is fine: the crew will ask', (await send({ ...GOOD, days: [] })).to, at(PATHS.sent));
 eq('chairs are not something to ask for', NEEDS.includes('floor') || NEEDS.includes('chairs'), false);
 eq('a party is not something to propose', KINDS.includes('party'), false);

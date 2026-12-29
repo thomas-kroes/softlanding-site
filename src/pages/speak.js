@@ -43,7 +43,7 @@ ${hint && html`<p class="sp-hint" id="sp-${id}-hint">${hint}</p>`}
 // The limit is in the hint, so it is there without JavaScript; site.js counts down.
 const area = (id, label, hint, max, rows) => html`<div class="sp-field">
 <label for="sp-${id}">${label}</label>
-<p class="sp-hint" id="sp-${id}-hint">${hint} Up to ${max} characters.</p>
+<p class="sp-hint" id="sp-${id}-hint">${hint} Up to ${max.toLocaleString("en-US")} characters.</p>
 <textarea id="sp-${id}" name="${id}" rows="${rows}" maxlength="${max}" aria-describedby="sp-${id}-hint" data-speak-count="sp-${id}-count" required></textarea>
 <p class="sp-count" id="sp-${id}-count" hidden></p>
 </div>`;
