@@ -81,7 +81,7 @@
     },
     {
       "type": "p",
-      "text": "The Teahouse leads get the Teahouse ready before the burn, open it, and spend the start of the week training campers to run it. After that, the Camp Mayor on shift runs it."
+      "text": "{teahouseLead} is the Teahouse lead for {campYear}. The Teahouse leads get the Teahouse ready before the burn, open it, and spend the start of the week training campers to run it. After that, the Camp Mayor on shift runs it."
     },
     {
       "type": "p",

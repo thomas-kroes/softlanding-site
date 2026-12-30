@@ -15,7 +15,8 @@
         ["General questions", "[{email.info}](mail:info)"],
         ["Assault, misconduct, consent, harm or safety", "The Community Care Team, at [{email.care}](mail:care)"],
         ["In camp during the burn", "The Camp Mayor, at the Teahouse"],
-        ["Camp co-leads in {campYear}", "{campLeads}"]
+        ["Camp co-leads in {campYear}", "{campLeads}"],
+        ["Teahouse lead in {campYear}", "{teahouseLead}"]
       ]
     },
     {
