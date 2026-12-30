@@ -72,7 +72,8 @@ replace the placeholder with `{email.tickets}`.
 
 ## Camp leadership
 
-`site.json` → `campLeads`: **Roo, Dr. Bunkin and Junction**. The Guide names them as the way to
+`site.json` → `campLeads`: **Roo, Dr. Bunkin and Junction**, the camp co-leads for 2027 (Thomas,
+December 2026). The Guide names them (How camp runs, Contacts) and gives them as the way to
 reach the Community Care Team on the playa (Community care, Contacts, Health and access).
 Update it whenever leadership changes. Spelling confirmed by leadership, December 2026.
 
