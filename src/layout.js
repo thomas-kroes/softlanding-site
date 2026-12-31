@@ -97,7 +97,7 @@ function footer(news) {
   const year = new Date().getFullYear();
   const why = is.appsOpen ? 'News from camp, by email.' : `Hear it first when ${site.campYear} applications open.`;
   return html`${skyline()}
-<footer class="ftr">
+<footer class="ftr board">
 <div class="wrap ftr-in">
 <div class="ftr-us">
 <a class="ftr-logo" href="/" aria-label="Soft Landing, home">${logo('ftr-logo-img')}</a>

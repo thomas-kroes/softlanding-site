@@ -25,7 +25,7 @@ npm run build    # writes the site to dist/
 npm run check    # tests both functions, builds every season and checks every page (run before you commit)
 npm test         # only the function tests
 npm run placeholders   # the same, and lists every bit of copy still to write
-npm run cards    # redraws the pictures shared links show (see "Shared links")
+npm run cards    # redraws the pictures shared links show (see "Shared links"), and the emails' sign
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
 
@@ -53,6 +53,7 @@ src/content/        everything you'd edit for a new year, as JSON
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
 src/lib/skyline.js  the drawing of camp on top of the footer
+src/lib/leaf-border.js    the leaf border from camp's painted sign (see "The leaf border")
 src/lib/camp-scene.js     the drawing of camp on the donate page
 src/lib/guide-drawings.js the drawings on Guide pages, in the same world as the camp scene
 src/parts.js        small shared pieces: email forms, fact lists, icons
@@ -426,6 +427,20 @@ browser. To use more, take the full font from Google Fonts, cut it down with fon
 (`fonttools varLib.instancer Font.ttf wght=320:600 SOFT=100 WONK=1`), and widen the range in its
 `@font-face` in `site.css`. Fonts, CSS and JS are cached for a year; the build gives a changed
 file a new address.
+
+## The leaf border
+
+The white leaves and gold sprigs on camp's painted sign, traced from our photo of it
+(`src/lib/leaf-border.js`). It runs along the home page's "A day at Soft Landing", the foot of
+every page, and the sign at the top of camp's emails.
+
+- **On a page**, give an element the class `board`: the border goes along its top and foot, in
+  the colors `--leaf` and `--sprig`. Leave room for it with `--leaf-h`. The build writes the
+  four masks it uses.
+- **In emails** it is a picture, `public/assets/img/email-sign.png`, which the portal's email
+  template loads from this site. `npm run cards` redraws it. Don't rename or remove it.
+- **Where not:** the Teahouse and Palenque Norte have signs of their own, and it would get in
+  the way on forms.
 
 ## Shared links
 

@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeFunctionContent } from './function-content.js';
 import { leavesSite } from '../src/lib/outside.js';
+import { EDGES } from '../src/lib/leaf-border.js';
 import { minifyCss, minifyJs } from '../src/lib/minify.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +21,8 @@ export async function build({ quiet = false } = {}) {
   mkdirSync(out, { recursive: true });
   cpSync(join(root, 'public'), out, { recursive: true });
 
+  for (const [name, svg] of Object.entries(EDGES)) writeFileSync(join(out, 'assets/img', name), svg);
+
   // Version fonts, stylesheets and scripts by content, so they can be cached for a
   // year. The address in a page or stylesheet changes when the file does.
   const versioned = (path) => `${path}?v=${createHash('sha256').update(readFileSync(join(out, path))).digest('hex').slice(0, 10)}`;
@@ -27,7 +30,7 @@ export async function build({ quiet = false } = {}) {
     writeFileSync(join(out, path), how(readFileSync(join(out, path), 'utf8')));
     return versioned(path);
   };
-  const css = (text) => minifyCss(text).replace(/\/assets\/fonts\/[\w-]+\.woff2/g, versioned);
+  const css = (text) => minifyCss(text).replace(/\/assets\/(?:fonts|img)\/[\w-]+\.(?:woff2|svg)/g, versioned);
   const assets = {
     css: shrink('/assets/css/site.css', css),
     drawings: shrink('/assets/css/drawings.css', css),
