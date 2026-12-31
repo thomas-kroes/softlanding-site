@@ -96,6 +96,7 @@
     { "type": "p", "text": "At strike, the Teahouse comes down on the Sunday, the day of the Temple Burn, when everyone helps take camp down. See [Build and strike](/guide/build-and-strike/#strike)." },
     { "type": "h2", "text": "If there's an emergency", "id": "emergency" },
     { "type": "p", "text": "The Teahouse has an emergency radio that reaches BRC 911 (Black Rock City's emergency dispatch) directly. It's for emergencies only, and it stays in the Teahouse." },
+    { "type": "drawing", "name": "radio" },
     {
       "type": "steps",
       "items": [

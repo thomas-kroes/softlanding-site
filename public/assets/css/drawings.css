@@ -184,3 +184,36 @@
 .my-hat-h, .my-hi { fill: none; stroke: var(--glow); opacity: 0.7; } .my-feather { fill: var(--water); } .my-feather-l { fill: none; stroke: var(--panel); opacity: 0.6; } .my-strap-l { fill: none; stroke: var(--wood); } .my-gog { fill: #35617A; } .my-staff { fill: none; stroke: var(--wood-2); }
 .my-gold-l { fill: none; stroke: var(--acc); } .my-lamp-c { fill: var(--my-iron); } .my-glass { fill: var(--glow); opacity: 0.55; } .my-wick { fill: var(--glow); } .my-lo { fill: var(--deep); opacity: 0.4; } .my-ink { fill: none; stroke: var(--canvas-3); }
 .my-tick { fill: none; stroke: var(--silk-red); } .my-hole { fill: var(--my-iron); }
+
+/* The dust storm (drawings/dust-storm.js). */
+.gd { --ds-dust: color-mix(in srgb, #8A6744 calc(var(--gd-night) * 100%), #E9D2A6); }
+.ds-a1 { stop-color: color-mix(in srgb, var(--ds-dust) 78%, var(--gd-sky-1)); stop-opacity: 0.9; } .ds-a2 { stop-color: var(--ds-dust); stop-opacity: 0.93; } .ds-a3 { stop-color: var(--ds-dust); stop-opacity: 0.8; }
+.ds-far { opacity: 0.55; } .ds-floor { fill: var(--ds-dust); opacity: 0.34; } .ds-glow { opacity: calc(0.4 + var(--gd-night) * 0.45); }
+.ds-w1 { fill: color-mix(in srgb, var(--ds-dust) 70%, var(--cream)); opacity: 0.2; } .ds-w2 { fill: color-mix(in srgb, var(--ds-dust) 62%, var(--deep)); opacity: 0.2; } .ds-w3 { fill: color-mix(in srgb, var(--ds-dust) 70%, var(--cream)); opacity: 0.42; } .ds-speck { fill: none; stroke: var(--cream); stroke-width: 1.5; opacity: 0.5; }
+.ds-skin-lo { fill: color-mix(in srgb, var(--wood-2) 80%, var(--wood)); } .ds-strap { fill: var(--ink); } .ds-lamp { fill: var(--ink); }
+.ds-drift { fill: color-mix(in srgb, var(--ds-dust) 74%, var(--cream)); opacity: 0.8; } .ds-b1 { stop-color: var(--glow); stop-opacity: 0.5; } .ds-b0 { stop-color: var(--glow); stop-opacity: 0; }
+
+/* The camper in the overall (drawings/outfit.js). */
+.gd { --of-suit: color-mix(in srgb, var(--olive) 52%, var(--deep)); --of-band: #34507E; }
+.of-suit { fill: var(--of-suit); } .of-suit-lo { fill: color-mix(in srgb, var(--of-suit) 70%, var(--deep)); } .of-suit-2 { fill: color-mix(in srgb, var(--of-suit) 84%, var(--cream)); } .of-web { fill: none; stroke: color-mix(in srgb, var(--of-suit) 50%, var(--deep)); }
+.of-stitch-l, .of-fringe { fill: none; stroke: var(--cream); } .of-stitch-l { stroke-dasharray: 2.5 3.500; } .of-fringe { stroke-width: 1.7; } .of-stitch { fill: none; stroke: var(--cream); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0.7; }
+.of-shirt { fill: color-mix(in srgb, var(--silk-red) 82%, var(--deep)); } .of-shirt-lo { fill: color-mix(in srgb, var(--silk-red) 55%, var(--deep)); } .of-scarf { fill: var(--silk-red); } .of-scarf-2 { fill: color-mix(in srgb, var(--silk-red) 68%, var(--deep)); } .of-scarf-f { fill: none; stroke: var(--silk-red); }
+.of-band { fill: var(--of-band); } .of-band-l { fill: none; stroke: color-mix(in srgb, var(--of-band) 78%, var(--deep)); } .of-bloom { fill: none; stroke: var(--cream); opacity: 0.8; } .of-blue { fill: var(--of-band); }
+.of-hair { fill: #1D1618; } .of-hair-l { fill: none; stroke: #6B5A58; stroke-width: 1; } .of-stubble { fill: #3A3234; opacity: 0.3; } .of-tie { fill: var(--silk-pink); }
+.of-metal { fill: none; stroke: var(--sand); } .of-metal-f, .of-silver { fill: #C9CCCB; } .of-dark { fill: none; stroke: var(--deep); } .of-shine { fill: none; stroke: var(--cream); } .of-gold { fill: none; stroke: var(--acc); } .of-gold-f { fill: var(--acc); } .of-bone, .of-pale, .of-rim { fill: var(--cream); }
+.of-quill { fill: var(--canvas); } .of-bar { fill: none; stroke: var(--wood); } .of-cup { fill: var(--water); } .of-cup-h { fill: none; stroke: var(--water); } .of-glass { fill: var(--glow); opacity: 0.45; } .of-flame { fill: var(--ember); } .of-bead-1 { fill: none; stroke: var(--olive); } .of-bead-2 { fill: none; stroke: var(--ember); } .of-bead-3 { fill: none; stroke: var(--acc); stroke-dasharray: 5 3; } .of-wood { fill: var(--wood); stroke: var(--deep); stroke-width: 0.8; } .of-ink { fill: #33454F; opacity: 0.85; } .of-ink-l { fill: none; stroke: #C49A6E; opacity: 0.7; }
+
+/* The emergency radio (drawings/radio.js). */
+.gd { --rd-black: #2B2A2C; }
+.rd-g1 { stop-color: var(--glow); stop-opacity: 0.5; } .rd-g0 { stop-color: var(--ember); stop-opacity: 0; }
+.rd-body, .rd-black { fill: var(--rd-black); } .rd-side { fill: #3A393D; } .rd-pack { fill: #232225; } .rd-ant, .rd-clip { fill: #1D1C1E; } .rd-key { fill: #55545A; } .rd-call { fill: var(--ember); } .rd-screen { fill: var(--water); }
+.rd-groove { fill: none; stroke: #131214; } .rd-hi { fill: none; stroke: var(--canvas-2); opacity: 0.75; } .rd-led { fill: #FF6A4D; } .rd-led-g { fill: #FF6A4D; opacity: 0.3; }
+.rd-mouth { fill: var(--deep-2); } .mt-cream-f { fill: var(--cream); } .rd-nail { fill: var(--canvas); opacity: 0.55; } .rd-voice { fill: none; stroke: var(--burnt); opacity: 0.8; }
+
+/* A tent and its space (drawings/tent-space.js). */
+.ts-side { fill: var(--canvas-3); } .ts-front { fill: var(--canvas); } .ts-front-lo { fill: var(--wood); opacity: 0.28; } .ts-roof { fill: color-mix(in srgb, var(--canvas) 55%, var(--cream)); } .ts-valance { fill: var(--canvas-2); } .ts-curtain, .ts-flap { fill: color-mix(in srgb, var(--canvas) 70%, var(--cream)); }
+.ts-mesh { fill: var(--deep-2); opacity: 0.86; } .ts-door { fill: var(--deep); } .ts-hem { fill: none; stroke: var(--wood); opacity: 0.7; } .ts-bed { fill: var(--panel); } .ts-pillow { fill: var(--cream); }
+.ts-pole, .ts-steel, .ts-frame { fill: none; stroke: var(--gd-steel); } .ts-rope { fill: none; stroke: var(--cream); } .ts-rope-s { fill: none; stroke: var(--deep); }
+.ts-rebar { fill: none; stroke: var(--wood); } .ts-ball { fill: #C9D545; } .ts-ball-l { fill: none; stroke: var(--cream); }
+.ts-seat { fill: color-mix(in srgb, var(--panel) 62%, var(--water)); } .ts-seat-lo { fill: var(--panel); } .ts-arm { fill: none; stroke: var(--ink); } .ts-cool-s { fill: #3A6C78; } .ts-lid-s { fill: var(--canvas-2); } .ts-lid-t { fill: var(--sand); }
+.ts-dash, .ts-dash-s { fill: none; } .scene .ts-dash, .scene .ts-dash-s { stroke-linecap: butt; } .ts-dash { stroke: var(--cream); stroke-width: 4; stroke-dasharray: 15 9; } .ts-dash-s { stroke: var(--deep); stroke-width: 7.5; stroke-dasharray: 18 6; stroke-dashoffset: 1.5; opacity: 0.8; } .ts-t { text-anchor: middle; }

@@ -4,7 +4,8 @@
 // come in close on the things a page is about. The hour follows the theme:
 // blue hour in the dark, early morning in the light (site.css, "--gd-").
 //
-// One drawing per page: the gradients they share have fixed ids.
+// Two drawings can share a page: guideDrawing() puts the drawing's own name in
+// front of the ids it uses.
 
 import { html, raw } from './html.js';
 import { DEFS, HORIZON, backdrop, teahouse, grain, n1 } from './camp-scene.js';
@@ -16,6 +17,9 @@ import { moop } from './drawings/moop.js';
 import { meeting } from './drawings/meeting.js';
 import { campJobs } from './drawings/camp-jobs.js';
 import { build } from './drawings/build.js';
+import { dustStorm } from './drawings/dust-storm.js';
+import { radioCall } from './drawings/radio.js';
+import { tentSpace } from './drawings/tent-space.js';
 
 const GROUND = 345;
 
@@ -26,7 +30,7 @@ const polar = (cx, cy, r, deg) => [cx + r * Math.cos((deg * Math.PI) / 180), cy 
 const at = (...p) => polar(...p).map(n1).join(' ');
 export const arc = (cx, cy, r, a, b) => `M${at(cx, cy, r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(cx, cy, r, b)}`;
 
-function wheel(cx, cy, turn) {
+export function wheel(cx, cy, turn) {
   // Spokes leave the hub at a slant and cross on their way to the rim.
   let spokes = '';
   let beads = '';
@@ -101,7 +105,7 @@ function streamers(x, y) {
 // A cruiser with a coaster brake (you pedal backwards to stop), so it has no
 // brake levers or cables. The proportions are taken from photos of real ones:
 // wheels, seat tube, head tube and fork angles, bars and stem.
-function bike() {
+export function bike() {
   const [rx, fx, hy] = [222, 495, 269];
   const [cx, cy] = [338, 282];
   const SEAT = `M${cx} ${cy}L304.8 191`;
@@ -114,7 +118,7 @@ function bike() {
   const BARS = 'M440 114C446 96 436 86 418 86L382 93';
   const CHAIN = `M${rx} 277.5L${cx} 304.5A22.5 22.5 0 0 0 360.5 282`;
   // The long shadow in front: the bike again, flattened onto the ground.
-  const cast = `<g class="gd-cast" transform="translate(0 ${GROUND}) skewX(24) scale(1 -.27) translate(0 -${GROUND})"><circle stroke-width="12" cx="${rx}" cy="${hy}" r="70"/><circle stroke-width="12" cx="${fx}" cy="${hy}" r="70"/><path stroke-width="8" d="${TOP}${STAY}${LOW}${DOWN}${SEAT}L297 168${FORK}M451 189L436 152${STEM}${BARS}M${rx} ${hy}L${cx} ${cy}M318 280L298 343"/><path stroke-width="3" d="M${rx} ${hy}L200 30M520 174L${fx} ${hy}M442 156L466 174"/><path class="solid" d="M466 122h84l-10 52h-66zM262 146h62v12h-54zM300 262h60v36h-40z"/></g><path class="gd-cast-jug" d="M592 353h54l21-10 34 25H628z"/>`;
+  const cast = `<g class="gd-cast" transform="translate(0 ${GROUND}) skewX(24) scale(1 -.27) translate(0 -${GROUND})"><circle stroke-width="12" cx="${rx}" cy="${hy}" r="70"/><circle stroke-width="12" cx="${fx}" cy="${hy}" r="70"/><path stroke-width="8" d="${TOP}${STAY}${LOW}${DOWN}${SEAT}L297 168${FORK}M451 189L436 152${STEM}${BARS}M${rx} ${hy}L${cx} ${cy}M318 280L298 343"/><path stroke-width="3" d="M${rx} ${hy}L200 30M520 174L${fx} ${hy}M442 156L466 174"/><path class="solid" d="M466 122h84l-10 52h-66zM262 146h62v12h-54zM300 262h60v36h-40z"/></g>`;
   const crank = (deg) => {
     const [px, py] = polar(cx, cy, 30, deg);
     return `${tube('bk-steel', 5, `M${cx} ${cy}L${n1(px)} ${n1(py)}`)}<path class="bk-dark" stroke-width="7" d="M${n1(px - 8)} ${n1(py)}h16"/><path class="bk-gold" stroke-width="2.4" d="M${n1(px - 6)} ${n1(py)}h3M${n1(px + 3)} ${n1(py)}h3"/>`;
@@ -153,8 +157,8 @@ ${lockFront()}`;
 }
 
 // A seven-gallon jug, the kind that fits in a car and has a tap.
-function jug() {
-  return `<g transform="translate(588 250)">
+export function jug() {
+  return `<g>
 <path class="jg-a" d="M4 24q0-8 8-9h42q8 1 8 9v72q0 8-8 8H12q-8 0-8-8z"/><path class="jg-b" d="M58 16l20-8q6 0 6 7v70q0 5-4 8l-22 11q4-3 4-8V24q0-6-4-8z"/><path class="jg-c" d="M12 15L30 6h50q3 0 4 4L58 16q-2-1-4-1z"/>
 <path class="jg-w" d="M4 42q15 4 29 0t29 0l22-9v52q0 5-4 8l-22 11q-2 0-4 0H12q-8 0-8-8z"/><path class="jg-l" stroke-width="1.6" d="M5.5 42.3q14 3.7 27.5-.3t29 0l21-8.6"/>
 <path class="jg-d" stroke-width="2.2" d="M14 54h38M14 64h38M14 74h22M68 38v44M75 35v43"/><path class="jg-l" stroke-width="2" d="M8 92V26q0-6 6-7h26"/>
@@ -175,16 +179,20 @@ const DRAWINGS = {
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
     draw: () => `${DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
-${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}${jug()}`
+${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}<path class="gd-cast-jug" d="M592 353h54l21-10 34 25H628z"/>${bike()}<g transform="translate(588 250)">${jug()}</g>`
   },
   'tea-tray': teaTray,
   moop,
-  build
+  build,
+  'dust-storm': dustStorm,
+  radio: radioCall,
+  'tent-space': tentSpace
 };
 
 /** The drawing called `name`, for a Guide page. */
 export function guideDrawing(name, where) {
   const d = DRAWINGS[name];
   if (!d) throw new Error(`${where}: no drawing "${name}" in src/lib/guide-drawings.js`);
-  return html`<div class="gd"><svg class="scene" viewBox="${d.box}" role="img" aria-label="${d.alt}">${raw(d.draw())}</svg></div>`;
+  const own = d.draw().replace(/(\bid="|url\(#|href="#)/g, `$1${name}-`);
+  return html`<div class="gd"><svg class="scene" viewBox="${d.box}" role="img" aria-label="${d.alt}">${raw(own)}</svg></div>`;
 }

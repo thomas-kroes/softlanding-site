@@ -62,6 +62,7 @@
     { "type": "p", "text": "If someone is struggling emotionally, the Green Dot Rangers and Medical can help. Rangers and Emergency Services can also call in the Crisis Intervention Team, who are trained professionals." },
     { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is in the member app's [emergency info](members:info)." },
     { "type": "h2", "text": "Severe weather", "id": "weather" },
+    { "type": "drawing", "name": "dust-storm" },
     { "type": "p", "text": "Wind, rain and lightning storms on the playa can be really dangerous. Leadership will announce a storm hours before it hits. When they do, come back to camp straight away and gather in the Teahouse, so leadership can do a head count." },
     {
       "type": "list",
