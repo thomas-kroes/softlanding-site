@@ -131,7 +131,7 @@ Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`,
 `important`), `yearly` (a "Set each year" note), `action` (a button: `text`, `href`, `note`),
 `faq` (`items` of question and answer), `dues` (the tiers from `site.json`), and `links`
 (cards for a few outside resources: `items` of `title`, `to` and `text`), and `drawing`
-(`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`; one per page). Point to lists other
+(`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`). Point to lists other
 people keep, such as packing lists, rather than copying them here.
 
 Text is escaped, and may use:

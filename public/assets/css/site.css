@@ -1327,6 +1327,31 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .my-gold-l { fill: none; stroke: var(--acc); } .my-lamp-c { fill: var(--my-iron); } .my-glass { fill: var(--glow); opacity: 0.55; } .my-wick { fill: var(--glow); } .my-lo { fill: var(--deep); opacity: 0.4; } .my-ink { fill: none; stroke: var(--canvas-3); }
 .my-tick { fill: none; stroke: var(--silk-red); } .my-hole { fill: var(--my-iron); }
 
+/* The dust storm (drawings/dust-storm.js). */
+.gd { --ds-dust: color-mix(in srgb, #8A6744 calc(var(--gd-night) * 100%), #E9D2A6); }
+.ds-a1 { stop-color: color-mix(in srgb, var(--ds-dust) 78%, var(--gd-sky-1)); stop-opacity: 0.9; } .ds-a2 { stop-color: var(--ds-dust); stop-opacity: 0.93; } .ds-a3 { stop-color: var(--ds-dust); stop-opacity: 0.8; }
+.ds-far { opacity: 0.55; } .ds-floor { fill: var(--ds-dust); opacity: 0.34; } .ds-glow { opacity: calc(0.4 + var(--gd-night) * 0.45); }
+.ds-w1 { fill: color-mix(in srgb, var(--ds-dust) 70%, var(--cream)); opacity: 0.2; } .ds-w2 { fill: color-mix(in srgb, var(--ds-dust) 62%, var(--deep)); opacity: 0.2; } .ds-w3 { fill: color-mix(in srgb, var(--ds-dust) 70%, var(--cream)); opacity: 0.42; } .ds-speck { fill: none; stroke: var(--cream); stroke-width: 1.5; opacity: 0.5; }
+.ds-coat { fill: var(--silk-red); } .ds-coat-lo { fill: color-mix(in srgb, var(--silk-red) 68%, var(--deep)); } .ds-hood { fill: color-mix(in srgb, var(--silk-red) 88%, var(--deep)); } .ds-quilt { fill: none; stroke: var(--deep); opacity: 0.42; } .ds-fur { fill: none; stroke: var(--sand); } .ds-cuff { fill: none; stroke: var(--sand); }
+.ds-skin-lo { fill: color-mix(in srgb, var(--wood-2) 80%, var(--wood)); } .ds-pants { fill: color-mix(in srgb, var(--panel) 72%, var(--water)); } .ds-pants-lo { fill: var(--panel); } .ds-scarf { fill: var(--water); } .ds-scarf-2 { fill: color-mix(in srgb, var(--water) 66%, var(--panel)); } .ds-strap { fill: var(--ink); } .ds-lamp { fill: var(--ink); }
+.ds-drift { fill: color-mix(in srgb, var(--ds-dust) 74%, var(--cream)); opacity: 0.8; } .ds-b1 { stop-color: var(--glow); stop-opacity: 0.5; } .ds-b0 { stop-color: var(--glow); stop-opacity: 0; }
+
+/* The emergency radio (drawings/radio.js). */
+.gd { --rd-black: #2B2A2C; }
+.rd-g1 { stop-color: var(--glow); stop-opacity: 0.5; } .rd-g0 { stop-color: var(--ember); stop-opacity: 0; }
+.rd-body, .rd-black { fill: var(--rd-black); } .rd-side { fill: #3A393D; } .rd-pack { fill: #232225; } .rd-ant, .rd-clip { fill: #1D1C1E; } .rd-key { fill: #55545A; } .rd-call { fill: var(--ember); } .rd-screen { fill: var(--water); }
+.rd-groove { fill: none; stroke: #131214; } .rd-hi { fill: none; stroke: var(--canvas-2); opacity: 0.75; } .rd-led { fill: #FF6A4D; } .rd-led-g { fill: #FF6A4D; opacity: 0.3; }
+.rd-coat { fill: var(--acc); } .rd-coat-2 { fill: color-mix(in srgb, var(--acc) 90%, var(--cream)); } .rd-stitch { fill: none; stroke: var(--burnt); } .rd-fleece { fill: var(--sand); } .rd-fleece-l { fill: none; stroke: var(--sand); }
+.rd-hair { fill: var(--deep); } .rd-hair-l { fill: none; stroke: var(--wood); } .rd-mouth { fill: var(--deep-2); } .mt-cream-f { fill: var(--cream); } .rd-nail { fill: var(--canvas); opacity: 0.55; } .rd-voice { fill: none; stroke: var(--burnt); opacity: 0.8; }
+
+/* A tent and its space (drawings/tent-space.js). */
+.ts-side { fill: var(--canvas-3); } .ts-front { fill: var(--canvas); } .ts-front-lo { fill: var(--wood); opacity: 0.28; } .ts-roof { fill: color-mix(in srgb, var(--canvas) 55%, var(--cream)); } .ts-valance { fill: var(--canvas-2); } .ts-curtain, .ts-flap { fill: color-mix(in srgb, var(--canvas) 70%, var(--cream)); }
+.ts-mesh { fill: var(--deep-2); opacity: 0.86; } .ts-door { fill: var(--deep); } .ts-hem { fill: none; stroke: var(--wood); opacity: 0.7; } .ts-bed { fill: var(--panel); } .ts-pillow { fill: var(--cream); }
+.ts-pole, .ts-steel, .ts-frame { fill: none; stroke: var(--gd-steel); } .ts-rope { fill: none; stroke: var(--cream); } .ts-rope-s { fill: none; stroke: var(--deep); }
+.ts-rebar { fill: none; stroke: var(--wood); } .ts-ball { fill: #C9D545; } .ts-ball-l { fill: none; stroke: var(--cream); }
+.ts-seat { fill: color-mix(in srgb, var(--panel) 62%, var(--water)); } .ts-seat-lo { fill: var(--panel); } .ts-arm { fill: none; stroke: var(--ink); } .ts-cool-s { fill: #3A6C78; } .ts-lid-s { fill: var(--canvas-2); } .ts-lid-t { fill: var(--sand); }
+.ts-dash, .ts-dash-s { fill: none; } .scene .ts-dash, .scene .ts-dash-s { stroke-linecap: butt; } .ts-dash { stroke: var(--cream); stroke-width: 4; stroke-dasharray: 15 9; } .ts-dash-s { stroke: var(--deep); stroke-width: 7.5; stroke-dasharray: 18 6; stroke-dashoffset: 1.5; opacity: 0.8; } .ts-t { text-anchor: middle; }
+
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
 .ln-gold { --paper: var(--acc); } .ln-red { --paper: var(--silk-red); } .ln-olive { --paper: var(--olive); } .ln-pink { --paper: var(--silk-pink); }

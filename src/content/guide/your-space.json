@@ -39,6 +39,7 @@
     { "type": "h2", "text": "Tents", "id": "tents" },
     { "type": "p", "text": "If you sleep in a tent, you camp in the area of your pod (your smaller group within camp). Camp gives each pod its space, and your pod lead places you within it." },
     { "type": "p", "text": "In the Shelter step, give your tent's width and length in feet, including any shade you're putting up. Bring rebar stakes, tennis balls to mark them, and any shade structure you can, because camp shade can't cover everyone. The rest is in [What to bring](/guide/what-to-bring/)." },
+    { "type": "drawing", "name": "tent-space" },
     { "type": "h2", "text": "RVs, campers and trailers", "id": "rvs" },
     { "type": "p", "text": "If you're bringing an RV, camper or trailer, ask for space by the deadline, even if you're not sure yet. You can change your answer later." },
     { "type": "p", "text": "Give the vehicle's details and who sleeps in it in the Shelter step described above. If your car or a tow car will stay in camp, say so in the Arrival and departure step, so camp can plan parking." },
