@@ -67,7 +67,9 @@ src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
 src/lib/raised.js   what GET /api/raised does (the donation total)
 src/lib/newsletter-signup.js what POST /api/newsletter does (Mailchimp)
 functions/          Cloudflare Pages Functions: api/donate.js, api/raised.js, api/newsletter.js
-public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
+src/lib/minify.js   strips comments and spaces from the CSS and JS visitors get
+public/             fonts, photos, favicon and _routes.json, copied as is; the CSS and JS.
+                    drawings.css (the Guide's drawings) loads only on pages with one
 scripts/            build, dev server, checks
 ```
 
@@ -397,9 +399,33 @@ Photos in `public/assets/img` are the ones used in the design rounds, pre-sized 
 1600 pixels wide. Before launch, check with the camp that each one is
 fine to publish and whether it needs a credit.
 
+Each JPEG has an `.avif` copy at about half the size, and photos with a 1600 version also have
+a `-1200.avif` for phones. Browsers that can read AVIF get those, the rest get the JPEGs, and a
+photo without copies still works as a JPEG. To make them for a new or changed photo, with
+ImageMagick 7 (or squoosh.app, AVIF at quality 55):
+
+```sh
+cd public/assets/img
+magick tea-pour-800.jpg -quality 55 tea-pour-800.avif
+magick tea-pour-1600.jpg -quality 55 tea-pour-1600.avif
+magick tea-pour-1600.jpg -resize 1200x -quality 55 tea-pour-1200.avif
+```
+
+If you replace a photo, replace its AVIF copies too, or most visitors keep seeing the old one.
+
 Speakers' faces (`pn-*-200.jpg` and `pn-*-400.jpg`) are square crops of the photos on the
 official Palenque Norte program site, palenquenorte.vercel.app, where the 2026 program
 also comes from.
+
+## Fonts
+
+The files in `public/assets/fonts` hold only what the site uses: Fraunces in weights 320 to 400
+(always `SOFT` 100 and `WONK` 1, with its full `opsz` range), Archivo in weights 600 to 900 and
+widths 100% to 125%, Arimo in 400 to 700. A weight outside that is faked or rounded by the
+browser. To use more, take the full font from Google Fonts, cut it down with fontTools
+(`fonttools varLib.instancer Font.ttf wght=320:600 SOFT=100 WONK=1`), and widen the range in its
+`@font-face` in `site.css`. Fonts, CSS and JS are cached for a year; the build gives a changed
+file a new address.
 
 ## Shared links
 
