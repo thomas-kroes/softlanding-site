@@ -141,7 +141,7 @@ Text is escaped, and may use:
 - `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or
   `members:<screen>` for the member app, `mail:info` or `mail:care`, or a public `https://` page
 - tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{dues.min}` and `{dues.max}` (the
-  lowest and highest tier), `{campLeads}` (camp leadership's playa names, the way to the
+  lowest and highest tier), `{teahouseLead}` (the Teahouse lead's playa name), `{campLeads}` (camp leadership's playa names, the way to the
   Community Care Team on the playa), `{email.info}`, `{email.care}`, and `{email.<key>}` for any
   role address added to `site.json` → `email`
 
