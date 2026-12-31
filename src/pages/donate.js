@@ -159,7 +159,7 @@ function body() {
 <div class="wrap give-split">
 <div class="give-intro">
 <h1 class="disp">Keep the kettle on.</h1>
-<p class="lede">Every cup we pour in Black Rock City is free, and campers and friends like you pay for it. This year we’re also raising money for three things that will make camp better for years.</p>
+<p class="lede">Every cup we pour in Black Rock City is a gift, and campers and friends like you pay for it. This year we’re also raising money for three things that will make camp better for years.</p>
 </div>
 ${progress()}
 <div class="give-side">

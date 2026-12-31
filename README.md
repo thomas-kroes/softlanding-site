@@ -89,7 +89,7 @@ Change it, commit, and the site redeploys.
 ## The Guide
 
 `/guide/` explains how camp works, from joining to strike, in 26 pages grouped into six
-sections. The Guide explains; the member app is where campers act (apply, choose shifts, pay
+sections. The Guide explains; the member portal is where campers act (apply, choose shifts, pay
 dues), and Guide pages link into it. Past newsletters live at `/guide/dispatches/`.
 
 The hub has a search box that looks through the whole site: every Guide page, the other
@@ -137,13 +137,16 @@ Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`,
 (`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`). Point to lists other
 people keep, such as packing lists, rather than copying them here.
 
+Camp words (MOOP, playa, SAP, pod, strike and so on) are listed once, in `guide.json` → `words`.
+The build gives each one a small pop-up the first time it appears in a page's running text, so
+pages don't define them again. Add a word there, not in a sentence.
+
 Text is escaped, and may use:
 - `**bold**`
 - `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or
-  `members:<screen>` for the member app, `mail:info` or `mail:care`, or a public `https://` page
+  `members:<screen>` for the member portal, `mail:info` or `mail:care`, or a public `https://` page
 - tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{dues.min}` and `{dues.max}` (the
-  lowest and highest tier), `{teahouseLead}` (the Teahouse lead's playa name), `{campLeads}` (camp leadership's playa names, the way to the
-  Community Care Team on the playa), `{email.info}`, `{email.care}`, and `{email.<key>}` for any
+  lowest and highest tier), `{email.info}`, `{email.care}`, and `{email.<key>}` for any
   role address added to `site.json` → `email`
 
 Any other `[square brackets]` are placeholders.
@@ -166,7 +169,7 @@ roles, and personal emails and phones come out.
 2. Update `campYear`, `address` (after placement), `dues`, the application and
    speaker-call dates, and the donation goals.
 3. Go through [`YEARLY.md`](YEARLY.md): every fact that changes from year to year,
-   where it lives (here, in the Guide or in the member app) and what is still to fix.
+   where it lives (here, in the Guide or in the member portal) and what is still to fix.
 4. Check each Guide page, update its `checked`, and set "Right now" in `guide.json`. Search
    the Guide for last year ("2026") and update each detail given for that year.
 5. `npm run links`: fix or remove any broken link, update moved ones, and open the ones it

@@ -21,7 +21,7 @@
     { "type": "h2", "text": "A do-ocracy", "id": "do-ocracy" },
     {
       "type": "p",
-      "text": "Camp aims to be a **do-ocracy**: if you see something, do something. Pick up any litter you see, the smallest MOOP (matter out of place) included. Help someone put up their shade. Fetch ice when camp runs low. Tell the Camp Mayor when something is more than you can handle."
+      "text": "Camp aims to be a **do-ocracy**: if you see something, do something. Pick up any litter you see, the smallest MOOP included. Help someone put up their shade. Fetch ice when camp runs low. Tell the Camp Mayor when something is more than you can handle."
     },
     {
       "type": "p",
@@ -34,7 +34,7 @@
     { "type": "h2", "text": "The leadership team", "id": "leadership" },
     {
       "type": "p",
-      "text": "A team of campers leads Soft Landing. Any camper can grow into a role, step back from it, return to it and try new things in it. The **camp co-leads** give camp structure and accountability. In {campYear} they're {campLeads}. They're long-time campers who built much of Soft Landing. They're there for anyone learning how camp works, and some are pod leads too."
+      "text": "A team of campers leads Soft Landing. Any camper can grow into a role, step back from it, return to it and try new things in it. The **camp co-leads** give camp structure and accountability. They're long-time campers who built much of Soft Landing. They're there for anyone learning how camp works, and some are pod leads too."
     },
     {
       "type": "p",
@@ -81,7 +81,7 @@
     },
     {
       "type": "p",
-      "text": "{teahouseLead} is the Teahouse lead for {campYear}. The Teahouse leads get the Teahouse ready before the burn, open it, and spend the start of the week training campers to run it. After that, the Camp Mayor on shift runs it."
+      "text": "The Teahouse leads get the Teahouse ready before the burn, open it, and spend the start of the week training campers to run it. After that, the Camp Mayor on shift runs it."
     },
     {
       "type": "p",
@@ -112,11 +112,11 @@
     },
     {
       "type": "p",
-      "text": "Buying something for camp? Get the OK of the lead for that area before you buy; for build and gear sort, that's the build lead. Use the camp debit card where you can. If you pay yourself, send a photo of the receipt in the member app: in My Burn, choose **I bought something for camp**."
+      "text": "Buying something for camp? Get the OK of the lead for that area before you buy; for build and gear sort, that's the build lead. Then send a photo of the receipt in the member portal: in My Burn, choose **I bought something for camp**."
     },
     {
       "type": "p",
-      "text": "[The year's budget, and where campers can see how it's spent]"
+      "text": "Camp doesn't publish its budget."
     },
     { "type": "h2", "text": "Self-reliance", "id": "self-reliance" },
     {
@@ -145,9 +145,8 @@
       "type": "faq",
       "items": [
         ["Do I need experience to lead?", "No. Camp especially wants new campers in leadership, and roles are shared, so you learn from people who've done them before."],
-        ["Does a leadership role count toward my shifts or dues?", "[Whether year-round leadership roles count toward shifts or dues]"],
-        ["Who's in charge if something goes wrong on the playa?", "The Camp Mayor on duty looks after camp day to day. Anything about assault or misconduct, consent, harm or safety goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, talk to camp leadership ({campLeads}), who will point you in the right direction. For anything else, start with your sponsor, then your pod lead. In a medical emergency, see [In an emergency](/guide/health-and-access/#emergency)."],
-        ["Who do I ask about a reimbursement?", "The lead for that area, before you buy. For build and gear sort, that's the build lead. Afterwards, send the receipt in the member app, and camp leadership approves it. See the [refund policy](/refunds/#balance)."]
+        ["Does a leadership role count toward my shifts or dues?", "No. Year-round leadership roles don't count toward shifts or dues."],
+        ["Who's in charge if something goes wrong on the playa?", "The Camp Mayor on duty looks after camp day to day. Anything about assault or misconduct, consent, harm or safety goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, talk to camp leadership, who will point you in the right direction. For anything else, start with your sponsor, then your pod lead. In a medical emergency, see [In an emergency](/guide/health-and-access/#emergency)."]
       ]
     }
   ],

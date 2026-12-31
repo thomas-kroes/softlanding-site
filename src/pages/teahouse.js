@@ -56,7 +56,7 @@ ${picture('tea-pour', 'Hands pouring tea into blue and white cups beside jars of
 <p class="eyebrow">Full Circle Teahouse</p>
 <h1 class="disp" id="th-title">A 24-hour refuge in the dust.</h1>
 <p class="lede">Open day and night, for eight days and nights. Come in out of the mayhem for a cup, a listening ear, or a quiet hour on the rugs.</p>
-${facts([addressLabel, 'Sunday to Sunday', 'Always free'])}
+${facts([addressLabel, 'Sunday to Sunday', 'Everyone is welcome'])}
 </div>
 </section>
 
@@ -116,8 +116,8 @@ ${goodToKnow()}
 </article>
 <article class="give-card th-give on-color" aria-labelledby="kettle-h">
 <p class="eyebrow">Keep the kettle on</p>
-<h2 class="disp h2-panel" id="kettle-h">A season of tea costs about ${donate.seasonOfTea}.</h2>
-<p>That's every leaf poured for eight days and nights. One gift can cover it.</p>
+<h2 class="disp h2-panel" id="kettle-h">Somebody has to buy the tea.</h2>
+<p>Every cup is a gift. Campers' dues and gifts like yours buy the leaves, and the water and fuel to brew them.</p>
 <a class="btn btn-ink" href="/donate/#give">Donate to camp</a>
 </article>
 </div>
@@ -129,7 +129,7 @@ export const pages = [{
   render: (assets) => page({
     path: '/teahouse/',
     title: 'Full Circle Teahouse',
-    description: 'The Full Circle Teahouse at Camp Soft Landing: a 24-hour refuge at Burning Man. Gong fu tea, a listening ear and somewhere soft to land. Always free.',
+    description: 'The Full Circle Teahouse at Camp Soft Landing: a 24-hour refuge at Burning Man. Gong fu tea, a listening ear and somewhere soft to land.',
     current: 'teahouse',
     card: 'teahouse',
     assets,

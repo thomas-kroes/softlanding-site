@@ -1677,6 +1677,14 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
 .g-table th, .g-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line2); }
 .g-table thead th { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg4); border-bottom-color: var(--line); }
 .g-table tbody th { color: var(--fg); font-weight: 700; }
+/* A camp word with its meaning: dotted underline, and a small card on hover, tap or focus. */
+.term { position: relative; text-decoration: underline dotted var(--acc-t); text-underline-offset: 3px; cursor: help; border-radius: 4px; }
+.term:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.term-tip { position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: max-content; max-width: min(300px, 78vw); padding: 10px 14px; border-radius: 14px; background: var(--fg); color: var(--bg); font-size: 14px; line-height: 1.4; font-weight: 400; font-style: normal; text-align: left; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: opacity .12s ease; pointer-events: none; }
+.term:hover .term-tip, .term:focus .term-tip { opacity: 1; visibility: visible; }
+/* On a phone the card spans the column, under the line the word is on. */
+@media (max-width: 700px) { .g-body { position: relative; } .term { position: static; } .term-tip { left: 0; right: 0; top: auto; width: auto; max-width: none; margin-top: 1.7em; } }
+@media print { .term-tip { display: none; } }
 .g-note { border-radius: 20px; padding: 18px 22px; background: var(--bg2); border: 1px solid var(--line2); font-size: 16px; display: flex; flex-direction: column; gap: 6px; }
 .g-important { border-color: var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .g-yearly { background: transparent; border: 1.5px dashed var(--line); }

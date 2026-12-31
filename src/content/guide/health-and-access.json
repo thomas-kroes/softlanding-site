@@ -11,36 +11,36 @@
     {
       "type": "facts",
       "rows": [
-        ["Medical and access needs", "Tell camp in the member app. Only camp leadership sees them."],
-        ["Emergency contact", "Required in the member app"],
+        ["Medical and access needs", "Tell camp in the member portal. Only camp leadership sees them."],
+        ["Emergency contact", "Required in the member portal"],
         ["In an emergency", "Shout “I need a Ranger!”, or find anyone with a radio"],
         ["Camp's emergency radio", "In the Teahouse"],
-        ["Where help is", "In the member app's [emergency info](members:info), once camp's address is known"],
+        ["Where help is", "In the member portal's [emergency info](members:info), once camp's address is known"],
         ["Feeling unsafe", "The Community Care Team, at [{email.care}](mail:care)"],
         ["Kids", "Welcome. Tell us first, at [{email.info}](mail:info)"]
       ]
     },
     { "type": "h2", "text": "Telling camp what you need", "id": "telling-camp" },
-    { "type": "p", "text": "When you set up your season in the member app, it asks about your diet, your allergies, and any other medical or accessibility needs. All of it is optional. Camp leadership and your pod lead can see your diet and allergies. Medical and accessibility needs go to camp leadership only." },
+    { "type": "p", "text": "When you set up your season in the member portal, it asks about your diet, your allergies, and any other medical or accessibility needs. All of it is optional. Camp leadership and your pod lead can see your diet and allergies. Medical and accessibility needs go to camp leadership only." },
     { "type": "p", "text": "The app also asks for an emergency contact: someone off the playa who knows you and can help in an emergency. Their name and phone number are required." },
     { "type": "p", "text": "If you need something arranged, add a special request in the app, such as accessibility, a quiet area or camping near someone. Camp leadership answers each request." },
     { "type": "p", "text": "Questions before the burn? Ask your pod lead, who can put you in touch with camp leadership, or write to [{email.info}](mail:info)." },
-    { "type": "action", "text": "Tell camp in the member app", "href": "members" },
+    { "type": "action", "text": "Tell camp in the member portal", "href": "members" },
     { "type": "h2", "text": "Medication and medical needs", "id": "medication" },
     { "type": "p", "text": "Camp runs on self-reliance, so bring everything you need for your whole stay, including any medication and a first aid kit." },
     { "type": "p", "text": "If a medication has to stay cold, or a medical device needs power, say so in the app's medical question. For power, see also [Power](/guide/power/#medical)." },
     {
       "type": "list",
       "items": [
-        "[Whether medication that must stay cold can go in the community coolers]",
-        "[Whether camp has a first aid kit, where it is, and whether any campers are trained medics]"
+        "Keep medication that must stay cold in your own cooler, not in the community coolers.",
+        "Camp's first aid kit and emergency radio are in the Teahouse."
       ]
     },
     { "type": "h3", "text": "Food allergies" },
     { "type": "p", "text": "In the Love Kitchen, assume some campers have food allergies. Nuts, peanuts and peanut oil, wheat and dairy can be really dangerous, and shared utensils can carry traces." },
     { "type": "p", "text": "If you join a Supper Club, put your allergies on its sign-up sheet. Questions about food and allergies go to the Love Kitchen team at [Love Kitchen address]. More in [the Love Kitchen](/guide/love-kitchen/)." },
     { "type": "h2", "text": "Heat", "id": "heat" },
-    { "type": "p", "text": "The playa is hot, often extremely hot. Drink water all day long, and bring 1 gallon per person per day. Learn the signs of heat illness, in yourself and in others." },
+    { "type": "p", "text": "The playa is hot, often extremely hot. Drink water all day long, and bring about 1.5 gallons per person per day. Learn the signs of heat illness, in yourself and in others." },
     { "type": "h3", "text": "Heat exhaustion: wet, tired, thirsty" },
     { "type": "p", "text": "Heavy sweating, dizziness, extreme thirst, nausea, tiredness, muscle cramps or a headache. Treat it right away: get the person into shade, give them water and cool them down." },
     { "type": "h3", "text": "Heat stroke: dry skin and confusion" },
@@ -58,9 +58,9 @@
     },
     { "type": "note", "tone": "info", "text": "Anyone can hear the radio, so never give full names or private medical details on it." },
     { "type": "h3", "text": "Where help is" },
-    { "type": "p", "text": "Burning Man runs medical stations around the city and a playa hospital, Rampart, open around the clock. Rangers have a headquarters and outposts, and you can always find them at the Man and the Temple. These addresses change every year. Once camp's placement is known, they're in the member app's [emergency info](members:info), with camp's own address." },
+    { "type": "p", "text": "Burning Man runs medical stations around the city and a playa hospital, Rampart, open around the clock. Rangers have a headquarters and outposts, and you can always find them at the Man and the Temple. These addresses change every year. Once camp's placement is known, they're in the member portal's [emergency info](members:info), with camp's own address." },
     { "type": "p", "text": "If someone is struggling emotionally, the Green Dot Rangers and Medical can help. Rangers and Emergency Services can also call in the Crisis Intervention Team, who are trained professionals." },
-    { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is in the member app's [emergency info](members:info)." },
+    { "type": "p", "text": "Family at home can reach you in an emergency through Burning Man. The address for them to use is there too." },
     { "type": "h2", "text": "Severe weather", "id": "weather" },
     { "type": "drawing", "name": "dust-storm" },
     { "type": "p", "text": "Wind, rain and lightning storms on the playa can be really dangerous. Leadership will announce a storm hours before it hits. When they do, come back to camp straight away and gather in the Teahouse, so leadership can do a head count." },
@@ -78,10 +78,10 @@
     { "type": "p", "text": "Rain turns the playa to sticky mud. If it rains, come back to camp straight away. Use the porta-potties first, and make sure any potty in your tent is empty. On wet playa, wear only socks." },
     { "type": "p", "text": "If the roads and gates close, don't panic: we have everything we need. Leadership will gather everyone for updates twice a day (in 2026, at 10am and 5pm)." },
     { "type": "h2", "text": "If you feel unsafe", "id": "feeling-unsafe" },
-    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, find camp leadership ({campLeads}), who will point you in the right direction. More in [Raising a concern](/guide/community-care/#raise)." },
+    { "type": "p", "text": "Any assault or misconduct, and anything about consent, harm or safety, goes straight to the Community Care Team at [{email.care}](mail:care). On the playa, find camp leadership, who will point you in the right direction. More in [Raising a concern](/guide/community-care/#raise)." },
     { "type": "h2", "text": "Accessibility", "id": "accessibility" },
-    { "type": "p", "text": "Tell camp about accessibility needs in the member app, as [above](#telling-camp), and add a special request for anything that needs arranging, such as a quiet area or camping near someone. See [Your space](/guide/your-space/)." },
-    { "type": "p", "text": "From 2023 to 2025, some places under community shade went to campers with a special need. [What accessibility support camp offers now, such as placement near the Teahouse, shade or the shower, and who to ask by when]" },
+    { "type": "p", "text": "Tell camp about accessibility needs in the member portal, as [above](#telling-camp), and add a special request for anything that needs arranging, such as a quiet area or camping near someone. See [Your space](/guide/your-space/)." },
+    { "type": "p", "text": "From 2023 to 2025, some places under community shade went to campers with a special need. Tell us what you need when you sign up in the member portal, and we'll work it out with you. In the Teahouse and the Palenque Norte tent everyone sits on the ground, on rugs." },
     { "type": "h2", "text": "Kids and pets", "id": "kids-and-pets" },
     {
       "type": "list",
@@ -94,9 +94,7 @@
     {
       "type": "faq",
       "items": [
-        ["Who sees my medical information?", "Only you and camp leadership. Your pod lead doesn't, and other campers don't."],
-        ["Do I have to tell camp about my health?", "No. The questions about allergies and medical or accessibility needs are optional. Your emergency contact is required."],
-        ["Where's the nearest medical station to camp?", "It depends on camp's address, which changes every year. Once camp's placement is known, the member app's [emergency info](members:info) lists the nearest help points."]
+        ["Where's the nearest medical station to camp?", "It depends on camp's address, which changes every year. Once camp's placement is known, the member portal's [emergency info](members:info) lists the nearest help points."]
       ]
     }
   ],
