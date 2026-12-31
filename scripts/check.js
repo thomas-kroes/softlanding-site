@@ -22,12 +22,6 @@ const problems = [];
 const placeholders = [];
 const fail = (file, msg) => problems.push(`${file}: ${msg}`);
 
-// Scripts must at least parse.
-for (const f of readdirSync(join(root, 'public/assets/js'))) {
-  const r = spawnSync(process.execPath, ['--check', join(root, 'public/assets/js', f)], { encoding: 'utf8' });
-  if (r.status !== 0) fail(`public/assets/js/${f}`, r.stderr.trim().split('\n').slice(0, 4).join(' '));
-}
-
 // Cloudflare bundles functions/ and what it imports with a tool that can't read
 // `import … with { type: 'json' }`; one of those fails the whole deployment.
 const bundled = new Set();
@@ -47,6 +41,11 @@ for (const season of seasons) {
   await build({ quiet: true });
   checkSite(season);
   if (season === 'off-season') placeholders.push(...leftOut());
+}
+// Scripts must at least parse, as visitors get them.
+for (const f of readdirSync(join(out, 'assets/js'))) {
+  const r = spawnSync(process.execPath, ['--check', join(out, 'assets/js', f)], { encoding: 'utf8' });
+  if (r.status !== 0) fail(`assets/js/${f}`, r.stderr.trim().split('\n').slice(0, 4).join(' '));
 }
 rmSync(out, { recursive: true, force: true });
 
@@ -134,6 +133,10 @@ function checkSite(season) {
       if (!a.width || !a.height) fail(name, `image without width and height: ${a.src}`);
       const sources = [a.src, ...(a.srcset || '').split(',').map((s) => s.trim().split(/\s+/)[0])].filter(Boolean);
       for (const s of sources) if (s.startsWith('/') && !existsSync(resolve(file, s))) fail(name, `missing image ${s}`);
+    }
+
+    for (const m of text.matchAll(/<source\b[^>]*>/g)) {
+      for (const s of (attrs(m[0]).srcset || '').split(',').map((x) => x.trim().split(/\s+/)[0])) if (!existsSync(resolve(file, s))) fail(name, `missing image ${s}`);
     }
 
     // Every form control has a name a screen reader can read.

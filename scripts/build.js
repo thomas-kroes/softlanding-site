@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeFunctionContent } from './function-content.js';
 import { leavesSite } from '../src/lib/outside.js';
+import { minifyCss, minifyJs } from '../src/lib/minify.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.env.OUT_DIR || join(root, 'dist');
@@ -19,12 +20,20 @@ export async function build({ quiet = false } = {}) {
   mkdirSync(out, { recursive: true });
   cpSync(join(root, 'public'), out, { recursive: true });
 
-  // Version the stylesheet and scripts by content, so they can be cached for a year.
-  const version = (file) => createHash('sha256').update(readFileSync(join(root, 'public', file))).digest('hex').slice(0, 10);
+  // Version fonts, stylesheets and scripts by content, so they can be cached for a
+  // year. The address in a page or stylesheet changes when the file does.
+  const versioned = (path) => `${path}?v=${createHash('sha256').update(readFileSync(join(out, path))).digest('hex').slice(0, 10)}`;
+  const shrink = (path, how) => {
+    writeFileSync(join(out, path), how(readFileSync(join(out, path), 'utf8')));
+    return versioned(path);
+  };
+  const css = (text) => minifyCss(text).replace(/\/assets\/fonts\/[\w-]+\.woff2/g, versioned);
   const assets = {
-    css: `/assets/css/site.css?v=${version('assets/css/site.css')}`,
-    js: `/assets/js/site.js?v=${version('assets/js/site.js')}`,
-    theme: `/assets/js/theme.js?v=${version('assets/js/theme.js')}`
+    css: shrink('/assets/css/site.css', css),
+    drawings: shrink('/assets/css/drawings.css', css),
+    js: shrink('/assets/js/site.js', minifyJs),
+    theme: shrink('/assets/js/theme.js', minifyJs),
+    fonts: ['fraunces', 'arimo', 'archivo'].map((name) => versioned(`/assets/fonts/${name}.woff2`))
   };
 
   // Each module in src/pages exports `pages`: a list of { path, ... , render(assets) } or { path, file, body }.
@@ -39,7 +48,7 @@ export async function build({ quiet = false } = {}) {
       const target = join(out, file);
       mkdirSync(dirname(target), { recursive: true });
       const text = typeof p.body === 'string' ? p.body : render(p.render(assets));
-      writeFileSync(target, file.endsWith('.html') ? openOutside(markPlaceholders(text)) : text);
+      writeFileSync(target, file.endsWith('.html') ? openOutside(markPlaceholders(linkDrawings(text, assets))) : text);
       written.push(file);
     }
   }
@@ -50,6 +59,13 @@ export async function build({ quiet = false } = {}) {
   written.push('search.json');
   if (!quiet) console.log(`Built ${written.length} files into ${out}`);
   return written;
+}
+
+// Pages with one of the Guide's drawings also need its stylesheet.
+function linkDrawings(text, assets) {
+  if (!/\sclass="(?:[^"]* )?gd[ "]/.test(text)) return text;
+  const link = `<link rel="stylesheet" href="${assets.css}">`;
+  return text.replace(link, `${link}\n<link rel="stylesheet" href="${assets.drawings}">`);
 }
 
 // Square-bracketed text such as [DATE] is copy still to be written. It renders

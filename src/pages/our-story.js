@@ -16,7 +16,7 @@ function entry(item) {
     ? html`Applications open in ${site.applications.opens}. <a class="lnk" href="/camp-with-us/">Camp with us</a>`
     : item.text;
   const content = item.kind === 'story'
-    ? html`<div class="tl-story"><div><p class="eyebrow">A story worth telling</p><strong>${thread}${item.title}</strong><span class="body">${text}</span></div>${picture(item.image, item.alt, { sizes: '(min-width: 901px) 200px, 100vw' })}</div>`
+    ? html`<div class="tl-story"><div><p class="eyebrow">A story worth telling</p><strong>${thread}${item.title}</strong><span class="body">${text}</span></div>${picture(item.image, item.alt, { sizes: '(min-width: 1240px) 200px, (min-width: 901px) 40vw, 100vw' })}</div>`
     : html`<strong>${thread}${item.title}</strong><span class="body">${text}</span>`;
   return html`<li${item.thread ? html` class="thr-${item.thread}"` : ''}><span class="${yearCls}">${item.year}</span><span class="tl-rail" aria-hidden="true"><span class="${dot}"></span></span><div class="tl-body">${content}</div></li>`;
 }

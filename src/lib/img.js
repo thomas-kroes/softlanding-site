@@ -1,6 +1,9 @@
 // Responsive images from public/assets/img. Each photo is stored as
 // <name>-800.jpg and, when the original was big enough, <name>-1600.jpg.
 // Speakers' faces are small squares, stored as <name>-200.jpg and <name>-400.jpg.
+// AVIF copies (<name>-800.avif, and -1200.avif between the two) are half the size.
+// Browsers that can read them get those, the rest get the JPEGs; a photo without
+// them just stays a JPEG. The README's "Photos" says how to make them.
 // The real pixel sizes are read from the files, so width and height are always right.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,9 +42,13 @@ export function picture(name, alt, { sizes = '100vw', eager = false, cls = '' } 
   const files = [200, 400, 800, 1600].map((w) => `${name}-${w}.jpg`).filter((f) => existsSync(new URL(f, DIR)));
   if (!files.length) throw new Error(`No image called "${name}" in public/assets/img`);
   const variants = files.map((file) => ({ file, ...dimensions(file) }));
+  // The name is the width, except for a JPEG that was a little smaller to start with.
+  const avif = [200, 400, 800, 1200, 1600].filter((w) => existsSync(new URL(`${name}-${w}.avif`, DIR)))
+    .map((w) => `/assets/img/${name}-${w}.avif ${variants.find((v) => v.file === `${name}-${w}.jpg`)?.width || w}w`).join(', ');
   const small = variants[0];
   const large = variants[variants.length - 1];
   const srcset = variants.map((v) => `/assets/img/${v.file} ${v.width}w`).join(', ');
   const loading = eager ? raw(' fetchpriority="high"') : raw(' loading="lazy" decoding="async"');
-  return html`<img src="/assets/img/${small.file}" srcset="${srcset}" sizes="${sizes}" width="${large.width}" height="${large.height}" alt="${alt}"${cls ? html` class="${cls}"` : ''}${loading}>`;
+  const img = html`<img src="/assets/img/${small.file}" srcset="${srcset}" sizes="${sizes}" width="${large.width}" height="${large.height}" alt="${alt}"${cls ? html` class="${cls}"` : ''}${loading}>`;
+  return avif ? html`<picture><source type="image/avif" srcset="${avif}" sizes="${sizes}">${img}</picture>` : img;
 }
