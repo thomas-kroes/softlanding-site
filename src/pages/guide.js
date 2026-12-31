@@ -9,6 +9,7 @@
 // Anything else in square brackets stays a placeholder (guardrail 7).
 
 import { html, raw, esc } from '../lib/html.js';
+import { guideDrawing } from '../lib/guide-drawings.js';
 import { page } from '../layout.js';
 import { site, season, membersUrl, mail, guide, guidePages, dispatches } from '../content.js';
 
@@ -39,6 +40,7 @@ if (duesByAmount.every((a) => /\d/.test(a))) duesByAmount.sort((a, b) => Number(
 const TOKENS = {
   campYear: site.campYear,
   campLeads: site.campLeads,
+  teahouseLead: site.teahouseLead,
   programYear: site.programYear,
   address: site.address,
   'dues.deadline': site.dues.deadline,
@@ -150,6 +152,7 @@ export function block(b, i, where) {
     case 'action': return html`<div class="g-action"><a class="btn btn-acc" href="${href(b.href, w)}">${md(b.text, w, false)}</a>${b.note && html`<p class="small">${t(b.note)}</p>`}</div>`;
     case 'faq': return html`<div class="faq g-faq">${b.items.map(([q, a]) => html`<details><summary>${md(q, w, false)}</summary><p>${t(a)}</p></details>`)}</div>`;
     case 'dues': return duesTable(i);
+    case 'drawing': return guideDrawing(b.name, w);
     default: throw new Error(`${w}: unknown block type`);
   }
 }

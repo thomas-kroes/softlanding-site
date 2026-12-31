@@ -25,7 +25,7 @@ npm run build    # writes the site to dist/
 npm run check    # tests both functions, builds every season and checks every page (run before you commit)
 npm test         # only the function tests
 npm run placeholders   # the same, and lists every bit of copy still to write
-npm run cards    # redraws the pictures shared links show (see "Shared links")
+npm run cards    # redraws the pictures shared links show (see "Shared links"), and the emails' sign
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
 
@@ -53,6 +53,9 @@ src/content/        everything you'd edit for a new year, as JSON
 src/pages/          one module per page; each exports `pages`
 src/layout.js       <head>, header, season bar, footer
 src/lib/skyline.js  the drawing of camp on top of the footer
+src/lib/leaf-border.js    the leaf border from camp's painted sign (see "The leaf border")
+src/lib/camp-scene.js     the drawing of camp on the donate page
+src/lib/guide-drawings.js the drawings on Guide pages, in the same world as the camp scene
 src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
@@ -65,7 +68,9 @@ src/lib/donate-checkout.js   what POST /api/donate does (Stripe Checkout)
 src/lib/raised.js   what GET /api/raised does (the donation total)
 src/lib/newsletter-signup.js what POST /api/newsletter does (Mailchimp)
 functions/          Cloudflare Pages Functions: api/donate.js, api/raised.js, api/newsletter.js
-public/             copied as is: CSS, JS, fonts, photos, favicon, _routes.json
+src/lib/minify.js   strips comments and spaces from the CSS and JS visitors get
+public/             fonts, photos, favicon and _routes.json, copied as is; the CSS and JS.
+                    drawings.css (the Guide's drawings) loads only on pages with one
 scripts/            build, dev server, checks
 ```
 
@@ -128,7 +133,8 @@ Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`,
 (`rows` of label and value), `table` (`head`, `rows`), `note` (`tone`: `info` or
 `important`), `yearly` (a "Set each year" note), `action` (a button: `text`, `href`, `note`),
 `faq` (`items` of question and answer), `dues` (the tiers from `site.json`), and `links`
-(cards for a few outside resources: `items` of `title`, `to` and `text`). Point to lists other
+(cards for a few outside resources: `items` of `title`, `to` and `text`), and `drawing`
+(`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`; one per page). Point to lists other
 people keep, such as packing lists, rather than copying them here.
 
 Text is escaped, and may use:
@@ -136,7 +142,7 @@ Text is escaped, and may use:
 - `[words](target)`, where the target is a site path (`/guide/dues/`, `#an-h2-id`), `members` or
   `members:<screen>` for the member app, `mail:info` or `mail:care`, or a public `https://` page
 - tokens from `site.json`: `{campYear}`, `{dues.deadline}`, `{dues.min}` and `{dues.max}` (the
-  lowest and highest tier), `{campLeads}` (camp leadership's playa names, the way to the
+  lowest and highest tier), `{teahouseLead}` (the Teahouse lead's playa name), `{campLeads}` (camp leadership's playa names, the way to the
   Community Care Team on the playa), `{email.info}`, `{email.care}`, and `{email.<key>}` for any
   role address added to `site.json` → `email`
 
@@ -407,9 +413,47 @@ Photos in `public/assets/img` are the ones used in the design rounds, pre-sized 
 1600 pixels wide. Before launch, check with the camp that each one is
 fine to publish and whether it needs a credit.
 
+Each JPEG has an `.avif` copy at about half the size, and photos with a 1600 version also have
+a `-1200.avif` for phones. Browsers that can read AVIF get those, the rest get the JPEGs, and a
+photo without copies still works as a JPEG. To make them for a new or changed photo, with
+ImageMagick 7 (or squoosh.app, AVIF at quality 55):
+
+```sh
+cd public/assets/img
+magick tea-pour-800.jpg -quality 55 tea-pour-800.avif
+magick tea-pour-1600.jpg -quality 55 tea-pour-1600.avif
+magick tea-pour-1600.jpg -resize 1200x -quality 55 tea-pour-1200.avif
+```
+
+If you replace a photo, replace its AVIF copies too, or most visitors keep seeing the old one.
+
 Speakers' faces (`pn-*-200.jpg` and `pn-*-400.jpg`) are square crops of the photos on the
 official Palenque Norte program site, palenquenorte.vercel.app, where the 2026 program
 also comes from.
+
+## Fonts
+
+The files in `public/assets/fonts` hold only what the site uses: Fraunces in weights 320 to 400
+(always `SOFT` 100 and `WONK` 1, with its full `opsz` range), Archivo in weights 600 to 900 and
+widths 100% to 125%, Arimo in 400 to 700. A weight outside that is faked or rounded by the
+browser. To use more, take the full font from Google Fonts, cut it down with fontTools
+(`fonttools varLib.instancer Font.ttf wght=320:600 SOFT=100 WONK=1`), and widen the range in its
+`@font-face` in `site.css`. Fonts, CSS and JS are cached for a year; the build gives a changed
+file a new address.
+
+## The leaf border
+
+The white leaves and gold sprigs on camp's painted sign, traced from our photo of it
+(`src/lib/leaf-border.js`). It runs along the home page's "A day at Soft Landing", the foot of
+every page, and the sign at the top of camp's emails.
+
+- **On a page**, give an element the class `board`: the border goes along its top and foot, in
+  the colors `--leaf` and `--sprig`. Leave room for it with `--leaf-h`. The build writes the
+  four masks it uses.
+- **In emails** it is a picture, `public/assets/img/email-sign.png`, which the portal's email
+  template loads from this site. `npm run cards` redraws it. Don't rename or remove it.
+- **Where not:** the Teahouse and Palenque Norte have signs of their own, and it would get in
+  the way on forms.
 
 ## Shared links
 

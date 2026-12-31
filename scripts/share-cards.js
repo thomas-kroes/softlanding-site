@@ -2,6 +2,10 @@
 // shared (Signal, WhatsApp, X, iMessage and so on), one for each entry in
 // src/content/share.json, into public/assets/share/<name>.jpg.
 //
+// It also draws the painted sign at the top of camp's emails, into
+// public/assets/img/email-sign.png. The portal's email template (CSL-sign-up,
+// docs/email/template.html) loads it from this site.
+//
 // Run it after changing share.json, a photo it uses or the camp drawing, look
 // at the pictures, and commit them. The site's own build never needs it.
 //
@@ -18,10 +22,13 @@ import { fileURLToPath } from 'node:url';
 import { share } from '../src/content.js';
 import { html, raw, render } from '../src/lib/html.js';
 import { campScene } from '../src/lib/camp-scene.js';
+import { WIDTH, art } from '../src/lib/leaf-border.js';
 import { CARD } from '../src/lib/share.js';
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 const out = join(pub, 'assets/share');
+// The emails are 600 wide; the picture is drawn at twice that for sharp screens.
+const SIGN = { width: 600, height: 196 };
 const TYPES = { '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 
 const CSS = `
@@ -56,9 +63,21 @@ function cardPage(card) {
 <body><div class="share ${cls}">${picture}<img class="mark" src="/assets/img/logo-cream.png" alt=""><p class="disp line">${card.line}</p></div></body></html>`);
 }
 
+// Camp's painted sign, with four whole repeats of the leaf border along each edge.
+// The logo is traced from the sign, with the long tail logo-cream.png doesn't have.
+function signPage() {
+  const logo = readFileSync(new URL('../src/lib/logo-sign.svg', import.meta.url), 'utf8');
+  const repeats = 4;
+  const scale = SIGN.width / (WIDTH * repeats);
+  const border = Array.from({ length: repeats }, (_, i) => `<g transform="translate(${(i + 0.5) * WIDTH} 0)">${art({ leaves: '#FAF8F0', sprigs: '#E9A23B' })}</g>`).join('');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>html, body { margin: 0; background: #1B1B22; } svg { display: block; } .logo svg { position: absolute; left: 50%; top: 50%; width: 270px; transform: translate(-50%, -50%); }</style></head>
+<body><svg width="${SIGN.width}" height="${SIGN.height}" fill="none"><g transform="scale(${scale})">${border}</g><g transform="translate(0 ${SIGN.height}) scale(${scale} ${-scale})">${border}</g></svg><div class="logo">${logo}</div></body></html>`;
+}
+
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const card = path.startsWith('/card/') && share[path.slice(6)];
+  if (path === '/email-sign') return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(signPage());
   if (card) return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(cardPage(card));
   const file = join(pub, path);
   if (!file.startsWith(pub) || !TYPES[extname(file)] || !existsSync(file)) return res.writeHead(404).end();
@@ -113,24 +132,26 @@ try {
   mkdirSync(out, { recursive: true });
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-  await send('Emulation.setDeviceMetricsOverride', { ...CARD, deviceScaleFactor: 1, mobile: false }, sessionId);
-  for (const name of Object.keys(share)) {
-    await send('Page.navigate', { url: `${base}/card/${name}` }, sessionId);
+  const shoot = async (path, size, scale, format, file) => {
+    await send('Emulation.setDeviceMetricsOverride', { ...size, deviceScaleFactor: scale, mobile: false }, sessionId);
+    await send('Page.navigate', { url: base + path }, sessionId);
     const { result } = await send('Runtime.evaluate', {
       awaitPromise: true,
       returnByValue: true,
       expression: `(async () => {
-        while (document.readyState !== 'complete' || !location.pathname.endsWith('/${name}')) await new Promise((r) => setTimeout(r, 20));
+        while (document.readyState !== 'complete' || location.pathname !== '${path}') await new Promise((r) => setTimeout(r, 20));
         await document.fonts.ready;
         return [...document.images].every((i) => i.naturalWidth > 0);
       })()`
     }, sessionId);
-    if (result.value !== true) throw new Error(`${name}: a picture on the card didn't load`);
-    const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 84 }, sessionId);
-    const jpg = Buffer.from(data, 'base64');
-    writeFileSync(join(out, `${name}.jpg`), jpg);
-    console.log(`public/assets/share/${name}.jpg  ${Math.round(jpg.length / 1024)} KB`);
-  }
+    if (result.value !== true) throw new Error(`${path}: a picture didn't load`);
+    const { data } = await send('Page.captureScreenshot', format, sessionId);
+    const bytes = Buffer.from(data, 'base64');
+    writeFileSync(join(pub, file), bytes);
+    console.log(`public/${file}  ${Math.round(bytes.length / 1024)} KB`);
+  };
+  for (const name of Object.keys(share)) await shoot(`/card/${name}`, CARD, 1, { format: 'jpeg', quality: 84 }, `assets/share/${name}.jpg`);
+  await shoot('/email-sign', SIGN, 2, { format: 'png' }, 'assets/img/email-sign.png');
   await send('Browser.close').catch(() => {});
   await closed;
 } finally {

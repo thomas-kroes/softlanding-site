@@ -23,13 +23,6 @@ export function facts(list, cls = '') {
   return html`<ul class="facts ${cls}">${list.map((x) => html`<li>${x}</li>`)}</ul>`;
 }
 
-export function sectionHead({ eyebrow, title, intro, id, level = 2 }) {
-  const h = level === 1
-    ? html`<h1 class="disp"${id ? html` id="${id}"` : ''}>${title}</h1>`
-    : html`<h2 class="disp"${id ? html` id="${id}"` : ''}>${title}</h2>`;
-  return html`<div class="sec-head">${eyebrow && html`<p class="eyebrow">${eyebrow}</p>`}${h}${intro && html`<p class="lede">${intro}</p>`}</div>`;
-}
-
 export const ICONS = {
   sun: raw('<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" class="ic-lg"><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'),
   tent: raw('<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" class="ic-lg"><path d="M3 27 16 5l13 22H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 5v22M12 27l4-8 4 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'),
