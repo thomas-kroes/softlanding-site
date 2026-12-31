@@ -6,6 +6,7 @@
 
 import { DEFS, backdrop, teahouse, grain, n1, HORIZON } from '../camp-scene.js';
 import { tube } from '../guide-drawings.js';
+import { CAST_DEFS, clothOf, figure } from './cast.js';
 import { stepLanterns } from './step-lanterns.js';
 
 const STEPS = [122, 250, 378, 506];
@@ -34,17 +35,9 @@ const drips = (x, y) => `<path class="wu-drop" d="M${x} ${y}v3M${x + 1} ${y + 9}
 
 const HEAD = 'M-15.5-5C-16-23 16-23 15.5-5 15.5 8 8 19 0 19S-15.5 8-15.5-5z';
 const LOOKS = {
-  scarf: {
-    back: '<path class="wu-hair" d="M-17-6C-21 8-20 22-24 38-20 45-10 40-7 30H7C10 40 20 45 24 38 20 22 21 8 17-6z"/>',
-    front: '<path class="s-red" d="M-17.5-3C-19-27 19-27 17.5-3 8-11-8-11-17.5-3z"/><path class="fold" d="M-11-13Q0-19 11-13M-15-7Q0-15 15-7"/><path class="s-red" d="M15-8q9-5 12-1-4 3-10 3 7 3 8 9-7-1-11-8z"/>'
-  },
   bun: {
     back: '<circle class="wu-hair" cy="-24" r="9"/><path class="fold" d="M-6-25q6-5 12 0"/>',
     front: '<path class="wu-hair" d="M-16.5 0C-20-26 20-26 16.5 0 14-9 8-13 0-14-8-13-14-9-16.5 0z"/><path class="s-gold" d="M-9-21q9-4 18 0l-1 4q-8-3-16 0z"/><path class="wu-ear" d="M-16.5 8v3M16.5 8v3"/>'
-  },
-  hat: {
-    back: '',
-    front: '<path class="wu-beard" d="M-15.7-1C-17.5 10-13 21-7 26 -3 30 3 30 7 26 13 21 17.5 10 15.7-1 13.5 5 11 8.5 7 9 3 7-3 7-7 9-11 8.5-13.5 5-15.7-1z"/><path class="wu-hair" d="M-9 13Q-6 8 0 9.5 6 8 9 13 4 14.5 0 12-4 14.5-9 13z"/><path class="wu-line" d="M-3 16.5q3 2 6 0"/><path class="wu-straw" d="M-15-9Q-14-29-7-30q7 3 14 0 7 1 8 21z"/><path class="s-red" d="M-15.3-16q15.3 5 30.6 0l.7 7h-32z"/><path class="wu-straw" d="M-34-10Q-18-13-15-11 0-6 15-11 18-13 34-10 20-1 0-1T-34-10z"/><path class="wu-straw-s" d="M-34-10Q-18-1 0-1T34-10Q18-4.5 0-4.5T-34-10z"/>'
   },
   curls: {
     back: `<g class="wu-hair">${Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (0.86 + (i * 1.28) / 12); return `<circle cx="${n1(20 * Math.cos(a))}" cy="${n1(-3 + 19 * Math.sin(a))}" r="8.5"/>`; }).join('')}</g>`,
@@ -52,22 +45,25 @@ const LOOKS = {
   }
 };
 
-const head = (look, y, tilt) => `<g transform="translate(0 ${y}) rotate(${tilt})">${LOOKS[look].back}<path class="wu-skin-f wu-dim" d="M-7 12h14v18q-7 6-14 0z"/><circle class="wu-skin-f" cx="-15.8" cy="1.5" r="3.6"/><circle class="wu-skin-f" cx="15.8" cy="1.5" r="3.6"/><path class="wu-skin-f" d="${HEAD}"/><path class="wu-line" d="M-10 1.5q3.2 3 6.5 0M3.5 1.5q3.2 3 6.5 0M-.5 3q-2 4 1 5${look === 'hat' ? '' : 'M-4.5 11.8q4.5 3.6 9 0'}"/>${LOOKS[look].front}</g>`;
+const head = (look, y, tilt) => `<g transform="translate(0 ${y}) rotate(${tilt})">${LOOKS[look].back}<path class="wu-skin-f wu-dim" d="M-7 12h14v18q-7 6-14 0z"/><circle class="wu-skin-f" cx="-15.8" cy="1.5" r="3.6"/><circle class="wu-skin-f" cx="15.8" cy="1.5" r="3.6"/><path class="wu-skin-f" d="${HEAD}"/><path class="wu-line" d="M-10 1.5q3.2 3 6.5 0M3.5 1.5q3.2 3 6.5 0M-.5 3q-2 4 1 5M-4.5 11.8q4.5 3.6 9 0"/>${LOOKS[look].front}</g>`;
 
 // One camper behind the table, from the front. The body stands behind the
 // table; the arms, the plate and the tool come over it, so they are a layer of
 // their own, with each thing held between palm and fingers.
-function camper({ x, tone, shirt, look, tilt = -5, apron, gloves, plateOn, tool }) {
+// `who` is someone from the cast (cast.js); the others have a `look` of their own.
+function camper({ x, who, tone, shirt, look, tilt = -5, apron, gloves, plateOn, tool }) {
+  const [cloth] = who ? clothOf(who) : ['wu-cloth-f'];
   const hand = gloves ? 'wu-glove' : 'wu-skin';
   const arm = (d) => tube(hand, 12.5, d);
   // The hand on the left holds the plate: fingers behind it, thumb in front.
   const hold = `${arm('M-49 203Q-50 216-41 226')}<circle class="${hand}-f" cx="-40" cy="227" r="8.5"/>`;
   const thumb = `<path class="${hand}" stroke-width="6.5" d="M-42 224L-31 219"/><path class="bk-hi" stroke-width="1.2" d="M-41 222L-33 218.5"/>`;
-  const sleeve = (s) => `<g${s < 0 ? ' transform="scale(-1 1)"' : ''}><path class="wu-cloth-f" d="M14 142L20 143Q41 146 48 165 56 185 59.5 203L40 207.5Q37 190 25 176z"/><path class="wu-shade" d="M27 164Q37 184 46.5 206L40 207.5Q37 190 25 176z"/><path class="bk-hi" stroke-width="1.7" d="M37 153Q43.5 159 47 172"/><path class="wu-cuff" d="M41 203.5L58 199.5"/></g>`;
+  const sleeve = (s) => `<g${s < 0 ? ' transform="scale(-1 1)"' : ''}><path class="${cloth}" d="M14 142L20 143Q41 146 48 165 56 185 59.5 203L40 207.5Q37 190 25 176z"/><path class="wu-shade" d="M27 164Q37 184 46.5 206L40 207.5Q37 190 25 176z"/><path class="bk-hi" stroke-width="1.7" d="M37 153Q43.5 159 47 172"/><path class="wu-cuff" d="M41 203.5L58 199.5"/></g>`;
+  const strap = apron ? `<path class="wu-strap" d="M-15 176L-10 142M15 176L10 142"/><path class="wu-${apron}" d="M-19 174Q0 179 19 174L28 210V322H-28V210z"/><path class="fold" d="M-24 216Q-14 200-17 178M24 216Q14 200 17 178"/>` : '';
   const layer = (inner) => `<g class="wu-${tone} wu-${shirt}" transform="translate(${x} 0)">${inner}</g>`;
-  return { body: layer(`<path class="wu-legs" d="M-29 300h58l1 130H3L0 340-3 430h-27z"/>
+  return { body: who ? layer(`<path class="wu-legs" d="M-29 300h58l1 130H3L0 340-3 430h-27z"/><path class="${cloth}" d="M-31 200H31V322H-31z"/>${figure(who, { at: [0, 109], k: 0.76, arms: [], turn: -0.3, tilt })}${strap}`) : layer(`<path class="wu-legs" d="M-29 300h58l1 130H3L0 340-3 430h-27z"/>
 <path class="wu-cloth-f" d="M-37 164Q-36 146-19 143L-9 140.5Q0 148 9 140.5L19 143Q36 146 37 164L31 322H-31z"/><path class="wu-shade" d="M13 141.5L19 143Q36 146 37 164L31 322H10Q24 230 13 141.5z"/>
-${apron ? `<path class="wu-strap" d="M-15 176L-10 142M15 176L10 142"/><path class="wu-${apron}" d="M-19 174Q0 179 19 174L28 210V322H-28V210z"/><path class="fold" d="M-24 216Q-14 200-17 178M24 216Q14 200 17 178"/>` : ''}
+${strap}
 ${head(look, 112, tilt)}`),
     work: layer(`${hold}${sleeve(-1)}${plate(-23, 207, plateOn)}${thumb}${arm(tool.arm)}${sleeve(1)}${tool.hold(hand)}`) };
 }
@@ -141,12 +137,12 @@ export const washingUp = {
     const t = table();
     const [a, b, c, d] = STEPS;
     const campers = [
-      camper({ x: a, tone: 't1', shirt: 'olive', look: 'scarf', apron: 'sand', plateOn: FOOD, tool: wiping }),
+      camper({ x: a, who: 'khaki', tone: 'c', shirt: 'c', apron: 'panel', plateOn: FOOD, tool: wiping }),
       camper({ x: b, tone: 't2', shirt: 'cream', look: 'bun', apron: 'panel', gloves: true, tool: scrubbing }),
-      camper({ x: c, tone: 't3', shirt: 'pink', look: 'hat', tilt: -4, gloves: true, plateOn: SHINE, tool: spraying('red', 'BLEACH') }),
+      camper({ x: c, who: 'cook', tone: 'c', shirt: 'c', tilt: -4, apron: 'red-a', gloves: true, plateOn: SHINE, tool: spraying('red', 'BLEACH') }),
       camper({ x: d, tone: 't4', shirt: 'red', look: 'curls', apron: 'sand', plateOn: SHINE, tool: spraying('blue', 'WATER') })
     ];
-    return `${DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
+    return `${DEFS}${CAST_DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
 <g transform="translate(116 104) scale(.44)">${teahouse()}</g>
 ${grain('gr-d', 8, 200, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}
 ${stepLanterns(STEPS, 10, 20, 730, 12)}

@@ -15,7 +15,7 @@ import { POT, SUN, blooms, braid, hang, line, patch } from './outfit.js';
 const lit = (cls, d) => `<path class="mt-rim" transform="translate(-1.6 -1)" d="${d}"/><path class="${cls}" d="${d}"/>`;
 
 // Long wisps of dust on the wind. `seed` keeps them the same in every build.
-function wisps(cls, seed, count, [x0, y0, x1, y1], [thin, thick], [short, long]) {
+export function wisps(cls, seed, count, [x0, y0, x1, y1], [thin, thick], [short, long]) {
   let s = seed;
   const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   let d = '';
@@ -28,7 +28,7 @@ function wisps(cls, seed, count, [x0, y0, x1, y1], [thin, thick], [short, long])
 }
 
 // Dust that comes straight past: short, quick dashes.
-function specks(seed, count) {
+export function specks(seed, count) {
   let s = seed;
   const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   return `<path class="ds-speck" d="${Array.from({ length: count }, () => { const w = 3 + rnd() * 16; return `M${n1(30 + rnd() * 680)} ${n1(20 + rnd() * 390)}l${n1(w)} ${n1((rnd() - 0.6) * 2.4)}`; }).join('')}"/>`;

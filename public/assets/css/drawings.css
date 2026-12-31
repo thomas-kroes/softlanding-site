@@ -217,3 +217,50 @@
 .ts-rebar { fill: none; stroke: var(--wood); } .ts-ball { fill: #C9D545; } .ts-ball-l { fill: none; stroke: var(--cream); }
 .ts-seat { fill: color-mix(in srgb, var(--panel) 62%, var(--water)); } .ts-seat-lo { fill: var(--panel); } .ts-arm { fill: none; stroke: var(--ink); } .ts-cool-s { fill: #3A6C78; } .ts-lid-s { fill: var(--canvas-2); } .ts-lid-t { fill: var(--sand); }
 .ts-dash, .ts-dash-s { fill: none; } .scene .ts-dash, .scene .ts-dash-s { stroke-linecap: butt; } .ts-dash { stroke: var(--cream); stroke-width: 4; stroke-dasharray: 15 9; } .ts-dash-s { stroke: var(--deep); stroke-width: 7.5; stroke-dasharray: 18 6; stroke-dashoffset: 1.5; opacity: 0.8; } .ts-t { text-anchor: middle; }
+
+/* The camp's cast (src/lib/drawings/cast.js): what they wear, in fixed colours, so
+   everyone is themselves at any hour. */
+.gd { --ct-line: #3A211B; --ct-ink: #251C20; --ct-grey: #8F8680; --ct-brown: #5B3D2B; --ct-violet: #46307C; --ct-blue: #2D5C86; --ct-khaki: #C2AE86; --ct-tan: #C99A5C; --ct-fleece: #EDE7DA; }
+.ct-sk-fair { --skin: #E3B08B; } .ct-sk-tan { --skin: #B87C54; }
+.ct-skin-f { fill: var(--skin); } .ct-skin-s { fill: none; stroke: var(--skin); } .ct-skin-w { fill: var(--skin); } .ct-glove-f { fill: var(--ct-ink); } .ct-glove-s { fill: none; stroke: var(--ct-ink); }
+.ct-shade { fill: var(--deep); opacity: 0.17; } .ct-limb-o { fill: none; stroke: var(--deep); opacity: 0.3; } .ct-no { fill: none; }
+.ct-line, .ct-cord, .ct-edge, .ct-glint, .ct-dots { fill: none; } .ct-line { stroke: var(--ct-line); } .ct-soft { opacity: 0.55; } .ct-cord { stroke: var(--wood); } .ct-edge { stroke: var(--deep); opacity: 0.4; } .ct-glint { stroke: var(--cream); opacity: 0.85; } .ct-dots { stroke: var(--wood); }
+.ct-white { fill: var(--cream); } .ct-dark { fill: #2A1D1C; } .ct-mouth { fill: #7A2B26; } .ct-blush { fill: var(--silk-pink); opacity: 0.22; }
+.ct-army { fill: color-mix(in srgb, var(--olive) 52%, var(--deep)); } .ct-army-s { fill: none; stroke: color-mix(in srgb, var(--olive) 52%, var(--deep)); }
+.ct-blue { fill: var(--ct-blue); } .ct-blue-s { fill: none; stroke: var(--ct-blue); }
+.ct-ink-f { fill: var(--ct-ink); } .ct-ink-f-s { fill: none; stroke: var(--ct-ink); }
+.ct-cream { fill: #F3EAD6; } .ct-cream-s { fill: none; stroke: #F3EAD6; }
+.ct-sand { fill: #D8CCB2; } .ct-sand-s { fill: none; stroke: #D8CCB2; }
+.ct-sand-lo { fill: #B5A685; } .ct-sand-lo-s { fill: none; stroke: #B5A685; }
+.ct-panel { fill: #2B3D52; } .ct-panel-s { fill: none; stroke: #2B3D52; }
+.ct-tan { fill: var(--ct-tan); } .ct-tan-s { fill: none; stroke: var(--ct-tan); }
+.ct-red { fill: var(--silk-red); } .ct-red-s { fill: none; stroke: var(--silk-red); }
+.ct-khaki { fill: var(--ct-khaki); } .ct-khaki-s { fill: none; stroke: var(--ct-khaki); }
+.ct-khaki-l { fill: #D2C09A; } .ct-khaki-l-s { fill: none; stroke: #D2C09A; }
+.ct-violet { fill: var(--ct-violet); } .ct-violet-s { fill: none; stroke: var(--ct-violet); }
+.ct-violet-l { fill: #7C5BB0; } .ct-violet-l-s { fill: none; stroke: #7C5BB0; }
+.ct-camo { fill: #6E6A48; } .ct-camo-s { fill: none; stroke: #6E6A48; }
+.ct-fleece { fill: var(--ct-fleece); } .ct-fleece-s { fill: none; stroke: var(--ct-fleece); }
+.ct-orange { fill: var(--ember); } .ct-gold { fill: var(--acc); } .ct-pink { fill: var(--silk-pink); } .ct-fleece-lo { fill: #CFC6B4; } .ct-felt { fill: #A98D68; } .ct-felt-lo { fill: #4A3830; } .ct-knit { fill: #A9A6A4; } .ct-plum { fill: #5A2A4F; } .ct-boot { fill: #6B4A33; } .ct-grey { fill: var(--ct-grey); } .ct-brown-f { fill: var(--ct-brown); } .ct-beard-1 { fill: #6D5546; } .ct-beard-2 { fill: #A3968B; } .ct-stub-w { fill: #EFE9E2; } .ct-stub { fill: var(--ct-ink); } .ct-goat { fill: var(--ct-brown); } .ct-lens { fill: var(--water); } .ct-shades { fill: #1F1A1E; } .ct-lamp { fill: var(--glow); } .ct-camo-1 { fill: #4C4A31; } .ct-camo-2 { fill: #A39A6E; } .ct-fur { fill: #2C4F7C; } .ct-helm-g { fill: var(--acc); } .ct-helm-g2 { fill: #B97A2B; } .ct-helm-s { fill: #B9C0C4; } .ct-helm-s2 { fill: #8D979D; } .ct-visor { fill: #17141C; } .ct-tea { fill: #B5622D; }
+.ct-ink { fill: none; stroke: var(--ct-ink); } .ct-grey-l { fill: none; stroke: #C4BCB4; } .ct-grey-s { fill: none; stroke: #6B5F66; } .ct-brown { fill: none; stroke: var(--ct-brown); } .ct-brown-l { fill: none; stroke: #8C6749; } .ct-violet-s { fill: none; stroke: #8A5BC0; } .ct-frame { fill: none; stroke: #6B3F22; } .ct-wire { fill: none; stroke: #4A4348; } .ct-shades-l { fill: none; stroke: #1F1A1E; } .ct-spot { fill: none; stroke: var(--ct-line); } .ct-lace { fill: none; stroke: #E2B873; } .ct-curl { fill: none; stroke: #C9BFAB; } .ct-check { fill: none; stroke: #8C4A78; } .ct-knit-l { fill: none; stroke: #6F6B70; } .ct-cream-l { fill: none; stroke: #F3EAD6; } .ct-fur-l { fill: none; stroke: #7FA3CC; } .ct-ring { fill: none; stroke: var(--ct-blue); } .ct-sq1 { fill: none; stroke: #C44FA8; } .ct-sq2 { fill: none; stroke: #5F8FE0; } .ct-sq3 { fill: none; stroke: #F0B8E4; } .ct-led { fill: none; stroke: var(--glow); } .ct-led-2 { fill: none; stroke: var(--water); } .ct-bowl { fill: none; stroke: var(--ct-blue); } .ct-steam { fill: none; stroke: var(--cream); }
+.ct-stub { opacity: 0.2; } .ct-stub-w { opacity: 0.6; } .ct-lens { opacity: 0.35; } .ct-spot { stroke-width: 2.6; } .ct-lace { stroke-width: 1.3; } .ct-curl, .ct-check { stroke-width: 1.2; } .ct-sq1, .ct-sq2 { stroke-width: 2; } .ct-sq3 { stroke-width: 2.6; } .ct-ring { stroke-width: 2.5; } .ct-bowl { stroke-width: 1.5; } .ct-steam { stroke-width: 1.6; opacity: 0.55; }
+
+/* The fire pit. */
+.fp-log { fill: none; stroke: var(--wood); } .fp-log-l { fill: none; stroke: var(--wood-2); } .fp-cut { fill: var(--canvas); } .fp-ring { fill: none; stroke: var(--wood-2); stroke-width: 1.2; }
+.fp-f1 { fill: var(--ember); opacity: 0.94; } .fp-f2 { fill: var(--acc); } .fp-f3 { fill: var(--glow); } .fp-spark { fill: var(--glow); }
+.fp-steel { fill: #4A4647; } .fp-steel-in { fill: #2A2426; } .fp-steel-lo { fill: var(--deep); opacity: 0.5; } .fp-steel-2 { fill: none; stroke: #37322F; } .fp-lip { fill: none; stroke: var(--acc); } .fp-hole { fill: none; stroke: var(--ember); stroke-width: 4; }
+.fp-frame { fill: none; stroke: #3A3436; stroke-width: 4; } .fp-frame-2 { fill: none; stroke: #3A3436; } .fp-cloth { fill: var(--silk-red); } .fp-cloth-lo { fill: color-mix(in srgb, var(--silk-red) 65%, var(--deep)); } .fp-arm { fill: none; stroke: color-mix(in srgb, var(--silk-red) 80%, var(--deep)); }
+.fp-pot { fill: color-mix(in srgb, var(--water) 55%, var(--panel)); } .fp-pot-h { fill: none; stroke: var(--wood-2); stroke-width: 3.5; }
+.fp-pool { fill: var(--glow); opacity: calc(0.1 + var(--gd-night) * 0.16); }
+.fp-g1 { stop-color: var(--glow); stop-opacity: calc(0.1 + var(--gd-night) * 0.22); } .fp-g2 { stop-color: var(--ember); stop-opacity: calc(0.02 + var(--gd-night) * 0.1); } .fp-g0 { stop-color: var(--ember); stop-opacity: 0; }
+.fp-d0 { stop-color: var(--gd-sky-1); stop-opacity: 0; } .fp-d1 { stop-color: var(--gd-sky-1); stop-opacity: 0.42; }
+.ct-helm-s2-s { fill: none; stroke: #8D979D; }
+.wu-c { --skin: #E3B08B; } .wu-red-a { fill: color-mix(in srgb, var(--silk-red) 88%, var(--deep)); }
+
+/* Getting there: the packed pickup in the line at the gate. */
+.gt-tyre { fill: #26201F; } .gt-tread { fill: none; stroke: #4A4240; stroke-width: 3; stroke-dasharray: 3 3; } .gt-rim { fill: #55504F; } .gt-spoke { fill: none; stroke: #26201F; stroke-width: 4; } .gt-dust-l { fill: none; stroke: var(--canvas-2); opacity: 0.6; }
+.gt-body { fill: #C9CDCB; } .gt-body-lo { fill: #8E9794; } .gt-under, .gt-black-f { fill: #2B2627; } .gt-black { fill: none; stroke: #2B2627; } .gt-hi { fill: none; stroke: var(--cream); } .gt-seam { fill: none; stroke: #6E7674; } .gt-glass { fill: #35525C; } .gt-lamp { fill: var(--glow); } .gt-dusty { fill: var(--canvas-2); opacity: 0.6; }
+.gt-tarp { fill: #6F7E84; } .gt-tarp-lo { fill: #4F5D64; } .gt-fold { fill: none; stroke: #3C484E; } .gt-fold-l { fill: none; stroke: #B4C0C2; } .gt-strap { fill: none; stroke: var(--ember); } .gt-strap-f { fill: var(--ember); }
+.gt-tote { fill: #4B4E52; } .gt-rib { fill: none; stroke: #33363A; } .gt-lid { fill: var(--acc); } .gt-steel { fill: none; stroke: #2B2627; } .gt-cast { fill: var(--deep); opacity: 0.4; } .gt-haze { fill: var(--gd-dust-1); opacity: 0.5; } .gt-track { fill: none; stroke: var(--deep); opacity: 0.16; }
+/* Lost in the dust: the 404 page. */
+.ls-metal { fill: #4A4647; } .ls-core { fill: var(--glow); } .ls-board-s { fill: var(--deep); opacity: 0.4; } .ls-b1 { fill: var(--silk-red); } .ls-b2 { fill: var(--panel); } .ls-b3 { fill: var(--burnt); } .ls-word { fill: var(--cream); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.04em; text-anchor: middle; }

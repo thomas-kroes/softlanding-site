@@ -8,6 +8,7 @@
 // of the handle are level, so it fills to the brim.
 
 import { DEFS, backdrop, grain, n1 } from '../camp-scene.js';
+import { CAST_DEFS, cup as bowl, figure } from './cast.js';
 import { FACE, ear, features, limb } from './meeting.js';
 
 // Eye level. The further something is below it, the rounder its rim looks.
@@ -92,7 +93,6 @@ ${lamp(134, 78, 92)}${lamp(538, 80, 96)}`;
 // Three guests across the table. 0,0 is the edge of the table in front of them.
 // The heads in profile are the ones in meeting.js.
 const SIDE = 'M-50 40C-54 4-54-30-32-46-24-52-14-54-11-60L13-60C16-54 24-50 29-42 38-26 40 6 40 40z';
-const FACING = 'M-62 40C-62 4-60-28-45-42-34-51-16-50-12-58H12C16-50 34-51 45-42 60-28 62 4 62 40z';
 const HAIR = 'M76 22C70 6 56 -4 40 -4C16 -4 -3 14 -2 40C-1 56 6 68 14 74C22 72 28 64 30 52C36 40 52 38 76 22z';
 const profile = (inner) => `<g transform="translate(-16 -118) scale(.52)">${inner}</g>`;
 function guests() {
@@ -102,14 +102,9 @@ function guests() {
   const person = (x, y, flip, robe, inner) => `<g class="${robe}" transform="translate(${x} ${y})${flip ? ' scale(-1 1)' : ''}">${inner}</g>`;
   const bun = `${lit('tp-hair', 'M-9 1a16 15 0 1 0 32 0a16 15 0 1 0 -32 0z')}${profileHead('mt-skin-a')}<path class="tp-hair" d="${HAIR}"/>${line(2, 'M72 18C52 22 34 28 22 46M60 6C40 10 20 22 11 44M46 0C28 4 10 16 4 34', 'tp-hair-l')}${ear('mt-skin-a')}${line(2.6, 'M37 73a5 5 0 1 0 1 0', 'mt-gold')}`;
   const beanie = `${profileHead('mt-skin-b')}<path class="tp-hair" d="M26 58C26 86 34 108 58 112 74 113 80 104 78 95 74 90 66 92 58 88 48 82 44 70 43 52z"/>${line(2.4, 'M76 91C71 93 66 92 63 88')}${ear('mt-skin-b')}<path class="s-red" d="M-1 44C-6 8 18-10 44-10S84 10 80 34L78 36 2 50z"/><path class="tp-scarf-3" d="M-3 36L80 20 81 36 0 54z"/>${line(1.6, 'M14 34l2 15M30 31l2 15M46 28l2 15M62 25l2 14')}`;
-  const face = 'M-17-90C-18-104-10-112 0-112S18-104 17-90C16-76 9-66 0-66S-16-76-17-90z';
   return `${person(194, 222, false, 'tp-g1', `${profile(bun)}${lit('tp-robe', SIDE)}${line(1.4, 'M-34-20Q-28 6-32 30M8-34Q14-10 10 30', 'fold')}<path class="tp-scarf-1" d="M-19-52Q2-42 18-54L27-43Q4-26-27-41z"/>${line(1.2, 'M-20-44Q2-34 21-46', 'fold')}
 ${lit('mt-skin-a', limb([[28, -12, 5.5], [40, -16, 6], [54, -17, 3.4]]))}${held('tp-g1c', 48, -18)}${lit('mt-skin-a', limb([[34, -16, 4], [40, -24, 3], [44, -31, 2.4]]))}${lit('tp-robe-l', limb([[-16, -28, 14], [4, 4, 12.5], [32, -13, 9]]))}${line(1.4, 'M-2-2Q4 2 8 0M22-10Q26-6 28-2', 'fold')}`)}
-${person(402, 216, false, 'tp-g2', `${lit('mt-skin-b', 'M-9-46V-72H9V-46Q0-38-9-46z')}${lit('mt-skin-b', face)}<path class="mt-shade" d="M-9-69Q0-62 9-69V-60Q0-56-9-62z"/>${line(1.5, 'M-11-88q3.500-3.500 7 0M4-88q3.500-3.500 7 0M-6-76Q0-71 6-76')}${line(1.1, 'M0-87l-2 6h3')}<path class="mt-blush" d="M-14-80a3.600 2.600 0 1 0 7.200 0a3.600 2.600 0 1 0-7.200 0zM6.800-80a3.600 2.600 0 1 0 7.200 0a3.600 2.600 0 1 0-7.200 0z"/>
-${lit('tp-robe', FACING)}<path class="mt-skin-b" d="M-10-57Q0-42 10-57z"/><path class="tp-fringe" d="M-13-56Q0-26 13-56"/><circle class="s-gold" cy="-38" r="4"/>${line(1.4, 'M-30-34Q-24 0-28 30M30-34Q24 0 28 30', 'fold')}
-${lit('tp-hair', 'M-17-96C-24-70-31-56-26-30L-17-27C-12-44-14-70-13-92zM17-96C24-70 31-56 26-30L17-27C12-44 14-70 13-92z')}${line(1.4, 'M-22-66l6 3M-26-54l9 3M-27-42l10 2M22-66l-6 3M26-54l-9 3M27-42l-10 2', 'tp-hair-l')}${line(3, 'M-26-31l9 3M26-31l-9 3', 'mt-gold')}
-${lit('tp-hat', 'M-48-97C-30-105-20-105-18-105-18-122-10-127 0-127S18-122 18-105C20-105 30-105 48-97 24-89-24-89-48-97z')}<path class="tp-scarf-2" d="M-18-105Q0-99 18-105V-100Q0-94-18-100z"/>
-${lit('mt-skin-b', limb([[-24, 0, 5.5], [-13, -7, 6], [-7, -12, 4]]))}${lit('mt-skin-b', limb([[24, 0, 5.5], [13, -7, 6], [7, -12, 4]]))}${held('tp-g2c', 0, -2)}${lit('mt-skin-b', limb([[-18, -5, 5], [-9, -7, 4]]))}${lit('mt-skin-b', limb([[18, -5, 5], [9, -7, 4]]))}${lit('tp-robe-l', limb([[-47, -26, 14], [-41, 8, 12.5], [-20, 0, 8.5]]))}${lit('tp-robe-l', limb([[47, -26, 14], [41, 8, 12.5], [20, 0, 8.5]]))}`)}
+${figure('porkpie', { at: [402, 121], k: 0.84, turn: 0.15, tilt: 3, arms: [[[-54, 102], [-12, 104]], [[54, 102], [14, 106]]], held: [bowl, null] })}
 ${person(592, 222, true, 'tp-g3', `${profile(beanie)}${lit('tp-robe', SIDE)}${line(1.4, 'M-34-20Q-28 6-32 30', 'fold')}<path class="tp-scarf-3" d="M-22-49Q0-38 19-52L27-41 17-33 21-2 7 0 4-30Q-14-30-28-39z"/>${line(1.2, 'M-20-42Q2-32 22-45M9-24l2 20M14-24l2 20', 'fold')}
 ${lit('mt-skin-b', limb([[34, -26, 5.5], [44, -34, 6], [56, -36, 3.4]]))}${held('tp-g3c', 52, -37)}${lit('mt-skin-b', limb([[38, -32, 4], [44, -42, 3], [48, -49, 2.4]]))}${lit('tp-robe-l', limb([[-16, -28, 14], [10, 2, 12.5], [36, -26, 9]]))}${line(1.4, 'M4-4Q10 0 14-3', 'fold')}`)}`;
 }
@@ -263,7 +258,7 @@ const steam = (x, y, k = 1, lean = 1) => `<path class="tp-steam" transform="tran
 export const teaTray = {
   box: '56 -14 636 460',
   alt: 'Drawing: the serving station inside the Teahouse, seen from the server’s seat. On a bamboo tray stand a clay pot for puer and a glass pot with herbs and flowers. Past each pot stands its glass pitcher, and past that, on the table, the small blue and white cups. A green thermos and the server’s own cup are on the left. Three guests sit across the curved table, under bright silks.',
-  draw: () => `${DEFS}${room()}${guests()}${table()}
+  draw: () => `${DEFS}${CAST_DEFS}${room()}${guests()}${table()}
 ${cast(FLASK.x, FLASK.y, [FLASK_BODY, 'M-24 -150V-198H24V-150z'])}${contact(FLASK.x, FLASK.y, 34)}
 ${tray()}${drain()}
 ${cast(CLAY.x, CLAY.y, CLAY_BODY, POT)}${contact(CLAY.x, CLAY.y, 26)}

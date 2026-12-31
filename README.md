@@ -56,6 +56,7 @@ src/lib/skyline.js  the drawing of camp on top of the footer
 src/lib/leaf-border.js    the leaf border from camp's painted sign (see "The leaf border")
 src/lib/camp-scene.js     the drawing of camp on the donate page
 src/lib/guide-drawings.js the drawings on Guide pages, in the same world as the camp scene
+src/lib/drawings/cast.js   the campers in those drawings: characters to reuse, never named
 src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar

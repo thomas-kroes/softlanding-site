@@ -1400,8 +1400,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .lost { min-height: 60vh; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; }
 .lost-text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px; }
 .lost-more a { color: var(--fg); }
-.lost-img { flex: 1 1 340px; width: 100%; max-width: 560px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% center; border-radius: 28px; box-shadow: 0 0 0 1px var(--line2), 0 30px 80px -30px rgba(233,162,59,0.45); }
-@media (max-width: 600px) { .lost-img { aspect-ratio: 16 / 10; max-width: none; } }
+.lost-art { flex: 1 1 340px; width: 100%; max-width: 520px; }
 
 /* ---------------------------------------------------------------- narrower screens */
 @media (max-width: 1180px) {

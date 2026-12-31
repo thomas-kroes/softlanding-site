@@ -69,6 +69,7 @@
     { "type": "h3", "text": "In bad weather" },
     { "type": "p", "text": "Leadership warns camp hours before a severe storm. Come back to camp and gather in the Teahouse, where leadership does a head count. If you'd rather ride it out in an RV, tell leadership before the storm. What to bring, and what to do in a whiteout or rain, is on [Health and access](/guide/health-and-access/#weather)." },
     { "type": "h2", "text": "The fire pit", "id": "fire-pit" },
+    { "type": "drawing", "name": "fire-pit" },
     { "type": "p", "text": "Camp has a community fire pit. [Fire pit rules: when it's lit, who may light it, and what may be burned]" },
     { "type": "h2", "text": "Charging and WiFi", "id": "charging" },
     { "type": "p", "text": "Charge your phone on the power strips in the Love Kitchen. Whoever's on kitchen shift looks after them, and moves them if they crowd people who are eating. [What else campers may charge there, such as batteries or e-bikes]" },
