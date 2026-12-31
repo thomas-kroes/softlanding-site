@@ -72,15 +72,17 @@ replace the placeholder with `{email.tickets}`.
 
 ## Camp leadership
 
-The public site names no camp lead and no Community Care Team member (Thomas, December 28,
-2026). From the public site, people reach camp by applying or by email. At camp, the Guide sends
-people to "camp leadership", through their pod lead or the Camp Mayor on shift.
+`site.json` → `campLeads`: **Roo, Dr. Bunkin and Junction**, the camp co-leads for 2027 (Thomas,
+December 2026). The Guide names them (How camp runs, Contacts) and gives them as the way to
+reach the Community Care Team on the playa (Community care, Contacts, Health and access).
+`teahouseLead`: **Junction**, for 2027 (Thomas, December 2026; How camp runs, Contacts).
+Update both whenever leadership changes. Spelling confirmed by leadership, December 2026.
 
 ## Settled on December 28, 2026 (Thomas; leadership can overrule)
 
 - **One application, no Intent to Camp.** New and returning campers apply the same way, from
   February. A returning camper is anyone who has camped with us at least once.
-- **Not on the website at all:** the Statement of Intent, Stewards Sale places, spare tickets,
+- **Not on the website at all:** the names of Community Care Team members, the Statement of Intent, Stewards Sale places, spare tickets,
   the town where gear is stored, how camp pays money back at camp, the camp debit card, WiFi
   details, the cost of a season's tea, the budget, rugs, the tea menu.
 - **Build week 2027:** Monday, August 23 to Saturday, August 28. A build day is confirmed once

@@ -8,6 +8,8 @@
   "programYear": 2026,
   "burn": "August 29 to September 6",
   "address": "TBD",
+  "campLeads": "Roo, Dr. Bunkin and Junction",
+  "teahouseLead": "Junction",
   "dues": {
     "tiers": [["1 shift", "$450"], ["2 shifts", "$250"], ["3 or more shifts", "$150"]],
     "deadline": "August 10"
@@ -21,6 +23,9 @@
     "opens": "[MONTH]",
     "closes": "[DATE]",
     "minutes": "[45]",
+    "replyBy": "[DATE]",
+    "lengths": [30, 45, 60, 90],
+    "days": ["Tuesday", "Wednesday", "Thursday", "Friday"],
     "guide": "[Link to the speaker guide]"
   },
   "email": {

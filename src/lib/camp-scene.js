@@ -11,8 +11,8 @@
 
 import { html, raw } from './html.js';
 
-const HORIZON = 236;
-const n1 = (v) => String(Math.round(v * 10) / 10);
+export const HORIZON = 236;
+export const n1 = (v) => String(Math.round(v * 10) / 10);
 
 function seeded(seed) {
   let s = seed;
@@ -20,7 +20,7 @@ function seeded(seed) {
 }
 
 // Print grain: dots scattered over a box, kept where `keep` (0 to 1) allows.
-function grain(cls, seed, count, [x0, y0, x1, y1], keep) {
+export function grain(cls, seed, count, [x0, y0, x1, y1], keep) {
   const rnd = seeded(seed);
   let d = '';
   for (let i = 0; i < count; i++) {
@@ -123,7 +123,7 @@ function farOut() {
 ${rider(762, 262, 0.42, 'w-b')}${rider(788, 265, 0.46, 'w-p')}`;
 }
 
-function backdrop(far = true) {
+export function backdrop(far = true) {
   const rnd = seeded(77);
   const stars = Array.from({ length: 150 }, () => [rnd() * 3300 - 1200, 120 - rnd() * rnd() * 640, 0.6 + rnd() * rnd() * 1.5]);
   // The rest of the city along the horizon, as far-off lights and rooftops.
@@ -159,7 +159,7 @@ const BUN = '<path d="M-6-52c-2-8 4-11 9-10 4 1 5 3 5 5-5-1-7 1-8 6z"/><circle c
 const HAT = '<path d="M-13-54c6-2 9-1 10-2 0-6 1-10 6-10s6 4 6 10c2 1 4 0 8 3-10 3-20 2-30-1z"/>';
 const CAP = '<path d="M-6.5-52c-1-7 3-10.5 7.5-10.5S8-60 8-55l7 1.5v1.5z"/>';
 
-function teahouse() {
+export function teahouse() {
   const [cx, top, eave, base] = [160, 74, 190, 352];
   // The roof hangs from its pole in curves, with a seam between panels.
   const edge = [16, 52, 94, 138, 182, 226, 268, 304];
@@ -265,7 +265,7 @@ ${put(618, 358, 1, false, `<path class="p-sh" d="M-14 2l-40 14 44 0 28-14z"/>${l
 <path class="bolt-i" d="M620 344l-8 12h6l-2 10 9-13h-6z"/><circle class="led" cx="633" cy="346" r="1.7"/><path class="cable" d="M640 362q16 6 22-6"/></g>`;
 }
 
-const DEFS = `<defs>
+export const DEFS = `<defs>
 <linearGradient id="cs-sky" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="${HORIZON}"><stop offset="0" class="g-sky1"/><stop offset=".42" class="g-sky2"/><stop offset=".72" class="g-sky3"/><stop offset=".9" class="g-sky4"/><stop offset="1" class="g-sky5"/></linearGradient>
 <linearGradient id="cs-ground" gradientUnits="userSpaceOnUse" x1="0" y1="${HORIZON}" x2="0" y2="470"><stop offset="0" class="g-gr1"/><stop offset=".45" class="g-gr2"/><stop offset="1" class="g-gr3"/></linearGradient>
 <linearGradient id="cs-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g-hz0"/><stop offset="1" class="g-hz1"/></linearGradient>

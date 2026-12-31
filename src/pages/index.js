@@ -196,7 +196,7 @@ ${facts(['Everyone is welcome', 'Members from the Bay Area, Colorado and beyond'
 </div>
 </section>
 
-<section class="sec sec-alt day" aria-labelledby="day-h">
+<section class="sec board day" aria-labelledby="day-h">
 <div class="wrap">
 <div class="day-head"><h2 class="disp" id="day-h">A day at Soft Landing</h2><p class="body">During burn week. The Teahouse pours around the clock from Sunday to Sunday, and the talks run ${dayRange(currentProgram)}.</p></div>
 <ol class="day-list">${DAY.map(([icon, when, title, text]) => html`<li>${DAY_ICONS[icon]}<p class="eyebrow">${when}</p><h3 class="h3">${title}</h3><p class="body">${text}</p></li>`)}</ol>

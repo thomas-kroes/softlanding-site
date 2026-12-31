@@ -60,7 +60,8 @@
     { "type": "p", "text": "Take your trash and grey water with you when you leave the kitchen. It has no trash, compost or recycling bins, so come ready to deal with your own garbage and food waste. See [Water and grey water](/guide/water/)." },
     { "type": "p", "text": "In 2026, compost went to the composting camp Get Your Shit Together, at 7:00 & A, and recycling to the recycling camp in Center Camp. The recycling camp takes crushed aluminum cans, so take yours over before the last day. [Where the composting and recycling camps are this year]" },
     { "type": "h2", "text": "Washing up, step by step", "id": "dishes" },
-    { "type": "p", "text": "Wash over the big bin that catches the water. The water then gets funneled into grey water jugs." },
+    { "type": "p", "text": "Wash over the plastic bins that catch the water: one for soap, one for bleach water and one for clean water. The water then gets funneled into grey water jugs." },
+    { "type": "drawing", "name": "washing-up" },
     {
       "type": "steps",
       "items": [

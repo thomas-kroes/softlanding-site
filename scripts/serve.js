@@ -14,7 +14,7 @@ const port = Number(process.env.PORT || 8788);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.avif': 'image/avif',
   '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.ics': 'text/calendar; charset=utf-8', '.xml': 'application/xml'
 };
 
@@ -34,9 +34,10 @@ for (const dir of ['src', 'public']) {
 const FUNCTIONS = {
   '/api/donate': join(root, 'functions/api/donate.js'),
   '/api/raised': join(root, 'functions/api/raised.js'),
-  '/api/newsletter': join(root, 'functions/api/newsletter.js')
+  '/api/newsletter': join(root, 'functions/api/newsletter.js'),
+  '/api/speak': join(root, 'functions/api/speak.js')
 };
-const ENV = ['STRIPE_SECRET_KEY', 'MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID'];
+const ENV = ['STRIPE_SECRET_KEY', 'MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID', 'PROGRAM_INTAKE_KEY'];
 
 async function runFunction(file, req, res) {
   const mod = await import(pathToFileURL(file).href);

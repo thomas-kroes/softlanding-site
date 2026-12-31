@@ -97,7 +97,7 @@ function footer(news) {
   const year = new Date().getFullYear();
   const why = is.appsOpen ? 'News from camp, by email.' : `Hear it first when ${site.campYear} applications open.`;
   return html`${skyline()}
-<footer class="ftr">
+<footer class="ftr board">
 <div class="wrap ftr-in">
 <div class="ftr-us">
 <a class="ftr-logo" href="/" aria-label="Soft Landing, home">${logo('ftr-logo-img')}</a>
@@ -130,9 +130,8 @@ ${shareTags({ path, title: fullTitle, description, card, ...share })}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/arimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets.css}">
+${assets.fonts.map((f) => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>
+`)}<link rel="stylesheet" href="${assets.css}">
 <script src="${assets.theme}"></script>
 <script src="${assets.js}" defer></script>
 </head>

@@ -8,6 +8,7 @@
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
+    { "type": "drawing", "name": "camp-jobs" },
     {
       "type": "p",
       "text": "On the playa, you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member portal](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."

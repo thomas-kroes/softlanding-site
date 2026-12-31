@@ -8,6 +8,7 @@
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
+    { "type": "drawing", "name": "arriving" },
     {
       "type": "facts",
       "rows": [
@@ -46,10 +47,10 @@
         "Park in front of camp for now, in front of the Teahouse or the Palenque Norte tent. Don't park on the street, where you'd block traffic, or in the fire lanes at the edge of camp. Cars parked there get towed.",
         "Don't drive through camp. There's a lot lying around, and getting a car fixed on the playa is no fun.",
         "Head to the Teahouse to check in. Everyone checks in, so we know you've arrived.",
-        "During the day, someone at the Teahouse will find the Camp Mayor on shift, our Champion of the Clipboard. They'll give you a big dusty hug, check that your shifts and dues are done, and show you where to set up.",
+        "During the day, someone at the Teahouse will find the Camp Mayor on shift, our Champion of the Clipboard. They'll give you a big dusty hug, check that your shifts and dues are done, and show you where to park and where to set up.",
         "If you'll need to leave before strike starts, tell them now, so we can make sure you can get your car out when you need to.",
         "Wait until you've been placed before you set anything up.",
-        "Once you're placed, move your car to the parking area, then set up."
+        "Once you're placed, move your car to the spot they gave you, then set up."
       ]
     },
     { "type": "h2", "text": "Placement and your pod", "id": "placement" },
