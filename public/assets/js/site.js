@@ -1,6 +1,6 @@
 // Small enhancements. Every page works without this file: it only adds the
 // home slideshow, theme switch, program filters and talk details, the donation form's
-// live summary and lanterns, the Guide's "On this page" bar, and the search.
+// live summary and lanterns, the proposal form's photo, the Guide's "On this page" bar, and the search.
 (function () {
   'use strict';
 
@@ -1198,4 +1198,45 @@
     // "Search everything" links on Guide pages arrive here with #g-q.
     if (location.hash === '#g-q') guideInput.focus();
   }
+
+  // ---- the proposal form: make a phone's photo small enough to send.
+  // Without this a large photo is left out and the thank-you page says so.
+  var speakPhoto = $('[data-speak-photo]');
+  if (speakPhoto && window.DataTransfer && window.createImageBitmap) {
+    var speakNote = $('[data-speak-photo-note]');
+    speakPhoto.addEventListener('change', function () {
+      var file = speakPhoto.files && speakPhoto.files[0];
+      if (speakNote) speakNote.hidden = true;
+      if (!file || !/^image\/(jpeg|png)$/.test(file.type) || file.size < 600 * 1024) return;
+      createImageBitmap(file).then(function (img) {
+        var scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+          if (!blob || blob.size >= file.size) return;
+          var swap = new DataTransfer();
+          swap.items.add(new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }));
+          speakPhoto.files = swap.files;
+          if (speakNote) speakNote.hidden = false;
+        }, 'image/jpeg', 0.85);
+      }).catch(function () {});
+    });
+  }
+
+  // ---- the proposal form: how many characters are left in a long answer.
+  $$('[data-speak-count]').forEach(function (box) {
+    var out = document.getElementById(box.getAttribute('data-speak-count'));
+    var max = Number(box.getAttribute('maxlength'));
+    if (!out || !max) return;
+    var count = function () {
+      var left = max - box.value.length;
+      out.textContent = left + (left === 1 ? ' character left' : ' characters left');
+      out.classList.toggle('is-low', left <= 40);
+    };
+    out.hidden = false;
+    box.addEventListener('input', count);
+    count();
+  });
 })();

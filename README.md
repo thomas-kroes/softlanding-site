@@ -232,8 +232,21 @@ your shell; without them you get the "unavailable" page.
 
 ## Not connected yet
 
-"Apply to speak" goes nowhere until `site.json` → `forms.speak` is set; until then the page
-explains itself politely.
+**Speaker proposals.** `/palenque-norte/speak/` (`src/pages/speak.js`) is the form to propose
+a session for Palenque Norte. Anybody can use it, without an account. Its lengths and days come
+from `site.json` → `speakerCall`. `forms.speak` is empty, so the form is switched off, nothing
+links to it, and "Apply to speak" on the Palenque Norte page still opens an email.
+
+When `forms.speak` is `/api/speak`, the form posts to `functions/api/speak.js` (logic in
+`src/lib/speak-proposal.js`), which hands the proposal to the member portal
+(`site.json` → `membersUrl`, `POST /api/program/proposal`) with the shared secret
+`PROGRAM_INTAKE_KEY` ([`GO-LIVE.md`](GO-LIVE.md), "Speaker proposals"). This site keeps no
+copy and logs nothing about the person. The program crew reads proposals in the portal.
+Visitors land on one of five pages under `/palenque-norte/speak/`: `sent/`,
+`sent-without-picture/` (the photo was too large or not a JPEG or PNG; `site.js` makes a
+phone's photo smaller first, so this is mostly for people without JavaScript), `check/`
+(something was missing), `closed/` (the crew closed proposals in the portal) and
+`unavailable/` (no secret, or the portal didn't answer).
 
 `forms.donate` is set to `/api/donate`, this site's own function (next section). Emptying it
 puts the donate form back to opening an email with the gift filled in.

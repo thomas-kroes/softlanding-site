@@ -23,6 +23,9 @@
     "opens": "[MONTH]",
     "closes": "[DATE]",
     "minutes": "[45]",
+    "replyBy": "[DATE]",
+    "lengths": [30, 45, 60, 90],
+    "days": ["Tuesday", "Wednesday", "Thursday", "Friday"],
     "guide": "[Link to the speaker guide]"
   },
   "email": {
