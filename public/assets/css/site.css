@@ -63,6 +63,8 @@
   /* The Guide's drawings share those colours, but the hour follows the theme: blue hour in the dark, early morning in the light. */
   --gd-sky-1: #10262B; --gd-sky-2: #1F4448; --gd-sky-3: #55807A; --gd-sky-4: #D3A767; --gd-sky-5: #EE9A4A; --gd-hill-1: #4A5F5C; --gd-hill-2: #213B3D;
   --gd-dust-1: #7A5C41; --gd-dust-2: #45372A; --gd-dust-3: #1C1A14; --gd-night: 1; --gd-steel: #D9C39A;
+  /* Camp's painted sign: the board, its leaves and its gold sprigs. */
+  --board: #1B1B22; --board-fg: #FAF8F0; --board-fg3: #D9D1BC; --board-line: rgba(250,248,240,0.24); --leaf: #FAF8F0; --sprig: #E9A23B; --foot-leaf: #FAF8F0; --foot-sprig: #E9A23B;
   /* The donate page's drawing: blue hour over camp, lamplight, canvas, silks and timber. */
   --sky-1: #10262B; --sky-2: #1F4448; --sky-3: #55807A; --sky-4: #D3A767; --sky-5: #EE9A4A; --glow: #FFD58A; --ember: #D9662F;
   --hill-1: #4A5F5C; --hill-2: #213B3D; --dust-1: #7A5C41; --dust-2: #45372A; --deep: #2B1711; --deep-2: #4A2320;
@@ -79,7 +81,7 @@
     --logo-c: none; --logo-i: block;
     --hero-mx: 24px; --hero-r: 40px; --hero-h: 820px; --hero-top: 160px;
     --foot-bg: #B4A545; --foot-fg: #211D17; --foot-mut: #2E2A1E; --foot-line: rgba(33,29,23,0.3); --foot-in: #FAF8F0; --foot-inb: #211D17; --foot-btn: #211D17; --foot-btn-fg: #FAF8F0; --fs-night: 0; --fs-hill1: #E6E0C0; --fs-hill2: #D3C988; --fs-far: #94883A; --fs-lit: #FAF8F0; --fs-in: #8F7C62; --fs-rope: #8F7C62;
-    --flogo-c: none; --flogo-i: block;
+    --flogo-c: none; --flogo-i: block; --foot-leaf: #211D17; --foot-sprig: #FAF8F0;
     --shadow: 0 30px 80px -30px rgba(33,29,23,0.35);
     --tbd-bg: rgba(233,162,59,0.22); --tbd-fg: #6B3E0C;
     --tt-on: 1; --tt-moon: #5A5245; --tt-sun: #1C1A14;
@@ -97,7 +99,7 @@
   --logo-c: none; --logo-i: block;
   --hero-mx: 24px; --hero-r: 40px; --hero-h: 820px; --hero-top: 160px;
   --foot-bg: #B4A545; --foot-fg: #211D17; --foot-mut: #2E2A1E; --foot-line: rgba(33,29,23,0.3); --foot-in: #FAF8F0; --foot-inb: #211D17; --foot-btn: #211D17; --foot-btn-fg: #FAF8F0; --fs-night: 0; --fs-hill1: #E6E0C0; --fs-hill2: #D3C988; --fs-far: #94883A; --fs-lit: #FAF8F0; --fs-in: #8F7C62; --fs-rope: #8F7C62;
-  --flogo-c: none; --flogo-i: block;
+  --flogo-c: none; --flogo-i: block; --foot-leaf: #211D17; --foot-sprig: #FAF8F0;
   --shadow: 0 30px 80px -30px rgba(33,29,23,0.35);
   --tbd-bg: rgba(233,162,59,0.22); --tbd-fg: #6B3E0C;
   --tt-on: 1; --tt-moon: #5A5245; --tt-sun: #1C1A14;
@@ -244,6 +246,21 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .mnav-panel a:not(.btn) { color: var(--fg) !important; text-decoration: none; font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 26px; padding: 12px 0; border-bottom: 1px solid var(--line2); }
 .mnav-panel a[aria-current='page'] { color: var(--acc-t) !important; }
 
+/* ---------------------------------------------------------------- the leaf border */
+/* The border on camp's painted sign (src/lib/leaf-border.js). ::before is the leaves
+   and ::after the gold sprigs, each a color showing through a mask, along the top and
+   the foot of a board. "round" fits a whole number of repeats. */
+.board { position: relative; --leaf-w: 138px; --leaf-h: 57px; }
+.board::before, .board::after { content: ''; position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: var(--leaf-w) var(--leaf-h); mask-size: var(--leaf-w) var(--leaf-h); -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat; -webkit-mask-position: left top, left bottom; mask-position: left top, left bottom; }
+.board::before { background: var(--leaf); -webkit-mask-image: url('/assets/img/leaf-top.svg'), url('/assets/img/leaf-foot.svg'); mask-image: url('/assets/img/leaf-top.svg'), url('/assets/img/leaf-foot.svg'); }
+.board::after { background: var(--sprig); -webkit-mask-image: url('/assets/img/sprig-top.svg'), url('/assets/img/sprig-foot.svg'); mask-image: url('/assets/img/sprig-top.svg'), url('/assets/img/sprig-foot.svg'); }
+/* The footer has it along the foot only. */
+.ftr.board { --leaf: var(--foot-leaf); --sprig: var(--foot-sprig); padding-bottom: calc(var(--leaf-h) + 28px); }
+.ftr.board::before { -webkit-mask-image: url('/assets/img/leaf-foot.svg'); mask-image: url('/assets/img/leaf-foot.svg'); }
+.ftr.board::after { -webkit-mask-image: url('/assets/img/sprig-foot.svg'); mask-image: url('/assets/img/sprig-foot.svg'); }
+.ftr.board::before, .ftr.board::after { top: auto; height: var(--leaf-h); -webkit-mask-position: left bottom; mask-position: left bottom; }
+@media (max-width: 600px) { .board { --leaf-w: 112px; --leaf-h: 46px; } }
+
 /* ---------------------------------------------------------------- footer */
 /* The skyline (src/lib/skyline.js) stands on top of the footer. */
 .ftr-camp { position: relative; display: block; width: 100%; height: 190px; max-width: none; margin-top: -24px; pointer-events: none; }
@@ -379,6 +396,8 @@ h2.hero-title { line-height: 0.98; }
 .gift-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 560px; }
 .gift-title { font-weight: 380; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.05; }
 
+/* The painted board, by day and by night, so its words keep the dark theme's colors. */
+.day { background: var(--board); color: var(--board-fg); padding-block: calc(var(--leaf-h) + clamp(44px, 6vw, 84px)); --bg2: var(--board); --fg: var(--board-fg); --fg3: var(--board-fg3); --line: var(--board-line); --acc-t: var(--acc); }
 .day-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 44px; }
 .day-head .body { max-width: 440px; }
 .day-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
@@ -1900,4 +1919,70 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
   html { color-scheme: light; background: #fff; }
   body { background: #fff; color: #000; }
   .pday { break-inside: avoid; border: 1px solid #999; }
+}
+
+/* ---------------------------------------------------------------- propose a session (/palenque-norte/speak/) */
+.sp { padding-top: clamp(120px, 12vw, 168px); }
+.sp-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 88px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.sp-intro { display: flex; flex-direction: column; gap: 22px; }
+.sp-intro .disp { font-size: clamp(44px, 6vw, 88px); }
+.sp-intro .lede { max-width: 34em; }
+.sp-intro .eyebrow a { color: inherit; text-underline-offset: 4px; }
+.sp-how { display: flex; flex-direction: column; gap: 14px; }
+.sp-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sp-next li { position: relative; display: flex; gap: 16px; align-items: center; padding-block: 10px; }
+.sp-next li + li::before { content: ''; position: absolute; left: 25px; top: -14px; height: 24px; border-left: 2px dotted var(--wire); }
+.sp-next-ic { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--acc); color: var(--on-acc); }
+.sp-next li > span:last-child { display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: var(--fg3); }
+.sp-next b { font-size: 17px; color: var(--fg); }
+.sp-help { font-size: 15px; color: var(--fg3); }
+.sp-help a, .sp-private a { color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--acc); }
+.sp-form { display: flex; flex-direction: column; gap: 16px; }
+.sp-step { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; border-radius: 28px; background: var(--bg2); border: 1px solid var(--line2); padding: clamp(20px, 2.8vw, 36px); }
+.sp-step-h { display: flex; align-items: center; gap: 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.1; }
+.sp-num { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--acc); color: var(--acc-t); font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 700; font-size: 16px; }
+.sp-step-head { position: sticky; top: calc(var(--sticky-top) + 24px); display: flex; flex-direction: column; gap: 14px; }
+.sp-step-body { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.sp-step-sub { font-size: 16px; line-height: 1.5; color: var(--fg3); max-width: 26em; }
+.sp-count { font-size: 14px; color: var(--fg3); text-align: right; margin-top: -2px; font-variant-numeric: tabular-nums; }
+.sp-count.is-low { color: var(--acc-t); font-weight: 700; }
+.sp-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sp-field label, .sp-set legend { font-weight: 700; font-size: 16px; }
+.sp-field input[type='text'], .sp-field input[type='email'], .sp-field input[type='tel'], .sp-field textarea { width: 100%; border-radius: 16px; }
+.sp-field input[type='tel'] { min-height: 52px; padding: 0 18px; border: 1.5px solid var(--field); background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; }
+.sp-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 16px; }
+.sp-set .sp-hint { margin: -6px 0 10px; }
+.sp-field textarea { padding: 14px 18px; line-height: 1.5; resize: vertical; }
+.sp-hint { font-size: 15px; line-height: 1.45; color: var(--fg3); margin-top: -4px; }
+.sp-opt { font-weight: 400; font-size: 14px; color: var(--fg3); }
+.sp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sp-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+.sp-set legend { padding: 0; margin-bottom: 12px; }
+.sp-pills span { min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 16px; }
+.sp-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+.sp-kinds span { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; height: 100%; padding: 16px 18px; border-radius: 20px; text-align: left; }
+.sp-kinds span svg { margin-bottom: 6px; color: var(--acc-t); }
+.sp-kinds input:checked + span svg { color: inherit; }
+.sp-kinds b { font-size: 17px; }
+.sp-kinds small { font-size: 14px; line-height: 1.35; color: var(--fg3); }
+.sp-kinds input:checked + span small { color: inherit; }
+.sp-private { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--fg3); }
+.sp-private svg { flex: 0 0 auto; margin-top: 1px; color: var(--acc-t); }
+.sp-photo { display: flex; gap: 18px; align-items: flex-start; padding: 18px; border-radius: 20px; border: 1.5px dashed var(--field); }
+.sp-photo-ic { flex: 0 0 auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bg); color: var(--acc-t); }
+.sp-photo input[type='file'] { font: inherit; font-size: 15px; color: var(--fg2); max-width: 100%; }
+.sp-photo input[type='file']::file-selector-button { font: inherit; font-weight: 700; margin-right: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--field); background: var(--bg); color: var(--fg); cursor: pointer; }
+.sp-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sp-go { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; width: min(100%, 560px); margin-inline: auto; }
+.sp-go .btn { min-height: 60px; font-size: 16px; }
+.sp-go .btn:disabled { cursor: not-allowed; background: var(--line2); color: var(--fg3); filter: none; }
+.sp-go .give-notice { background: var(--bg2); }
+.sp-after { font-size: 15px; color: var(--fg3); text-align: center; }
+@media (max-width: 900px) {
+  .sp-top, .sp-step { grid-template-columns: 1fr; }
+  .sp-top { align-items: start; }
+  .sp-step { gap: 20px; }
+  .sp-step-head { position: static; }
+  .sp-two { grid-template-columns: 1fr; }
+  .sp-kinds { grid-template-columns: 1fr 1fr; }
 }
