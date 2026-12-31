@@ -105,7 +105,7 @@ function streamers(x, y) {
 // A cruiser with a coaster brake (you pedal backwards to stop), so it has no
 // brake levers or cables. The proportions are taken from photos of real ones:
 // wheels, seat tube, head tube and fork angles, bars and stem.
-function bike() {
+export function bike() {
   const [rx, fx, hy] = [222, 495, 269];
   const [cx, cy] = [338, 282];
   const SEAT = `M${cx} ${cy}L304.8 191`;
@@ -118,7 +118,7 @@ function bike() {
   const BARS = 'M440 114C446 96 436 86 418 86L382 93';
   const CHAIN = `M${rx} 277.5L${cx} 304.5A22.5 22.5 0 0 0 360.5 282`;
   // The long shadow in front: the bike again, flattened onto the ground.
-  const cast = `<g class="gd-cast" transform="translate(0 ${GROUND}) skewX(24) scale(1 -.27) translate(0 -${GROUND})"><circle stroke-width="12" cx="${rx}" cy="${hy}" r="70"/><circle stroke-width="12" cx="${fx}" cy="${hy}" r="70"/><path stroke-width="8" d="${TOP}${STAY}${LOW}${DOWN}${SEAT}L297 168${FORK}M451 189L436 152${STEM}${BARS}M${rx} ${hy}L${cx} ${cy}M318 280L298 343"/><path stroke-width="3" d="M${rx} ${hy}L200 30M520 174L${fx} ${hy}M442 156L466 174"/><path class="solid" d="M466 122h84l-10 52h-66zM262 146h62v12h-54zM300 262h60v36h-40z"/></g><path class="gd-cast-jug" d="M592 353h54l21-10 34 25H628z"/>`;
+  const cast = `<g class="gd-cast" transform="translate(0 ${GROUND}) skewX(24) scale(1 -.27) translate(0 -${GROUND})"><circle stroke-width="12" cx="${rx}" cy="${hy}" r="70"/><circle stroke-width="12" cx="${fx}" cy="${hy}" r="70"/><path stroke-width="8" d="${TOP}${STAY}${LOW}${DOWN}${SEAT}L297 168${FORK}M451 189L436 152${STEM}${BARS}M${rx} ${hy}L${cx} ${cy}M318 280L298 343"/><path stroke-width="3" d="M${rx} ${hy}L200 30M520 174L${fx} ${hy}M442 156L466 174"/><path class="solid" d="M466 122h84l-10 52h-66zM262 146h62v12h-54zM300 262h60v36h-40z"/></g>`;
   const crank = (deg) => {
     const [px, py] = polar(cx, cy, 30, deg);
     return `${tube('bk-steel', 5, `M${cx} ${cy}L${n1(px)} ${n1(py)}`)}<path class="bk-dark" stroke-width="7" d="M${n1(px - 8)} ${n1(py)}h16"/><path class="bk-gold" stroke-width="2.4" d="M${n1(px - 6)} ${n1(py)}h3M${n1(px + 3)} ${n1(py)}h3"/>`;
@@ -179,7 +179,7 @@ const DRAWINGS = {
     alt: 'Drawing: a bright pink cruiser bike parked in camp, with a wicker basket of flowers on the front, a flag at the back, lights in its wheels and a number lock holding its back wheel to the frame. A full water jug stands beside it.',
     draw: () => `${DEFS}<g transform="translate(-250 -10)">${backdrop(false)}</g>
 <g transform="translate(48 92) scale(.5)">${teahouse()}</g>
-${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}${bike()}<g transform="translate(588 250)">${jug()}</g>`
+${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}<path class="gd-cast-jug" d="M592 353h54l21-10 34 25H628z"/>${bike()}<g transform="translate(588 250)">${jug()}</g>`
   },
   'tea-tray': teaTray,
   moop,

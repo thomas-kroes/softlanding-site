@@ -12,9 +12,9 @@
 import { DEFS, n1 } from '../camp-scene.js';
 import { tube } from '../guide-drawings.js';
 import { FACE, ear, limb } from './meeting.js';
+import { blooms, braid, hang, line } from './outfit.js';
 
 const lit = (cls, d) => `<path class="mt-rim" transform="translate(-1.5 -1.2)" d="${d}"/><path class="${cls}" d="${d}"/>`;
-const line = (cls, w, d) => `<path class="${cls}" stroke-width="${w}" d="${d}"/>`;
 
 // Inside the Teahouse, out of the wind: canvas wall, silks and lamps.
 function inside() {
@@ -43,31 +43,47 @@ ${line('rd-hi', 1.6, 'M-15-117H16M-16-112V-50')}<circle class="rd-led-g" cx="20"
 const HAND = [386, 288];
 // The left hand: the palm behind the radio, the fingers round its far side,
 // the thumb across the near side on the talk button.
-const behind = () => [[-66, 7], [-49, 7.5], [-32, 7.5], [-16, 7]].map(([y, r]) => lit('mt-skin-b', limb([[2, y - 3, r], [20, y - 1, r], [27, y + 3, r - 1.2]]))).join('');
+const behind = () => [[-66, 7], [-49, 7.5], [-32, 7.5], [-16, 7]].map(([y, r]) => lit('mt-skin-a', limb([[2, y - 3, r], [20, y - 1, r], [27, y + 3, r - 1.2]]))).join('');
 const palm = 'M-8-84C-19-90-32-84-36-70C-41-50-41-26-36-6C-34 10-29 20-27 34L13 34C16 24 18 12 15 2C8-6-4-12-9-22C-13-40-13-62-8-84z';
 const thumb = limb([[-20, 10, 15], [-14, -14, 13], [-6, -40, 10], [0, -58, 9], [2, -73, 7.6]]);
 
 const FLIP = 'translate(668 66) scale(-2.08 2.08)';
 function speaker() {
-  const coat = 'M548 296C500 306 470 330 452 368L436 430H730V330C706 310 660 296 616 292z';
-  const collar = 'M534 290C530 304 532 320 542 334C572 338 612 330 640 312C646 300 646 288 642 278C612 296 566 300 534 290z';
-  const hair = 'M74 20C70 6 56 -5 40 -5C14 -5 -6 13 -6 42C-6 62 -2 78 6 92C12 104 10 112 4 122C14 124 24 118 28 108C32 96 28 80 30 66C32 48 40 34 74 20z';
-  const face = `<g transform="${FLIP}"><path class="mt-rim" transform="translate(1 -.6)" d="${FACE}"/><path class="mt-skin-b" d="${FACE}"/>
-<path class="mt-shade" d="M50 99C40 95 33 88 30 78C34 100 28 112 24 126H56C55 114 54 106 50 99z"/><path class="mt-blush" d="M56 64a7 5 0 1 0 14 0a7 5 0 1 0-14 0z"/>
-<path class="mt-cream-f" d="M61 50Q67 43 74 49Q68 55 61 50z"/><circle class="mt-hair-a" cx="70" cy="49" r="2.9"/>${line('mt-line', 1.9, 'M60 50Q66 42.5 74.5 48.5M61 45l-3-2')}${line('mt-hair-line', 3.2, 'M59 39C64 33 70 33 75.5 38')}
-<path class="rd-mouth" d="M78.5 74.5C72 71.5 67 73 66 77.5C67 83 72 85 77 82.5z"/><path class="mt-cream-f" d="M78 74.8C74 73 70.5 73 68.5 74.5L77.5 76.8z"/>${line('mt-line', 1.5, 'M61 70C59.5 74 60 79 62.5 82')}
-<path class="rd-hair" d="${hair}"/>${line('rd-hair-l', 1.7, 'M68 15C44 20 24 34 18 62M56 4C34 8 14 26 8 56M40 0C22 4 6 20 1 44M25 60C22 76 24 92 20 110M14 70C14 84 18 96 14 112')}
-<path class="s-olive" d="M78 24C66 6 44-2 22 6C10 10 0 20-5 32L2 40C16 22 44 14 76 34z"/>${line('fold', 1.3, 'M2 34C18 14 46 8 74 26M12 20C30 6 52 6 70 18')}
-${ear('mt-skin-b')}${line('mt-gold', 2.2, 'M37 73a5 5 0 1 0 1 0')}</g>`;
-  return `${face}${lit('rd-coat', coat)}<path class="mt-shade" d="M640 316C652 350 660 390 660 430H730V330C706 312 680 304 650 300z"/>${line('rd-stitch', 2, 'M566 340C560 370 558 400 558 430')}${line('mt-fold', 1.7, 'M520 330C512 360 512 390 516 430M604 350C608 376 608 400 606 430')}
-${lit('rd-fleece', collar)}${line('mt-fold', 1.5, 'M540 312C574 320 610 312 640 296')}`;
+  const cap = 'M80 27C60 35 28 40-4 58C-12 46-13 28-4 12C8-6 34-12 54-7C70-3 79 10 80 27z';
+  const back = `<g transform="${FLIP}"><path class="of-band-l" stroke-width="7" d="M-6 48C-16 54-20 68-14 80M-6 46C-20 46-28 56-30 68"/></g>`;
+  // The braid on the far side: behind the face, then down in front of the chest.
+  const far = braid([[528, 196], [522, 226], [518, 262], [522, 290]], 15);
+  const farEnd = `${braid([[521, 291], [521, 304], [516, 334], [520, 366]], 14)}${hang('bell', 520, 296, 8, 1.3)}`;
+  const face = `<g transform="${FLIP}"><path class="mt-rim" transform="translate(1 -.6)" d="${FACE}"/><path class="mt-skin-a" d="${FACE}"/>
+<path class="mt-shade" d="M50 99C40 95 33 88 30 78C34 100 28 112 24 126H56C55 114 54 106 50 99z"/>
+<path class="of-stubble" d="M3 48C12 40 24 38 36 36L34 62C28 74 22 78 15 77C7 70 3 60 3 48z"/><path class="of-stubble" d="M42 62C44 78 50 84 58 86C60 78 64 72 72 69L79 69C76 71 78 74 76 76C72 72 66 73 65 78C66 83 70 85 76 83C74 86 75 88 75.500 90C75 96 71 99 66 100C58 102 52 101 48 98C42 92 38 78 38 66z"/>
+<path class="mt-cream-f" d="M61 50Q67 43 74 49Q68 55 61 50z"/><circle class="mt-hair-a" cx="70" cy="49" r="2.9"/>${line('mt-line', 1.9, 'M60 50Q66 42.5 74.5 48.5M61 45l-3-2')}${line('mt-line', 1.1, 'M61 54Q66 57 71 55M56 47l-3-1.500M56 50l-3.500 0')}${line('mt-hair-line', 3.8, 'M58 39.500C63 33.500 70 33.500 75.5 38')}
+<path class="rd-mouth" d="M78.5 74.5C72 71.5 67 73 66 77.5C67 83 72 85 77 82.5z"/><path class="mt-cream-f" d="M78 74.8C74 73 70.5 73 68.5 74.5L77.5 76.8z"/>${line('mt-line', 1.5, 'M61 68C59 73 59.500 79 62.5 83')}
+${ear('mt-skin-a')}</g>`;
+  const bandana = `<g transform="${FLIP}"><path class="mt-rim" transform="translate(1 -.8)" d="${cap}"/><path class="of-band" d="${cap}"/><path class="mt-shade" d="M80 27C60 35 28 40-4 58C-8 52-10 46-11 40C16 24 50 18 79 19z"/>${line('mt-fold', 1.2, 'M-8 38C10 18 40 8 70 8M-9 26C8 8 34 0 56 0')}${blooms([[68, 4], [50, 4, 1.2], [30, 2], [14, 12, 1.2], [36, 17], [58, 19], [0, 28], [20, 30, 1.2], [44, 27], [72, 18], [2, 46]])}</g>`;
+  const near = `${braid([[560, 146], [565, 180], [570, 218], [566, 252], [572, 292], [564, 334], [568, 378]], 21)}<path class="of-silver" d="M557 240l19 2-1 11-19-2z"/>${hang('bell', 575, 262, -8, 1.55)}`;
+  // A sleeveless army overall: cut off at the shoulder, edges sewn round.
+  const suit = 'M552 290C520 296 492 306 478 326C466 350 462 390 462 430H730V326C706 306 664 292 628 286z';
+  const collar = 'M540 286C524 296 514 312 512 330C530 330 548 324 562 312C590 318 622 312 644 292C642 284 638 276 632 270C606 288 572 294 540 286z';
+  const beads = Array.from({ length: 17 }, (_, i) => { const t = i / 16; const x = 536 + t * 92; const y = 300 + 74 * 4 * t * (1 - t) * (1 - 0.25 * t); return `<circle class="of-wood" cx="${n1(x)}" cy="${n1(y)}" r="5"/>`; }).join('');
+  const body = `${lit('of-suit', suit)}<path class="of-shirt" d="M540 292C548 330 560 352 574 366C596 348 616 322 628 288z"/>${blooms([[562, 322, 1.6], [590, 330, 1.6], [574, 350, 1.4], [608, 306, 1.5]])}${beads}${line('of-dark', 2, 'M552 298C558 322 566 334 572 340C584 330 600 312 612 294')}
+${lit('of-suit-2', collar)}${line('of-stitch-l', 1.6, 'M519 324C536 322 550 316 562 304C590 310 618 304 636 290')}
+${line('mt-fold', 1.700, 'M574 366C572 390 572 410 574 430M690 330C696 360 698 396 694 430')}${line('of-stitch-l', 1.4, 'M567 372V430')}
+<path class="of-suit-2" d="M478 350h70v14l-35 10-35-10z"/><path class="of-suit-lo" d="M480 372l33 9 33-9v58h-66z"/><circle class="of-gold-f" cx="513" cy="364" r="4"/>`;
+  // His upper arm, bare, with ink on it, and the cut edge of the armhole.
+  const upper = limb([[652, 338, 31], [646, 372, 33], [622, 440, 34]]);
+  const shoulder = `${lit('mt-skin-a', upper)}<path class="of-ink" d="M632 366C646 352 664 356 676 372C672 380 664 380 658 378C664 390 662 402 654 414C652 402 646 396 640 392C642 400 638 408 632 412C632 396 624 384 632 366zM640 372a3 3 0 1 0 1 0z"/>${line('of-ink-l', 2, 'M646 366C656 366 662 370 668 374M640 382C648 384 652 390 654 398')}
+<path class="of-suit" d="M604 344C612 312 634 296 660 296C684 298 704 318 708 350C690 334 668 330 650 332C632 332 616 336 604 344z"/><path class="of-fringe" stroke-width="2" d="M610 341l-4 9M620 337l-3 10M631 334l-2 10M643 332l0 10M655 332l1 10M667 333l3 10M679 337l4 9M690 342l5 8M700 347l6 7"/>${line('of-stitch-l', 2.4, 'M606 340C618 332 634 328 650 328C670 326 692 332 706 346')}`;
+  const hanging = `${hang('ring', 646, 302, 4, 1.3)}${hang('feather', 672, 304, -5, 1.45)}${hang('tooth', 616, 318, 6, 1.35)}${hang('tag', 694, 318, -4, 1.3)}`;
+  return `<g transform="translate(-18 0)">${back}${far}${face}${body}${farEnd}${shoulder}${hanging}${near}${bandana}</g>`;
 }
 
 function arm() {
   const [x, y] = HAND;
-  const wrist = `${lit('mt-skin-b', limb([[x - 6, y + 30, 21], [x + 2, y + 62, 19], [x + 14, y + 100, 23]]))}`;
-  const sleeve = `M${x - 30} ${y + 74}L${x + 26} ${y + 58}C${x + 52} ${y + 84} ${x + 100} ${y + 108} ${x + 152} ${y + 152}H${x - 6}C${x - 14} ${y + 126} ${x - 22} ${y + 98} ${x - 30} ${y + 74}z`;
-  return `${wrist}${lit('rd-coat-2', sleeve)}${tube('rd-fleece-l', 13, `M${x - 28} ${y + 75}L${x + 25} ${y + 59}`)}${line('mt-fold', 1.7, `M${x + 6} ${y + 84}q8 12 22 18M${x - 12} ${y + 96}q10 14 30 22`)}`;
+  // Bare from the wrist to the elbow, with beads and a strap round the wrist.
+  const fore = limb([[x - 6, y + 30, 21], [x + 1, y + 62, 19.500], [x + 34, y + 104, 26], [x + 96, y + 160, 34]]);
+  const round = (cls, w, k, sag = 5) => { const [cx, cy] = [x + 3 + k * 0.42, y + 66 + k]; return line(cls, w, `M${n1(cx - 19)} ${n1(cy + 7)}Q${n1(cx + 3)} ${n1(cy + sag)} ${n1(cx + 19)} ${n1(cy - 9)}`); };
+  return `${lit('mt-skin-a', fore)}${round('of-bead-1', 13, 0)}${round('of-bead-2', 6, 0)}${round('of-bead-3', 2.4, 0)}${round('of-dark', 5, 14)}${round('of-dark', 3, 21)}`;
 }
 
 // Where the hand and the radio are; `t` puts a drawing there, upright.
@@ -84,12 +100,12 @@ const draw = () => `${DEFS}<defs><radialGradient id="rd-warm" gradientUnits="use
 ${inside()}${speaker()}
 ${note(195, 3, ['“BRC 911,', 'this is Camp', 'Soft Landing…”'])}
 ${line('rd-voice', 3, 'M470 208q-9 16 0 32M458 203q-12 21 0 42M446 198q-15 26 0 52')}
-${held(behind())}${held(radio())}${held(lit('mt-skin-b', palm))}${arm()}${held(`<path class="mt-skin-b" d="${palm}"/>${lit('mt-skin-b', thumb)}<path class="rd-nail" d="M-2.5-75q4.5-7 9 0l-.5 7h-8z"/>${line('mt-line', 1.5, 'M-6-49q5 3 11 1M-8-44q5 2 10 0')}`)}
+${held(behind())}${held(radio())}${held(lit('mt-skin-a', palm))}${arm()}${held(`<path class="mt-skin-a" d="${palm}"/>${lit('mt-skin-a', thumb)}<path class="rd-nail" d="M-2.5-75q4.5-7 9 0l-.5 7h-8z"/>${line('mt-line', 1.5, 'M-6-49q5 3 11 1M-8-44q5 2 10 0')}`)}
 ${note(36, 1, ['Listen first'])}${note(102, 2, ['Hold the button,', 'wait a second'], [138, 382, 200])}
 ${note(315, 4, ['Let go and wait'])}`;
 
 export const radioCall = {
   box: '56 14 636 402',
-  alt: 'Drawing: how to use the emergency radio, in four steps. Someone in the Teahouse holds a black handheld radio upright, a hand’s width from their mouth, with their thumb on the button on its side. One: listen first. Two: hold the button, wait a second. Three: “BRC 911, this is Camp Soft Landing…” Four: let go and wait.',
+  alt: 'Drawing: how to use the emergency radio, in four steps. Someone in the Teahouse, in a bandana, long braids with bells and an army overall hung with things, holds a black handheld radio upright, a hand’s width from their mouth, with their thumb on the button on its side. One: listen first. Two: hold the button, wait a second. Three: “BRC 911, this is Camp Soft Landing…” Four: let go and wait.',
   draw
 };
