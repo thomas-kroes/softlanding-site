@@ -15,8 +15,7 @@
         ["General questions", "[{email.info}](mail:info)"],
         ["Assault, misconduct, consent, harm or safety", "The Community Care Team, at [{email.care}](mail:care)"],
         ["In camp during the burn", "The Camp Mayor, at the Teahouse"],
-        ["Camp co-leads in {campYear}", "{campLeads}"],
-        ["Teahouse lead in {campYear}", "{teahouseLead}"]
+        ["Camp leadership", "At camp, your pod lead or the Camp Mayor on shift will take you to them"]
       ]
     },
     {
@@ -72,7 +71,7 @@
         "**The Camp Mayor**, the camper on shift in charge of camp and the Teahouse, answers questions and solves problems. Find them at the Teahouse.",
         "**Your pod lead** is your first stop for most things.",
         "**The camp co-leads and other pod leads** can help too.",
-        "**For the Community Care Team**, find camp leadership ({campLeads}). They'll point you in the right direction. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
+        "**For the Community Care Team**, find camp leadership. They'll point you in the right direction. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
       ]
     },
     { "type": "h3", "text": "In an emergency" },

@@ -72,11 +72,10 @@ replace the placeholder with `{email.tickets}`.
 
 ## Camp leadership
 
-`site.json` → `campLeads`: **Roo, Dr. Bunkin and Junction**, the camp co-leads for 2027 (Thomas,
-December 2026). The Guide names them (How camp runs, Contacts) and gives them as the way to
-reach the Community Care Team on the playa (Community care, Contacts, Health and access).
-`teahouseLead`: **Junction**, for 2027 (Thomas, December 2026; How camp runs, Contacts).
-Update both whenever leadership changes. Spelling confirmed by leadership, December 2026.
+The public site names no camp lead, no Teahouse lead and no Community Care Team member
+(Thomas, December 28 and again December 31, 2026). From the public site, people reach camp by
+applying or by email. At camp, the Guide sends people to "camp leadership", through their pod
+lead or the Camp Mayor on shift. Who holds which role is kept in the member portal.
 
 ## Settled on December 28, 2026 (Thomas; leadership can overrule)
 
