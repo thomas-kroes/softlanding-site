@@ -34,7 +34,7 @@
     { "type": "h2", "text": "The leadership team", "id": "leadership" },
     {
       "type": "p",
-      "text": "A team of campers leads Soft Landing. Any camper can grow into a role, step back from it, return to it and try new things in it. **Camp Leads** give camp structure and accountability. They're long-time campers who built much of Soft Landing. They're there for anyone learning how camp works, and some are pod leads too."
+      "text": "A team of campers leads Soft Landing. Any camper can grow into a role, step back from it, return to it and try new things in it. The **camp co-leads** give camp structure and accountability. In {campYear} they're {campLeads}. They're long-time campers who built much of Soft Landing. They're there for anyone learning how camp works, and some are pod leads too."
     },
     {
       "type": "p",
@@ -43,7 +43,7 @@
     {
       "type": "list",
       "items": [
-        "**Camp**: the Camp Leads.",
+        "**Camp**: the camp co-leads.",
         "**Build**: plans the camp layout, the build crew, early-access passes and gear sort.",
         "**Teahouse**: orders the teas and supplies, opens the Teahouse on the playa and trains campers to run it.",
         "**Palenque Norte**: the speaker series.",
@@ -81,7 +81,7 @@
     },
     {
       "type": "p",
-      "text": "The Teahouse leads get the Teahouse ready before the burn, open it, and spend the start of the week training campers to run it. After that, the Camp Mayor on shift runs it."
+      "text": "{teahouseLead} is the Teahouse lead for {campYear}. The Teahouse leads get the Teahouse ready before the burn, open it, and spend the start of the week training campers to run it. After that, the Camp Mayor on shift runs it."
     },
     {
       "type": "p",

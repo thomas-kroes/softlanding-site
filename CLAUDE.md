@@ -21,7 +21,8 @@ YEARLY.md, and Guide pages must agree with it.
 1. **No dependencies.** Node built-ins only. No npm packages, no CDN, no web fonts from
    elsewhere.
 2. **No inline styles, scripts or event handlers.** The security policy forbids them. Put
-   styles in `public/assets/css/site.css` and behaviour in `public/assets/js/site.js`.
+   styles in `public/assets/css/site.css` (a Guide drawing's in `drawings.css`, which loads only
+   on pages with a `gd` drawing) and behaviour in `public/assets/js/site.js`.
    Data for scripts goes in `<script type="application/json">`.
 3. **Everything works without JavaScript.** Scripts enhance; they never carry content.
 4. **Escape by default.** Build markup with the `html` tag from `src/lib/html.js`. Reach for
@@ -35,7 +36,8 @@ YEARLY.md, and Guide pages must agree with it.
    personal emails, phone numbers, or the playa names of leads.
 9. **Images** go in `public/assets/img` as `<name>-800.jpg` and `<name>-1600.jpg` (speakers'
    square faces as `<name>-200.jpg` and `<name>-400.jpg`) and are placed with `picture()`
-   from `src/lib/img.js`, which sets width, height and srcset.
+   from `src/lib/img.js`, which sets width, height and srcset. Add `.avif` copies, and replace
+   them when a photo changes (README, "Photos").
 10. Use they/them for people unless their pronouns are known.
 11. **Links that leave the site open in a new tab**, the member portal included. The build
     adds this by itself (`src/lib/outside.js`); never write `target` by hand.

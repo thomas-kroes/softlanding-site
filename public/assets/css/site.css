@@ -1,12 +1,16 @@
-/* Camp Soft Landing — one stylesheet, no build step.
+/* Camp Soft Landing — the stylesheet every page loads. The build strips its comments
+   and spaces (src/lib/minify.js). The Guide's drawings have their own: drawings.css.
    Dark ("night tea") is the default. Light follows the visitor's system setting,
    and the switch in the header overrides both (stored in localStorage by theme.js). */
 
 /* ---------------------------------------------------------------- fonts */
+/* The files hold only what the site uses, which makes them half the size: Fraunces in
+   weights 320 to 400 (always SOFT 100 and WONK 1), Archivo in weights 600 to 900 and
+   widths 100% to 125%. For anything outside that, see "Fonts" in the README. */
 @font-face {
   font-family: 'Fraunces';
   src: url('/assets/fonts/fraunces.woff2') format('woff2');
-  font-weight: 100 900;
+  font-weight: 320 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -14,8 +18,8 @@
 @font-face {
   font-family: 'Archivo';
   src: url('/assets/fonts/archivo.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 600 900;
+  font-stretch: 100% 125%;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -108,6 +112,9 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--sticky-top
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Arimo', Arial, sans-serif; font-size: 17px; line-height: 1.6; }
 img { max-width: 100%; height: auto; display: block; }
+/* The wrapper that offers the smaller AVIF files (src/lib/img.js) takes no part in the layout. */
+picture { display: contents; border-radius: inherit; }
+source { display: none; }
 a { color: var(--fg); }
 a:hover { color: var(--acc-t); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
@@ -142,7 +149,6 @@ h2.disp { font-size: clamp(32px, 4vw, 50px); line-height: 1.02; }
 .small { font-size: 15px; color: var(--fg4); }
 .lnk { font-weight: 700; padding: 12px 0; text-underline-offset: 5px; text-decoration-color: var(--acc); text-decoration-thickness: 2px; }
 .prose p + p { margin-top: 1em; }
-.mt { margin-top: 28px; }
 .arrow { display: inline-block; transition: transform .2s ease; }
 a:hover .arrow { transform: translateX(3px); }
 
@@ -237,7 +243,6 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 .mnav-theme { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; font-size: 16px; color: var(--fg3); }
 .mnav-panel a:not(.btn) { color: var(--fg) !important; text-decoration: none; font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 26px; padding: 12px 0; border-bottom: 1px solid var(--line2); }
 .mnav-panel a[aria-current='page'] { color: var(--acc-t) !important; }
-.mnav-panel .btn { margin-top: 20px; align-self: flex-start; }
 
 /* ---------------------------------------------------------------- footer */
 /* The skyline (src/lib/skyline.js) stands on top of the footer. */
@@ -286,12 +291,10 @@ html.theme-fade, html.theme-fade *:not(.tt-knob) { transition: background-color 
 input[type='email'], input[type='text'], textarea { min-height: 52px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--field); background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; }
 input::placeholder { color: var(--fg4); opacity: 0.8; }
 .form-hint { font-size: 15px; color: var(--fg4); }
-.form-status { font-size: 15px; min-height: 0; }
-.form-status:empty { display: none; }
 
 /* ---------------------------------------------------------------- home hero */
 .hero { position: relative; margin: 0 var(--hero-mx); border-radius: var(--hero-r); overflow: hidden; min-height: min(var(--hero-h), 100svh); display: grid; align-items: end; color: var(--cream); background: var(--ink); isolation: isolate; }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(20,18,14,0.92) 0%, rgba(20,18,14,0.55) 45%, rgba(20,18,14,0.1) 75%); }
 .hero-copy { padding-top: 180px; padding-bottom: clamp(48px, 7vw, 96px); display: flex; flex-direction: column; align-items: flex-start; gap: 22px; width: 100%; }
 .hero-copy > * { max-width: 860px; }
@@ -404,7 +407,7 @@ h2.hero-title { line-height: 0.98; }
 .join-card { background: var(--olive); color: var(--ink); border-radius: 36px; padding: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
 .join-card .join-photo { flex: 0 0 200px; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; object-position: 40% center; border: 1.5px solid var(--ink); }
 .join-text { flex: 1 1 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.join-card .eyebrow, .give-card .eyebrow { color: var(--ink); font-size: 12px; }
+.give-card .eyebrow { color: var(--ink); font-size: 12px; }
 .join-act, .give-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 4px; }
 .join-card a:not(.btn), .give-card a:not(.btn) { color: var(--ink); }
 .join-card .lnk, .give-card .lnk { font-size: 16px; text-decoration-color: var(--ink); }
@@ -412,7 +415,6 @@ h2.hero-title { line-height: 0.98; }
 .give-act { margin-top: auto; padding-top: 8px; }
 .give-card > .scene { display: block; width: calc(100% + 2 * clamp(28px, 3vw, 44px)); height: auto; overflow: hidden; margin: calc(clamp(28px, 3vw, 44px) * -1) calc(clamp(28px, 3vw, 44px) * -1) 10px; border-radius: 36px 36px 0 0; }
 .join-card h2.disp, .give-card h2.disp { font-weight: 380; }
-.small-ink { font-size: 14px; }
 
 
 /* ---------------------------------------------------------------- Palenque Norte */
@@ -538,7 +540,6 @@ h2.hero-title { line-height: 0.98; }
 .dlg-about p + p { margin-top: 6px; }
 .dlg-about strong { color: var(--fg); }
 .dlg-about small { display: block; font-size: 12px; color: var(--fg4); }
-.dlg-bio + .dlg-bio { margin-top: 10px; }
 .dlg-foot { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 22px 22px; }
 .dlg-foot .btn { min-height: 46px; padding: 0 18px; font-size: 13px; }
 .dlg-rec { font-size: 13px; color: var(--fg3); }
@@ -568,9 +569,6 @@ h2.hero-title { line-height: 0.98; }
 .pn-notify { margin-top: 16px; padding: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 28px 64px; }
 .pn-notify-copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
 .pn-notify-act { flex: 0 0 auto; }
-.pn-notify-form { flex: 0 1 440px; }
-.pn-notify-form .email-row { flex-direction: column; align-items: flex-start; }
-.pn-notify-form .email-row input { flex: none; width: 100%; border-radius: 14px; }
 
 /* After the program: history and listening, speaking, recording and helping. */
 .pn-follow { padding-bottom: clamp(64px, 9vw, 112px); }
@@ -592,10 +590,6 @@ h2.hero-title { line-height: 0.98; }
 .pn-speak-copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
 .pn-speak .eyebrow { color: var(--ink); }
 .pn-speak a:not(.btn) { color: var(--ink); }
-.pn-speak .email-form label, .pn-speak .form-status { color: var(--ink); }
-.pn-speak input[type='email'] { background: var(--cream); color: var(--ink); border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
-.pn-speak input::placeholder { color: color-mix(in srgb, var(--ink) 60%, transparent); }
-.pn-speak .email-form .btn { background: var(--ink); color: var(--cream); }
 .pn-guide { font-size: 15px; }
 .pn-speak-list { flex: 1 1 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .pn-speak-list div { padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
@@ -693,7 +687,6 @@ h2.hero-title { line-height: 0.98; }
   .pn-mood .h3 { font-size: 24px; margin-top: 0; }
   .pn-mood p:last-child { font-size: 15px; }
   .pn-notify { background: var(--bg2); border-color: var(--line2); }
-  .pn-notify-form .email-row { align-items: stretch; }
   .pn-speak { border-radius: 28px; padding: 26px 22px; }
   .pn-speak-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -736,7 +729,7 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 
 /* The hero: the Home hero's photo, shorter, with the copy low on the left. */
 .hero-page { min-height: 720px; }
-.hero-page > img { object-position: 55% 40%; }
+.hero-page > picture > img { object-position: 55% 40%; }
 .hero-page::after { background: linear-gradient(to top, color-mix(in srgb, var(--ink) 95%, transparent) 0%, color-mix(in srgb, var(--ink) 60%, transparent) 38%, color-mix(in srgb, var(--ink) 5%, transparent) 72%), linear-gradient(to right, color-mix(in srgb, var(--ink) 55%, transparent), transparent 60%); }
 .hero-page .hero-copy { padding-top: 160px; padding-bottom: 64px; gap: 20px; }
 .hero-page .hero-copy h1 { max-width: 900px; }
@@ -887,7 +880,7 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 12px 0; font-size: 19px; font-weight: 700; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 400; color: var(--acc-t); }
+.faq summary::after { content: '+'; font-size: 26px; font-weight: 400; color: var(--acc-t); }
 .faq details[open] summary::after { content: '\2013'; }
 .faq details > p, .faq details > div { margin: 0 0 22px; max-width: 760px; color: var(--fg3); }
 
@@ -928,7 +921,6 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
 .quote blockquote p { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 24px; line-height: 1.3; }
 .quote figcaption { margin: 0; font-size: 14px; color: var(--ink); }
 
-.btn-ink-line, .btn-ink-line:hover { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 /* Our story's closing call to action. */
 
 @media (max-width: 1100px) {
@@ -1143,215 +1135,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .scarf { fill: var(--silk-red); }
 .box { fill: var(--deep-2); } .box-t { fill: var(--canvas-3); } .box-r { fill: var(--deep); } .bolt-i { fill: var(--acc); } .led { fill: var(--olive); }
 
-/* The Guide's drawings (src/lib/guide-drawings.js): the camp scene's world, close up. */
-.gd { --sky-1: var(--gd-sky-1); --sky-2: var(--gd-sky-2); --sky-3: var(--gd-sky-3); --sky-4: var(--gd-sky-4); --sky-5: var(--gd-sky-5); --hill-1: var(--gd-hill-1); --hill-2: var(--gd-hill-2); --dust-1: var(--gd-dust-1); --dust-2: var(--gd-dust-2); border-radius: 24px; overflow: hidden; }
-.g-body > .gd + * { margin-top: 1.6em; }
-.gd .scene { overflow: hidden; }
-.gd .g-gr3 { stop-color: var(--gd-dust-3); }
-.gd .star, .gd .city { opacity: calc(var(--gd-night) * 0.8); }
-.gd .roofs { fill: var(--hill-2); }
-.gd-night { opacity: var(--gd-night); }
-.gd-cast { opacity: 0.42; } .gd-cast path, .gd-cast circle { fill: none; stroke: var(--deep); } .gd-cast .solid { fill: var(--deep); }
-.gd-cast-jug { fill: var(--deep); opacity: 0.42; } .gd-contact { fill: var(--deep); opacity: 0.45; }
-.gd .p2 { fill: var(--panel); stroke: var(--panel); }
-/* The bike. */
-.bk-frame { fill: none; stroke: var(--silk-pink); } .bk-gold { fill: none; stroke: var(--acc); } .bk-steel { fill: none; stroke: var(--gd-steel); } .bk-strap { fill: none; stroke: var(--wood); } .bk-dark { fill: none; stroke: var(--deep); }
-.bk-hi { fill: none; stroke: var(--glow); opacity: 0.8; } .bk-lo { fill: none; stroke: var(--deep); opacity: 0.42; }
-.bk-tyre { fill: none; stroke: var(--deep); } .bk-dust { fill: none; stroke: var(--canvas-2); opacity: 0.6; } .bk-wall { fill: none; stroke: var(--cream); }
-.bk-rim { fill: none; stroke: var(--water); } .bk-halo { fill: none; stroke: var(--water); opacity: 0.2; }
-.bk-spoke { fill: none; stroke: var(--gd-steel); stroke-width: 0.9; opacity: 0.85; } .bk-bead { fill: none; stroke: var(--glow); stroke-width: 4.4; } .bk-bead-2 { fill: none; stroke: var(--silk-pink); stroke-width: 4.4; }
-.bk-hub { fill: var(--canvas); } .bk-plate { fill: var(--silk-pink); } .bk-ring { fill: var(--panel); } .bk-chain { fill: none; stroke: var(--deep); } .bk-link { fill: none; stroke: var(--canvas-2); } .bk-guard { fill: var(--acc); } .bk-guard-lo { fill: var(--burnt); opacity: 0.6; }
-.bk-seat { fill: var(--wood); } .bk-seat-hi { fill: none; stroke: var(--wood-2); }
-.bk-wick { fill: var(--wood-2); } .bk-weave { fill: none; stroke: var(--canvas); stroke-width: 3.4; } .bk-weave-2 { fill: none; stroke: var(--wood); stroke-width: 3.4; } .bk-brim { fill: none; stroke: var(--canvas); }
-.bk-petal { fill: var(--acc); } .bk-petal-2 { fill: var(--glow); } .bk-eye { fill: var(--deep); } .bk-leaf { fill: var(--olive); } .bk-stem { fill: none; stroke: var(--olive); stroke-width: 2.4; }
-.bk-fur-1 { fill: none; stroke: var(--acc); } .bk-fur-2 { fill: none; stroke: var(--cream); } .bk-fur-3 { fill: none; stroke: var(--silk-red); }
-.bk-lock { fill: var(--ink); } .bk-lock-hi { fill: none; stroke: var(--sand); opacity: 0.55; } .bk-cable { fill: none; stroke: var(--olive); } .bk-dial { fill: var(--cream); } .bk-dial-s { fill: var(--canvas-3); opacity: 0.55; }
-.bk-num { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 11px; text-anchor: middle; }
-.bk-lamp { fill: var(--glow); } .bk-tail { fill: var(--silk-red); }
-.bk-flask { fill: var(--panel); } .bk-band { fill: var(--silk-pink); } .bk-flask-hi { fill: none; stroke: var(--water); } .bk-steelfill { fill: var(--sand); }
-/* The water jug. */
-.jg-a { fill: var(--water); } .jg-b { fill: color-mix(in srgb, var(--water) 58%, var(--panel)); } .jg-c { fill: color-mix(in srgb, var(--water) 60%, var(--cream)); }
-.jg-hand { fill: none; stroke: var(--water); } .jg-w { fill: var(--panel); opacity: 0.42; } .jg-l { fill: none; stroke: var(--cream); opacity: 0.8; } .jg-d { fill: none; stroke: var(--panel); opacity: 0.5; } .jg-cap { fill: var(--silk-red); } .jg-cap-d { fill: var(--deep-2); }
-/* Step lanterns: the numbers over drawings that show steps (src/lib/drawings/step-lanterns.js). */
-.sl-gold { --paper: var(--acc); } .sl-red { --paper: var(--silk-red); } .sl-olive { --paper: var(--olive); } .sl-pink { --paper: var(--silk-pink); } .sl-blue { --paper: var(--water); }
-.sl-cord { fill: none; stroke: var(--deep); stroke-width: 1.6; } .sl-paper { fill: var(--paper); } .sl-shade { fill: var(--deep); opacity: 0.24; } .sl-rib { fill: none; stroke: var(--deep); stroke-width: 1; opacity: 0.4; } .sl-cap { fill: var(--wood); }
-.sl-disc { fill: var(--cream); } .sl-num { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; text-anchor: middle; }
-/* The grey water steps (src/lib/drawings/grey-water.js). */
-.g-body > .g-h3 + .gd { margin-top: 1em; }
-.gw-water { fill: color-mix(in srgb, var(--water) 50%, var(--canvas-3)); opacity: 0.72; } .gw-top { fill: color-mix(in srgb, var(--water) 55%, var(--sand)); } .gw-ring { fill: none; stroke: var(--cream); opacity: 0.8; } 
-.gw-pour { fill: none; stroke: color-mix(in srgb, var(--water) 65%, var(--canvas-2)); } .gw-pour-hi { fill: none; stroke: var(--cream); opacity: 0.75; } .gw-foam { fill: var(--cream); }
-.gw-edge { fill: none; stroke: var(--cream); opacity: 0.85; } .gw-mark { fill: none; stroke: var(--deep); opacity: 0.45; }
-.gw-cloth-top { fill: var(--silk-red); } .gw-cloth-in { fill: color-mix(in srgb, var(--silk-red) 72%, var(--deep)); } .gw-stitch, .gw-dots { fill: none; stroke: var(--cream); }
-.gw-pasta { fill: none; stroke: var(--glow); } .gw-pasta-hi { fill: none; stroke: var(--cream); } .gw-carrot { fill: var(--ember); } .gw-carrot-hi { fill: var(--acc); }
-.gw-pan { fill: var(--panel); } .gw-pan-lo, .gw-pan-in { fill: var(--deep); } .gw-pan-lo { opacity: 0.4; } .gw-speck { fill: none; stroke: var(--cream); opacity: 0.8; } .gw-lip { fill: none; stroke: var(--cream); } .gw-handle { fill: none; stroke: var(--panel); } .gw-shine { fill: none; stroke: var(--cream); opacity: 0.6; }
-.gw-palm { fill: none; stroke: color-mix(in srgb, var(--wood-2) 70%, var(--wood)); } .gw-skin { fill: none; stroke: var(--wood-2); } .gw-skin-lo { fill: none; stroke: var(--deep); opacity: 0.5; } .gw-sleeve { fill: var(--acc); } .gw-cuff { fill: none; stroke: var(--burnt); }
-.gw-paper { fill: var(--cream); } .gw-soak { fill: var(--acc); opacity: 0.55; } .gw-paper-lo { fill: var(--canvas-3); opacity: 0.4; } .gw-tube { fill: var(--wood); } .gw-quilt { fill: none; stroke: var(--canvas-2); opacity: 0.7; }
-.gw-bag { fill: color-mix(in srgb, var(--panel) 60%, var(--ink)); } .gw-bag-lo { fill: var(--ink); opacity: 0.5; } .gw-bag-hi { fill: none; stroke: var(--water); opacity: 0.55; } .gw-bag-in { fill: var(--canvas-3); } .gw-liner { fill: var(--sand); } .gw-liner-lo { fill: none; stroke: var(--canvas-3); } .gw-liner-e { fill: none; stroke: var(--cream); }
-.gw-jug { fill: var(--sand); opacity: 0.6; } .gw-jug-lo { fill: var(--panel); opacity: 0.3; } .gw-jug-h { fill: none; stroke: var(--sand); }
-.gw-plate { fill: var(--cream); } .gw-plate-e { fill: var(--canvas-3); } .gw-plate-r { fill: none; stroke: var(--water); } .gw-plate-in { fill: var(--sand); } .gw-sauce { fill: var(--ember); } .gw-sauce-2 { fill: var(--acc); }
-.gw-bubble { fill: var(--water); fill-opacity: 0.3; stroke: var(--cream); } .gw-brush { fill: none; stroke: var(--silk-pink); } .gw-funnel { fill: var(--ink); } .gw-funnel-hi { fill: none; stroke: var(--sand); opacity: 0.6; }
-.gw-rope { fill: none; stroke: var(--canvas); } .gw-tag { fill: var(--cream); } .gw-house { fill: var(--silk-red); }
-/* Washing up at the Love Kitchen (src/lib/drawings/washing-up.js). */
-.wu-t1 { --skin: color-mix(in srgb, var(--wood-2) 45%, var(--canvas)); --hair: var(--wood); } .wu-t2 { --skin: color-mix(in srgb, var(--wood) 80%, var(--deep)); --hair: var(--ink); } .wu-t3 { --skin: color-mix(in srgb, var(--wood-2) 25%, var(--sand)); --hair: var(--sand); } .wu-t4 { --skin: color-mix(in srgb, var(--wood-2) 80%, var(--wood)); --hair: var(--deep); }
-.wu-olive { --cloth: var(--olive); } .wu-cream { --cloth: var(--sand); } .wu-pink { --cloth: var(--silk-pink); } .wu-red { --cloth: var(--silk-red); }
-.wu-skin, .wu-glove, .wu-cloth, .wu-strap, .wu-wood, .wu-wood-2, .wu-line, .wu-drop, .wu-rib, .wu-crease, .wu-rail, .wu-grain, .wu-joint, .wu-lip, .wu-ear, .wu-jug-h, .wu-shine, .wu-suds-l { fill: none; }
-.wu-skin { stroke: var(--skin); } .wu-skin-f { fill: var(--skin); } .wu-dim { filter: brightness(0.82); } .wu-glove { stroke: var(--acc); } .wu-glove-f { fill: var(--acc); } .wu-cloth { stroke: var(--cloth); } .wu-cloth-f { fill: var(--cloth); }
-.wu-cuff { fill: none; stroke: var(--deep); stroke-width: 1.4; opacity: 0.35; } .wu-shade { fill: var(--deep); opacity: 0.22; } .wu-legs { fill: var(--panel); } .wu-hair { fill: var(--hair); } .wu-beard { fill: var(--cream); } .wu-line { stroke: var(--deep); stroke-width: 1.5; } .wu-joint { stroke: var(--deep); stroke-width: 1.1; opacity: 0.45; } .wu-ear { stroke: var(--acc); stroke-width: 2.6; }
-.wu-straw { fill: var(--canvas); } .wu-straw-s { fill: var(--canvas-3); } .wu-strap { stroke: var(--deep-2); stroke-width: 3; } .wu-sand { fill: var(--canvas); } .wu-panel { fill: var(--panel); }
-.wu-plate { fill: var(--cream); } .wu-plate-b { fill: var(--canvas-3); } .wu-ring { fill: none; stroke: var(--water); stroke-width: 2.2; } .wu-well { fill: var(--sand); } .wu-well-s { fill: var(--canvas-2); } .wu-shine { stroke: var(--cream); stroke-width: 2.4; } .wu-sauce { fill: var(--ember); } .wu-herb { fill: var(--olive); }
-.wu-bottle { fill: color-mix(in srgb, var(--cream) 88%, var(--water)); } .wu-fill { fill: var(--water); opacity: 0.55; } .wu-tape { fill: var(--cream); } .wu-word { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 6.6px; text-anchor: middle; } .wu-head { fill: var(--cream); } .wu-c-gold { fill: var(--acc); } .wu-c-red { fill: var(--silk-red); } .wu-c-blue { fill: color-mix(in srgb, var(--water) 45%, var(--panel)); }
-.wu-mist { fill: var(--cream); opacity: 0.4; } .wu-drop { stroke: var(--cream); stroke-width: 2.2; } .wu-suds { fill: var(--cream); opacity: 0.94; } .wu-suds-l { stroke: var(--water); stroke-width: 1.2; } .wu-sponge { fill: var(--silk-pink); } .wu-scour { fill: var(--olive); }
-.wu-paper { fill: var(--cream); } .wu-paper-s { fill: var(--canvas-2); opacity: 0.6; } .wu-crease { stroke: var(--canvas-3); stroke-width: 1; } .wu-core { fill: var(--wood); } .wu-stand { fill: var(--wood); }
-.wu-bin { fill: color-mix(in srgb, var(--water) 55%, var(--panel)); } .wu-bin-in { fill: var(--panel); } .wu-bin-lip { fill: color-mix(in srgb, var(--water) 82%, var(--panel)); } .wu-lip { stroke: color-mix(in srgb, var(--water) 60%, var(--panel)); } .wu-level { fill: var(--panel); opacity: 0.4; } .wu-rib { stroke: var(--panel); stroke-width: 2; opacity: 0.45; } .wu-shadow { fill: var(--deep); opacity: 0.4; }
-.wu-wood { stroke: var(--wood-2); } .wu-wood-2 { stroke: var(--wood); } .wu-rail { stroke: var(--wood-2); stroke-width: 3.6; } .wu-peg { fill: var(--deep); } .wu-tray { fill: var(--gd-steel); } .wu-tray-in { fill: var(--canvas-3); }
-.wu-jug { fill: color-mix(in srgb, var(--cream) 80%, var(--water)); } .wu-jug-h { stroke: var(--canvas-3); stroke-width: 2.4; } .wu-grey { fill: var(--hill-1); opacity: 0.75; } .wu-funnel { fill: var(--ink); } .wu-funnel-in { fill: var(--deep-2); }
-.wu-top { fill: color-mix(in srgb, var(--wood-2) 80%, var(--canvas)); } .wu-grain { fill: none; stroke: var(--wood); stroke-width: 1; opacity: 0.5; } .wu-under { fill: var(--deep); opacity: 0.55; }
-/* MOOP: the burst melon, the bottle cap, the cigarette butt, the sequin and the people picking up. */
-.gd { --mp-green: color-mix(in srgb, var(--olive) 72%, var(--water)); --mp-dark: color-mix(in srgb, var(--olive) 30%, var(--panel)); --mp-red: color-mix(in srgb, var(--silk-red) 78%, var(--silk-pink)); }
-.mp-skin { fill: var(--mp-green); } .mp-skin-d { fill: var(--mp-dark); } .mp-stripe { fill: var(--mp-dark); } .mp-vein { fill: none; stroke: var(--mp-dark); stroke-width: 1.2; opacity: 0.55; }
-.mp-shade { fill: var(--deep); opacity: 0.4; } .mp-sheen { fill: none; stroke: var(--glow); stroke-width: 2.6; opacity: 0.55; }
-.mp-rind { fill: color-mix(in srgb, var(--mp-green) 45%, var(--cream)); } .mp-pith { fill: var(--cream); } .mp-pink { fill: color-mix(in srgb, var(--mp-red) 50%, var(--cream)); }
-.mp-red { fill: var(--mp-red); } .mp-red-d { fill: color-mix(in srgb, var(--mp-red) 72%, var(--deep)); } .mp-red-l { fill: color-mix(in srgb, var(--mp-red) 72%, var(--cream)); } .mp-heart { fill: color-mix(in srgb, var(--mp-red) 55%, var(--deep)); }
-.mp-seed { fill: var(--deep); } .mp-dot { stroke: var(--cream); stroke-width: 1.1; opacity: 0.8; } .mp-edge { fill: none; stroke: var(--glow); stroke-width: 2; }
-.mp-wet { fill: var(--deep); opacity: 0.34; } .mp-wet-2 { fill: var(--silk-red); opacity: 0.45; } .mp-gloss { fill: none; stroke: var(--cream); stroke-width: 1.6; opacity: 0.7; }
-.mp-crack, .mp-crack-l { fill: none; stroke-width: 1.7; } .mp-crack { stroke: var(--ink); opacity: 0.42; } .mp-crack-l { stroke: var(--sky-5); opacity: 0.14; } .mp-crack-w { fill: var(--deep); opacity: 0.75; }
-.mp-limb { fill: none; } .mp-rimlight { fill: none; stroke: var(--glow); stroke-width: 1.6; opacity: 0.8; } .p2-l { stroke: var(--panel); } .p3-l { stroke: var(--deep-2); } .mp-pail { fill: var(--acc); } .mp-pail-l { fill: none; stroke: var(--acc); stroke-width: 1.6; } .mp-far-sh { fill: var(--deep); opacity: 0.35; }
-.cp-a { fill: var(--water); } .cp-d { fill: color-mix(in srgb, var(--water) 45%, var(--panel)); } .cp-l { fill: color-mix(in srgb, var(--water) 82%, var(--cream)); } .cp-lo { fill: var(--panel); opacity: 0.22; } .cp-star { fill: var(--panel); } .cp-dent { fill: color-mix(in srgb, var(--water) 62%, var(--panel)); }
-.cp-hi { fill: none; stroke: var(--cream); opacity: 0.8; } .cp-dust { fill: none; stroke: var(--canvas-2); stroke-width: 2.4; opacity: 0.8; }
-.cb-cork { fill: color-mix(in srgb, var(--acc) 62%, var(--silk-red)); } .cb-cork-l { fill: color-mix(in srgb, var(--acc) 62%, var(--cream)); } .cb-speck { fill: none; stroke: var(--glow); stroke-width: 1.4; opacity: 0.75; }
-.cb-paper { fill: var(--cream); } .cb-fold { fill: none; stroke: var(--deep); stroke-width: 1; opacity: 0.35; } .cb-char { fill: var(--wood); opacity: 0.75; } .cb-burn { fill: var(--deep); } .cb-ash { fill: var(--canvas-3); }
-.cb-shade { fill: var(--deep); opacity: 0.28; } .cb-end { fill: var(--sand); } .cb-tar { fill: var(--wood); opacity: 0.55; }
-.sq-1 { fill: var(--silk-pink); } .sq-2 { fill: color-mix(in srgb, var(--silk-pink) 60%, var(--cream)); } .sq-3 { fill: color-mix(in srgb, var(--silk-pink) 72%, var(--deep)); } .sq-4 { fill: color-mix(in srgb, var(--silk-pink) 50%, var(--deep)); } .sq-5 { fill: color-mix(in srgb, var(--silk-pink) 30%, var(--cream)); }
-.sq-line { fill: none; stroke: var(--cream); stroke-width: 0.7; opacity: 0.8; } .sq-hole { fill: var(--deep); } .sq-rim { fill: none; stroke: var(--cream); stroke-width: 1; } .sq-glint { fill: var(--cream); }
-
-/* The tea tray (src/lib/drawings/tea-tray.js). */
-.tp-wall { fill: color-mix(in srgb, var(--canvas-3) 55%, var(--deep-2)); } .tp-day { fill: var(--canvas); opacity: calc((1 - var(--gd-night)) * 0.8); } .tp-seam { fill: none; stroke: var(--deep); stroke-width: 1.4; opacity: 0.3; } .tp-flap { fill: var(--canvas-2); } .tp-hem { fill: none; stroke: var(--deep); stroke-width: 2; opacity: 0.45; } .tp-dim { fill: var(--deep); opacity: calc(0.08 + var(--gd-night) * 0.16); } .tp-pole-l { fill: none; stroke: var(--glow); stroke-width: 1.4; opacity: 0.6; }
-.tp-lamp { fill: var(--deep); } .tp-lamp-l { fill: none; stroke: var(--glow); stroke-width: 1.5; }
-.tp-h-red { fill: var(--ember); } .tp-h-blue { fill: var(--panel); } .tp-h-snow { fill: var(--cream); } .tp-h-wave { fill: color-mix(in srgb, var(--water) 55%, var(--panel)); } .tp-h-foam { fill: none; stroke: var(--cream); stroke-width: 2; } .tp-h-ink { fill: var(--ink); } .tp-h-line { fill: none; stroke: var(--canvas); stroke-width: 1.4; } .tp-h-tree { fill: none; stroke: var(--acc); stroke-width: 2; } .tp-h-star { fill: none; stroke: var(--canvas); stroke-width: 3; } .tp-h-sky { fill: var(--silk-red); } .tp-h-ray { fill: none; stroke: var(--acc); stroke-width: 5; } .tp-h-sun { fill: var(--glow); }
-.tp-g1 { --robe: var(--panel); } .tp-g2 { --robe: color-mix(in srgb, var(--water) 32%, var(--panel)); } .tp-g3 { --robe: color-mix(in srgb, var(--silk-pink) 40%, var(--deep-2)); } .tp-robe { fill: var(--robe); } .tp-fringe { fill: none; stroke: var(--canvas); stroke-width: 1.8; }
-.tp-robe-l { fill: color-mix(in srgb, var(--robe) 88%, var(--glow)); } .tp-hair { fill: var(--deep); } .tp-hair-l { fill: none; stroke: var(--wood); } .tp-hair-line { fill: none; stroke: var(--deep); } .tp-hat { fill: var(--wood); } .tp-scarf-1 { fill: var(--silk-pink); } .tp-scarf-2 { fill: var(--acc); } .tp-scarf-3 { fill: var(--olive); }
-.tp-table { fill: var(--wood); } .tp-table-side { fill: var(--deep); } .tp-wood { fill: none; stroke: var(--deep); stroke-width: 1.2; opacity: 0.35; } .tp-tube { fill: none; stroke: var(--panel); }
-.tp-shade { fill: var(--deep); opacity: 0.5; }
-.tp-bam { fill: color-mix(in srgb, var(--wood-2) 78%, var(--acc)); } .tp-bam-in { fill: var(--wood); } .tp-bam-2 { fill: var(--wood-2); } .tp-side { fill: color-mix(in srgb, var(--wood-2) 80%, var(--wood)); } .tp-side-lo { fill: var(--wood); opacity: 0.55; }
-.tp-grain { fill: none; stroke: var(--wood); stroke-width: 1; opacity: 0.6; } .tp-node { fill: none; stroke: var(--wood); stroke-width: 1.8; opacity: 0.6; } .tp-slat { fill: none; stroke: var(--deep); stroke-width: 3; } .tp-slat-l { fill: none; stroke: var(--glow); stroke-width: 0.9; opacity: 0.6; } .tp-edge { fill: none; stroke: var(--glow); stroke-width: 1.8; opacity: 0.85; }
-.tp-clay { fill: color-mix(in srgb, var(--silk-red) 42%, var(--deep-2)); } .tp-clay-l { fill: none; stroke: color-mix(in srgb, var(--silk-red) 42%, var(--deep-2)); } .tp-clay-d { fill: var(--deep); opacity: 0.5; } .tp-clay-h { fill: var(--ember); opacity: 0.32; } .tp-clay-hi { fill: none; stroke: var(--acc); opacity: 0.85; } .tp-clay-s { fill: var(--deep); } .tp-clay-s2 { fill: none; stroke: var(--deep); stroke-width: 1.6; opacity: 0.7; } .tp-hole { fill: var(--deep); }
-.tp-speck { fill: none; stroke: var(--glow); stroke-width: 0.9; opacity: 0.3; }
-.tp-glass { fill: var(--water); opacity: 0.24; } .tp-glass-t { fill: none; stroke: color-mix(in srgb, var(--water) 72%, var(--canvas)); opacity: 0.85; } .tp-line, .tp-steel { fill: none; stroke: var(--canvas); } .tp-shine { fill: none; stroke: var(--cream); opacity: 0.9; }
-.tp-gold { fill: var(--acc); opacity: 0.82; } .tp-gold-top { fill: var(--glow); } .tp-puer { fill: color-mix(in srgb, var(--silk-red) 45%, var(--deep)); opacity: 0.92; } .tp-puer-top { fill: color-mix(in srgb, var(--ember) 62%, var(--deep-2)); }
-.tp-lit { fill: var(--ember); opacity: 0.45; } .tp-gold ~ .tp-lit { fill: var(--glow); } .tp-caustic { fill: var(--glow); opacity: 0.6; } .tp-caustic-2 { fill: var(--ember); opacity: 0.55; } .tp-thin { opacity: 0.6; }
-.tp-vein { fill: none; stroke: var(--sky-1); stroke-width: 0.8; opacity: 0.6; } .tp-petal { fill: var(--cream); }
-.tp-cup { fill: var(--cream); } .tp-cup-in { fill: var(--sand); } .tp-cup-s { fill: var(--panel); opacity: 0.28; } .tp-blue { fill: color-mix(in srgb, var(--panel) 80%, var(--water)); } .tp-curl { fill: none; stroke: var(--cream); stroke-width: 1.3; } .tp-crack { fill: none; stroke: var(--canvas-3); stroke-width: 0.6; opacity: 0.6; }
-.tp-flask { fill: color-mix(in srgb, var(--olive) 42%, var(--panel)); } .tp-flask-d { fill: var(--deep); opacity: 0.38; } .tp-flask-hi { fill: none; stroke: var(--glow); opacity: 0.55; } .tp-collar { fill: var(--ink); } .tp-steel-d { fill: var(--canvas-3); opacity: 0.55; } .tp-steel-l { fill: none; stroke: var(--canvas-3); stroke-width: 1.4; opacity: 0.8; }
-.tp-herb { fill: color-mix(in srgb, var(--olive) 62%, var(--deep)); } .tp-herb-l { fill: none; stroke: var(--olive); stroke-width: 1.5; } .tp-label { fill: var(--cream); } .tp-ink { fill: var(--ink); font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 10.5px; text-anchor: middle; } .tp-lid { fill: var(--sand); } .tp-lid-in { fill: var(--canvas); } .tp-rib { fill: none; stroke: var(--canvas-3); stroke-width: 0.8; opacity: 0.8; }
-.tp-steam { fill: none; stroke: var(--cream); stroke-width: 2.2; opacity: 0.5; }
-/* The newcomer and their sponsor (src/lib/drawings/meeting.js). */
-.mt-skin-b-l { fill: none; stroke: color-mix(in srgb, var(--wood) 78%, var(--wood-2)); }
-.mt-rim { fill: var(--glow); } .mt-rimline { fill: none; stroke: var(--glow); }
-.mt-skin-a { fill: color-mix(in srgb, var(--wood-2) 72%, var(--canvas)); } .mt-skin-b { fill: color-mix(in srgb, var(--wood) 78%, var(--wood-2)); }
-.mt-line { fill: none; stroke: var(--deep); opacity: 0.8; } .mt-fold { fill: none; stroke: var(--deep); opacity: 0.4; } .mt-shade { fill: var(--deep); opacity: 0.26; } .mt-blush { fill: var(--silk-red); opacity: 0.28; }
-.mt-hair-a { fill: var(--deep); } .mt-hair-line { fill: none; stroke: var(--deep); } .mt-curl { fill: none; stroke: var(--wood-2); opacity: 0.55; }
-.mt-hair-b { fill: var(--sand); } path.mt-hair-b[stroke-width] { fill: none; stroke: var(--sand); } .mt-hair-b-line { fill: none; stroke: var(--canvas-3); }
-.mt-shirt { fill: var(--olive); } .mt-shirt-lo { fill: color-mix(in srgb, var(--olive) 72%, var(--deep)); } .mt-scarf { fill: var(--silk-red); } .mt-scarf-dot { stroke: var(--cream); stroke-width: 2.2; }
-.mt-denim { fill: color-mix(in srgb, var(--panel) 62%, var(--water)); } .mt-denim-lo { fill: var(--panel); } .mt-seam { fill: none; stroke: var(--glow); stroke-dasharray: 2.4 2.4; opacity: 0.6; }
-.mt-pack { fill: var(--panel); } .mt-pack-2 { fill: color-mix(in srgb, var(--panel) 76%, var(--water)); } .mt-strap { fill: none; stroke: var(--wood); } .mt-strap-lo { fill: none; stroke: var(--deep); } .mt-buckle { fill: var(--acc); } .mt-mat { fill: var(--silk-pink); }
-.mt-mug { fill: var(--cream); } .mt-mug-rim { fill: var(--silk-red); } .mt-mug-hand { fill: none; stroke: var(--cream); } .mt-speck { stroke: var(--panel); stroke-width: 1.6; } .mt-steel { fill: none; stroke: var(--gd-steel); }
-.mt-gog { fill: var(--wood-2); } .mt-glass { fill: var(--water); } .mt-watch { fill: none; stroke: var(--ink); }
-.mt-boot { fill: var(--wood); } .mt-boot-2 { fill: var(--deep-2); } .mt-sole { fill: var(--deep); } .mt-lace { fill: none; stroke: var(--canvas); } .mt-dust { fill: none; stroke: var(--canvas-2); opacity: 0.6; } .mt-sock { fill: none; stroke: var(--cream); } .mt-sock-b { fill: none; stroke: var(--silk-red); }
-.scene .mt-sock, .scene .mt-sock-b, .scene .mt-watch { stroke-linecap: butt; }
-.mt-thread-1 { fill: none; stroke: var(--silk-red); } .mt-thread-2 { fill: none; stroke: var(--acc); } .mt-water { fill: none; stroke: var(--water); } .mt-gold { fill: none; stroke: var(--acc); } .mt-cream { fill: none; stroke: var(--cream); }
-.mt-robe { fill: var(--silk-pink); } .mt-robe-lo { fill: color-mix(in srgb, var(--silk-pink) 70%, var(--deep)); } .mt-trim { fill: none; stroke: var(--acc); } .mt-tunic { fill: var(--cream); } .mt-enso { fill: none; stroke: var(--glow); opacity: 0.85; } .mt-dots { stroke: var(--glow); stroke-width: 2.6; opacity: 0.7; }
-.mt-sash { fill: var(--panel); } .mt-sash-k { fill: color-mix(in srgb, var(--panel) 70%, var(--water)); } .mt-stick { fill: none; stroke: var(--wood); } .mt-bead { fill: var(--silk-red); } .mt-beads { fill: none; stroke: var(--water); stroke-dasharray: 0.1 4; }
-.mt-cup, .mt-cup-in { fill: var(--cream); } .mt-cup-b { fill: var(--panel); } .mt-tea { fill: var(--burnt); }
-.mt-tie { fill: var(--silk-red); } .mt-lan { fill: var(--deep); } .mt-lan-l { fill: var(--glow); } .mt-pot { fill: var(--cream); } .mt-pot-h { fill: none; stroke: var(--cream); }
-.mt-edge { fill: none; stroke: var(--acc); opacity: 0.6; } .mt-sign { fill: var(--cream); font-family: 'Fraunces', Georgia, serif; font-size: 13px; } .mt-ring { fill: none; stroke: var(--water); } .mt-bolt { stroke: var(--canvas-3); stroke-width: 3; }
-.mt-rope { fill: none; stroke: var(--gd-steel); } .mt-heart { fill: var(--glow); } .mt-rib { fill: none; stroke: var(--deep); opacity: 0.35; }
-/* The four camp jobs (src/lib/drawings/camp-jobs.js). */
-.jb-g1 { stop-color: var(--panel); stop-opacity: 0.75; } .jb-g2 { stop-color: var(--silk-pink); stop-opacity: 0.6; } .jb-g3 { stop-color: var(--ember); stop-opacity: 0.55; }
-.jb-g4 { stop-color: var(--silk-pink); stop-opacity: calc(0.15 + var(--gd-night) * 0.35); } .jb-g5 { stop-color: var(--silk-pink); stop-opacity: 0; }
-.gd { --jb-white: color-mix(in srgb, var(--canvas) calc(35% + var(--gd-night) * 40%), var(--cream)); --jb-skin: color-mix(in srgb, var(--wood-2) 70%, var(--canvas)); --jb-iron: #2B2A2C; }
-.jb-tent { fill: var(--jb-white); } .jb-tent-b { fill: color-mix(in srgb, var(--jb-white) 86%, var(--canvas-3)); } .jb-tent-c { fill: color-mix(in srgb, var(--jb-white) 62%, var(--canvas-3)); } .jb-tent-sh { fill: var(--canvas-3); opacity: 0.32; } .jb-hem { fill: color-mix(in srgb, var(--jb-white) 72%, var(--canvas-3)); }
-.jb-pole-l { fill: none; stroke: var(--wood-2); } .jb-floor { fill: var(--panel); opacity: 0.6; }
-.jb-black { fill: var(--jb-iron); } .jb-black-l, .jb-iron { fill: none; stroke: var(--jb-iron); } .jb-iron-f { fill: var(--jb-iron); } .jb-iron-i { fill: none; stroke: var(--canvas-3); stroke-width: 1.2; opacity: 0.7; }
-.jb-film { fill: #1E4FA0; } .jb-petal-0 { fill: var(--water); opacity: 0.45; } .jb-petal-1 { fill: #16357A; opacity: 0.7; } .jb-moon { fill: var(--ember); }
-.jb-pn { fill: var(--glow); font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 12px; }
-.jb-skin { fill: var(--jb-skin); } .jb-skin-l { fill: none; stroke: var(--jb-skin); } .jb-skin-s { fill: var(--wood); opacity: 0.45; } .jb-skin-2 { fill: var(--wood); } .jb-skin-2l { fill: none; stroke: var(--wood); } .jb-hair { fill: var(--deep); }
-.jb-jean { fill: #35617A; } .jb-sleeve { fill: none; stroke: var(--acc); } .jb-mic { fill: none; stroke: var(--ink); } .jb-mesh { fill: var(--sand); } .jb-tripod { fill: none; stroke: var(--canvas-3); } .jb-cone { fill: #55555A; }
-.jb-alu { fill: none; stroke: var(--sand); } .jb-alu-f, .jb-steel-f { fill: #B9BDBB; } .jb-steel-l { fill: none; stroke: #A9AEAC; } .jb-flame { fill: none; stroke: var(--water); }
-.jb-pot { fill: #C9CDCA; } .jb-pot-s { fill: #8D9391; } .jb-stew { fill: var(--ember); } .jb-bowl { fill: var(--cream); } .jb-lid { fill: var(--cream); } .jb-cool { fill: #4F8E9C; } .jb-cool-l { fill: none; stroke: var(--cream); opacity: 0.8; }
-.jb-gas { fill: var(--cream); } .jb-gas-s { fill: var(--canvas-2); } .jb-gas-l { fill: none; stroke: var(--sand); } .jb-brass { fill: var(--acc); }
-.jb-stripe { fill: none; stroke: var(--olive); } .jb-stripe-f { fill: var(--olive); } .jb-apron { fill: var(--cream); } .jb-apron-l { fill: none; stroke: var(--cream); } .jb-fold-l { fill: none; stroke: var(--canvas-3); } .jb-face { fill: none; stroke: var(--deep); } .jb-wood-l { fill: none; stroke: var(--wood-2); }
-.jb-cast { opacity: 0.42; fill: var(--deep); } .jb-rope { fill: none; stroke: var(--cream); } .jb-board-e { fill: none; stroke: var(--cream); stroke-width: 1; opacity: 0.35; } .jb-blue { fill: #1F5C86; } .jb-red { fill: #A63427; }
-.jb-t { fill: var(--cream); font-family: 'Fraunces', Georgia, serif; font-size: 23px; } .jb-t-pn { fill: var(--cream); font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 23px; } .jb-enso { fill: none; stroke: var(--water); stroke-width: 5; } .jb-heart { fill: var(--glow); }
-.jb-coat, .jb-lapel { fill: var(--silk-red); } .jb-lapel { stroke: var(--deep-2); stroke-width: 1.4; } .jb-coat-s { fill: var(--deep-2); opacity: 0.5; } .jb-coat-in { fill: var(--deep-2); } .jb-sleeve-r { fill: none; stroke: var(--silk-red); }
-.jb-trouser { fill: var(--panel); } .jb-trouser-s { fill: var(--ink); opacity: 0.4; } .jb-boot { fill: var(--wood); } .jb-boot-s { fill: var(--deep); } .jb-boot-l { fill: none; stroke: var(--canvas); } .jb-dusty { fill: var(--canvas); opacity: 0.55; }
-.jb-vest { fill: var(--acc); } .jb-vest-l { fill: none; stroke: var(--burnt); } .jb-shirt, .jb-paper { fill: var(--cream); } .jb-paper-s { fill: var(--canvas-2); } .jb-button { fill: none; stroke: var(--glow); stroke-width: 5; } .jb-vest-l + .jb-button { stroke: var(--deep-2); stroke-width: 4; }
-.jb-scarf { fill: var(--water); } .jb-scarf-s { fill: var(--panel); opacity: 0.4; } .jb-sash { fill: var(--cream); } .jb-none { fill: none; } .jb-mayor { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; }
-.jb-lens { fill: var(--ink); stroke: var(--acc); stroke-width: 2; } .jb-lens-h { fill: none; stroke: var(--cream); opacity: 0.75; } .jb-nose { fill: none; stroke: var(--deep-2); opacity: 0.7; } .jb-smile { fill: var(--cream); }
-.jb-hat { fill: #2C2340; } .jb-hat-s { fill: var(--ink); opacity: 0.4; } .jb-hat-t { fill: #43365E; } .jb-hat-h, .jb-hi { fill: none; stroke: var(--glow); opacity: 0.7; } .jb-feather { fill: var(--water); } .jb-feather-l { fill: none; stroke: var(--panel); opacity: 0.6; } .jb-strap-l { fill: none; stroke: var(--wood); } .jb-gog { fill: #35617A; }
-.jb-staff { fill: none; stroke: var(--wood-2); } .jb-gold-l { fill: none; stroke: var(--acc); } .jb-lamp-c { fill: var(--jb-iron); } .jb-glass { fill: var(--glow); opacity: 0.55; } .jb-wick { fill: var(--glow); } .jb-lo { fill: var(--deep); opacity: 0.4; } .jb-ink { fill: none; stroke: var(--canvas-3); } .jb-tick { fill: none; stroke: var(--silk-red); } .jb-hole { fill: var(--jb-iron); }
-
-/* Build week: the shades going up. */
-.bd-red { fill: var(--silk-red); } .bd-red-lo { fill: var(--deep); opacity: 0.1; } .bd-pink { fill: var(--silk-pink); } .bd-pale { fill: var(--sand); } .bd-canvas { fill: var(--canvas-3); }
-.bd-g0 { stop-color: var(--deep); stop-opacity: 0.32; } .bd-g1 { stop-color: var(--glow); stop-opacity: 0.42; }
-.bd-under { fill: none; stroke: var(--deep); opacity: 0.28; } .bd-crease { fill: none; stroke: var(--glow); stroke-width: 1.3; opacity: 0.45; } .bd-hem { fill: none; stroke: var(--deep); opacity: 0.35; }
-.bd-tie { fill: none; stroke: var(--cream); } .bd-eye { stroke: var(--acc); } .bd-ball { stroke: var(--deep); } .bd-strap { fill: none; stroke: var(--acc); }
-.gd-day { opacity: calc(1 - var(--gd-night)); } .bd-sun { fill: var(--glow); } .bd-sun-day { fill: var(--cream); }
-.bd-fall { fill: var(--deep); stroke: none; opacity: 0.42; } .bd-rim { fill: var(--glow); }
-.bd-skin { fill: var(--wood-2); } .bd-skin-lo { fill: var(--wood); } .bd-shin, .bd-shirt-sh { fill: var(--deep); opacity: 0.2; } .bd-ear, .bd-seam { fill: none; stroke: var(--deep); stroke-width: 1.4; opacity: 0.4; } .bd-hair { fill: var(--deep); }
-.bd-shirt { fill: var(--cream); } .bd-shirt-lo { fill: var(--canvas-2); } .bd-shorts, .bd-pants { fill: var(--panel); } .bd-shorts-lo { fill: color-mix(in srgb, var(--panel) 70%, var(--deep)); } .bd-top { fill: var(--silk-red); }
-.bd-boot { fill: var(--deep-2); } .bd-sole { fill: none; stroke: var(--canvas-2); stroke-width: 2.4; } .bd-sock { fill: var(--olive); } .bd-lace { fill: none; stroke: var(--canvas); stroke-width: 1.6; } .bd-enso { fill: none; stroke: var(--cream); stroke-width: 3; } .bd-glove { fill: var(--acc); } .bd-finger { fill: none; stroke: var(--burnt); stroke-width: 1.6; }
-.bd-belt, .bd-hat-band { fill: var(--deep); } .bd-pouch { fill: var(--wood); } .bd-scarf { fill: var(--water); } .bd-band { fill: none; stroke: var(--ink); stroke-width: 3; } .bd-lens { fill: none; stroke: var(--ember); stroke-width: 3.4; }
-.bd-hat { fill: var(--canvas-3); } .bd-hat-lo { fill: var(--canvas-2); } .bd-straw { fill: var(--canvas); } .bd-pole { fill: var(--gd-steel); }
-.bd-tr { fill: var(--sand); } .bd-tr-side { fill: var(--canvas-2); } .bd-tr-in { fill: var(--wood); } .bd-ramp { fill: var(--canvas-3); }
-.bd-loop { fill: none; stroke: var(--cream); stroke-width: 1.8; } .bd-mug { fill: var(--silk-red); } .bd-mug-h { fill: none; stroke: var(--silk-red); stroke-width: 3; }
-
-/* Arriving at the Teahouse (drawings/arriving.js). The bubbles are cream in both themes. */
-.gd { --ar-car: color-mix(in srgb, var(--water) 62%, var(--panel)); }
-.ar-car { fill: var(--ar-car); } .ar-car-hi { fill: color-mix(in srgb, var(--ar-car) 55%, var(--cream)); } .ar-car-lo { fill: color-mix(in srgb, var(--ar-car) 55%, var(--panel)); }
-.ar-glass { fill: var(--panel); } .ar-shine { fill: var(--cream); opacity: 0.2; } .ar-black { fill: var(--ink); } .ar-arch { fill: var(--deep); } .ar-trim { fill: none; stroke: var(--ink); } .ar-steel { fill: none; stroke: var(--sand); } .ar-steel-f { fill: var(--sand); }
-.ar-hi { fill: none; stroke: var(--glow); opacity: 0.8; } .ar-seam { fill: none; stroke: var(--panel); opacity: 0.7; } .ar-dust { fill: var(--canvas); opacity: 0.45; } .ar-dust-l { fill: none; stroke: var(--canvas); opacity: 0.6; }
-.ar-lamp { fill: var(--cream); } .ar-amber { fill: var(--acc); } .ar-strap { fill: none; stroke: var(--ink); } .ar-lo { fill: var(--deep); opacity: 0.3; } .ar-wood-l { fill: none; stroke: var(--wood); }
-.ar-car-l { fill: none; stroke: var(--ar-car); } .ar-sl { fill: none; stroke: var(--silk-pink); } .ar-mat { fill: none; stroke: var(--water); }
-.ar-tracks { fill: none; stroke: var(--deep); opacity: 0.26; } .ar-cast { fill: var(--deep); opacity: 0.42; }
-.ar-shorts { fill: var(--panel); } .ar-leg { fill: none; stroke: var(--wood); } .ar-sock { fill: none; stroke: var(--cream); } .ar-hat { fill: var(--canvas); } .ar-hat-b { fill: var(--silk-red); } .ar-skin { fill: var(--wood); } .ar-pack { fill: var(--acc); } .ar-pack-2 { fill: var(--burnt); }
-.ar-bub { fill: var(--cream); } .ar-bub-s { fill: var(--ink); opacity: 0.34; } .ar-num-b { fill: var(--ink); } .ar-num, .ar-t { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px; text-anchor: middle; fill: var(--acc); } .ar-t { font-weight: 700; font-size: 22.5px; text-anchor: start; fill: var(--ink); }
-
-/* The Camp Mayor (drawings/mayor.js). */
-.gd { --my-skin: color-mix(in srgb, var(--wood-2) 70%, var(--canvas)); --my-iron: #2B2A2C; } .my-skin { fill: var(--my-skin); } .my-skin-s { fill: var(--wood); opacity: 0.45; } .my-hair { fill: var(--deep); } .my-steel-f { fill: #B9BDBB; } .my-brass { fill: var(--acc); }
-.my-cast { opacity: 0.42; fill: var(--deep); } .my-coat, .my-lapel { fill: var(--silk-red); } .my-lapel { stroke: var(--deep-2); stroke-width: 1.4; } .my-coat-s { fill: var(--deep-2); opacity: 0.5; } .my-coat-in { fill: var(--deep-2); } .my-sleeve-r { fill: none; stroke: var(--silk-red); }
-.my-trouser { fill: var(--panel); } .my-trouser-s { fill: var(--ink); opacity: 0.4; } .my-boot { fill: var(--wood); } .my-boot-s { fill: var(--deep); } .my-boot-l { fill: none; stroke: var(--canvas); } .my-dusty { fill: var(--canvas); opacity: 0.55; } .my-vest { fill: var(--acc); }
-.my-vest-l { fill: none; stroke: var(--burnt); } .my-shirt, .my-paper { fill: var(--cream); } .my-paper-s { fill: var(--canvas-2); } .my-button { fill: none; stroke: var(--glow); stroke-width: 5; } .my-vest-l + .my-button { stroke: var(--deep-2); stroke-width: 4; } .my-scarf { fill: var(--water); }
-.my-scarf-s { fill: var(--panel); opacity: 0.4; } .my-sash { fill: var(--cream); } .my-none { fill: none; } .my-mayor { fill: var(--ink); font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 16px; } .my-lens { fill: var(--ink); stroke: var(--acc); stroke-width: 2; }
-.my-lens-h { fill: none; stroke: var(--cream); opacity: 0.75; } .my-nose { fill: none; stroke: var(--deep-2); opacity: 0.7; } .my-smile { fill: var(--cream); } .my-hat { fill: #2C2340; } .my-hat-s { fill: var(--ink); opacity: 0.4; } .my-hat-t { fill: #43365E; }
-.my-hat-h, .my-hi { fill: none; stroke: var(--glow); opacity: 0.7; } .my-feather { fill: var(--water); } .my-feather-l { fill: none; stroke: var(--panel); opacity: 0.6; } .my-strap-l { fill: none; stroke: var(--wood); } .my-gog { fill: #35617A; } .my-staff { fill: none; stroke: var(--wood-2); }
-.my-gold-l { fill: none; stroke: var(--acc); } .my-lamp-c { fill: var(--my-iron); } .my-glass { fill: var(--glow); opacity: 0.55; } .my-wick { fill: var(--glow); } .my-lo { fill: var(--deep); opacity: 0.4; } .my-ink { fill: none; stroke: var(--canvas-3); }
-.my-tick { fill: none; stroke: var(--silk-red); } .my-hole { fill: var(--my-iron); }
-
-/* The dust storm (drawings/dust-storm.js). */
-.gd { --ds-dust: color-mix(in srgb, #8A6744 calc(var(--gd-night) * 100%), #E9D2A6); }
-.ds-a1 { stop-color: color-mix(in srgb, var(--ds-dust) 78%, var(--gd-sky-1)); stop-opacity: 0.9; } .ds-a2 { stop-color: var(--ds-dust); stop-opacity: 0.93; } .ds-a3 { stop-color: var(--ds-dust); stop-opacity: 0.8; }
-.ds-far { opacity: 0.55; } .ds-floor { fill: var(--ds-dust); opacity: 0.34; } .ds-glow { opacity: calc(0.4 + var(--gd-night) * 0.45); }
-.ds-w1 { fill: color-mix(in srgb, var(--ds-dust) 70%, var(--cream)); opacity: 0.2; } .ds-w2 { fill: color-mix(in srgb, var(--ds-dust) 62%, var(--deep)); opacity: 0.2; } .ds-w3 { fill: color-mix(in srgb, var(--ds-dust) 70%, var(--cream)); opacity: 0.42; } .ds-speck { fill: none; stroke: var(--cream); stroke-width: 1.5; opacity: 0.5; }
-.ds-coat { fill: var(--silk-red); } .ds-coat-lo { fill: color-mix(in srgb, var(--silk-red) 68%, var(--deep)); } .ds-hood { fill: color-mix(in srgb, var(--silk-red) 88%, var(--deep)); } .ds-quilt { fill: none; stroke: var(--deep); opacity: 0.42; } .ds-fur { fill: none; stroke: var(--sand); } .ds-cuff { fill: none; stroke: var(--sand); }
-.ds-skin-lo { fill: color-mix(in srgb, var(--wood-2) 80%, var(--wood)); } .ds-pants { fill: color-mix(in srgb, var(--panel) 72%, var(--water)); } .ds-pants-lo { fill: var(--panel); } .ds-scarf { fill: var(--water); } .ds-scarf-2 { fill: color-mix(in srgb, var(--water) 66%, var(--panel)); } .ds-strap { fill: var(--ink); } .ds-lamp { fill: var(--ink); }
-.ds-drift { fill: color-mix(in srgb, var(--ds-dust) 74%, var(--cream)); opacity: 0.8; } .ds-b1 { stop-color: var(--glow); stop-opacity: 0.5; } .ds-b0 { stop-color: var(--glow); stop-opacity: 0; }
-
-/* The emergency radio (drawings/radio.js). */
-.gd { --rd-black: #2B2A2C; }
-.rd-g1 { stop-color: var(--glow); stop-opacity: 0.5; } .rd-g0 { stop-color: var(--ember); stop-opacity: 0; }
-.rd-body, .rd-black { fill: var(--rd-black); } .rd-side { fill: #3A393D; } .rd-pack { fill: #232225; } .rd-ant, .rd-clip { fill: #1D1C1E; } .rd-key { fill: #55545A; } .rd-call { fill: var(--ember); } .rd-screen { fill: var(--water); }
-.rd-groove { fill: none; stroke: #131214; } .rd-hi { fill: none; stroke: var(--canvas-2); opacity: 0.75; } .rd-led { fill: #FF6A4D; } .rd-led-g { fill: #FF6A4D; opacity: 0.3; }
-.rd-coat { fill: var(--acc); } .rd-coat-2 { fill: color-mix(in srgb, var(--acc) 90%, var(--cream)); } .rd-stitch { fill: none; stroke: var(--burnt); } .rd-fleece { fill: var(--sand); } .rd-fleece-l { fill: none; stroke: var(--sand); }
-.rd-hair { fill: var(--deep); } .rd-hair-l { fill: none; stroke: var(--wood); } .rd-mouth { fill: var(--deep-2); } .mt-cream-f { fill: var(--cream); } .rd-nail { fill: var(--canvas); opacity: 0.55; } .rd-voice { fill: none; stroke: var(--burnt); opacity: 0.8; }
-
-/* A tent and its space (drawings/tent-space.js). */
-.ts-side { fill: var(--canvas-3); } .ts-front { fill: var(--canvas); } .ts-front-lo { fill: var(--wood); opacity: 0.28; } .ts-roof { fill: color-mix(in srgb, var(--canvas) 55%, var(--cream)); } .ts-valance { fill: var(--canvas-2); } .ts-curtain, .ts-flap { fill: color-mix(in srgb, var(--canvas) 70%, var(--cream)); }
-.ts-mesh { fill: var(--deep-2); opacity: 0.86; } .ts-door { fill: var(--deep); } .ts-hem { fill: none; stroke: var(--wood); opacity: 0.7; } .ts-bed { fill: var(--panel); } .ts-pillow { fill: var(--cream); }
-.ts-pole, .ts-steel, .ts-frame { fill: none; stroke: var(--gd-steel); } .ts-rope { fill: none; stroke: var(--cream); } .ts-rope-s { fill: none; stroke: var(--deep); }
-.ts-rebar { fill: none; stroke: var(--wood); } .ts-ball { fill: #C9D545; } .ts-ball-l { fill: none; stroke: var(--cream); }
-.ts-seat { fill: color-mix(in srgb, var(--panel) 62%, var(--water)); } .ts-seat-lo { fill: var(--panel); } .ts-arm { fill: none; stroke: var(--ink); } .ts-cool-s { fill: #3A6C78; } .ts-lid-s { fill: var(--canvas-2); } .ts-lid-t { fill: var(--sand); }
-.ts-dash, .ts-dash-s { fill: none; } .scene .ts-dash, .scene .ts-dash-s { stroke-linecap: butt; } .ts-dash { stroke: var(--cream); stroke-width: 4; stroke-dasharray: 15 9; } .ts-dash-s { stroke: var(--deep); stroke-width: 7.5; stroke-dasharray: 18 6; stroke-dashoffset: 1.5; opacity: 0.8; } .ts-t { text-anchor: middle; }
-
 /* The lanterns: the progress bar. Lit ones come on one after another. */
 .string { fill: none; stroke: var(--sand); stroke-width: 1.6; opacity: 0.7; }
 .ln-gold { --paper: var(--acc); } .ln-red { --paper: var(--silk-red); } .ln-olive { --paper: var(--olive); } .ln-pink { --paper: var(--silk-pink); }
@@ -1469,7 +1252,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .chap-side > .body { font-size: 17px; }
 .chap-side figure { display: flex; flex-direction: column; gap: 8px; }
 .chap-side img { width: 100%; height: 230px; object-fit: cover; border-radius: 22px; }
-.chap-side figcaption { margin: 0; font-size: 13px; }
 .chap-facts { display: flex; flex-direction: column; gap: 14px; }
 .chap-facts div { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
 .chap-facts dt { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-t); }
@@ -1505,7 +1287,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .closer .wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .closer p { max-width: 36em; color: var(--fg3); }
 .closer .row { justify-content: center; margin-top: 10px; }
-.btn-ink-line, .btn-ink-line:hover { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
 
 /* A chapter's full story, closed until someone opens it. */
 .tl-more .tl-body { padding-bottom: 40px; }
@@ -1537,6 +1318,11 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .sources li .lnk, .sources li > span:first-child { align-self: flex-start; padding: 11px 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
 .sources li > span:last-child { font-size: 14px; line-height: 1.45; color: var(--fg4); }
 
+/* Beside the chapter panel there isn't room for words and a photo side by side yet. */
+@media (max-width: 1239px) {
+  .tl-story { grid-template-columns: minmax(0, 1fr); }
+  .tl-story img { order: -1; min-height: 0; height: 180px; }
+}
 @media (max-width: 900px) {
   .story-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .arch-fig { height: 440px; }
@@ -1567,8 +1353,7 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .history-end { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; padding-top: 32px; }
   .sources ul { grid-template-columns: minmax(0, 1fr); }
   .tl-body strong { font-size: 18px; }
-  .tl-story { grid-template-columns: minmax(0, 1fr); }
-  .tl-story img { order: -1; min-height: 0; height: 150px; }
+  .tl-story img { height: 150px; }
   .tl-story > div { padding: 20px; }
   .tl-story strong { font-size: 24px; }
 }
@@ -1628,7 +1413,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .hdr.over .hdr-in { padding-bottom: 32px; }
   .logo-img { height: 36px; }
   .split, .phero-grid, .duo { grid-template-columns: minmax(0, 1fr); }
-  .menu { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
@@ -1694,7 +1478,6 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .join-card { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 24px; padding: 0; gap: 0; overflow: hidden; flex-direction: column; align-items: stretch; }
   .join-card .join-photo { flex: none; width: 100%; height: 200px; border-radius: 0; border: 0; }
   .join-text { padding: 22px; gap: 10px; }
-  .join-card .eyebrow { color: var(--acc-t); }
   .join-card a:not(.btn) { color: var(--fg); }
   .join-card .lnk { text-decoration-color: var(--acc); font-size: 15px; }
   .join-card .btn-ink { background: var(--acc); color: var(--on-acc); }

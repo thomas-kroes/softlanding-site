@@ -130,9 +130,8 @@ ${shareTags({ path, title: fullTitle, description, card, ...share })}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/arimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets.css}">
+${assets.fonts.map((f) => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>
+`)}<link rel="stylesheet" href="${assets.css}">
 <script src="${assets.theme}"></script>
 <script src="${assets.js}" defer></script>
 </head>
