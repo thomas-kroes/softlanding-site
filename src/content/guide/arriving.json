@@ -25,10 +25,10 @@
     {
       "type": "list",
       "items": [
-        "Sign up for your shifts in the [member app](members:schedule) and pay your dues, both by {dues.deadline}. See [Shifts](/guide/shifts/) and [Dues](/guide/dues/).",
-        "Tell us in the [member app](members) how you're getting here, when you'll arrive and leave, and whether a car will stay in camp.",
+        "Sign up for your shifts in the [member portal](members:schedule) and pay your dues, both by {dues.deadline}. See [Shifts](/guide/shifts/) and [Dues](/guide/dues/).",
+        "Tell us in the [member portal](members) how you're getting here, when you'll arrive and leave, and whether a car will stay in camp.",
         "Don't sign up for a shift that starts within 24 hours of your arrival, or for the same shift as the people in your car. Travel delays happen, and they leave your shift-mates stranded.",
-        "If you have a Teahouse or Love Kitchen shift, do the training at home and save it to your phone. It's in the [member app](members:welcome).",
+        "If you have a Teahouse or Love Kitchen shift, do the training at home and save it to your phone. It's in the [member portal](members:welcome).",
         "Read the arrival instructions. They come out in the newsletter about a week before the burn."
       ]
     },
@@ -39,13 +39,13 @@
     { "type": "h2", "text": "Finding camp", "id": "finding-camp" },
     { "type": "p", "text": "Black Rock City is laid out like a clock face, so an address is a clock position and a street. Esplanade is the street closest to the Man (the giant figure at the center of the city), and the lettered streets run outward from there: A, B, C and so on." },
     { "type": "p", "text": "In 2026, camp was at 6:30 & F, with the front of camp facing the mountains. Look for the Teahouse and the Palenque Norte tent: in recent years they've stood at the front of camp, facing the street." },
-    { "type": "yearly", "text": "Camp's address changes every year. We share it in the newsletter as soon as we know it (in 2025 and 2026 that was June), and it goes in the [member app](members:info)." },
+    { "type": "yearly", "text": "Camp's address changes every year. We share it in the newsletter as soon as we know it (in 2025 and 2026 that was June), and it goes in the [member portal](members:info)." },
     { "type": "h2", "text": "Check-in, step by step", "id": "check-in" },
     {
       "type": "steps",
       "items": [
         "Park in front of camp for now, in front of the Teahouse or the Palenque Norte tent. Don't park on the street, where you'd block traffic, or in the fire lanes at the edge of camp. Cars parked there get towed.",
-        "Don't drive through camp. The build crew will have things lying around, and getting a car fixed on the playa can be costly. If you do damage yours, we'll support you, but plan on staying for a day of strike crew.",
+        "Don't drive through camp. There's a lot lying around, and getting a car fixed on the playa is no fun.",
         "Head to the Teahouse to check in. Everyone checks in, so we know you've arrived.",
         "During the day, someone at the Teahouse will find the Camp Mayor on shift, our Champion of the Clipboard. They'll give you a big dusty hug, check that your shifts and dues are done, and show you where to park and where to set up.",
         "If you'll need to leave before strike starts, tell them now, so we can make sure you can get your car out when you need to.",
@@ -58,7 +58,7 @@
     { "type": "p", "text": "Every camper belongs to a pod, a smaller group within camp. Before the burn, each pod lead plans their pod's layout, and camp fits the pods together. See [Pods](/guide/pods/)." },
     { "type": "p", "text": "If you're bringing an RV or trailer, or need extra space, ask before the space request deadline, so it's in the plan. See [Your space](/guide/your-space/)." },
     { "type": "h2", "text": "Parking", "id": "parking" },
-    { "type": "p", "text": "When you first arrive, park in front of camp (see [Check-in](#check-in)). Once you're placed, your car goes in the parking area. [Where the parking area is this year]" },
+    { "type": "p", "text": "Once you're placed, your car goes in the parking area, right next to camp." },
     {
       "type": "list",
       "items": [
@@ -68,13 +68,13 @@
       ]
     },
     { "type": "h2", "text": "Arriving at night", "id": "night" },
-    { "type": "p", "text": "If you arrive after 10pm, park in front of the Teahouse (never on the street or in a fire lane). Then relax or sleep in the Teahouse or the Palenque Norte tent until morning." },
+    { "type": "p", "text": "If you arrive after 10pm, park in front of the Teahouse. Then relax or sleep in the Teahouse or the Palenque Norte tent until morning." },
     { "type": "p", "text": "Once the Camp Mayor has had their coffee, usually between 8 and 9am, they'll welcome you, check you in and place you." },
     { "type": "h2", "text": "Arriving early", "id": "early" },
     { "type": "p", "text": "Nobody gets in before the gates open without a SAP. The way to come early with camp is to join the build crew, who put camp up in the week before the event." },
-    { "type": "p", "text": "Build crew get an early access pass through camp, all their food and water during build week, and a few days to get used to the desert before the gates open. You don't need any building experience or strength. Camp doesn't pay for your travel. Choose your build arrival in the [member app](members:build), and the build lead will confirm it and send your pass. See [Build and strike](/guide/build-and-strike/)." },
+    { "type": "p", "text": "Build crew get an early access pass through camp, all their food and water during build week, and a few days to get used to the desert before the gates open. You don't need any building experience or strength. Camp doesn't pay for your travel. Choose your build arrival in the [member portal](members:build), and the build lead will confirm it and send your pass. See [Build and strike](/guide/build-and-strike/)." },
     { "type": "p", "text": "Your pass has a date on it. You can't come through the gate before that date, but you can come later." },
-    { "type": "p", "text": "[Whether campers who aren't on build crew can arrive early, and how]" },
+    { "type": "p", "text": "Early passes are for the build crew. If you're not building, you can only come early with a pass from somewhere else." },
     { "type": "h2", "text": "Arriving late", "id": "late" },
     {
       "type": "list",
@@ -82,13 +82,13 @@
         "Check in at the Teahouse like everyone else, day or night.",
         "The all-camp meeting is on the Monday of the burn, around midday, in the Palenque Norte tent (in 2026, at noon). Everyone on the playa by then has to come. If you arrive after it, ask your pod lead or camp leadership to fill you in.",
         "If you arrive without having done your pod's orientation, a member of the Community Care Team will meet with you before you set up. See [Orientation](/guide/orientation/).",
-        "Arriving late doesn't change your shifts: every camper takes at least one, and your dues depend on how many you take. Sign up in the [member app](members:schedule), and see [Dues](/guide/dues/)."
+        "Arriving late doesn't change your shifts: every camper takes at least one, and your dues depend on how many you take. Sign up in the [member portal](members:schedule), and see [Dues](/guide/dues/)."
       ]
     },
     { "type": "h2", "text": "Leaving", "id": "leaving" },
-    { "type": "p", "text": "At the end of the burn, we take camp down and leave no trace. We call it strike: every structure comes down and gets packed away, and we pick up every bit of MOOP (matter out of place: anything that wasn't on the playa before we came)." },
-    { "type": "p", "text": "The Palenque Norte tent comes down on the Saturday, the day the Man burns, and the Teahouse on the Sunday, the day of the Temple Burn. Everyone helps on the Sunday. After that, strike shifts are voluntary, and we're very grateful to everyone who signs up for one in the [member app](members:strike)." },
-    { "type": "yearly", "text": "In 2026, from before 10am on the Sunday, each pod took down its own shade and stacked it by the trailer. Staying for strike through Tuesday afternoon earned $100 back, paid in cash." },
+    { "type": "p", "text": "At the end of the burn, we take camp down and leave no trace. We call it strike: every structure comes down and gets packed away, and we pick up every bit of MOOP." },
+    { "type": "p", "text": "The Palenque Norte tent comes down on the Saturday, the day the Man burns, and the Teahouse on the Sunday, the day of the Temple Burn. Everyone helps on the Sunday. After that, strike shifts are voluntary, and we're very grateful to everyone who signs up for one in the [member portal](members:strike)." },
+    { "type": "yearly", "text": "In 2026, from before 10am on the Sunday, each pod took down its own shade and stacked it by the trailer. Staying for strike through Tuesday afternoon earned $100 back." },
     { "type": "p", "text": "If you need to leave before strike starts, tell us when you check in, before you set up." },
     { "type": "h3", "text": "Before you drive away" },
     {
@@ -108,8 +108,7 @@
       "items": [
         ["What if I can't find anyone to check me in?", "Ask whoever is serving in the Teahouse, and they'll help you find the Camp Mayor. After 10pm, rest in the Teahouse or the Palenque Norte tent and check in in the morning."],
         ["Can I set up first and check in later?", "No. Check in, wait to be placed, then set up. Placement is how everyone gets enough space."],
-        ["Do I have to stay for strike?", "Everyone helps take camp down on the Sunday. After that, strike shifts are voluntary, and very welcome: sign up in the [member app](members:strike). If you need to leave before strike starts, tell us when you check in."],
-        ["Who do I ask on the playa?", "Your pod lead, or camp leadership ({campLeads}), who'll point you in the right direction. Anything about consent, harm or safety goes straight to the Community Care Team: see [Raising a concern](/guide/community-care/#raise). Before the burn, write to {email.info}."]
+        ["Who do I ask on the playa?", "Your pod lead, or camp leadership, who'll point you in the right direction. Anything about consent, harm or safety goes straight to the Community Care Team: see [Raising a concern](/guide/community-care/#raise). Before the burn, write to {email.info}."]
       ]
     }
   ],

@@ -11,11 +11,11 @@
     { "type": "drawing", "name": "camp-jobs" },
     {
       "type": "p",
-      "text": "On the playa (the dry lakebed where Burning Man happens), you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member app](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
+      "text": "On the playa, you take shifts in the Full Circle Teahouse, as Camp Mayor, at Palenque Norte or in the Love Kitchen, and you can join the build or strike crew. You sign up for all of them in the [member portal](members:schedule). Year-round, a leadership team plans it all, and many of those roles need no time on the playa."
     },
     {
       "type": "p",
-      "text": "How many shifts to take, and how they count, is on [Shifts](/guide/shifts/). Some shifts earn a premium, and the member app marks them when you sign up."
+      "text": "How many shifts to take, and how they count, is on [Shifts](/guide/shifts/). Some shifts earn a premium, and the member portal marks them when you sign up."
     },
     { "type": "h2", "text": "Full Circle Teahouse", "id": "teahouse" },
     {
@@ -69,7 +69,7 @@
     { "type": "h2", "text": "Palenque Norte", "id": "palenque-norte" },
     {
       "type": "p",
-      "text": "Palenque Norte is camp's speaker series, in the big tent. Crew shifts run Tuesday to Friday, 10am to 4pm or 4pm to 10pm. See [Palenque Norte crew](/guide/palenque-norte-crew/)."
+      "text": "Palenque Norte is camp's speaker series, in its own tent. Crew shifts run Tuesday to Friday, 10am to 4pm or 4pm to 10pm. See [Palenque Norte crew](/guide/palenque-norte-crew/)."
     },
     { "type": "h3", "text": "MC and A/V" },
     {
@@ -96,7 +96,7 @@
     {
       "type": "list",
       "items": [
-        "keeps an eye on the two ice chests, and drains their meltwater into grey-water jugs (grey water is used washing water)",
+        "keeps an eye on the two ice chests, and drains their meltwater into grey-water jugs",
         "empties the kitchen's grey-water bucket into jugs when it's two-thirds full, and keeps 3 or 4 empty gallon jugs on hand",
         "watches over device charging, and moves the power strips if they crowd people eating",
         "helps Supper Club, the shared meals campers organize themselves, run smoothly",
@@ -111,7 +111,7 @@
     {
       "type": "list",
       "items": [
-        "**Training:** read the sous chef training doc in the [member app](members:welcome) at home, then come to a kitchen training on the playa before your first shift. In 2026 there were two, on Monday at 1pm and 2pm."
+        "**Training:** read the sous chef training doc in the [member portal](members:welcome) at home, then come to a kitchen training on the playa before your first shift. In 2026 there were two, on Monday at 1pm and 2pm."
       ]
     },
     { "type": "h2", "text": "Build and strike crews", "id": "build-strike" },
@@ -183,7 +183,7 @@
     { "type": "h3", "text": "Pod lead" },
     {
       "type": "p",
-      "text": "Each pod (a small group of campers who camp together) has two or more pod leads. Pod leads plan their pod's layout and place their campers, co-lead the pod's orientation meeting, help with communications, keep the pod on track with shifts and dues, help sort out disagreements, and help in emergencies. See [Pods](/guide/pods/)."
+      "text": "Each pod has two or more pod leads. Pod leads plan their pod's layout and place their campers, co-lead the pod's orientation meeting, help with communications, keep the pod on track with shifts and dues, help sort out disagreements, and help in emergencies. See [Pods](/guide/pods/)."
     },
     { "type": "h3", "text": "Other ways to help" },
     {
@@ -200,7 +200,7 @@
     { "type": "h2", "text": "How to take a role", "id": "take-a-role" },
     {
       "type": "p",
-      "text": "Pick your on-playa shifts in the member app. Sign-up usually opens in June."
+      "text": "Pick your on-playa shifts in the member portal. Sign-up usually opens in June."
     },
     {
       "type": "action",

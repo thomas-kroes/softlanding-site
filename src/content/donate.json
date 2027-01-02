@@ -1,5 +1,4 @@
 {
-  "seasonOfTea": "$300 to $400",
   "ladders": {
     "once": [25, 50, 100, 350],
     "monthly": [10, 25, 50, 100]
@@ -8,13 +7,13 @@
   "impact": {
     "once": {
       "25": "[What $25 pays for.]",
-      "50": "About a day and night of tea in the teahouse. [Check the maths.]",
+      "50": "[What $50 pays for.]",
       "100": "[What $100 pays for.]",
-      "350": "A whole season of tea: every leaf poured for eight days and nights."
+      "350": "[What $350 pays for.]"
     },
     "monthly": {
       "10": "[What $10 a month adds up to.]",
-      "25": "Over a year, about a season of tea.",
+      "25": "[What $25 a month adds up to.]",
       "50": "[What $50 a month adds up to.]",
       "100": "[What $100 a month adds up to.]"
     }

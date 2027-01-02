@@ -77,7 +77,7 @@
     },
     {
       "type": "p",
-      "text": "[What to do if you can't make your pod's orientation]"
+      "text": "Join another pod's orientation. Your own is strongly recommended, because it's where you meet your pod."
     },
     {
       "type": "p",
@@ -106,7 +106,7 @@
     },
     {
       "type": "action",
-      "text": "Training materials in the member app",
+      "text": "Training materials in the member portal",
       "href": "members:welcome"
     },
     {
@@ -162,7 +162,7 @@
     },
     {
       "type": "yearly",
-      "text": "Meeting and training times change from year to year. This year's will be in the arrival instructions newsletter and the member app."
+      "text": "Meeting and training times change from year to year. This year's will be in the arrival instructions newsletter and the member portal."
     },
     {
       "type": "h2",
@@ -173,9 +173,7 @@
       "type": "faq",
       "items": [
         ["How do I find out when my pod's orientation is?", "Ask your pod lead. They set the time."],
-        ["I've camped with you for years. Do I still go?", "Yes. Everyone goes, every year, veterans and camp leadership included. Each year's orientation covers that year's camp, and we talk about consent every time."],
-        ["Who runs orientation?", "Your pod lead, with a member of the acculturation team. The acculturation team works with the Community Care Team on which consent topics to cover."],
-        ["Who do I ask about orientation?", "Your pod lead first. For anything else, write to [{email.info}](mail:info). For the Community Care Team, write to [{email.care}](mail:care)."]
+        ["I've camped with you for years. Do I still go?", "Yes. Everyone goes, every year, veterans and camp leadership included. Each year's orientation covers that year's camp, and we talk about consent every time."]
       ]
     }
   ],

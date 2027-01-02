@@ -14,8 +14,8 @@
       "rows": [
         ["Build week", "Usually Monday to Saturday, the week before the burn"],
         ["Strike", "Everyone helps on the Sunday. Strike shifts after that are voluntary, and very welcome"],
-        ["Gear sort", "A spring weekend in Empire, Nevada, in years we hold one"],
-        ["Sign up", "In the member app: [build](members:build) and [strike](members:strike)"]
+        ["Gear sort", "A spring weekend, in years we hold one"],
+        ["Sign up", "In the member portal: [build](members:build) and [strike](members:strike)"]
       ]
     },
     { "type": "h2", "text": "Build week", "id": "build" },
@@ -29,7 +29,7 @@
     },
     {
       "type": "p",
-      "text": "In 2026, build week ran August 24 to 29. [Build week dates for {campYear}]"
+      "text": "In 2026, build week ran August 24 to 29. In {campYear} it runs from Monday, August 23 to Saturday, August 28."
     },
     { "type": "h3", "text": "What you get" },
     {
@@ -37,13 +37,13 @@
       "items": [
         "An early arrival pass, called a Setup Access Pass (SAP), so you can get in before the gates open",
         "All your food and water for the week",
-        "Shift credit, in years when build counts: the earlier you arrive, the more it counts. The member app shows what each arrival day is worth.",
+        "Shift credit, in years when build counts: the earlier you arrive, the more it counts.",
         "A few days to get used to the playa, the dry lakebed where Black Rock City goes up, before the burn begins"
       ]
     },
     {
       "type": "p",
-      "text": "Camp doesn't pay for your travel."
+      "text": "You get yourself to build, as you would to the burn."
     },
     { "type": "h3", "text": "Early arrival passes" },
     {
@@ -54,7 +54,7 @@
     {
       "type": "steps",
       "items": [
-        "Open [build](members:build) in the member app and choose the day you'll arrive. It shows what each day counts for.",
+        "Open [build](members:build) in the member portal and choose the day you'll arrive. It shows what each day counts for.",
         "Add your contact details, dietary needs and allergies, and a note for the build lead if you like.",
         "Wait for the build lead to get in touch and confirm your days and your pass.",
         "Then pay your dues. See [Dues](/guide/dues/)."
@@ -82,7 +82,7 @@
         ["Monday", "Bless the space, flag out camp, take in the trailer and start the community shade"],
         ["Tuesday", "Lay out the Palenque Norte tent, and raise it if the wind allows"],
         ["Wednesday", "Finish Palenque Norte, then put up the Teahouse and the Love Kitchen"],
-        ["Thursday", "Finish the big tents and keep going on the shade"],
+        ["Thursday", "Finish the Teahouse and the Palenque Norte tent, and keep going on the shade"],
         ["Friday", "Decorate the Teahouse and Palenque Norte"],
         ["Saturday", "Finish the shade, put up the shower, signs and flags, and soft-open the Teahouse"]
       ]
@@ -94,12 +94,12 @@
     { "type": "h3", "text": "Buying things for build" },
     {
       "type": "p",
-      "text": "Get the build lead's OK before you buy anything for build or gear sort. Use the camp debit card if you can. If you can't, keep the receipt and send a photo of it in the member app: in My Burn, choose **I bought something for camp**. What camp approves comes off your dues, or camp owes it to you. [How that works](/refunds/#balance)."
+      "text": "Get the build lead's OK before you buy anything for build or gear sort. Keep the receipt and send a photo of it in the member portal: in My Burn, choose **I bought something for camp**. What camp approves comes off your dues, or camp owes it to you. [How that works](/refunds/#balance)."
     },
     { "type": "h2", "text": "Strike", "id": "strike" },
     {
       "type": "p",
-      "text": "Strike is taking camp down at the end of the burn and clearing every bit of MOOP from our ground. MOOP is \"matter out of place\": anything left behind that doesn't belong in the desert."
+      "text": "Strike is taking camp down at the end of the burn and clearing every bit of MOOP from our ground."
     },
     {
       "type": "note",
@@ -122,7 +122,7 @@
         "**Saturday**, the day the Man burns: the Palenque Norte tent comes down, and extra hands are very welcome.",
         "**Sunday**, Temple Burn day: the Teahouse comes down, and everyone helps. In 2026, from before 10am, each pod took down its own shade and stacked it by the trailer.",
         "**Monday and Tuesday:** the strike crew packs the trailer and sweeps our ground for MOOP. Weather permitting, strike should be done by Monday evening, but it usually runs to Tuesday noon.",
-        "In 2026, staying for strike through Tuesday afternoon earned $100 back on your dues, paid in cash."
+        "In 2026, staying for strike through Tuesday afternoon earned $100 back on your dues."
       ]
     },
     {
@@ -131,12 +131,12 @@
     },
     {
       "type": "yearly",
-      "text": "Strike's days and hours, and what staying earns you, are in the member app when you sign up for strike. You earn it once strike is done and camp has confirmed you were there."
+      "text": "Strike's days and hours, and what staying earns you, are in the member portal when you sign up for strike. You earn it once strike is done and camp has confirmed you were there."
     },
     { "type": "h3", "text": "Signing up for strike" },
     {
       "type": "p",
-      "text": "Strike sign-up usually opens in June, along with shifts and dues. Pick the strike shifts you can stay for in the member app, and add a note if you need to. The earlier you sign up, the easier it is for the strike leads to plan."
+      "text": "Strike sign-up usually opens in June, along with shifts and dues. Pick the strike shifts you can stay for in the member portal, and add a note if you need to. The earlier you sign up, the easier it is for the strike leads to plan."
     },
     {
       "type": "action",
@@ -160,11 +160,11 @@
     { "type": "h2", "text": "Gear sort", "id": "gear-sort" },
     {
       "type": "p",
-      "text": "Gear sort is a weekend in April or May at camp's storage container in Empire, Nevada. Volunteers sort, organize, record and restock camp's supplies before they head out to the playa. Some years there's work on the trailer too, so artistic skills come in handy. In 2026, gear sort was on April 18."
+      "text": "Gear sort is a weekend in April or May at camp's storage container. Volunteers sort, organize, record and restock camp's supplies before they head out to the playa. Some years there's work on the trailer too, so artistic skills come in handy. In 2026, gear sort was on April 18."
     },
     {
       "type": "p",
-      "text": "Camp pays for your lodging and food at gear sort, but not your travel. If you carry a big load of camp gear there or back, camp pays for your gas."
+      "text": "Camp pays for your lodging and food at gear sort. If you carry a big load of camp gear there or back, camp pays for your gas."
     },
     {
       "type": "p",
@@ -176,16 +176,16 @@
     },
     {
       "type": "yearly",
-      "text": "Whether there's a gear sort this year, and when, comes out in February with the rest of [the camp year](/guide/the-camp-year/). If you'd like to come, sign up ahead so the crew can plan lodging and food: [How to sign up for gear sort]."
+      "text": "Whether there's a gear sort this year, and when, comes out in February with the rest of [the camp year](/guide/the-camp-year/). If you'd like to come, sign up ahead so the crew can plan lodging and food: Sign up in the member portal.."
     },
     { "type": "h2", "text": "Storage", "id": "storage" },
     {
       "type": "p",
-      "text": "Between years, camp's gear lives in a storage container in Empire, Nevada, and comes out to the playa in camp's trailer. Your dues pay for storing and moving it."
+      "text": "Between years, camp's gear lives in a storage container, and comes out to the playa in camp's trailer. Your dues pay for storing and moving it."
     },
     {
       "type": "p",
-      "text": "[Whether campers can store their own gear with camp's, and who to ask]. Questions about storage go to [Gear storage address]."
+      "text": "Camp doesn't store campers' own gear between burns."
     },
     { "type": "h2", "text": "Questions", "id": "questions" },
     {
@@ -195,7 +195,7 @@
         ["Where do I go when I arrive for build?", "Park off the road at the edge of camp, and don't drive in. Check in with a build lead, then rest and settle in before you join the next shift. Bring food and water for the wait at the gate."],
         ["Does camp feed the strike crew?", "[Whether camp feeds the strike crew] Bring food for the days you stay: in 2026, campers who left couldn't leave their food behind or give it to the strike crew."],
         ["What if I can't make a strike shift I signed up for?", "Let the strike crew know as soon as you can, so they can plan around it. You only earn something back for the strike shifts you do."],
-        ["Does build count toward my shifts?", "It depends on the year. When it counts, the earlier you arrive, the more it's worth. In 2026 it counted: arriving before 1pm on the Wednesday counted as three shifts, before 1pm Thursday as two, before 1pm Friday as one, and later than that as none. The member app shows what each arrival day is worth, and [Shifts](/guide/shifts/#how-many) explains what counts."]
+        ["Does build count toward my shifts?", "It depends on the year. When it counts, the earlier you arrive, the more it's worth. In 2026 it counted: arriving before 1pm on the Wednesday counted as three shifts, before 1pm Thursday as two, before 1pm Friday as one, and later than that as none. The member portal shows what each arrival day is worth, and [Shifts](/guide/shifts/#how-many) explains what counts."]
       ]
     }
   ],

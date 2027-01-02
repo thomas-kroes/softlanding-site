@@ -15,8 +15,7 @@
         ["General questions", "[{email.info}](mail:info)"],
         ["Assault, misconduct, consent, harm or safety", "The Community Care Team, at [{email.care}](mail:care)"],
         ["In camp during the burn", "The Camp Mayor, at the Teahouse"],
-        ["Camp co-leads in {campYear}", "{campLeads}"],
-        ["Teahouse lead in {campYear}", "{teahouseLead}"]
+        ["Camp leadership", "At camp, your pod lead or the Camp Mayor on shift will take you to them"]
       ]
     },
     {
@@ -59,7 +58,7 @@
     },
     {
       "type": "p",
-      "text": "[Whether anyone reads camp email during build week and the burn, including the Community Care Team]"
+      "text": "Nobody reads camp email from the start of build until after strike, the Community Care Team included. During that time, campers reach leadership on Signal, or in person at camp."
     },
     { "type": "h2", "text": "On the playa", "id": "on-playa" },
     {
@@ -72,17 +71,17 @@
         "**The Camp Mayor**, the camper on shift in charge of camp and the Teahouse, answers questions and solves problems. Find them at the Teahouse.",
         "**Your pod lead** is your first stop for most things.",
         "**The camp co-leads and other pod leads** can help too.",
-        "**For the Community Care Team**, find camp leadership ({campLeads}). They'll point you in the right direction. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
+        "**For the Community Care Team**, find camp leadership. They'll point you in the right direction. Any assault or misconduct, and anything about consent, harm or safety, goes straight to the team."
       ]
     },
     { "type": "h3", "text": "In an emergency" },
     {
       "type": "p",
-      "text": "Shout “I need a Ranger!”, or use the emergency radio in the Teahouse. It reaches BRC 911, Black Rock City's emergency line. Tell them “Camp Soft Landing” and give camp's address, which is in the member app's [emergency info](members:info). [In an emergency](/guide/health-and-access/#emergency) has the rest."
+      "text": "Shout “I need a Ranger!”, or use the emergency radio in the Teahouse. It reaches BRC 911, Black Rock City's emergency line. Tell them “Camp Soft Landing” and give camp's address, which is in the member portal's [emergency info](members:info). [In an emergency](/guide/health-and-access/#emergency) has the rest."
     },
     {
       "type": "p",
-      "text": "Family at home can get an urgent message to you through Burning Man. The address for them to use is in the member app's [emergency info](members:info)."
+      "text": "Family at home can get an urgent message to you through Burning Man. The address for them to use is in the member portal's [emergency info](members:info)."
     },
     { "type": "h2", "text": "Feedback", "id": "feedback" },
     {
@@ -107,10 +106,9 @@
     {
       "type": "faq",
       "items": [
-        ["I used to camp with Zendo or haven. Who do I write to?", "Write to [{email.info}](mail:info). Friends of Zendo (FoZ) is one of our pods."],
         ["Who do I ask about a refund or reduced dues?", "Write to [{email.info}](mail:info) for either. Full refunds are available on request until {dues.deadline}. [Dues](/guide/dues/#refunds) has the details."],
         ["I wrote to an old camp address. Did it arrive?", "It may not have. Old camp Gmail addresses, and anything ending in .com, are out of date. Write again to an address on this page."],
-        ["Where do I sign up for things?", "In the [member app](members): applying, shifts, dues, build and strike. This Guide explains how things work, and the member app is where you do them."]
+        ["Where do I sign up for things?", "In the [member portal](members): applying, shifts, dues, build and strike. This Guide explains how things work, and the member portal is where you do them."]
       ]
     }
   ],

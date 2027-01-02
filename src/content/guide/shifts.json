@@ -3,7 +3,7 @@
   "title": "Shifts",
   "nav": "Shifts",
   "hint": "How many, which kinds, how to sign up",
-  "summary": "What a shift is, how many to take, the kinds of shift, how to sign up in the member app, and what to do if your plans change.",
+  "summary": "What a shift is, how many to take, the kinds of shift, how to sign up in the member portal, and what to do if your plans change.",
   "lede": "Soft Landing runs on its campers. Everyone takes at least one shift, and the more you take, the less you pay in dues.",
   "for": "camper",
   "checked": "December 2026",
@@ -14,7 +14,7 @@
       "rows": [
         ["A shift", "Six hours, and you're there for all of it. Camp Mayor shifts are twelve."],
         ["How many", "At least one. The more you take, the lower your dues."],
-        ["Where", "In the member app, usually from June"],
+        ["Where", "In the member portal, usually from June"],
         ["Due by", "{dues.deadline}, for shifts and dues together"],
         ["Training", "Do it before your first shift"]
       ]
@@ -41,7 +41,7 @@
     { "type": "h3", "text": "What counts" },
     {
       "type": "p",
-      "text": "In 2026, Teahouse, Palenque Norte and Camp Mayor shifts always counted. Build week and Love Kitchen shifts counted once camp had 100 campers or more. [Which shifts count in {campYear}] The member app shows what counts when you sign up."
+      "text": "In 2026, Teahouse, Palenque Norte and Camp Mayor shifts always counted. Build week and Love Kitchen shifts counted once camp had 100 campers or more. [Which shifts count in {campYear}] The member portal shows what counts when you sign up."
     },
     {
       "type": "p",
@@ -53,7 +53,7 @@
     },
     {
       "type": "p",
-      "text": "The member app adds up your total for you on [your shifts page](members:me)."
+      "text": "The member portal adds up your total for you on [your shifts page](members:me)."
     },
     { "type": "h2", "text": "Kinds of shift", "id": "kinds" },
     {
@@ -87,14 +87,14 @@
     },
     {
       "type": "yearly",
-      "text": "Which shifts earn a premium, and what they count for, changes from year to year. The member app marks them when you sign up."
+      "text": "Which shifts earn a premium, and what they count for, changes from year to year. The member portal marks them when you sign up."
     },
     { "type": "h2", "text": "How to sign up", "id": "sign-up" },
     {
       "type": "steps",
       "items": [
         "Read up first, even if you've camped with us before: something changes every year. Start with [Camp jobs](/guide/roles/) and [the rules](#rules) below.",
-        "Open the [shift schedule](members:schedule) in the member app and pick your shifts.",
+        "Open the [shift schedule](members:schedule) in the member portal and pick your shifts.",
         "Pay your dues for that number of shifts. Shifts come first, because they set your dues. On build crew? Wait until the build lead confirms your days.",
         "Do your [training](#training) before your first shift."
       ]
@@ -125,7 +125,7 @@
     { "type": "h2", "text": "Training", "id": "training" },
     {
       "type": "p",
-      "text": "Get trained before your first shift. Some of it you do at home, and the rest happens early in the week on the playa (the dry lakebed where Burning Man happens)."
+      "text": "Get trained before your first shift. Some of it you do at home, and the rest happens early in the week on the playa."
     },
     {
       "type": "list",
@@ -138,12 +138,12 @@
     },
     {
       "type": "p",
-      "text": "The at-home materials are in the [member app](members:welcome). Save them to your phone before you leave home, because there's next to no phone signal on the playa. Training times for the year are in [Orientation](/guide/orientation/)."
+      "text": "The at-home materials are in the [member portal](members:welcome). Save them to your phone before you leave home, because there's next to no phone signal on the playa. Training times for the year are in [Orientation](/guide/orientation/)."
     },
     { "type": "h2", "text": "If you can't make a shift", "id": "cant-make-it" },
     {
       "type": "p",
-      "text": "If you can't make it, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat."
+      "text": "If you can't make it, cancel on [your shifts page](members:me) as soon as you know, so someone else can take the seat. In {campYear} you can cancel or swap a shift until August 22, the day before build starts."
     },
     {
       "type": "p",
@@ -157,9 +157,9 @@
     {
       "type": "faq",
       "items": [
-        ["Can I take more than three shifts?", "Yes, and thank you! Three or more is the lowest dues tier. [Whether more than three shifts earns anything more]"],
+        ["Can I take more than three shifts?", "Yes, and thank you! Three or more is the lowest dues tier. A fourth shift doesn't lower your dues any further. It's simply very welcome."],
         ["I'm arriving late in the week. How many shifts do I take?", "At least one, like everyone, and your dues follow the same tiers. [Whether late arrivals have their own shift minimum this year] [Arriving and leaving](/guide/arriving/#late) has more on arriving late."],
-        ["Can I change my shifts once I'm at camp?", "During the burn, sign-ups move to a copy of the member app that runs at camp, on camp's WiFi. You can still read the online one, but you can't change anything there. [How to reach the member app at camp]"],
+        ["Can I change my shifts once I'm at camp?", "During the burn, sign-ups move to a copy of the member portal that runs at camp, on camp's WiFi. You can still read the online one, but you can't change anything there. You'll be shown how at camp."],
         ["Does gear sort count as a shift?", "No. Gear sort doesn't count as a shift or lower your dues. See [Build and strike](/guide/build-and-strike/#gear-sort)."],
         ["Do harm-reduction shifts count?", "[Whether harm-reduction shifts count toward your Soft Landing shifts] Harm-reduction volunteers join camp a different way: see [Joining](/guide/joining/#harm-reduction)."],
         ["Who do I ask about shifts?", "Your pod lead first. Your pod is the small group you camp with, and pod leads help with shifts and dues. Or write to [{email.info}](mail:info) with SHIFTS in the subject line."]

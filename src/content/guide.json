@@ -1,7 +1,7 @@
 {
   "title": "Guide",
   "heading": "How camp works, from hello to strike.",
-  "lede": "How camp works and what to do when, from your first question to strike (taking camp down). Read about it here. Apply, choose shifts and pay dues in the member app.",
+  "lede": "How camp works and what to do when, from your first question to strike (taking camp down). Read about it here. Apply, choose shifts and pay dues in the member portal.",
   "checked": "December 2026",
   "now": {
     "off-season": {
@@ -9,11 +9,11 @@
       "pages": ["joining", "the-camp-year", "dues"]
     },
     "applications-open": {
-      "text": "Applications for {campYear} are open until {applications.closes}. Apply in the member app. New campers need a sponsor: someone already in camp who has agreed to sponsor them. Choose your shifts and pay your dues by {dues.deadline}.",
+      "text": "Applications for {campYear} are open until {applications.closes}. Apply in the member portal. New campers need a sponsor: someone already in camp who has agreed to sponsor them. Choose your shifts and pay your dues by {dues.deadline}.",
       "pages": ["joining", "shifts", "dues"]
     },
     "burn-is-near": {
-      "text": "The burn is close! Check your shifts and arrival dates in the member app, come to your pod's orientation, and start packing.",
+      "text": "The burn is close! Check your shifts and arrival dates in the member portal, come to your pod's orientation, and start packing.",
       "pages": ["orientation", "what-to-bring", "arriving"]
     }
   },
@@ -94,6 +94,24 @@
       ]
     }
   ],
+  "wordsNote": "Camp words the Guide explains in a small pop-up, the first time each appears on a page. \"home\" is the page that explains the word itself, so it gets no pop-up there. Matching is exact, capitals included.",
+  "words": [
+    { "word": "MOOP", "means": "Matter out of place: anything that wasn't on the playa before we came, from a bottle cap to a sequin.", "home": "new-to-burning-man" },
+    { "word": "playa", "means": "The dry lakebed in the Black Rock Desert where Burning Man's city goes up.", "home": "new-to-burning-man" },
+    { "word": "Black Rock City", "means": "The temporary city Burning Man builds on the playa each year.", "home": "new-to-burning-man" },
+    { "word": "SAP", "means": "Burning Man's name for an early access pass. It lets the build crew in before the gates open.", "home": "build-and-strike" },
+    { "word": "Camp Mayor", "means": "The camper in charge of camp at the time. It's a twelve-hour shift.", "home": "roles" },
+    { "word": "pod", "means": "A group of campers who camp together. Everyone in camp belongs to one.", "home": "pods" },
+    { "word": "strike", "means": "Taking camp down at the end of the burn. Everyone helps on the last Sunday.", "home": "build-and-strike" },
+    { "word": "grey water", "means": "Used water from washing, dishes and showers. None of it may touch the ground.", "home": "water" },
+    { "word": "Burner Express", "means": "Burning Man's bus to Black Rock City." },
+    { "word": "Burner Profile", "means": "Your account with Burning Man. You need one to buy a ticket." , "home": "tickets" },
+    { "word": "Love Kitchen", "means": "Camp's shared kitchen.", "home": "love-kitchen" },
+    { "word": "PN tent", "means": "The Palenque Norte tent, where the talks happen.", "home": "palenque-norte-crew" },
+    { "word": "do-ocracy", "means": "If you see something that needs doing, you do it.", "home": "how-camp-runs" },
+    { "word": "acculturation team", "means": "The campers who pass on how camp works and what it values." },
+    { "word": "Evapotron", "means": "Camp's grey-water evaporator. It's for the Teahouse's water only.", "home": "water" }
+  ],
   "search": {
     "also": {
       "gray": ["grey"],
@@ -148,7 +166,7 @@
       "garbage": ["trash"],
       "rubbish": ["trash"],
       "electricity": ["power"],
-      "sap": ["stewards"],
+      "sap": ["early access"],
       "email": ["write"],
       "contact": ["ask"],
       "volunteer": ["shift"],

@@ -4,14 +4,14 @@
   "nav": "Your space",
   "hint": "Telling camp what you're bringing",
   "summary": "How to tell camp about your tent, RV or trailer, how to ask for extra space or community shade, and why to do it before the deadline.",
-  "lede": "Camp designs one layout each year to fit every tent, RV, trailer and shade structure. Tell camp what you're bringing in the member app. The sooner you do, the better it all fits.",
+  "lede": "Camp designs one layout each year to fit every tent, RV, trailer and shade structure. Tell camp what you're bringing in the member portal. The sooner you do, the better it all fits.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
     {
       "type": "facts",
       "rows": [
-        ["Where you ask", "The member app's setup steps: Shelter, Special requests, and Arrival and departure"],
+        ["Where you ask", "The member portal's setup steps: Shelter, Special requests, and Arrival and departure"],
         ["Who must ask", "Anyone bringing an RV, camper or trailer, or wanting extra space or a spot under community shade"],
         ["Deadline", "[DATE]. Camp publishes the year's deadlines in February."],
         ["After the deadline", "Late requests may not fit"],
@@ -21,9 +21,9 @@
     { "type": "h2", "text": "Why the deadline matters", "id": "why" },
     { "type": "p", "text": "Send your request early. Designing the layout takes time, and the earlier requests come in, the more creative it can be. Camp needs to hear from every camper." },
     { "type": "p", "text": "Camp doesn't plan space for vehicles it doesn't know about. Once the layout is under way (in 2026, by late July), an RV or trailer nobody registered may not fit at all." },
-    { "type": "note", "tone": "important", "text": "Telling your pod lead isn't enough. Without your request in the member app, camp may have no room for your RV or trailer, even if your pod lead has all the details." },
-    { "type": "h2", "text": "How to ask in the member app", "id": "member-app" },
-    { "type": "p", "text": "Three of the setup steps in the member app are about space. Your answers save as you go, and you can leave a step open and come back to it." },
+    { "type": "note", "tone": "important", "text": "Telling your pod lead isn't enough. Without your request in the member portal, camp may have no room for your RV or trailer, even if your pod lead has all the details." },
+    { "type": "h2", "text": "How to ask in the member portal", "id": "member-app" },
+    { "type": "p", "text": "Three of the setup steps in the member portal are about space. Your answers save as you go, and you can leave a step open and come back to it." },
     {
       "type": "steps",
       "items": [
@@ -32,12 +32,12 @@
         "**Arrival and departure.** Say how you're getting there, whether your car (or a tow car) stays in camp, and when you'll arrive and leave."
       ]
     },
-    { "type": "action", "text": "Set up your space in the member app", "href": "members", "note": "Do it before the space deadline." },
+    { "type": "action", "text": "Set up your space in the member portal", "href": "members", "note": "Do it before the space deadline." },
     { "type": "h2", "text": "Deadlines", "id": "deadlines" },
     { "type": "yearly", "text": "Space requests are due [DATE] this year. In 2026 they were due July 17, and in 2024 and 2025, June 30. Camp publishes all the year's deadlines in February." },
     { "type": "p", "text": "Missed it? Ask camp what may still be possible, at [Pod layouts address]. Once the layout is under way, late requests may not fit." },
     { "type": "h2", "text": "Tents", "id": "tents" },
-    { "type": "p", "text": "If you sleep in a tent, you camp in the area of your pod (your smaller group within camp). Camp gives each pod its space, and your pod lead places you within it." },
+    { "type": "p", "text": "If you sleep in a tent, you camp in the area of your pod. Camp gives each pod its space, and your pod lead places you within it." },
     { "type": "p", "text": "In the Shelter step, give your tent's width and length in feet, including any shade you're putting up. Bring rebar stakes, tennis balls to mark them, and any shade structure you can, because camp shade can't cover everyone. The rest is in [What to bring](/guide/what-to-bring/)." },
     { "type": "drawing", "name": "tent-space" },
     { "type": "h2", "text": "RVs, campers and trailers", "id": "rvs" },
@@ -48,11 +48,11 @@
     { "type": "p", "text": "In severe weather, camp gathers in the Teahouse for a head count. If you'd rather stay in your RV, tell camp leadership before the storm." },
     { "type": "h2", "text": "Community shade", "id": "community-shade" },
     { "type": "p", "text": "Camp puts up large shade structures, and some campers can sleep under them. Spots go first come, first served, and to people with special needs." },
-    { "type": "p", "text": "Ask for a spot in the member app's Special requests step (choose “Something else”), so camp can plan enough room. Bring any shade you can anyway: camp shade can't cover everyone." },
+    { "type": "p", "text": "Ask for a spot in the member portal's Special requests step (choose “Something else”), so camp can plan enough room. Bring any shade you can anyway: camp shade can't cover everyone." },
     { "type": "h2", "text": "For pod leads: your pod's layout", "id": "pod-layouts" },
     { "type": "p", "text": "Pod leads send camp a draft of their pod's ideal layout, with every structure in the pod, RVs included." },
     { "type": "p", "text": "It comes in two steps: a first version, then a final one that's firm. In 2026 they were due July 3 and July 17. This year's dates are [DATE] and [DATE]." },
-    { "type": "p", "text": "Send your layout to [Pod layouts address]. The member app doesn't take pod layouts yet. [What format a pod layout should take, and whether there's a template]" },
+    { "type": "p", "text": "Send your layout to [Pod layouts address]. The member portal doesn't take pod layouts yet. [What format a pod layout should take, and whether there's a template]" },
     { "type": "p", "text": "You place your campers within the space camp gives your pod. More in [Pods](/guide/pods/)." },
     { "type": "h2", "text": "Common questions", "id": "questions" },
     {
@@ -60,7 +60,6 @@
       "items": [
         ["I'm sharing a tent or RV. Do we both fill this in?", "One of you gives the shelter details, and the other chooses “Another camper will provide them”. Add each other as sleepers. The shared shelter is confirmed once you both agree."],
         ["I'm not sure yet whether I'm bringing an RV.", "Ask by the deadline anyway, and update it later. Camp doesn't plan for RVs nobody registered."],
-        ["I told my pod lead about my RV. Isn't that enough?", "No. Camp plans space from requests in the member app. Without one, there may be no room for your RV, even if your pod lead knows all about it."],
         ["Can I see where my pod will be?", "[Whether campers get a camp layout or pod map, and where]"]
       ]
     }

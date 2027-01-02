@@ -13,10 +13,10 @@
       "type": "facts",
       "rows": [
         ["New campers", "Need a sponsor who's camping with us this year. [No sponsor yet?](#no-sponsor)"],
-        ["Where you apply", "The [member app](members)"],
+        ["Where you apply", "The [member portal](members)"],
         ["Who approves", "Camp leadership, usually as soon as we've checked with your sponsor. Each pod decides who joins it"],
         ["When", "In 2026, applications were open from late February into August. {campYear} applications open in February. [When {campYear} applications close]"],
-        ["Returning campers", "Tell us you're coming (Intent to Camp) by [DATE]. In 2026 it was March 15"],
+        ["Returning campers", "The same application. Tell us which years you camped with us, and who first sponsored you"],
         ["What we ask", "Shifts, dues, orientation with your pod, and help taking camp down on the final Sunday"]
       ]
     },
@@ -42,9 +42,9 @@
       "items": [
         "**Find your sponsor.** Someone already in camp who agrees to sponsor you. Don't have one yet? [Here's what to do](#no-sponsor).",
         "**Read up on camp.** Your sponsor will make sure you've read camp's orientation guidelines before you apply. Start with [Reading and training at home](/guide/orientation/#at-home), then [Shifts](/guide/shifts/), [Dues](/guide/dues/) and [Consent and community care](/guide/community-care/).",
-        "**Make your account in the [member app](members).** You'll give your name, your email, a password and, if you like, your playa name (the nickname lots of people go by at the burn). Then confirm your email address.",
+        "**Make your account in the [member portal](members).** You'll give your name, your email, a password and, if you like, your playa name (the nickname lots of people go by at the burn). Then confirm your email address.",
         "**Apply.** Choose your pod, name your sponsor (or say you don't have one yet), and agree to camp's principles: show up for your commitments, help with strike, care for camp and leave no trace.",
-        "**Wait to hear.** Camp leadership approves new campers, usually as soon as we've checked with your sponsor. The pod you chose decides whether you join it. The member app shows how it's going. [How long a decision usually takes, and how you hear back]"
+        "**Wait to hear.** Camp leadership approves new campers, usually as soon as we've checked with your sponsor. The pod you chose decides whether you join it. The member portal shows how it's going. We aim to answer within a week."
       ]
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "type": "action",
-      "text": "Apply in the member app",
+      "text": "Apply in the member portal",
       "href": "members",
       "note": "Camped with us before? Use the email you used then."
     },
@@ -93,7 +93,7 @@
     },
     {
       "type": "p",
-      "text": "Apply in the [member app](members) and tick \"I don't have a sponsor yet\". Your application page then shows you how to join our welcome chat and meet people in camp. When somebody agrees to sponsor you, add their name on that page."
+      "text": "Apply in the [member portal](members) and tick \"I don't have a sponsor yet\". Your application page then shows you how to join our welcome chat and meet people in camp. When somebody agrees to sponsor you, add their name on that page."
     },
     {
       "type": "p",
@@ -106,7 +106,7 @@
     },
     {
       "type": "p",
-      "text": "Welcome back! Tell us early that you're coming, in the member app. We call this Intent to Camp. In 2026 it was due March 15, and the {campYear} date is [DATE]."
+      "text": "Welcome back! You apply the same way as everyone else, in the member portal. Tell us which years you camped with us, and who first sponsored you."
     },
     {
       "type": "p",
@@ -115,7 +115,7 @@
     {
       "type": "steps",
       "items": [
-        "Sign in to the [member app](members). New to the app? Make an account with the email you used before, so it can find your camp record.",
+        "Sign in to the [member portal](members). New to the app? Make an account with the email you used before, so it can find your camp record.",
         "Choose this year's pod and send your application. Your pod lead confirms it.",
         "Then set up your season: shifts, build and strike, your shelter, and when you're arriving and leaving."
       ]
@@ -140,7 +140,7 @@
     },
     {
       "type": "p",
-      "text": "Once you're approved, you're a camper for the year! Here's what comes next, roughly in order. The member app walks you through most of it."
+      "text": "Once you're approved, you're a camper for the year! Here's what comes next, roughly in order. The member portal walks you through most of it."
     },
     {
       "type": "list",
@@ -163,10 +163,9 @@
     {
       "type": "faq",
       "items": [
-        ["Can I sponsor someone?", "Yes, if you're camping with us this year. Point them to the application, make sure they read up on camp first, and be ready to welcome them into your pod. [How many new campers one sponsor can take on]"],
+        ["Can I sponsor someone?", "Yes, if you're camping with us this year. Point them to the application, make sure they read up on camp first, and be ready to welcome them into your pod. There's no limit, but if you bring a lot of people, leadership may ask some of them to find another sponsor."],
         ["Does being accepted get me a ticket?", "No. Your ticket comes from Burning Man, separately. See [Burning Man tickets](/guide/tickets/)."],
-        ["I skipped a year. Am I a returning camper?", "[Who counts as a returning camper, for example after a year away]"],
-        ["I missed the Intent to Camp date. What now?", "[What happens if a returning camper misses Intent to Camp]"],
+        ["I skipped a year. Am I a returning camper?", "Yes. If you've camped with us at least once, in any year, you're a returning camper."],
         ["Who do I ask about joining?", "Your sponsor first. New-camper questions go to [New campers address], and anything general to [{email.info}](mail:info)."]
       ]
     }

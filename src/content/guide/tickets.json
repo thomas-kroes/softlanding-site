@@ -2,9 +2,9 @@
   "slug": "tickets",
   "title": "Burning Man tickets",
   "nav": "Tickets",
-  "hint": "How the sales work, and where camp can help",
-  "summary": "Camp doesn't sell tickets. How Burning Man's sales usually work, and the few ways camp can sometimes help.",
-  "lede": "Camping with Soft Landing doesn't include a ticket. You buy your own from Burning Man. Here's how that usually works, and the few ways camp can sometimes help.",
+  "hint": "How the sales work, and what camp does",
+  "summary": "Camp doesn't sell tickets. How Burning Man's sales usually work, and how the build crew gets in early.",
+  "lede": "Camping with Soft Landing doesn't include a ticket. You buy your own from Burning Man. Here's how that usually works.",
   "for": "camper",
   "checked": "December 2026",
   "blocks": [
@@ -13,8 +13,7 @@
       "rows": [
         ["Who sells tickets", "Burning Man, not camp"],
         ["What you need first", "A Burner Profile, and registration for each sale"],
-        ["Where camp can sometimes help", "Stewards Sale tickets and vehicle passes (in 2026, requests were due by February 26)"],
-        ["How to ask camp", "[Tickets address]"],
+        ["What camp gives out", "Early access passes, to its build crew only"],
         ["Official dates and rules", "[Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)"]
       ]
     },
@@ -50,33 +49,8 @@
     },
     {
       "type": "h2",
-      "text": "Where camp can sometimes help",
+      "text": "Passes",
       "id": "camp-help"
-    },
-    {
-      "type": "h3",
-      "text": "Stewards Sale tickets"
-    },
-    {
-      "type": "p",
-      "text": "Some years, camp gets a few places in Burning Man's Stewards Sale (once called the Directed Group Sale), a sale held before the main one. [Whether camp has Stewards Sale places for {campYear}]"
-    },
-    {
-      "type": "p",
-      "text": "If you're already committed to the burn and to helping make Soft Landing happen, you can ask camp for one. Send:"
-    },
-    {
-      "type": "list",
-      "items": [
-        "your name, and your playa name (your burn nickname) if you have one",
-        "the email address on your Burner Profile",
-        "how many tickets you need",
-        "how many vehicle passes you need"
-      ]
-    },
-    {
-      "type": "p",
-      "text": "Send it to [Tickets address] by [DATE]. Don't wait: in 2026, camp had to fill its places by February 26. Ask only for what you need. If you need one ticket, ask for one."
     },
     {
       "type": "h3",
@@ -84,15 +58,7 @@
     },
     {
       "type": "p",
-      "text": "Each vehicle you drive in needs its own vehicle pass. You can ask camp for them in the same Stewards Sale request. Otherwise, you buy them from Burning Man, like tickets."
-    },
-    {
-      "type": "h3",
-      "text": "Spare tickets"
-    },
-    {
-      "type": "p",
-      "text": "In 2024 and 2025, campers who couldn't go passed their tickets and vehicle passes on through camp, to other campers and their friends, and camp kept a waiting list. If you're looking for a ticket, or have one to pass on, write to [Tickets address]."
+      "text": "Each vehicle you drive in needs its own vehicle pass. You buy them from Burning Man, like tickets."
     },
     {
       "type": "h3",
@@ -100,7 +66,7 @@
     },
     {
       "type": "p",
-      "text": "To get in before the gates open, you need an early access pass, which Burning Man calls a SAP. Camp gives them to its build crew, the campers who set camp up before the event. Sign up for build in the [member app](members:build), and the build lead will confirm your arrival and send your pass. A SAP doesn't replace your ticket, so you still need a ticket and a vehicle pass. See [Build and strike](/guide/build-and-strike/) and [Arriving early](/guide/arriving/#early)."
+      "text": "To get in before the gates open, you need an early access pass, which Burning Man calls a SAP. Camp gives them to its build crew, the campers who set camp up before the event. Sign up for build in the [member portal](members:build), and your build days are confirmed once camp leadership approves your pass. A SAP doesn't replace your ticket, so you still need a ticket and a vehicle pass. See [Build and strike](/guide/build-and-strike/) and [Arriving early](/guide/arriving/#early)."
     },
     {
       "type": "h2",
@@ -110,10 +76,9 @@
     {
       "type": "faq",
       "items": [
-        ["I'm a new camper. Can I ask camp for a Stewards Sale ticket?", "[Whether new campers who haven't been accepted by the Stewards Sale deadline can ask]"],
         ["Can I get an early access pass if I'm not on build crew?", "Build crew get theirs through camp. For everyone else, see [Arriving early](/guide/arriving/#early)."],
         ["What do I bring to the gate?", "Your ticket (or its confirmation number), your ID, and a vehicle pass if you're driving. See [What to bring](/guide/what-to-bring/)."],
-        ["Who do I ask?", "Ticket questions for camp go to [Tickets address]. For Burning Man's own sales, see [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)."]
+        ["Who do I ask?", "Camp doesn't sell or hand out tickets. For Burning Man's sales, see [Burning Man's ticketing page](https://burningman.org/black-rock-city/ticketing-information/)."]
       ]
     }
   ],
