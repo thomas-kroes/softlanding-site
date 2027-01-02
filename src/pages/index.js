@@ -163,8 +163,8 @@ ${isUpcoming(currentProgram) && html`<a class="btn btn-ghost" href="${ics}">${IC
 // The donate card: what this round is for (donate.json → goals).
 function giveCard() {
   return html`<article class="give-card on-color">
-${teahouseScene()}
 <h2 class="disp h2-panel">Help us bring it back next year.</h2>
+${teahouseScene()}
 <p>This year we’re raising money for our own Teahouse gear, a better shower, and solar and gear upgrades.</p>
 <div class="give-act"><a class="btn btn-ink" href="/donate/">Donate to the camp</a><a class="lnk" href="/donate/#goals">What it pays for</a></div>
 </article>`;
@@ -185,12 +185,14 @@ ${facts(['Everyone is welcome', 'Members from the Bay Area, Colorado and beyond'
 </div>
 <div class="gift-grid">
 <article class="gift">
+<h2 class="serif gift-title">Full Circle Teahouse</h2>
 <div class="gift-media">${picture('tea-tray', 'A bamboo gong fu tea tray with glass pitchers and celadon cups', { sizes: '(min-width: 1100px) 640px, (min-width: 900px) 50vw, 100vw' })}</div>
-<div class="gift-text"><h2 class="serif gift-title">Full Circle Teahouse</h2><p class="body">Tea served gong fu style, in small cups, on rugs and cushions at every hour. Talk, or just sit.</p><a class="lnk" href="/teahouse/">What to expect</a></div>
+<div class="gift-text"><p class="body">Tea served gong fu style, in small cups, on rugs and cushions at every hour. Talk, or just sit.</p><a class="lnk" href="/teahouse/">What to expect</a></div>
 </article>
 <article class="gift">
+<h2 class="serif gift-title">Palenque Norte</h2>
 <div class="gift-media gift-pn">${picture('sign-pn', 'The blue Palenque Norte sign: visionary lecture series', { sizes: '(min-width: 1100px) 640px, (min-width: 900px) 50vw, 100vw' })}</div>
-<div class="gift-text"><h2 class="serif gift-title">Palenque Norte</h2><p class="body">Talks and performances on altered states, psychedelic medicine and the mystical experience, with time for your questions.</p><a class="lnk" href="/palenque-norte/">About the series</a></div>
+<div class="gift-text"><p class="body">Talks and performances on altered states, psychedelic medicine and the mystical experience, with time for your questions.</p><a class="lnk" href="/palenque-norte/">About the series</a></div>
 </article>
 </div>
 </div>
@@ -210,11 +212,12 @@ ${facts(['Everyone is welcome', 'Members from the Bay Area, Colorado and beyond'
 <section class="sec-tight duo-sec" aria-label="Camp with us, and donate">
 <div class="wrap duo">
 <article class="join-card on-color">
+<h2 class="disp h2-panel">${is.appsOpen ? html`Camp with us in ${site.campYear}.` : "Pour tea at 4am. You'll get it."}</h2>
 ${picture('build', 'A camper raises shade poles during build', { sizes: '(min-width: 900px) 200px, 100vw', cls: 'join-photo' })}
 <div class="join-text">
 ${is.appsOpen
-    ? html`<h2 class="disp h2-panel">Camp with us in ${site.campYear}.</h2><p>Applications close ${site.applications.closes}. Every new camper comes with a sponsor already in camp. Returning campers apply the same way.</p>`
-    : html`<h2 class="disp h2-panel">Pour tea at 4am. You'll get it.</h2><p>Soft Landing is a service camp: we run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
+    ? html`<p>Applications close ${site.applications.closes}. Every new camper comes with a sponsor already in camp. Returning campers apply the same way.</p>`
+    : html`<p>Soft Landing is a service camp: we run a 24-hour teahouse and the Palenque Norte talks, and every camper takes shifts to make them happen. Applications for ${site.campYear} open in ${site.applications.opens}.</p>`}
 ${facts(['Six-hour shifts', 'Everyone helps pack up on Sunday', 'More shifts, lower dues'])}
 <div class="join-act">
 ${is.appsOpen ? html`<a class="btn btn-ink" href="${membersUrl}">Apply for ${site.campYear}</a>` : html`<a class="btn btn-ink" href="/camp-with-us/">How joining works</a>`}

@@ -16,7 +16,7 @@ function entry(item) {
     ? html`Applications open in ${site.applications.opens}. <a class="lnk" href="/camp-with-us/">Camp with us</a>`
     : item.text;
   const content = item.kind === 'story'
-    ? html`<div class="tl-story"><div><p class="eyebrow">A story worth telling</p><strong>${thread}${item.title}</strong><span class="body">${text}</span></div>${picture(item.image, item.alt, { sizes: '(min-width: 1240px) 200px, (min-width: 901px) 40vw, 100vw' })}</div>`
+    ? html`<div class="tl-story"><div><p class="eyebrow">A story worth telling</p><strong>${thread}${item.title}</strong></div>${picture(item.image, item.alt, { sizes: '(min-width: 1240px) 200px, (min-width: 901px) 40vw, 100vw' })}<span class="body">${text}</span></div>`
     : html`<strong>${thread}${item.title}</strong><span class="body">${text}</span>`;
   return html`<li${item.thread ? html` class="thr-${item.thread}"` : ''}><span class="${yearCls}">${item.year}</span><span class="tl-rail" aria-hidden="true"><span class="${dot}"></span></span><div class="tl-body">${content}</div></li>`;
 }
@@ -44,8 +44,8 @@ function chapter(c, i) {
 <div class="chap-side">
 <p class="eyebrow chap-years">Chapter ${i + 1} · ${c.years}</p>
 <h3>${c.title}</h3>
-<p class="body">${c.summary}</p>
 ${c.image ? html`<figure>${picture(c.image, c.alt, { sizes: '(min-width: 901px) 380px, 100vw' })}</figure>` : ''}
+<p class="body">${c.summary}</p>
 ${c.facts?.length ? html`<dl class="chap-facts">${c.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${lines(v)}</dd></div>`)}</dl>` : ''}
 </div>
 <ol class="tl">${c.items.filter((x) => x.kind !== 'next').map(entry)}${fullStory(c)}${c.items.filter((x) => x.kind === 'next').map(entry)}</ol>
