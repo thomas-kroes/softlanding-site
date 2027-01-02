@@ -135,8 +135,9 @@ Blocks: `h2` (builds "On this page"; optional `id`), `h3`, `p`, `list`, `steps`,
 `important`), `yearly` (a "Set each year" note), `action` (a button: `text`, `href`, `note`),
 `faq` (`items` of question and answer), `dues` (the tiers from `site.json`), and `links`
 (cards for a few outside resources: `items` of `title`, `to` and `text`), and `drawing`
-(`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`). Point to lists other
-people keep, such as packing lists, rather than copying them here.
+(`name`: a drawing in `src/lib/guide-drawings.js`, such as `bike`; as the first block it moves into
+the page's head). Point to lists other people keep, such as packing lists, rather than copying
+them here.
 
 Camp words (MOOP, playa, SAP, pod, strike and so on) are listed once, in `guide.json` → `words`.
 The build gives each one a small pop-up the first time it appears in a page's running text, so
@@ -412,6 +413,10 @@ under [Donations](#donations-stripe).
   redirect there.
 
 ## Photos
+
+Wherever things stand under each other, and so on every phone, the order is the title, then its
+picture, then the text. The exceptions are photos with the title on top of them, the donation
+lanterns, and a drawing of numbered steps, which stands right above its steps.
 
 Photos in `public/assets/img` are the ones used in the design rounds, pre-sized to 800 and
 1600 pixels wide. Before launch, check with the camp that each one is

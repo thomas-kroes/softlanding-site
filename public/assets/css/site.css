@@ -423,16 +423,20 @@ h2.hero-title { line-height: 0.98; }
 
 .duo-sec { padding-top: 0; padding-bottom: clamp(64px, 9vw, 112px); }
 .duo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
-.join-card { background: var(--olive); color: var(--ink); border-radius: 36px; padding: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
-.join-card .join-photo { flex: 0 0 200px; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; object-position: 40% center; border: 1.5px solid var(--ink); }
-.join-text { flex: 1 1 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.join-card { background: var(--olive); color: var(--ink); border-radius: 36px; padding: 44px; display: grid; gap: 20px 32px; align-content: center; justify-items: start; }
+.join-card .join-photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; object-position: 40% center; border: 1.5px solid var(--ink); }
+@media (min-width: 1160px) {
+  .join-card { grid-template: 'photo title' 1fr 'photo text' 1fr / 200px minmax(0, 1fr); grid-template-rows: auto auto; }
+  .join-card .join-photo { grid-area: photo; align-self: center; }
+}
+.join-text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .give-card .eyebrow { color: var(--ink); font-size: 12px; }
 .join-act, .give-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 4px; }
 .join-card a:not(.btn), .give-card a:not(.btn) { color: var(--ink); }
 .join-card .lnk, .give-card .lnk { font-size: 16px; text-decoration-color: var(--ink); }
 .give-card { align-self: start; border-radius: 36px; background: var(--acc); color: var(--ink); padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 14px; }
 .give-act { margin-top: auto; padding-top: 8px; }
-.give-card > .scene { display: block; width: calc(100% + 2 * clamp(28px, 3vw, 44px)); height: auto; overflow: hidden; margin: calc(clamp(28px, 3vw, 44px) * -1) calc(clamp(28px, 3vw, 44px) * -1) 10px; border-radius: 36px 36px 0 0; }
+.give-card > .scene { display: block; width: calc(100% + 2 * clamp(28px, 3vw, 44px)); height: auto; overflow: hidden; margin: 6px calc(clamp(28px, 3vw, 44px) * -1) 10px; }
 .join-card h2.disp, .give-card h2.disp { font-weight: 380; }
 
 
@@ -831,7 +835,7 @@ img.arch { display: block; width: 100%; height: 100%; margin: 0; border-radius: 
   .th-tiles .th-tag { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: 12px; color: var(--fg3); }
   .th-tiles .tbd { background: var(--tbd-bg); color: var(--tbd-fg); }
   .th-agree { gap: 32px; }
-  .th-sign { order: -1; max-width: none; }
+  .th-sign { max-width: none; }
   .th-sign img.arch { position: static; height: 260px; left: 0; width: 100%; border-radius: 999px 999px 26px 26px; box-shadow: none; }
   .th-sign { display: flex; flex-direction: column; height: auto; gap: 14px; }
   .th-callout { position: static; max-width: none; padding: 14px 16px; }
@@ -1296,8 +1300,10 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 .chap:last-child .tl > li:last-child .tl-body, .chap:last-child .tl > li:last-child .tl-year { padding-bottom: 0; }
 .tl-body strong { font-size: 21px; line-height: 1.3; }
 .tl-body .body { font-size: 16px; }
-.tl-story { border: 1px solid var(--line); background: var(--bg); border-radius: 26px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 200px; }
-.tl-story > div { padding: 26px 28px; display: flex; flex-direction: column; gap: 8px; }
+.tl-story { border: 1px solid var(--line); background: var(--bg); border-radius: 26px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 200px; grid-template-rows: auto 1fr; }
+.tl-story > div { padding: 26px 28px 8px; display: flex; flex-direction: column; gap: 8px; }
+.tl-story > .body { padding: 0 28px 26px; }
+@media (min-width: 1240px) { .tl-story img { grid-area: 1 / 2 / span 2; } .tl-story > .body { grid-area: 2 / 1; } }
 .tl-story strong { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 400; font-size: 28px; line-height: 1.15; }
 .tl-story img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; }
 
@@ -1340,7 +1346,9 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 /* Beside the chapter panel there isn't room for words and a photo side by side yet. */
 @media (max-width: 1239px) {
   .tl-story { grid-template-columns: minmax(0, 1fr); }
-  .tl-story img { order: -1; min-height: 0; height: 180px; }
+  .tl-story > div { padding-bottom: 18px; }
+  .tl-story > .body { padding-top: 18px; }
+  .tl-story img { min-height: 0; height: 180px; }
 }
 @media (max-width: 900px) {
   .story-hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1373,7 +1381,8 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .sources ul { grid-template-columns: minmax(0, 1fr); }
   .tl-body strong { font-size: 18px; }
   .tl-story img { height: 150px; }
-  .tl-story > div { padding: 20px; }
+  .tl-story > div { padding: 20px 20px 16px; }
+  .tl-story > .body { padding: 16px 20px 20px; }
   .tl-story strong { font-size: 24px; }
 }
 @media (max-width: 600px) {
@@ -1396,15 +1405,27 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .chap-facts dd { font-size: 14px; line-height: 1.5; }
 }
 
+/* --------------------------------------------- title, picture, text */
+/* The order on every page where things stand under each other, so on every
+   phone: the title first, then its picture, then the text. The text column
+   dissolves, so the picture can stand between its title and the rest. */
+@media (max-width: 900px) {
+  .join-grid, .story-hero-grid, .th-agree { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .join-copy, .story-hero-grid .phero-copy, .th-agree-copy, .th-agree .sec-head { display: contents; }
+  .join-grid h1, .story-hero-grid h1, .th-agree h2 { order: -2; }
+  .join-media, .arch-fig, .th-sign { order: -1; }
+}
+
 /* ---------------------------------------------------------------- 404 */
-.lost { min-height: 60vh; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; }
-.lost-text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px; }
-.lost-art { flex: 1 1 340px; width: 100%; max-width: 520px; }
-/* On a phone the drawing comes first, so it never sits on the footer's camp. */
-@media (max-width: 860px) {
-  .lost { min-height: 0; gap: 28px; }
-  .lost-art { order: -1; flex-basis: 100%; margin: 0 auto; }
-  .lost-text { flex-basis: 100%; gap: 20px; }
+/* Title, drawing, text. Side by side once there is room, with the drawing on the right. */
+.lost { display: grid; gap: 24px; }
+.lost-text { display: flex; flex-direction: column; gap: 24px; }
+.lost-art { width: 100%; max-width: 520px; }
+@media (min-width: 860px) {
+  .lost { min-height: 60vh; grid-template: 'title art' auto 'text art' auto / 1fr min(44%, 520px); column-gap: 64px; align-content: center; }
+  .lost h1 { grid-area: title; align-self: end; }
+  .lost-text { grid-area: text; }
+  .lost-art { grid-area: art; }
 }
 
 /* ---------------------------------------------------------------- narrower screens */
@@ -1498,8 +1519,9 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .hero-act-m .btn-ghost { color: var(--cream); border-color: rgba(250,248,240,0.5); }
   .hero-act-m .hero-join { grid-column: 1 / -1; }
 
-  .join-card { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 24px; padding: 0; gap: 0; overflow: hidden; flex-direction: column; align-items: stretch; }
-  .join-card .join-photo { flex: none; width: 100%; height: 200px; border-radius: 0; border: 0; }
+  .join-card { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 24px; padding: 0; gap: 0; overflow: hidden; justify-items: stretch; }
+  .join-card h2 { padding: 22px 22px 16px; }
+  .join-card .join-photo { width: 100%; height: 200px; border-radius: 0; border: 0; }
   .join-text { padding: 22px; gap: 10px; }
   .join-card a:not(.btn) { color: var(--fg); }
   .join-card .lnk { text-decoration-color: var(--acc); font-size: 15px; }
@@ -1527,8 +1549,8 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
   .gift-grid { gap: 14px; }
   .gift { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; gap: 0; }
   .gift-media { height: 170px; border-radius: 0; box-shadow: none; }
-  .gift-text { padding: 18px 20px 20px; gap: 6px; }
-  .gift-title { font-size: 24px; }
+  .gift-text { padding: 14px 20px 20px; gap: 6px; }
+  .gift-title { padding: 18px 20px 14px; font-size: 24px; }
   .gift-text .body { font-size: 15px; }
 
   .day-head { margin-bottom: 20px; gap: 10px; }
@@ -1562,9 +1584,11 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 
   .duo-sec { padding-bottom: 44px; }
   .duo { gap: 16px; }
+  .join-card h2 { padding: 20px 20px 14px; }
   .join-card .join-photo { height: 180px; }
   .join-text { padding: 20px; }
   .give-card { border-radius: 28px; padding: 26px 22px; gap: 10px; }
+  .give-card > .scene { width: calc(100% + 44px); margin-inline: -22px; }
   .give-act { flex-direction: column; align-items: stretch; gap: 0; }
   .give-act .lnk { align-self: center; font-size: 14px; }
 
@@ -1599,6 +1623,14 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
    newsletter archive. Narrower screens drop to two columns, then one. */
 .g-head { padding-block: clamp(32px, 4.5vw, 64px) clamp(28px, 3.5vw, 48px); border-bottom: 1px solid var(--line2); }
 .g-head .wrap { display: flex; flex-direction: column; gap: 18px; }
+/* A page that opens with a drawing: title, drawing, text. With room, the drawing
+   stands to the right of both. */
+.g-intro { display: flex; flex-direction: column; gap: inherit; }
+.g-art { max-width: 620px; }
+@media (min-width: 901px) {
+  .g-head-art .wrap { display: grid; grid-template: 'crumbs art' auto 'title art' auto 'intro art' 1fr / minmax(0, 1fr) min(46%, 560px); column-gap: clamp(32px, 5vw, 72px); }
+  .g-head-art .g-art { grid-area: art; align-self: center; }
+}
 h1.disp.g-title { font-size: clamp(40px, 5vw, 68px); max-width: 920px; }
 .crumbs ol, .g-side ul, .g-toc ol { list-style: none; padding: 0; }
 .crumbs ol { display: flex; flex-wrap: wrap; font-size: 15px; color: var(--fg4); }
@@ -1832,6 +1864,7 @@ ul.g-list { list-style: disc; padding-left: 1.3em; }
      sooner: less air above the title, "On this page" closed in its bar. */
   .g-head { padding-block: 32px 26px; }
   .g-head .wrap { gap: 14px; }
+  .g-art { margin-block: 6px 4px; }
   .crumbs li { display: flex; align-items: center; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
   .g-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'body' 'after' 'side'; padding-top: 28px; }

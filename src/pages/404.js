@@ -12,12 +12,12 @@ export const pages = [{
     description: 'This page has blown away in the dust.',
     assets,
     body: html`<section class="sec"><div class="wrap lost">
-<div class="lost-text">
 <h1 class="disp">Lost in the dust.</h1>
+<div class="lost-art">${guideDrawing('lost', '404')}</div>
+<div class="lost-text">
 <p class="lede">You've walked all the way to the trash fence. The page you wanted isn't here.</p>
 <div class="row"><a class="btn btn-acc" href="/">Home</a><a class="btn btn-ghost" href="/guide/">Guide</a></div>
 </div>
-<div class="lost-art">${guideDrawing('lost', '404')}</div>
 </div></section>`
   })
 }];

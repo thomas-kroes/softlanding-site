@@ -241,11 +241,16 @@ function guidePage(p) {
   wordsLeft = WORDS.filter((w) => w.home !== p.slug);
   const body = blocks.map((b, n) => block(b, n, where));
   wordsLeft = null;
-  return html`<header class="g-head"><div class="wrap">
+  // A drawing that opens the page goes in its head: title, drawing, text.
+  const art = blocks[0].type === 'drawing' && body.shift();
+  return html`<header class="g-head${art && ' g-head-art'}"><div class="wrap">
 ${crumbs([['Guide', '/guide/'], [section.title, `/guide/#${section.key}`]])}
 <h1 class="disp g-title">${p.title}</h1>
+${art && html`<div class="g-art">${art}</div>`}
+<div class="g-intro">
 <p class="lede">${md(p.lede, where)}</p>
 <p class="g-meta" data-search-skip><strong>${FOR[p.for] || FOR.everyone}</strong> · Checked ${p.checked}</p>
+</div>
 </div></header>
 ${onThisPage.bar}
 <div class="wrap g-grid">
