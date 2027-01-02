@@ -4,7 +4,9 @@
 //
 // It also draws the painted sign at the top of camp's emails, into
 // public/assets/img/email-sign.png. The portal's email template (CSL-sign-up,
-// docs/email/template.html) loads it from this site.
+// docs/email/template.html) loads it from this site. So do the drawings above
+// some emails' footers, one public/assets/img/email-<name>.jpg for each entry in
+// src/lib/drawings/email-strips.js.
 //
 // Run it after changing share.json, a photo it uses or the camp drawing, look
 // at the pictures, and commit them. The site's own build never needs it.
@@ -24,6 +26,7 @@ import { html, raw, render } from '../src/lib/html.js';
 import { campScene } from '../src/lib/camp-scene.js';
 import { WIDTH, art } from '../src/lib/leaf-border.js';
 import { CARD } from '../src/lib/share.js';
+import { STRIP, STRIPS, strip } from '../src/lib/drawings/email-strips.js';
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 const out = join(pub, 'assets/share');
@@ -74,10 +77,17 @@ function signPage() {
 <body><svg width="${SIGN.width}" height="${SIGN.height}" fill="none"><g transform="scale(${scale})">${border}</g><g transform="translate(0 ${SIGN.height}) scale(${scale} ${-scale})">${border}</g></svg><div class="logo">${logo}</div></body></html>`;
 }
 
+// A drawing for the emails, always the evening one: a picture can't follow the
+// reader's light or dark setting.
+const stripPage = (name) => `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/drawings.css"><style>html, body { margin: 0; } .gd { border-radius: 0; } .gd * { animation: none !important; }</style></head>
+<body><div class="gd">${strip(name)}</div></body></html>`;
+
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const card = path.startsWith('/card/') && share[path.slice(6)];
   if (path === '/email-sign') return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(signPage());
+  const drawing = path.startsWith('/email-strip/') && path.slice(13);
+  if (drawing && STRIPS[drawing]) return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(stripPage(drawing));
   if (card) return res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(cardPage(card));
   const file = join(pub, path);
   if (!file.startsWith(pub) || !TYPES[extname(file)] || !existsSync(file)) return res.writeHead(404).end();
@@ -152,6 +162,7 @@ try {
   };
   for (const name of Object.keys(share)) await shoot(`/card/${name}`, CARD, 1, { format: 'jpeg', quality: 84 }, `assets/share/${name}.jpg`);
   await shoot('/email-sign', SIGN, 2, { format: 'png' }, 'assets/img/email-sign.png');
+  for (const name of Object.keys(STRIPS)) await shoot(`/email-strip/${name}`, STRIP, 2, { format: 'jpeg', quality: 84 }, `assets/img/email-${name}.jpg`);
   await send('Browser.close').catch(() => {});
   await closed;
 } finally {

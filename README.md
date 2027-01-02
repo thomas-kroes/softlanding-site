@@ -25,7 +25,7 @@ npm run build    # writes the site to dist/
 npm run check    # tests both functions, builds every season and checks every page (run before you commit)
 npm test         # only the function tests
 npm run placeholders   # the same, and lists every bit of copy still to write
-npm run cards    # redraws the pictures shared links show (see "Shared links"), and the emails' sign
+npm run cards    # redraws the pictures shared links show (see "Shared links"), and the emails' pictures
 npm run links    # checks that every outside link still works (once a year: YEARLY.md)
 ```
 
@@ -56,6 +56,7 @@ src/lib/skyline.js  the drawing of camp on top of the footer
 src/lib/leaf-border.js    the leaf border from camp's painted sign (see "The leaf border")
 src/lib/camp-scene.js     the drawing of camp on the donate page
 src/lib/guide-drawings.js the drawings on Guide pages, in the same world as the camp scene
+src/lib/drawings/cast.js   the campers in those drawings: characters to reuse, never named
 src/parts.js        small shared pieces: email forms, fact lists, icons
 src/pn.js           program grid, talk dialog, featured voices
 src/program.js      program data → items and the .ics calendar
@@ -457,6 +458,14 @@ every page, and the sign at the top of camp's emails.
   template loads from this site. `npm run cards` redraws it. Don't rename or remove it.
 - **Where not:** the Teahouse and Palenque Norte have signs of their own, and it would get in
   the way on forms.
+
+## Pictures in camp's emails
+
+Some of the portal's emails (an approved application, a water reminder and a few more) end with
+a drawing of campers. The drawings are in `src/lib/drawings/email-strips.js`, and `npm run cards`
+makes them into `public/assets/img/email-<name>.jpg`, which the emails load from this site. Don't
+rename or remove one: emails already sent still point to it. Which email gets which is in the
+portal's repository (CSL-sign-up, `EMAIL.md`).
 
 ## Shared links
 

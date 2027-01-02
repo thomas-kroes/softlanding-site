@@ -19,6 +19,9 @@ import { campJobs } from './drawings/camp-jobs.js';
 import { build } from './drawings/build.js';
 import { dustStorm } from './drawings/dust-storm.js';
 import { radioCall } from './drawings/radio.js';
+import { gettingThere } from './drawings/getting-there.js';
+import { lost } from './drawings/lost.js';
+import { firePit } from './drawings/fire-pit.js';
 import { tentSpace } from './drawings/tent-space.js';
 
 const GROUND = 345;
@@ -186,7 +189,10 @@ ${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}<
   build,
   'dust-storm': dustStorm,
   radio: radioCall,
-  'tent-space': tentSpace
+  'tent-space': tentSpace,
+  'fire-pit': firePit,
+  'getting-there': gettingThere,
+  lost
 };
 
 /** The drawing called `name`, for a Guide page. */

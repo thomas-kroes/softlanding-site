@@ -25,7 +25,7 @@ function wheel(x) {
 
 // A long-roofed car in profile, nose to the right, loaded for the desert.
 // Length, height, wheelbase and wheels are in the proportions of a real one.
-function car() {
+export function car() {
   const BODY = 'M8-24C5-34 5-48 9-60L14-66C20-80 27-94 37-101C60-107 130-108 168-104C186-96 206-80 224-67C250-65 276-61 296-53C304-49 308-42 309-32L309-20C308-17 304-16 300-16H22C14-16 9-18 8-24z';
   const GLASS = 'M27-68C31-80 36-90 43-95C70-100 130-101 163-98C178-90 194-79 207-68z';
   const cast = `<g class="ar-cast" transform="skewX(24) scale(1 -.27)"><path d="${BODY}"/><path d="M48-104H160V-132H60zM50-22a22 22 0 1 0 46 0zM226-22a22 22 0 1 0 46 0z"/></g>`;
