@@ -10,6 +10,7 @@ export const pages = [{
     path: '/404.html',
     title: 'Page not found',
     noindex: true,
+    camp: false,
     description: 'This page has blown away in the dust.',
     assets,
     body: html`<section class="sec"><div class="wrap lost">
