@@ -48,18 +48,18 @@ function draw() {
 <g transform="translate(40 60) scale(.42)">${teahouse()}</g>
 ${grain('gr-d', 8, 260, [40, HORIZON + 40, 700, 420], (u, v) => 0.3 + v * 0.6)}
 <ellipse class="fp-pool" cx="${FX}" cy="${FY + 20}" rx="330" ry="92"/>
-${figure('cook', { at: [498, 146], k: 0.58, pose: 'stand', turn: -0.5, tilt: -3, arms: [[[-56, 104], [-52, 146]], [[54, 104], [20, 108]]], held: [null, cup] })}${figure('linen', { at: [596, 142], k: 0.58, pose: 'stand', turn: -0.7, tilt: -5, mouth: 'grin', arms: [[[-54, 104], [-20, 104]], [[56, 104], [52, 146]]], held: [cup] })}
+${figure('horns', { at: [238, 150], k: 0.58, pose: 'stand', turn: 0.6, tilt: 5, mouth: 'grin', arms: [[[-54, 104], [-20, 104]], [[50, 104], [46, 146]]], held: [cup] })}${figure('curls', { at: [498, 146], k: 0.58, pose: 'stand', turn: -0.5, tilt: -3, arms: [[[-56, 104], [-52, 146]], [[54, 104], [20, 108]]], held: [null, cup] })}${figure('bells', { at: [590, 148], k: 0.58, pose: 'stand', turn: -0.7, tilt: -5, mouth: 'grin', arms: [[[-54, 104], [-20, 104]], [[56, 104], [52, 146]]], held: [cup] })}
 ${figure('braids', { at: [FX, 124], k: 0.82, pose: 'stand', turn: 0.3, tilt: 5, mouth: 'tale', arms: [[[-80, 66], [-104, -2]], [[82, 60], [114, 2]]], held: ['open', 'open'] })}
-${sit('horns', 284, 330, 0.76, 1)}${sit('longhair', 466, 330, 0.76, -1, mirror)}
-${sit('porkpie', 208, 356, 0.84, 1)}${sit('leopard', 546, 356, 0.84, -1, mirror)}
+${sit('afro', 284, 330, 0.76, 1)}${sit('honey', 466, 330, 0.76, -1, mirror)}
+${sit('porkpie', 208, 356, 0.84, 1)}${sit('copper', 546, 356, 0.84, -1, mirror)}
 ${chairBack(at)}<ellipse class="gd-contact" cx="${chair[0]}" cy="${chair[1]}" rx="62" ry="8"/>${figure('khaki', { at: [chair[0], n1(chair[1] - 211 * chair[2])], k: chair[2], pose: 'chair', turn: 1, tilt: 4, arms: [[[-56, 102], [-52, 116]], [[50, 104], [14, 108]]], held: [null, cup] })}${chairArms(at)}
-${sit('tiedye', 626, 394, 0.92, -1, mirror)}
+${sit('longhair', 626, 394, 0.92, -1, mirror)}
 <rect class="gd-night" x="20" y="-20" width="720" height="460" fill="url(#fp-dark)"/><rect x="20" y="-20" width="720" height="460" fill="url(#fp-warm)"/>
 ${crate(516, 372)}${fire()}`;
 }
 
 export const firePit = {
   box: '56 14 636 402',
-  alt: 'Drawing: an evening at the fire pit. A camper with long braids and an army overall stands behind the fire with both arms in the air, telling a story. Eight others listen round it with bowls of tea: one in a camp chair in big round glasses, others on the ground in a hat with a headlamp, little red horns, a leopard coat and a tie-dye shirt, and two standing behind, one of them in sunglasses. The fire burns in a raised steel bowl, and a teapot waits on a crate.',
+  alt: 'Drawing: an evening at the fire pit. A camper with long braids and an army overall stands behind the fire with both arms in the air, telling a story. Nine others listen round it with bowls of tea: one in a camp chair in big round glasses, others on the ground in a hat with a headlamp, a yellow dress and a teal headband, long straight hair, a crown of flowers and a black T-shirt, and three standing behind with purple hair, a big mop of curls and a fur collar. The fire burns in a raised steel bowl, and a teapot waits on a crate.',
   draw
 };

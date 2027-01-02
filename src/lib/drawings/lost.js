@@ -1,7 +1,8 @@
 // The dead-link page: you have walked all the way to the trash fence, and the
-// old joke turns out to be true. Two robots in sequins are playing there, and
-// the camper with the lantern has found them. This is the only drawing the
-// robots are in, on purpose: a joke works once. Upright, for the 404 page.
+// old joke turns out to be true. Two robots in sequins are there behind their
+// decks, and nobody else is. This is the only drawing they are in, on purpose: a
+// joke works once. The page plays no music, so its words never promise any.
+// Upright, for the 404 page.
 //
 // The trash fence is the city's edge: orange plastic mesh on steel posts, which
 // catches what the wind takes.
@@ -10,8 +11,6 @@ import { DEFS, HORIZON, backdrop, n1 } from '../camp-scene.js';
 import { CAST_DEFS, figure } from './cast.js';
 import { specks, wisps } from './dust-storm.js';
 import { line } from './outfit.js';
-
-const lantern = (x, y) => `<g transform="translate(${x} ${y})"><circle cy="34" r="84" fill="url(#cs-glow)"/>${line('of-metal', 2.4, 'M-13 24Q-13 4 0 4T13 24')}<path class="ls-metal" d="M-14 22H14l-4-9H-10zM-15 52H15v9H-15z"/><path class="of-glass" d="M-12 22H12l2 30H-14z"/><path class="of-flame" d="M0 27q8 12 0 22-8-10 0-22z"/><path class="ls-core" d="M0 36q4 6 0 12-4-6 0-12z"/>${line('of-metal', 1.6, 'M-13 37H13')}</g>`;
 
 // The mesh sags between its posts and runs off toward the right, further away.
 const [L, R] = [-20, 440];
@@ -26,8 +25,7 @@ function fence() {
   for (let x = L; x <= R; x += 7.5 - (x - L) * 0.004) bars += `M${n1(x)} ${at(x, 0)}V${at(x, 1)}`;
   const edge = `${row(0)}L${Array.from({ length: 47 }, (_, i) => { const x = R - i * 10; return `${x} ${at(x, 1)}`; }).join('L')}z`;
   return `<path class="ls-mesh-f" d="${edge}"/><path class="ls-mesh" d="${[0.14, 0.28, 0.42, 0.56, 0.7, 0.84].map(row).join('')}${bars}"/>${line('ls-mesh-e', 3, row(0))}${line('ls-mesh-e', 2.4, row(1))}
-${posts.map((x) => `${line('ls-post', 5, `M${x} ${n1(foot(x) + 5)}V${n1(top(x) - 14)}`)}${line('ls-post-l', 1.3, `M${x - 1.4} ${n1(foot(x))}V${n1(top(x) - 12)}`)}`).join('')}
-<path class="ct-white" d="M292 330l16-5 5 13-15 6zM52 352l12 3-3 11-12-4z"/><path class="s-pink" d="M386 318q10-8 15 0-3 10-15 0z"/>`;
+${posts.map((x) => `${line('ls-post', 5, `M${x} ${n1(foot(x) + 5)}V${n1(top(x) - 14)}`)}${line('ls-post-l', 1.3, `M${x - 1.4} ${n1(foot(x))}V${n1(top(x) - 12)}`)}`).join('')}`;
 }
 
 // A folding table with two record decks and a mixer, seen from just above.
@@ -44,18 +42,16 @@ const draw = () => `${DEFS}${CAST_DEFS}<defs><linearGradient id="ls-air" x1="0" 
 <g transform="translate(-200 40)">${backdrop(false)}</g>
 <rect x="-300" y="-300" width="1200" height="${HORIZON + 380}" fill="url(#ls-air)"/><rect class="ds-floor" x="-300" y="${HORIZON + 80}" width="1200" height="500"/>
 ${wisps('ds-w1', 7, 26, [-160, 20, 420, 300], [8, 24], [160, 420])}
-<g class="ls-rays"><path fill="url(#ls-ray)" d="M70 300L-60 40H20zM96 300L60 30H130zM190 300L170 30H240zM216 300L290 40H370z"/></g>
+<g class="ls-rays"><path fill="url(#ls-ray)" d="M120 320L-20 40H60zM160 320L110 30H180zM260 320L240 30H310zM300 320L370 40H450z"/></g>
 ${fence()}
-${speaker(18, 396, 0.86)}
-${figure('robotSilver', { at: [92, 222], k: 0.86, turn: 0.3, tilt: 7, arms: [[[-56, 100], [-34, 132]], [[56, 100], [30, 134]]] })}
-${figure('robotGold', { at: [196, 216], k: 0.86, turn: -0.3, tilt: -6, arms: [[[-54, 102], [-28, 138]], [[66, 70], [66, 4]]] })}
-${decks(146, 346)}
-<ellipse class="gd-contact" cx="338" cy="510" rx="58" ry="8"/>
-${figure('braids', { at: [338, 258], k: 0.95, pose: 'stand', turn: -0.7, tilt: -5, mouth: 'grin', arms: [[[-64, 96], [-58, 30]], [[58, 102], [46, 140]]], held: [(x, y) => lantern(x, y - 4)] })}
+${speaker(38, 424, 0.98)}${speaker(384, 424, 0.98)}
+${figure('robotSilver', { at: [150, 226], k: 1.02, turn: 0.3, tilt: 7, arms: [[[-58, 98], [-32, 119]], [[58, 98], [26, 120]]] })}
+${figure('robotGold', { at: [274, 220], k: 1.02, turn: -0.3, tilt: -6, arms: [[[-58, 100], [-26, 124]], [[66, 70], [66, 4]]] })}
+<g transform="translate(212 372) scale(1.18)">${decks(0, 0)}</g>
 ${wisps('ds-w2', 23, 14, [-120, 380, 420, 530], [3, 10], [120, 340])}<g transform="translate(-60 60)">${specks(5, 100)}</g>`;
 
 export const lost = {
-  box: '0 52 420 480',
-  alt: 'Drawing: in blowing dust at the trash fence, the orange mesh at the edge of the city, two robots in shiny helmets and sequin jackets play records on a folding table. A camper with long braids and an army overall has found them, and grins with a lantern held up.',
+  box: '0 76 420 424',
+  alt: 'Drawing: in blowing dust at the trash fence, the orange mesh at the edge of the city, two robots in shiny helmets and sequin jackets stand behind a folding table with two record decks. Nobody else is there.',
   draw
 };

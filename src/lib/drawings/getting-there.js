@@ -27,8 +27,8 @@ ${line('gt-strap', 5, 'M62-160Q68-128 64-95M158-172Q166-134 160-95')}${line('gt-
 ${line('gt-steel', 5, 'M-76-36H14M-76-36V-46')}${tote(-72, -84, 64, 46)}${tote(-68, -134, 58, 44)}<g transform="translate(-66 -186) scale(.52)">${jug()}</g>${line('gt-strap', 4.500, 'M-56-140V-38M-22-138V-38')}${fill('gt-strap-f', 'M-62-58l6-5 6 5-6 5zM-28-58l6-5 6 5-6 5z')}
 ${fill('gt-under', 'M16-40H414V-24H30z')}${fill('gt-body', BODY)}${fill('gt-body-lo', 'M2-62H424V-44Q424-34 414-34H390A40 40 0 0 0 310-34H156A40 40 0 0 0 76-34H10Q2-34 2-42z')}
 ${fill('gt-glass', 'M222-108L227-152Q228-158 234-158H254V-108zM262-108V-158H288Q294-158 298-153L326-108z')}
-<clipPath id="gt-win"><path d="M262-108V-158H288Q294-158 298-153L326-108z"/></clipPath><g clip-path="url(#gt-win)">${figure('porkpie', { at: [284, -128], k: 0.5, turn: -0.6, tilt: -3, arms: [] })}</g>
-<clipPath id="gt-win2"><path d="M222-108L227-152Q228-158 234-158H254V-108z"/></clipPath><g clip-path="url(#gt-win2)">${figure('horns', { at: [240, -122], k: 0.46, turn: -0.4, tilt: -4, arms: [], mouth: 'grin' })}</g>
+<clipPath id="gt-win"><path d="M262-108V-158H288Q294-158 298-153L326-108z"/></clipPath><g clip-path="url(#gt-win)">${figure('pinkcap', { at: [284, -128], k: 0.5, turn: -0.6, tilt: -3, arms: [] })}</g>
+<clipPath id="gt-win2"><path d="M222-108L227-152Q228-158 234-158H254V-108z"/></clipPath><g clip-path="url(#gt-win2)">${figure('bob', { at: [240, -122], k: 0.46, turn: -0.4, tilt: -4, arms: [], mouth: 'grin' })}</g>
 ${line('gt-hi', 2, 'M6-94H204M228-166H292M342-106Q392-104 410-96')}${line('gt-seam', 1.500, 'M208-94V-38M258-108V-40M334-104Q330-60 312-40M258-46H212')}${line('gt-black', 5, 'M218-92h14M268-92h14')}${fill('gt-black-f', 'M322-116h14q4 0 4 4v14q0 4-4 4h-10q-4 0-4-4zM196-30H314V-22H200z')}
 ${fill('gt-lamp', 'M408-94Q422-90 423-78H404z')}${fill('s-red', 'M2-90h7v24H2z')}${fill('gt-black-f', 'M392-50H428V-34H392zM-2-46H14V-34H-2z')}
 ${fill('gt-dusty', 'M10-34Q30-54 74-46 78-40 76-34zM158-34Q200-56 308-46 310-40 310-34z')}
@@ -42,11 +42,11 @@ function draw() {
 ${[...ahead].reverse().map(([x, y, k]) => `<g transform="translate(${n1(x - 160 * k)} ${y}) scale(${k})">${car()}</g>`).join('')}
 ${line('gt-track', 9, 'M20 402C240 396 470 372 640 268').replace('<path', '<path stroke-dasharray="3 5"')}${grain('gr-d', 8, 260, [40, HORIZON + 50, 700, 420], (u, v) => 0.3 + v * 0.6)}
 <g transform="translate(136 376) scale(.9)">${truck()}</g>
-<ellipse class="gd-contact" cx="570" cy="403" rx="44" ry="6"/>${figure('longhair', { at: [570, 180], k: 0.84, pose: 'stand', turn: -0.7, tilt: -4, arms: [[[-54, 100], [-22, 96]], [[56, 104], [48, 146]]], held: [cup] })}`;
+<ellipse class="gd-contact" cx="570" cy="403" rx="44" ry="6"/>${figure('honey', { at: [570, 180], k: 0.84, pose: 'stand', turn: -0.7, tilt: -4, arms: [[[-54, 100], [-22, 96]], [[56, 104], [48, 146]]], held: [cup] })}`;
 }
 
 export const gettingThere = {
   box: '56 14 636 402',
-  alt: 'Drawing: a dusty pickup waits in the line at the gate, cars ahead of it to the horizon. Its bed is packed high under a tarp with orange straps, a pink bike rides on top, and totes and a full water jug are strapped to a rack at the back. Two campers wait in the cab, one in a hat with a headlamp and one with little red horns. A long-haired camper in a black T-shirt stands beside it with a bowl of tea.',
+  alt: 'Drawing: a dusty pickup waits in the line at the gate, cars ahead of it to the horizon. Its bed is packed high under a tarp with orange straps, a pink bike rides on top, and totes and a full water jug are strapped to a rack at the back. Two campers wait in the cab, one in a faded pink cap and a jungle shirt, and one with a short black fringe and goggles. A camper with very long hair and orange beads stands beside it with a bowl of tea.',
   draw
 };
