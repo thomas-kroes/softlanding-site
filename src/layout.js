@@ -92,12 +92,11 @@ const YT = raw('<svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-
 // (POLICY-REVIEW.md); the other policies are on /legal/.
 const IN_FOOTER = ['/privacy/', '/health-data/'];
 
-// `news` is false on pages that have the sign-up form in them already. `camp` is
-// false on a page that ends in a drawing of its own: two in a row look odd.
-function footer(news, camp) {
+// `news` is false on pages that have the sign-up form in them already.
+function footer(news) {
   const year = new Date().getFullYear();
   const why = is.appsOpen ? 'News from camp, by email.' : `Hear it first when ${site.campYear} applications open.`;
-  return html`${camp && skyline()}
+  return html`${skyline()}
 <footer class="ftr board">
 <div class="wrap ftr-in">
 <div class="ftr-us">
@@ -114,7 +113,7 @@ ${news && emailForm({ id: 'ftr-email', label: why, button: 'Subscribe', action: 
 // `card` names the picture in src/content/share.json that goes with a shared
 // link. `share` replaces what the preview says (path, title, description) where
 // that should differ from the page's own.
-export function page({ path, title, description, current = '', over = false, card = 'camp', share = {}, noindex = false, news = true, camp = true, body, assets }) {
+export function page({ path, title, description, current = '', over = false, card = 'camp', share = {}, noindex = false, news = true, body, assets }) {
   const fullTitle = path === '/' ? `${site.name} · 24-hour teahouse and talks at Burning Man` : `${title} · ${site.name}`;
   const url = site.origin + path;
   return html`<!doctype html>
@@ -142,7 +141,7 @@ ${header(current, over)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${footer(news, camp)}
+${footer(news)}
 </body>
 </html>
 `;

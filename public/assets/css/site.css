@@ -1399,8 +1399,13 @@ ul.give-reasons { padding-left: 1.2em; list-style: disc; color: var(--fg3); }
 /* ---------------------------------------------------------------- 404 */
 .lost { min-height: 60vh; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; }
 .lost-text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px; }
-.lost-more a { color: var(--fg); }
 .lost-art { flex: 1 1 340px; width: 100%; max-width: 520px; }
+/* On a phone the drawing comes first, so it never sits on the footer's camp. */
+@media (max-width: 860px) {
+  .lost { min-height: 0; gap: 28px; }
+  .lost-art { order: -1; flex-basis: 100%; margin: 0 auto; }
+  .lost-text { flex-basis: 100%; gap: 20px; }
+}
 
 /* ---------------------------------------------------------------- narrower screens */
 @media (max-width: 1180px) {
